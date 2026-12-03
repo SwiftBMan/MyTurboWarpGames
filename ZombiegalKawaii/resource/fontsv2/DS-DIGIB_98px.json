@@ -1,0 +1,231 @@
+{
+	"m_Ascent": 80.181816,
+	"m_AsciiStartOffset": 0,
+	"m_CharacterPadding": 0,
+	"m_CharacterRects": [
+		{
+			"m_Flipped": false,
+			"m_Index": 48,
+			"m_Uv": {
+				"m_Height": -0.24609375,
+				"m_Width": 0.3125,
+				"m_X": 0,
+				"m_Y": 0.24609375
+			},
+			"m_Vert": {
+				"m_Height": -63,
+				"m_Width": 40,
+				"m_X": 5,
+				"m_Y": -17.181816
+			},
+			"m_Width": 50
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 65,
+			"m_Uv": {
+				"m_Height": -0.24609375,
+				"m_Width": 0.3125,
+				"m_X": 0.3203125,
+				"m_Y": 0.24609375
+			},
+			"m_Vert": {
+				"m_Height": -63,
+				"m_Width": 40,
+				"m_X": 5,
+				"m_Y": -17.181816
+			},
+			"m_Width": 50
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 50,
+			"m_Uv": {
+				"m_Height": -0.24609375,
+				"m_Width": 0.3125,
+				"m_X": 0,
+				"m_Y": 0.49609375
+			},
+			"m_Vert": {
+				"m_Height": -63,
+				"m_Width": 40,
+				"m_X": 5,
+				"m_Y": -17.181816
+			},
+			"m_Width": 50
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 51,
+			"m_Uv": {
+				"m_Height": -0.24609375,
+				"m_Width": 0.3046875,
+				"m_X": 0.640625,
+				"m_Y": 0.24609375
+			},
+			"m_Vert": {
+				"m_Height": -63,
+				"m_Width": 39,
+				"m_X": 6,
+				"m_Y": -17.181816
+			},
+			"m_Width": 50
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 52,
+			"m_Uv": {
+				"m_Height": -0.234375,
+				"m_Width": 0.3125,
+				"m_X": 0.3203125,
+				"m_Y": 0.484375
+			},
+			"m_Vert": {
+				"m_Height": -60,
+				"m_Width": 40,
+				"m_X": 5,
+				"m_Y": -19.181816
+			},
+			"m_Width": 50
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 53,
+			"m_Uv": {
+				"m_Height": -0.24609375,
+				"m_Width": 0.3125,
+				"m_X": 0.640625,
+				"m_Y": 0.49609375
+			},
+			"m_Vert": {
+				"m_Height": -63,
+				"m_Width": 40,
+				"m_X": 5,
+				"m_Y": -17.181816
+			},
+			"m_Width": 50
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 54,
+			"m_Uv": {
+				"m_Height": -0.24609375,
+				"m_Width": 0.3125,
+				"m_X": 0,
+				"m_Y": 0.74609375
+			},
+			"m_Vert": {
+				"m_Height": -63,
+				"m_Width": 40,
+				"m_X": 5,
+				"m_Y": -17.181816
+			},
+			"m_Width": 50
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 55,
+			"m_Uv": {
+				"m_Height": -0.2421875,
+				"m_Width": 0.3046875,
+				"m_X": 0.3203125,
+				"m_Y": 0.7421875
+			},
+			"m_Vert": {
+				"m_Height": -62,
+				"m_Width": 39,
+				"m_X": 6,
+				"m_Y": -17.181816
+			},
+			"m_Width": 50
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 56,
+			"m_Uv": {
+				"m_Height": -0.24609375,
+				"m_Width": 0.3125,
+				"m_X": 0,
+				"m_Y": 0.99609375
+			},
+			"m_Vert": {
+				"m_Height": -63,
+				"m_Width": 40,
+				"m_X": 5,
+				"m_Y": -17.181816
+			},
+			"m_Width": 50
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 57,
+			"m_Uv": {
+				"m_Height": -0.24609375,
+				"m_Width": 0.3125,
+				"m_X": 0.6328125,
+				"m_Y": 0.74609375
+			},
+			"m_Vert": {
+				"m_Height": -63,
+				"m_Width": 40,
+				"m_X": 5,
+				"m_Y": -17.181816
+			},
+			"m_Width": 50
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 46,
+			"m_Uv": {
+				"m_Height": -0.0390625,
+				"m_Width": 0.078125,
+				"m_X": 0.3203125,
+				"m_Y": 0.78515625
+			},
+			"m_Vert": {
+				"m_Height": -10,
+				"m_Width": 10,
+				"m_X": 4,
+				"m_Y": -70.181816
+			},
+			"m_Width": 18
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 58,
+			"m_Uv": {
+				"m_Height": -0.203125,
+				"m_Width": 0.078125,
+				"m_X": 0.3203125,
+				"m_Y": 0.9921875
+			},
+			"m_Vert": {
+				"m_Height": -52,
+				"m_Width": 10,
+				"m_X": 6,
+				"m_Y": -28.181816
+			},
+			"m_Width": 22
+		}
+	],
+	"m_CharacterSpacing": 1,
+	"m_ConvertCase": 3,
+	"m_CorrespondingSourceObject": { "m_Collection": "resources.assets", "m_PathID": 0 },
+	"m_DefaultMaterial": { "m_Collection": "resources.assets", "m_PathID": 94 },
+	"m_DefaultStyle": 0,
+	"m_FallbackFonts": [],
+	"m_FontData": "",
+	"m_FontNames": [
+		"DS-Digital"
+	],
+	"m_FontRenderingMode": 0,
+	"m_FontSize": 98,
+	"m_HideFlags": 0,
+	"m_Kerning": 1,
+	"m_KerningValues": [],
+	"m_LineSpacing": 98,
+	"m_Name": "DS-DIGIB_98px",
+	"m_PixelScale": 0.1,
+	"m_PrefabInternal": { "m_Collection": "resources.assets", "m_PathID": 0 },
+	"m_Texture": { "m_Collection": "resources.assets", "m_PathID": 783 }
+}

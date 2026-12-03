@@ -1,0 +1,494 @@
+{
+	"m_Ascent": 45.629883,
+	"m_AsciiStartOffset": 0,
+	"m_CharacterPadding": 0,
+	"m_CharacterRects": [
+		{
+			"m_Flipped": false,
+			"m_Index": 48,
+			"m_Uv": {
+				"m_Height": -0.28125,
+				"m_Width": 0.2421875,
+				"m_X": 0,
+				"m_Y": 0.28125
+			},
+			"m_Vert": {
+				"m_Height": -36,
+				"m_Width": 31,
+				"m_X": 1,
+				"m_Y": -10.629883
+			},
+			"m_Width": 32
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 49,
+			"m_Uv": {
+				"m_Height": -0.265625,
+				"m_Width": 0.1640625,
+				"m_X": 0.25,
+				"m_Y": 0.265625
+			},
+			"m_Vert": {
+				"m_Height": -34,
+				"m_Width": 21,
+				"m_X": 4,
+				"m_Y": -11.629883
+			},
+			"m_Width": 32
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 50,
+			"m_Uv": {
+				"m_Height": -0.2734375,
+				"m_Width": 0.2421875,
+				"m_X": 0,
+				"m_Y": 0.5625
+			},
+			"m_Vert": {
+				"m_Height": -35,
+				"m_Width": 31,
+				"m_X": 0,
+				"m_Y": -10.629883
+			},
+			"m_Width": 32
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 51,
+			"m_Uv": {
+				"m_Height": -0.28125,
+				"m_Width": 0.234375,
+				"m_X": 0.421875,
+				"m_Y": 0.28125
+			},
+			"m_Vert": {
+				"m_Height": -36,
+				"m_Width": 30,
+				"m_X": 0,
+				"m_Y": -10.629883
+			},
+			"m_Width": 32
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 52,
+			"m_Uv": {
+				"m_Height": -0.28125,
+				"m_Width": 0.25,
+				"m_X": 0.25,
+				"m_Y": 0.5703125
+			},
+			"m_Vert": {
+				"m_Height": -36,
+				"m_Width": 32,
+				"m_X": 0,
+				"m_Y": -9.629883
+			},
+			"m_Width": 32
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 53,
+			"m_Uv": {
+				"m_Height": -0.2734375,
+				"m_Width": 0.2421875,
+				"m_X": 0,
+				"m_Y": 0.84375
+			},
+			"m_Vert": {
+				"m_Height": -35,
+				"m_Width": 31,
+				"m_X": 0,
+				"m_Y": -11.629883
+			},
+			"m_Width": 32
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 54,
+			"m_Uv": {
+				"m_Height": -0.28125,
+				"m_Width": 0.2421875,
+				"m_X": 0.6640625,
+				"m_Y": 0.28125
+			},
+			"m_Vert": {
+				"m_Height": -36,
+				"m_Width": 31,
+				"m_X": 1,
+				"m_Y": -10.629883
+			},
+			"m_Width": 32
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 55,
+			"m_Uv": {
+				"m_Height": -0.265625,
+				"m_Width": 0.2421875,
+				"m_X": 0.5078125,
+				"m_Y": 0.5546875
+			},
+			"m_Vert": {
+				"m_Height": -34,
+				"m_Width": 31,
+				"m_X": 1,
+				"m_Y": -11.629883
+			},
+			"m_Width": 32
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 56,
+			"m_Uv": {
+				"m_Height": -0.28125,
+				"m_Width": 0.234375,
+				"m_X": 0.25,
+				"m_Y": 0.859375
+			},
+			"m_Vert": {
+				"m_Height": -36,
+				"m_Width": 30,
+				"m_X": 1,
+				"m_Y": -10.629883
+			},
+			"m_Width": 32
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 57,
+			"m_Uv": {
+				"m_Height": -0.28125,
+				"m_Width": 0.234375,
+				"m_X": 0.7578125,
+				"m_Y": 0.5703125
+			},
+			"m_Vert": {
+				"m_Height": -36,
+				"m_Width": 30,
+				"m_X": 1,
+				"m_Y": -10.629883
+			},
+			"m_Width": 32
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 47,
+			"m_Uv": {
+				"m_Height": -0.328125,
+				"m_Width": 0.1640625,
+				"m_X": 0.4921875,
+				"m_Y": 0.90625
+			},
+			"m_Vert": {
+				"m_Height": -42,
+				"m_Width": 21,
+				"m_X": 1,
+				"m_Y": -10.629883
+			},
+			"m_Width": 23
+		},
+		{
+			"m_Flipped": true,
+			"m_Index": 45,
+			"m_Uv": {
+				"m_Height": -0.140625,
+				"m_Width": 0.0234375,
+				"m_X": 0.6640625,
+				"m_Y": 0.703125
+			},
+			"m_Vert": {
+				"m_Height": -3,
+				"m_Width": 18,
+				"m_X": 0,
+				"m_Y": -30.629883
+			},
+			"m_Width": 17
+		},
+		{
+			"m_Flipped": false,
+			"m_Index": 58,
+			"m_Uv": {
+				"m_Height": -0.203125,
+				"m_Width": 0.1171875,
+				"m_X": 0.6953125,
+				"m_Y": 0.78125
+			},
+			"m_Vert": {
+				"m_Height": -26,
+				"m_Width": 15,
+				"m_X": 2,
+				"m_Y": -20.629883
+			},
+			"m_Width": 19
+		}
+	],
+	"m_CharacterSpacing": 1,
+	"m_ConvertCase": 3,
+	"m_CorrespondingSourceObject": { "m_Collection": "sharedassets2.assets", "m_PathID": 0 },
+	"m_DefaultMaterial": { "m_Collection": "sharedassets2.assets", "m_PathID": 6 },
+	"m_DefaultStyle": 0,
+	"m_FallbackFonts": [],
+	"m_FontData": "",
+	"m_FontNames": [
+		"Broadway"
+	],
+	"m_FontRenderingMode": 0,
+	"m_FontSize": 50,
+	"m_HideFlags": 0,
+	"m_Kerning": 1,
+	"m_KerningValues": [
+		{
+			"Key": {
+				"Key": 48,
+				"Value": 49
+			},
+			"Value": -3
+		},
+		{
+			"Key": {
+				"Key": 48,
+				"Value": 52
+			},
+			"Value": -1
+		},
+		{
+			"Key": {
+				"Key": 48,
+				"Value": 55
+			},
+			"Value": -3
+		},
+		{
+			"Key": {
+				"Key": 49,
+				"Value": 48
+			},
+			"Value": -2
+		},
+		{
+			"Key": {
+				"Key": 49,
+				"Value": 49
+			},
+			"Value": -5
+		},
+		{
+			"Key": {
+				"Key": 49,
+				"Value": 50
+			},
+			"Value": -3
+		},
+		{
+			"Key": {
+				"Key": 49,
+				"Value": 51
+			},
+			"Value": -3
+		},
+		{
+			"Key": {
+				"Key": 49,
+				"Value": 52
+			},
+			"Value": -3
+		},
+		{
+			"Key": {
+				"Key": 49,
+				"Value": 53
+			},
+			"Value": -2
+		},
+		{
+			"Key": {
+				"Key": 49,
+				"Value": 54
+			},
+			"Value": -2
+		},
+		{
+			"Key": {
+				"Key": 49,
+				"Value": 55
+			},
+			"Value": -3
+		},
+		{
+			"Key": {
+				"Key": 49,
+				"Value": 56
+			},
+			"Value": -2
+		},
+		{
+			"Key": {
+				"Key": 49,
+				"Value": 57
+			},
+			"Value": -2
+		},
+		{
+			"Key": {
+				"Key": 50,
+				"Value": 49
+			},
+			"Value": -2
+		},
+		{
+			"Key": {
+				"Key": 50,
+				"Value": 52
+			},
+			"Value": -2
+		},
+		{
+			"Key": {
+				"Key": 50,
+				"Value": 55
+			},
+			"Value": -2
+		},
+		{
+			"Key": {
+				"Key": 51,
+				"Value": 49
+			},
+			"Value": -3
+		},
+		{
+			"Key": {
+				"Key": 51,
+				"Value": 52
+			},
+			"Value": -1
+		},
+		{
+			"Key": {
+				"Key": 51,
+				"Value": 55
+			},
+			"Value": -2
+		},
+		{
+			"Key": {
+				"Key": 52,
+				"Value": 49
+			},
+			"Value": -3
+		},
+		{
+			"Key": {
+				"Key": 52,
+				"Value": 55
+			},
+			"Value": -2
+		},
+		{
+			"Key": {
+				"Key": 53,
+				"Value": 49
+			},
+			"Value": -4
+		},
+		{
+			"Key": {
+				"Key": 53,
+				"Value": 52
+			},
+			"Value": -1
+		},
+		{
+			"Key": {
+				"Key": 53,
+				"Value": 55
+			},
+			"Value": -2
+		},
+		{
+			"Key": {
+				"Key": 54,
+				"Value": 49
+			},
+			"Value": -3
+		},
+		{
+			"Key": {
+				"Key": 54,
+				"Value": 55
+			},
+			"Value": -2
+		},
+		{
+			"Key": {
+				"Key": 55,
+				"Value": 49
+			},
+			"Value": -3
+		},
+		{
+			"Key": {
+				"Key": 55,
+				"Value": 52
+			},
+			"Value": -4
+		},
+		{
+			"Key": {
+				"Key": 55,
+				"Value": 54
+			},
+			"Value": -2
+		},
+		{
+			"Key": {
+				"Key": 55,
+				"Value": 58
+			},
+			"Value": -2
+		},
+		{
+			"Key": {
+				"Key": 56,
+				"Value": 49
+			},
+			"Value": -3
+		},
+		{
+			"Key": {
+				"Key": 56,
+				"Value": 55
+			},
+			"Value": -2
+		},
+		{
+			"Key": {
+				"Key": 57,
+				"Value": 49
+			},
+			"Value": -3
+		},
+		{
+			"Key": {
+				"Key": 57,
+				"Value": 52
+			},
+			"Value": -1
+		},
+		{
+			"Key": {
+				"Key": 57,
+				"Value": 55
+			},
+			"Value": -3
+		}
+	],
+	"m_LineSpacing": 56.61621,
+	"m_Name": "Broadway_50px_000000",
+	"m_PixelScale": 0.1,
+	"m_PrefabInternal": { "m_Collection": "sharedassets2.assets", "m_PathID": 0 },
+	"m_Texture": { "m_Collection": "sharedassets2.assets", "m_PathID": 9 }
+}
