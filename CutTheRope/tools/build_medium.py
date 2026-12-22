@@ -80,7 +80,7 @@ def build():
             # 每满 30px 插入一个中间点；末端段 restLength=余数（整除为30）。
             steps = int(ld // 30.0)
             rem = ld - steps * 30.0
-            interior = steps
+            interior = steps + (1 if rem > 1e-6 else 0)
             n = interior + 1
             count = steps + 2
             anchor = len(initPX) + 1

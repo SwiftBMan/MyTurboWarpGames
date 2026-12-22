@@ -252,7 +252,8 @@ def build():
             # 每满 30px 插入一个中间点，余数作为末端链段 restLength（整除时末端仍为30）。
             steps = int(ld // 30.0)
             rem = ld - steps * 30.0
-            interior = steps
+            # 余数非 0 时 roll 会再插入一个节点并把末端约束 restLength 设为余数；总绳长恒为 length+30
+            interior = steps + (1 if rem > 1e-6 else 0)
             n = interior + 1
             count = steps + 2
             anchor = len(initPX) + 1
