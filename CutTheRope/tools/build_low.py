@@ -77,6 +77,7 @@ def build():
         ("winShown", 0), ("winK", 0), ("winX0", 0), ("winY0", 0),
         ("rhx", 0), ("rhy", 0), ("rdx2", 0), ("rdy2", 0), ("rdist", 0),
         ("rslack", 0), ("rsag", 0), ("ropeHeld", 0), ("rsegN", 0), ("rMx", 0), ("rMy", 0),
+        ("rux", 0), ("ruy", 0), ("rvx", 0), ("rvy", 0), ("rdot", 0),
         ("rAx", 0), ("rAy", 0), ("rBx", 0), ("rBy", 0), ("rT", 0), ("rT1", 0),
         ("rt", 0), ("rn0", 0), ("rsi", 0), ("rstub", 0), ("rchunk", 0), ("rfade", 0),
         ("rcc", 0), ("cuax", 0), ("cuay", 0), ("cubx", 0), ("cuby", 0),
@@ -278,8 +279,19 @@ def build():
                 setv("dd", sqrt(add(mul(var("dx"), var("dx")), mul(var("dy"), var("dy"))))),
                 if_(gt(var("dd"), mul(item("ropeLen", var("ri")), var("ropeExt"))), [
                     setv("ff", div(mul(item("ropeLen", var("ri")), var("ropeExt")), var("dd"))),
+                    # 绳绷紧时只修正位置，并去掉速度的径向分量：单点模型没有中间节点，
+                    # 直接投影会把位置修正量变成巨大径向速度（第二关初始超长时糖果会向上飞过挂钩）。
+                    setv("rux", div(var("dx"), var("dd"))),
+                    setv("ruy", div(var("dy"), var("dd"))),
+                    setv("rvx", sub(var("cx"), var("qx"))),
+                    setv("rvy", sub(var("cy"), var("qy"))),
+                    setv("rdot", add(mul(var("rvx"), var("rux")), mul(var("rvy"), var("ruy")))),
                     setv("cx", add(item("hookX", var("ri")), mul(var("dx"), var("ff")))),
                     setv("cy", add(item("hookY", var("ri")), mul(var("dy"), var("ff")))),
+                    setv("qx", sub(var("cx"),
+                                   sub(var("rvx"), mul(var("rdot"), var("rux"))))),
+                    setv("qy", sub(var("cy"),
+                                   sub(var("rvy"), mul(var("rdot"), var("ruy"))))),
                 ]),
             ]),
             chgv("ri", 1),
