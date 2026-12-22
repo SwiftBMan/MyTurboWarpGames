@@ -73,30 +73,35 @@ def build():
         for grab in lv["grabs"]:
             hx, hy = A.to_stage(grab["x"], grab["y"])
             ld = float(grab["length"])
-            # 原版 Bungee 模型：int(length/30)+1 段、每段 restLength=30 设计px
-            n = max(1, int(ld // 30) + 1)
+            # 原版 Bungee::initWithHead + roll：count=int(length/30+2)，
+            # 中间节点按 j/count 偏移；末端段 restLength=余数（整除为30），总长 length+30。
+            steps = int(ld // 30.0)
+            rem = ld - steps * 30.0
+            interior = steps + (1 if rem > 1e-6 else 0)
+            n = interior + 1
+            count = steps + 2
             anchor = len(initPX) + 1
             initPX.append(round(hx, 3)); initPY.append(round(hy, 3)); initInv.append(0)
             chain = [anchor]
             for j in range(1, n):
-                f = j / float(n)
+                f = j / float(count)
                 x = hx + (cx0 - hx) * f
                 y = hy + (cy0 - hy) * f
                 idx = len(initPX) + 1
                 initPX.append(round(x, 3)); initPY.append(round(y, 3)); initInv.append(2)
                 chain.append(idx)
-            chains.append((chain, n))
+            chains.append((chain, n, rem if rem > 1e-6 else 30.0))
             hookX.append(round(hx, 3)); hookY.append(round(hy, 3))
         tail = len(initPX) + 1
         initPX.append(round(cx0, 3)); initPY.append(round(cy0, 3)); initInv.append(1)
         level_segs = 0
-        for chain, n in chains:
-            rest = 30.0 * A.S
+        for chain, n, last_rem in chains:
             pts = chain + [tail]
             last = None
             rC0.append(len(cA) + 1)
             for j in range(n):
-                cA.append(pts[j]); cB.append(pts[j + 1]); cRest.append(round(rest, 3))
+                rest = last_rem if j == n - 1 else 30.0
+                cA.append(pts[j]); cB.append(pts[j + 1]); cRest.append(round(rest * A.S, 3))
                 last = len(cA)
             rStart.append(chain[0]); rN.append(n); rConLast.append(last)
             rCut.append(0); rFlash.append(0)

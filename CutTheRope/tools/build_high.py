@@ -243,29 +243,34 @@ def build():
         for grab in lv["grabs"]:
             hx, hy = float(grab["x"]), float(grab["y"])
             ld = float(grab["length"])
-            # 原版 Bungee::initWithHead: 约束段数约 int(length/30)+1，
-            # 每段 restLength=30 设计px；初始糖果在原版 XML 坐标，松弛时开场掉落。
-            n = max(1, int(ld // 30) + 1)
+            # 原版 Bungee::initWithHead + roll:placingWithOffset:
+            # count=int(length/30+2)，按 step=(tail-head)/count 从锚点插入中间节点；
+            # 末端链段 restLength=余数（整除时为30），总绳长恒为 length+30 设计px。
+            steps = int(ld // 30.0)
+            rem = ld - steps * 30.0
+            interior = steps + (1 if rem > 1e-6 else 0)
+            n = interior + 1
+            count = steps + 2
             anchor = len(initPX) + 1
             initPX.append(round(hx, 3)); initPY.append(round(hy, 3)); initInv.append(0)
             chain = [anchor]
             for j in range(1, n):
-                f = j / float(n)
+                f = j / float(count)
                 x = hx + (cx0 - hx) * f
                 y = hy + (cy0 - hy) * f
                 idx = len(initPX) + 1
                 initPX.append(round(x, 3)); initPY.append(round(y, 3)); initInv.append(2)
                 chain.append(idx)
-            chains.append((chain, n))
+            chains.append((chain, n, rem if rem > 1e-6 else 30.0))
             hookX.append(round(hx, 3)); hookY.append(round(hy, 3))
         tail = len(initPX) + 1
         initPX.append(round(cx0, 3)); initPY.append(round(cy0, 3)); initInv.append(1)
-        for chain, n in chains:
-            rest = 30.0
+        for chain, n, last_rest in chains:
             pts = chain + [tail]
             last = None
             con_start = len(cA) + 1
             for j in range(n):
+                rest = last_rest if j == n - 1 else 30.0
                 cA.append(pts[j]); cB.append(pts[j + 1]); cRest.append(round(rest, 3))
                 last = len(cA)
             rStart.append(chain[0]); rN.append(n); rC0.append(con_start)

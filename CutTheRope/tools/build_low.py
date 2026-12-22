@@ -51,9 +51,8 @@ def dist2(ex1, ey1, ex2, ey2):
 
 
 def rope_length(length_design, dist_stage):
-    """原版 Bungee 模型：段数 int(length/30)+1、每段 restLength=30 设计px，
-    总长 = 段数*30*S（不再按初始距离强行拉直，松弛时开场自然掉落）。"""
-    return max(1, int(length_design // 30) + 1) * 30.0 * A.S
+    """原版 Bungee 总长 = length + 30 设计px（末尾链段为不足30的余数）。"""
+    return (length_design + 30.0) * A.S
 
 
 def build():
@@ -76,7 +75,7 @@ def build():
         ("ht", 0), ("hpos", 0), ("cbTick", 0), ("fxF", 5),
         ("winShown", 0), ("winK", 0), ("winX0", 0), ("winY0", 0),
         ("rhx", 0), ("rhy", 0), ("rdx2", 0), ("rdy2", 0), ("rdist", 0),
-        ("rslack", 0), ("rsag", 0), ("rsegN", 0), ("rMx", 0), ("rMy", 0),
+        ("rslack", 0), ("rsag", 0), ("ropeHeld", 0), ("rsegN", 0), ("rMx", 0), ("rMy", 0),
         ("rAx", 0), ("rAy", 0), ("rBx", 0), ("rBy", 0), ("rT", 0), ("rT1", 0),
         ("rt", 0), ("rn0", 0), ("rsi", 0), ("rstub", 0), ("rchunk", 0), ("rfade", 0),
         ("rcc", 0), ("cuax", 0), ("cuay", 0), ("cubx", 0), ("cuby", 0),
@@ -350,6 +349,23 @@ def build():
     # 低档保持简化单点物理；绳索只做视觉还原：端点+绳长推出下垂二次曲线
     rope_segments = [
         setv("segCount", 0),
+        setv("ropeHeld", 0),
+        # 原版绳索节点初始共线：糖果自由落体阶段整根绳保持直线，只有其他绳已绷紧时才出现静态下垂
+        setv("ri", var("r0")),
+        repeat(var("ropeCount"), [
+            if_(eq(item("ropeActive", var("ri")), 1), [
+                setv("rhx", item("hookX", var("ri"))),
+                setv("rhy", item("hookY", var("ri"))),
+                setv("rdx2", sub(var("cx"), var("rhx"))),
+                setv("rdy2", sub(var("cy"), var("rhy"))),
+                setv("rdist", sqrt(add(mul(var("rdx2"), var("rdx2")),
+                                       mul(var("rdy2"), var("rdy2"))))),
+                if_(lt(sub(item("ropeLen", var("ri")), var("rdist")), num(2.0)), [
+                    setv("ropeHeld", 1),
+                ]),
+            ]),
+            chgv("ri", 1),
+        ]),
         setv("ri", var("r0")),
         repeat(var("ropeCount"), [
             setv("arcBase", 0),
@@ -362,8 +378,10 @@ def build():
                                        mul(var("rdy2"), var("rdy2"))))),
                 setv("rslack", sub(item("ropeLen", var("ri")), var("rdist"))),
                 if_(lt(var("rslack"), 0), [setv("rslack", 0)]),
-                ifelse(gt(var("rdist"), 0), [
-                    setv("rsag", sqrt(div(mul(mul(3, var("rdist")), var("rslack")), 8))),
+                ifelse(eq(var("ropeHeld"), 1), [
+                    ifelse(gt(var("rdist"), 0), [
+                        setv("rsag", sqrt(div(mul(mul(3, var("rdist")), var("rslack")), 8))),
+                    ], [setv("rsag", 0)]),
                 ], [setv("rsag", 0)]),
                 setv("rMx", div(add(var("rhx"), var("cx")), 2)),
                 setv("rMy", sub(div(add(var("rhy"), var("cy")), 2),
@@ -459,8 +477,8 @@ def build():
                                     setv("rt", div(
                                         add(sub(item("segJ", var("si")), 1), var("ct")),
                                         item("segN", var("si")))),
-                                    setv("rn0", roundv(div(item("ropeLen", var("cr")),
-                                                           30.0 * A.S))),
+                                    setv("rn0", ceilv(div(item("ropeLen", var("cr")),
+                                                          30.0 * A.S))),
                                     if_(lt(var("rn0"), 1), [setv("rn0", 1)]),
                                     setv("rsi", floorv(mul(var("rt"), var("rn0")))),
                                     if_(lt(var("rsi"), 0), [setv("rsi", 0)]),
