@@ -76,10 +76,10 @@ def build():
             hx, hy = A.to_stage(grab["x"], grab["y"])
             ld = float(grab["length"])
             # 原版 Bungee::initWithHead + roll：count=int(length/30+2)，
-            # 中间节点按 j/count 偏移；末端段 restLength=余数（整除为30），总长 length+30。
+            # 每满 30px 插入一个中间点；末端段 restLength=余数（整除为30）。
             steps = int(ld // 30.0)
             rem = ld - steps * 30.0
-            interior = steps + (1 if rem > 1e-6 else 0)
+            interior = steps
             n = interior + 1
             count = steps + 2
             anchor = len(initPX) + 1
@@ -90,7 +90,8 @@ def build():
                 x = hx + (cx0 - hx) * f
                 y = hy + (cy0 - hy) * f
                 idx = len(initPX) + 1
-                initPX.append(round(x, 3)); initPY.append(round(y, 3)); initInv.append(2)
+                # 原版 roll 对中间点 setWeight:0.02 → invWeight=50
+                initPX.append(round(x, 3)); initPY.append(round(y, 3)); initInv.append(50)
                 chain.append(idx)
             chains.append((chain, n, rem if rem > 1e-6 else 30.0))
             hookX.append(round(hx, 3)); hookY.append(round(hy, 3))
@@ -411,9 +412,12 @@ def build():
                         setv("dd", sqrt(add(mul(var("dx"), var("dx")),
                                             mul(var("dy"), var("dy"))))),
                         setv("kk", mul(item("cRest", var("ci")), var("ropeExt"))),
-                        if_(gt(var("dd"), var("kk")), [
+                        # 原版 Bungee roll 用 type=0 等长约束：双向修正（d<rest 也修正）
+                        if_(gt(absv(sub(var("dd"), var("kk"))), 0.0001), [
                             setv("ff", div(sub(var("dd"), var("kk")),
-                                          mul(var("dd"), add(var("ia"), var("ib"))))),
+                                          mul(mul(0.5, add(add(var("dd"), 1),
+                                                            absv(sub(var("dd"), 1)))),
+                                              add(var("ia"), var("ib"))))),
                             if_(gt(var("ia"), 0), [
                                 replace_list("pX", var("ai"),
                                              add(item("pX", var("ai")),
@@ -435,7 +439,7 @@ def build():
                 ]),
                 chgv("ci", 1),
             ]),
-        ] + radial),
+        ]),
     ]
     physics = [repeat(SUBSTEPS, integrate + relax)]
     def emit_seg(ax, ay, bx, by, flash, kind=0, ghost=0):
@@ -478,34 +482,18 @@ def build():
         repeat(var("ropeCount"), [
             setv("arcBase", 0),
             ifelse(eq(item("ropeActive", var("ri")), 1), [
-                # 活动绳：Chaikin 一次细分平滑（原版 Bungee 绳曲线的高档视觉对齐）
-                setv("pax", item("pX", item("rStart", var("ri")))),
-                setv("pay", item("pY", item("rStart", var("ri")))),
+                # 原版 Bungee::draw 直接按物理节点连折线，不做 Chaikin 平滑
                 setv("si", 0),
                 repeat(item("rN", var("ri")),
                        pair_indices() + [
-                           setv("pqx", add(mul(0.75, item("pX", var("ai"))),
-                                           mul(0.25, item("pX", var("bi"))))),
-                           setv("pqy", add(mul(0.75, item("pY", var("ai"))),
-                                           mul(0.25, item("pY", var("bi"))))),
-                           setv("prx", add(mul(0.25, item("pX", var("ai"))),
-                                           mul(0.75, item("pX", var("bi"))))),
-                           setv("pry", add(mul(0.25, item("pY", var("ai"))),
-                                           mul(0.75, item("pY", var("bi"))))),
                            ifelse(eq(var("si"), 0), [setv("sk", 1)], [setv("sk", 0)]),
                        ] + emit_seg(
-                           var("pax"), var("pay"), var("pqx"), var("pqy"),
-                           item("rFlash", var("ri")), var("sk")) + emit_seg(
-                           var("pqx"), var("pqy"), var("prx"), var("pry"),
-                           item("rFlash", var("ri")), 0) + [
-                           setv("pax", var("prx")),
-                           setv("pay", var("pry")),
+                           item("pX", var("ai")), item("pY", var("ai")),
+                           item("pX", var("bi")), item("pY", var("bi")),
+                           item("rFlash", var("ri")), var("sk")) + [
                            chgv("si", 1),
                        ]),
-            ] + emit_seg(
-                var("pax"), var("pay"),
-                item("pX", var("tailIdx")), item("pY", var("tailIdx")),
-                item("rFlash", var("ri")), 1), [
+            ], [
                 setv("rc", item("rCut", var("ri"))),
                 # 原版 alpha = cutTime/2（60 帧线性淡出）-> Scratch GHOST 0..100
                 setv("sk", mul(sub(1, div(item("rCutF", var("ri")), 60)), 100)),

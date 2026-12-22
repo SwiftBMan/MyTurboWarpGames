@@ -366,17 +366,7 @@
         if (len > 1e-4) pts.push([b[0] + (dx / len) * ext, b[1] + (dy / len) * ext]);
       }
       if (pts.length < 2) return;
-      // Chaikin 角点切割 2 次 -> 平滑绳曲线（不越出控制多边形，避免样条过冲）
-      for (let it = 0; it < 2; it++) {
-        const np = [pts[0]];
-        for (let i = 0; i < pts.length - 1; i++) {
-          const a = pts[i], b = pts[i + 1];
-          np.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25]);
-          np.push([a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]);
-        }
-        np.push(pts[pts.length - 1]);
-        pts = np;
-      }
+      // 原版 Bungee::draw 直接按物理节点连折线绘制，不做 Chaikin 平滑
       const ctx = this.ctx;
       ctx.save();
       ctx.globalCompositeOperation = "source-over";

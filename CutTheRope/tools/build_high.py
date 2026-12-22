@@ -22,7 +22,7 @@ import ctr_assets as A
 import scratch_builder as SB
 from scratch_builder import (
     ex, add, sub, mul, div, mod, eq, lt, gt, and_, or_, not_, sqrt, atan, rand,
-    join, num, txt, var, mdown, floorv,
+    absv, join, num, txt, var, mdown, floorv,
     setv, chgv, gotoxy, show, hide,
     if_, ifelse, forever, repeat, wait, wait_until, broadcast, play_sound, play_sound_wait,
     replace_list, item, when_flag, when_broadcast, when_key, proc_call, Cmd,
@@ -248,10 +248,10 @@ def build():
             ld = float(grab["length"])
             # 原版 Bungee::initWithHead + roll:placingWithOffset:
             # count=int(length/30+2)，按 step=(tail-head)/count 从锚点插入中间节点；
-            # 末端链段 restLength=余数（整除时为30），总绳长恒为 length+30 设计px。
+            # 每满 30px 插入一个中间点，余数作为末端链段 restLength（整除时末端仍为30）。
             steps = int(ld // 30.0)
             rem = ld - steps * 30.0
-            interior = steps + (1 if rem > 1e-6 else 0)
+            interior = steps
             n = interior + 1
             count = steps + 2
             anchor = len(initPX) + 1
@@ -262,7 +262,8 @@ def build():
                 x = hx + (cx0 - hx) * f
                 y = hy + (cy0 - hy) * f
                 idx = len(initPX) + 1
-                initPX.append(round(x, 3)); initPY.append(round(y, 3)); initInv.append(2)
+                # 原版 roll 对中间点 setWeight:0.02 → invWeight=50（绳节近乎无质量，靠约束追随）
+                initPX.append(round(x, 3)); initPY.append(round(y, 3)); initInv.append(50)
                 chain.append(idx)
             chains.append((chain, n, rem if rem > 1e-6 else 30.0))
             hookX.append(round(hx, 3)); hookY.append(round(hy, 3))
@@ -592,9 +593,12 @@ def build():
                         setv("dy", sub(item("pY", var("bi")), item("pY", var("ai")))),
                         setv("dd", sqrt(add(mul(var("dx"), var("dx")), mul(var("dy"), var("dy"))))),
                         setv("kk", mul(item("cRest", var("ci")), var("ropeExt"))),
-                        if_(gt(var("dd"), var("kk")), [
+                        # 原版 Bungee roll 用 type=0 等长约束：d<rest 也修正（双向），不是只防拉长的单向绳
+                        if_(gt(absv(sub(var("dd"), var("kk"))), 0.0001), [
                             setv("ff", div(sub(var("dd"), var("kk")),
-                                          mul(var("dd"), add(var("ia"), var("ib"))))),
+                                          mul(mul(0.5, add(add(var("dd"), 1),
+                                                            absv(sub(var("dd"), 1)))),
+                                              add(var("ia"), var("ib"))))),
                             if_(gt(var("ia"), 0), [
                                 replace_list("pX", var("ai"),
                                              add(item("pX", var("ai")), mul(mul(var("ia"), var("ff")), var("dx")))),
@@ -612,9 +616,9 @@ def build():
                 ]),
                 chgv("ci", 1),
             ]),
-        ] + radial),
+        ]),
     ]
-    # 原版每帧约 60Hz：每帧执行 2 个物理子步，每子步各 30 轮松弛（含径向）
+    # 原版每帧约 60Hz：每帧执行 2 个物理子步，每子步各 30 轮等长链约束松弛
     physics = [repeat(SUBSTEPS, integrate + relax)]
     mouse_read = [
         setv("mxD", ex("cr2d_mouseX")),
