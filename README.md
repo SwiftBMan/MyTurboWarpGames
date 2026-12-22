@@ -11,7 +11,7 @@
 | [CutTheRope](CutTheRope/) | 复刻 | 《割绳子》1-1 至 1-5 关，高 / 中 / 低三档画质 | `CutTheRope/build/high/ctr_high.sb3`<br>`CutTheRope/build/medium/ctr_medium.sb3`<br>`CutTheRope/build/low/ctr_low.sb3` |
 | [Monument Valley](Monument%20Valley/) | 复刻 | 《纪念碑谷》Prelude 章节复刻与渲染 / 几何验证 | `Monument Valley/build/prelude/prelude.sb3` |
 | [Flappy](Flappy/) | 复刻 | Flappy Bird 风格小游戏，含原版 SWF 拆包素材 | `Flappy/Flappy.sb3` |
-| [ZombiegalKawaii](ZombiegalKawaii/) | 游戏 | 僵尸娘题材小游戏与资源 | `ZombiegalKawaii/ZombiegalKawaii.sb3` |
+| [ZombiegalKawaii](ZombiegalKawaii/) | 复刻 | 《崩坏学园 1》（原版英文名 **Zombiegal Kawaii**）复刻与资源 | `ZombiegalKawaii/ZombiegalKawaii.sb3` |
 
 ## 目录结构
 
@@ -155,7 +155,7 @@ cd "Monument Valley"
 ## 其他项目
 
 - **Flappy**：`Flappy/Flappy.sb3` 为可玩工程，`Flappy/flappy/` 保存从原版 SWF 拆出的图片、SVG 形状、字体、文本和音效素材。
-- **ZombiegalKawaii**：`ZombiegalKawaii/ZombiegalKawaii.sb3` 为可玩工程，`ZombiegalKawaii/resource/` 保存对应图片、字体、音频等资源。
+- **ZombiegalKawaii（崩坏学园 1 / Zombiegal Kawaii）**：米哈游早期作品《崩坏学园 1》的复刻，`ZombiegalKawaii/ZombiegalKawaii.sb3` 为可玩工程，`ZombiegalKawaii/resource/` 保存对应图片、字体、音频等资源。
 
 ## 开发约定
 
