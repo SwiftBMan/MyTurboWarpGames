@@ -482,18 +482,34 @@ def build():
         repeat(var("ropeCount"), [
             setv("arcBase", 0),
             ifelse(eq(item("ropeActive", var("ri")), 1), [
-                # 原版 Bungee::draw 直接按物理节点连折线，不做 Chaikin 平滑
+                # 用 Chaikin 细分近似原版高阶 Bezier 平滑绳曲线
+                setv("pax", item("pX", item("rStart", var("ri")))),
+                setv("pay", item("pY", item("rStart", var("ri")))),
                 setv("si", 0),
                 repeat(item("rN", var("ri")),
                        pair_indices() + [
+                           setv("pqx", add(mul(0.75, item("pX", var("ai"))),
+                                           mul(0.25, item("pX", var("bi"))))),
+                           setv("pqy", add(mul(0.75, item("pY", var("ai"))),
+                                           mul(0.25, item("pY", var("bi"))))),
+                           setv("prx", add(mul(0.25, item("pX", var("ai"))),
+                                           mul(0.75, item("pX", var("bi"))))),
+                           setv("pry", add(mul(0.25, item("pY", var("ai"))),
+                                           mul(0.75, item("pY", var("bi"))))),
                            ifelse(eq(var("si"), 0), [setv("sk", 1)], [setv("sk", 0)]),
                        ] + emit_seg(
-                           item("pX", var("ai")), item("pY", var("ai")),
-                           item("pX", var("bi")), item("pY", var("bi")),
-                           item("rFlash", var("ri")), var("sk")) + [
+                           var("pax"), var("pay"), var("pqx"), var("pqy"),
+                           item("rFlash", var("ri")), var("sk")) + emit_seg(
+                           var("pqx"), var("pqy"), var("prx"), var("pry"),
+                           item("rFlash", var("ri")), 0) + [
+                           setv("pax", var("prx")),
+                           setv("pay", var("pry")),
                            chgv("si", 1),
                        ]),
-            ], [
+            ] + emit_seg(
+                var("pax"), var("pay"),
+                item("pX", var("tailIdx")), item("pY", var("tailIdx")),
+                item("rFlash", var("ri")), 1), [
                 setv("rc", item("rCut", var("ri"))),
                 # 原版 alpha = cutTime/2（60 帧线性淡出）-> Scratch GHOST 0..100
                 setv("sk", mul(sub(1, div(item("rCutF", var("ri")), 60)), 100)),

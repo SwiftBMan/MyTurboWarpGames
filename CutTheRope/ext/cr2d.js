@@ -366,7 +366,27 @@
         if (len > 1e-4) pts.push([b[0] + (dx / len) * ext, b[1] + (dy / len) * ext]);
       }
       if (pts.length < 2) return;
-      // 原版 Bungee::draw 直接按物理节点连折线绘制，不做 Chaikin 平滑
+      // 原版 Bungee::draw -> FUN_00072cd8：把全部物理节点当作控制点，
+      // 用 de Casteljau 求高阶 Bezier 曲线（每段 3 个采样），再沿曲线画绳带。
+      const curve = [];
+      const n = pts.length;
+      const subdiv = Math.max(2, (n - 1) * 3);
+      for (let s = 0; s <= subdiv; s++) {
+        const t = s / subdiv;
+        let tmp = pts.map((p) => [p[0], p[1]]);
+        while (tmp.length > 1) {
+          const nxt = [];
+          for (let i = 0; i < tmp.length - 1; i++) {
+            nxt.push([
+              tmp[i][0] + (tmp[i + 1][0] - tmp[i][0]) * t,
+              tmp[i][1] + (tmp[i + 1][1] - tmp[i][1]) * t,
+            ]);
+          }
+          tmp = nxt;
+        }
+        curve.push(tmp[0]);
+      }
+      pts = curve;
       const ctx = this.ctx;
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
