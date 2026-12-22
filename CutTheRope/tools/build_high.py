@@ -33,7 +33,10 @@ HIGH = os.path.join(ROOT, "build", "high")
 EXTD = os.path.join(ROOT, "build", "ext")
 OUT = os.path.join(HIGH, "ctr_high.sb3")
 LEVELS = ["1_1", "1_2", "1_3", "1_4", "1_5"]
-DT = 1.0 / 30.0
+# 原版物理帧率约 60Hz（每帧 dt≈0.016s）；Scratch 30fps 下每帧跑 2 个物理子步，
+# 每个子步 30 轮松弛，保持每秒约束求解次数与原版一致，开场回弹幅度才不会丢失。
+SUBSTEPS = 2
+DT = 1.0 / 60.0
 G = 784.0
 GDT2 = G * DT * DT
 SPACING = 33.0
@@ -42,7 +45,7 @@ RELAX = 30
 STAR_R = 32.0
 BUB_CAP = 52.0      # 泡泡吸附半径（设计px；原版为方形判定，取同量级圆判定）
 BUB_POP_R = 48.0    # 点击戳破半径
-BUB_LIFT = 3.0      # 原版泡泡上升约 90 设计px/s -> 3px/帧（30fps）
+BUB_LIFT = 1.5      # 原版泡泡上升约 90 设计px/s -> 每 60Hz 子步 1.5px
 WOFF = A.WORLD_OFF_Y  # iPhone 5：320x480 关卡世界在 568 高屏幕中垂直居中(+44)
 # key: (原版图集 id, 需要的帧序号, 打包格式)
 HD_SPECS = {
@@ -611,6 +614,8 @@ def build():
             ]),
         ] + radial),
     ]
+    # 原版每帧约 60Hz：每帧执行 2 个物理子步，每子步各 30 轮松弛（含径向）
+    physics = [repeat(SUBSTEPS, integrate + relax)]
     mouse_read = [
         setv("mxD", ex("cr2d_mouseX")),
         setv("myD", ex("cr2d_mouseY")),
@@ -1253,9 +1258,9 @@ def build():
     ]
     game_procs = [
         ("setup_level", reset_body),
-        ("step", integrate + relax + bubble_capture + cut_block + collide),
+        ("step", physics + bubble_capture + cut_block + collide),
         # 过关后 2s 吃糖期间继续物理：断绳尾段随糖果下落离开画面，挂点侧绳自然下垂
-        ("fall", integrate + relax),
+        ("fall", physics),
         ("anim_update", anim_update),
         ("render", render),
     ]

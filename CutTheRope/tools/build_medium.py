@@ -27,7 +27,9 @@ from scratch_builder import (
 
 OUT = os.path.join(A.ROOT, "build", "medium", "ctr_medium.sb3")
 LEVELS = ["1_1", "1_2", "1_3", "1_4", "1_5"]
-DT = 1.0 / 30.0
+# 原版物理约 60Hz；Scratch 30fps 下每帧跑 2 个物理子步，每子步 30 轮松弛。
+SUBSTEPS = 2
+DT = 1.0 / 60.0
 G = 784.0 * A.S
 GDT2 = G * DT * DT
 SPACING = 33.0 * A.S
@@ -39,7 +41,7 @@ STAR_R = 32.0 * A.S
 STAR_AMP = 3.0 * A.S
 BUB_CAP = 52.0 * A.S
 BUB_POP_R = 48.0 * A.S
-BUB_LIFT = 3.0 * A.S
+BUB_LIFT = 1.5 * A.S  # 90 设计px/s / 60Hz 子步
 
 
 def dist2(ex1, ey1, ex2, ey2):
@@ -53,7 +55,7 @@ def build():
     # ------------------------------------------------ 关卡数据 -> 主表（1 基索引）
     initPX, initPY, initInv = [], [], []
     cA, cB, cRest = [], [], []
-    rStart, rN, rConLast, rC0, rCut, rFlash = [], [], [], [], [], []
+    rStart, rN, rConLast, rC0, rCut, rFlash, rRest = [], [], [], [], [], [], []
     hookX, hookY = [], []
     starX, starY = [], []
     targetX, targetY = [], []
@@ -104,7 +106,7 @@ def build():
                 cA.append(pts[j]); cB.append(pts[j + 1]); cRest.append(round(rest * A.S, 3))
                 last = len(cA)
             rStart.append(chain[0]); rN.append(n); rConLast.append(last)
-            rCut.append(0); rFlash.append(0)
+            rCut.append(0); rFlash.append(0); rRest.append(31.5 * A.S)
             level_segs += n
         max_seg = max(max_seg, level_segs)
         max_vis = max(max_vis, 2 * level_segs + len(chains) + 2)
@@ -164,6 +166,7 @@ def build():
         ("sdx", 0), ("sdy", 0), ("sdd", 0),
         ("pax", 0), ("pay", 0), ("pmx", 0), ("pmy", 0),
         ("pqx", 0), ("pqy", 0), ("prx", 0), ("pry", 0), ("sk", 0),
+        ("rj", 1), ("jm", 0), ("an", 1),
     ] + OM.extra_vars())
     for b in ("reset", "win", "lose"):
         P.gbroadcast(b)
@@ -174,6 +177,7 @@ def build():
     P.glist("cA", cA); P.glist("cB", cB); P.glist("cRest", cRest)
     P.glist("cOn", [1] * NC)
     P.glist("rStart", rStart); P.glist("rN", rN); P.glist("rConLast", rConLast)
+    P.glist("rRest", rRest)
     P.glist("rC0", rC0); P.glist("rCut", [0] * NR); P.glist("rFlash", [0] * NR)
     # 原版 cutTime=2.0 线性淡出（60 帧）、hideTailParts（过关时已切绳尾段立即隐藏）
     P.glist("rCutF", [0] * NR); P.glist("rHide", [0] * NR)
@@ -357,6 +361,41 @@ def build():
             chgv("gi", 1),
         ]),
     ]
+    # 原版 Bungee::strengthen：锚点到每个内部点的最大长度径向约束（restLength=j*31.5 设计px），
+    # 与链段约束一起参与每一轮松弛；切绳后只约束锚点侧保留的节点。
+    radial = [
+        if_(lt(var("bubState"), 3), [
+            setv("ri", var("r0")),
+            repeat(var("ropeCount"), [
+                ifelse(eq(item("rCut", var("ri")), 0),
+                       [setv("jm", sub(item("rN", var("ri")), 1))],
+                       [setv("jm", sub(item("rCut", var("ri")), 1))]),
+                if_(gt(var("jm"), 0), [
+                    setv("an", item("rStart", var("ri"))),
+                    setv("rj", 1),
+                    repeat(var("jm"), [
+                        setv("gi", add(var("an"), var("rj"))),
+                        if_(gt(item("inv", var("gi")), 0), [
+                            setv("dx", sub(item("pX", var("gi")), item("pX", var("an")))),
+                            setv("dy", sub(item("pY", var("gi")), item("pY", var("an")))),
+                            setv("dd", sqrt(add(mul(var("dx"), var("dx")),
+                                                mul(var("dy"), var("dy"))))),
+                            setv("kk", mul(mul(var("rj"), item("rRest", var("ri"))), var("ropeExt"))),
+                            if_(gt(var("dd"), var("kk")), [
+                                setv("ff", div(var("kk"), var("dd"))),
+                                replace_list("pX", var("gi"),
+                                             add(item("pX", var("an")), mul(var("dx"), var("ff")))),
+                                replace_list("pY", var("gi"),
+                                             add(item("pY", var("an")), mul(var("dy"), var("ff")))),
+                            ]),
+                        ]),
+                        chgv("rj", 1),
+                    ]),
+                ]),
+                chgv("ri", 1),
+            ]),
+        ]),
+    ]
     relax = [
         repeat(RELAX, [
             setv("ci", var("c0")),
@@ -396,8 +435,9 @@ def build():
                 ]),
                 chgv("ci", 1),
             ]),
-        ]),
+        ] + radial),
     ]
+    physics = [repeat(SUBSTEPS, integrate + relax)]
     def emit_seg(ax, ay, bx, by, flash, kind=0, ghost=0):
         return [
             setv("sax", ax), setv("say", ay), setv("sbx", bx), setv("sby", by),
@@ -756,9 +796,9 @@ def build():
     ]
     game_procs = [
         ("setup_level", reset_body),
-        ("step", integrate + relax + bubble_step + cut_block + build_segs + collide),
+        ("step", physics + bubble_step + cut_block + build_segs + collide),
         # 过关后 2s 吃糖期间继续物理：断绳尾段随糖果下落离开画面，挂点侧绳自然下垂
-        ("fall", integrate + relax + build_segs),
+        ("fall", physics + build_segs),
         ("flash_decay", flash_decay),
         ("anim_update", OM.build_anim_update(1, 2)),
     ]
