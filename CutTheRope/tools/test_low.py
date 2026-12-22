@@ -108,21 +108,18 @@ def main():
             pg.wait_for_timeout(250)
 
         def swipe_stage(sx, sy):
-            # 原版是按住并横向划过绳子切割；低档无头渲染较慢，在绳子中点停留以保证至少一帧采样到
+            # 原版是按住并横向划过绳子切割；低档无头渲染较慢，需保证整段滑动落在两帧之间被采样到
             x0, y0 = to_page(sx - 30.0, sy)
             xm, ym = to_page(sx, sy)
             x1, y1 = to_page(sx + 30.0, sy)
             pg.mouse.move(x0, y0)
             pg.wait_for_timeout(80)
             pg.mouse.down()
-            pg.wait_for_timeout(450)
-            for i in range(1, 7):
-                pg.mouse.move(x0 + (xm - x0) * i / 6.0, y0 + (ym - y0) * i / 6.0)
-                pg.wait_for_timeout(70)
-            pg.wait_for_timeout(700)
-            for i in range(1, 7):
-                pg.mouse.move(xm + (x1 - xm) * i / 6.0, ym + (y1 - ym) * i / 6.0)
-                pg.wait_for_timeout(70)
+            # 低档无头约 2fps：按下后等一帧记录起点，再一次性划过整段并在松开前停留一帧，
+            # 保证至少有一帧采样到“起点 -> 终点”的完整滑动线段（与鼠标事件细分次数无关）。
+            pg.wait_for_timeout(1000)
+            pg.mouse.move(x1, y1)
+            pg.wait_for_timeout(1000)
             pg.mouse.up()
             pg.wait_for_timeout(200)
 

@@ -51,6 +51,35 @@ def dist2(ex1, ey1, ex2, ey2):
     return add(mul(dx, dx), mul(dy, dy))
 
 
+def _minv(a, b):
+    return div(sub(add(a, b), absv(sub(a, b))), 2)
+
+
+def _maxv(a, b):
+    return div(add(add(a, b), absv(sub(a, b))), 2)
+
+
+def _seg_prep(ax, ay, bx, by, fx1, fy1, fx2, fy2):
+    """手指轨迹线段与绳段相交测试的四个叉积（原版 FUN_000b82f0 同思路）。"""
+    return [
+        setv("dx", sub(bx, ax)),
+        setv("dy", sub(by, ay)),
+        setv("amx", sub(mul(var("dx"), sub(fy1, ay)), mul(var("dy"), sub(fx1, ax)))),
+        setv("amy", sub(mul(var("dx"), sub(fy2, ay)), mul(var("dy"), sub(fx2, ax)))),
+        setv("ct", sub(mul(var("swdx"), sub(ay, fy1)), mul(var("swdy"), sub(ax, fx1)))),
+        setv("cd2", sub(mul(var("swdx"), sub(by, fy1)), mul(var("swdy"), sub(bx, fx1)))),
+    ]
+
+
+def _seg_hit(ax, ay, bx, by, fx1, fy1, fx2, fy2):
+    cond = and_(not_(gt(mul(var("amx"), var("amy")), 0)),
+                not_(gt(mul(var("ct"), var("cd2")), 0)))
+    cond = and_(cond, not_(gt(_minv(fx1, fx2), _maxv(ax, bx))))
+    cond = and_(cond, not_(gt(_minv(ax, bx), _maxv(fx1, fx2))))
+    cond = and_(cond, not_(gt(_minv(fy1, fy2), _maxv(ay, by))))
+    return and_(cond, not_(gt(_minv(ay, by), _maxv(fy1, fy2))))
+
+
 def build():
     P = SB.Project()
     # ------------------------------------------------ 关卡数据 -> 主表（1 基索引）
@@ -631,37 +660,31 @@ def build():
                     if_(eq(item("ropeActive", var("ri")), 1), [
                         setv("si", 0),
                         repeat(item("rN", var("ri")), pair_indices() + [
-                            setv("amx", div(add(item("pX", var("ai")), item("pX", var("bi"))), 2)),
-                            setv("amy", div(add(item("pY", var("ai")), item("pY", var("bi"))), 2)),
-                            if_(gt(var("swdd"), 0), [
-                                setv("ct", div(
-                                    add(mul(sub(var("amx"), var("prevMX")), var("swdx")),
-                                        mul(sub(var("amy"), var("prevMY")), var("swdy"))),
-                                    var("swdd"))),
-                                if_(lt(var("ct"), 0), [setv("ct", 0)]),
-                                if_(gt(var("ct"), 1), [setv("ct", 1)]),
-                                setv("cd2", dist2(
-                                    var("amx"), var("amy"),
-                                    add(var("prevMX"), mul(var("ct"), var("swdx"))),
-                                    add(var("prevMY"), mul(var("ct"), var("swdy"))))),
-                                if_(and_(lt(var("cd2"), 32 * 32),
-                                         eq(item("ropeActive", var("ri")), 1)), [
-                                    replace_list("ropeActive", var("ri"), 0),
-                                    replace_list("rCut", var("ri"), add(var("si"), 1)),
-                                    replace_list("rCutF", var("ri"), 60),
-                                    replace_list("rHide", var("ri"), 0),
-                                    replace_list("cOn",
-                                                 add(item("rC0", var("ri")), var("si")), 0),
-                                    if_(gt(item("rN", var("ri")), 1), [
-                                        setv("gi", add(item("rStart", var("ri")), 1)),
-                                        repeat(sub(item("rN", var("ri")), 1), [
-                                            replace_list("inv", var("gi"), 100000),
-                                            chgv("gi", 1),
-                                        ]),
+                            # 原版用手指滑动线段与每段绳子做精确线段相交判定；
+                            # 不用“中点附近半径”判定，避免划过糖果附近凭空切绳。
+                            *_seg_prep(
+                                item("pX", var("ai")), item("pY", var("ai")),
+                                item("pX", var("bi")), item("pY", var("bi")),
+                                var("prevMX"), var("prevMY"), mx(), my()),
+                            if_(_seg_hit(
+                                item("pX", var("ai")), item("pY", var("ai")),
+                                item("pX", var("bi")), item("pY", var("bi")),
+                                var("prevMX"), var("prevMY"), mx(), my()), [
+                                replace_list("ropeActive", var("ri"), 0),
+                                replace_list("rCut", var("ri"), add(var("si"), 1)),
+                                replace_list("rCutF", var("ri"), 60),
+                                replace_list("rHide", var("ri"), 0),
+                                replace_list("cOn",
+                                             add(item("rC0", var("ri")), var("si")), 0),
+                                if_(gt(item("rN", var("ri")), 1), [
+                                    setv("gi", add(item("rStart", var("ri")), 1)),
+                                    repeat(sub(item("rN", var("ri")), 1), [
+                                        replace_list("inv", var("gi"), 100000),
+                                        chgv("gi", 1),
                                     ]),
-                                    setv("cutSnd", join("rope_bleak_", rand(1, 4))),
-                                    play_sound(var("cutSnd", string=True)),
                                 ]),
+                                setv("cutSnd", join("rope_bleak_", rand(1, 4))),
+                                play_sound(var("cutSnd", string=True)),
                             ]),
                             chgv("si", 1),
                         ]),

@@ -51,6 +51,35 @@ def dist2(ex1, ey1, ex2, ey2):
     return add(mul(dx, dx), mul(dy, dy))
 
 
+def _minv(a, b):
+    return div(sub(add(a, b), absv(sub(a, b))), 2)
+
+
+def _maxv(a, b):
+    return div(add(add(a, b), absv(sub(a, b))), 2)
+
+
+def _seg_prep(ax, ay, bx, by, fx1, fy1, fx2, fy2):
+    """手指轨迹线段与绳段相交测试的四个叉积（原版 FUN_000b82f0 同思路）。"""
+    return [
+        setv("dx", sub(bx, ax)),
+        setv("dy", sub(by, ay)),
+        setv("amx", sub(mul(var("dx"), sub(fy1, ay)), mul(var("dy"), sub(fx1, ax)))),
+        setv("amy", sub(mul(var("dx"), sub(fy2, ay)), mul(var("dy"), sub(fx2, ax)))),
+        setv("ct", sub(mul(var("swdx"), sub(ay, fy1)), mul(var("swdy"), sub(ax, fx1)))),
+        setv("cd2", sub(mul(var("swdx"), sub(by, fy1)), mul(var("swdy"), sub(bx, fx1)))),
+    ]
+
+
+def _seg_hit(ax, ay, bx, by, fx1, fy1, fx2, fy2):
+    cond = and_(not_(gt(mul(var("amx"), var("amy")), 0)),
+                not_(gt(mul(var("ct"), var("cd2")), 0)))
+    cond = and_(cond, not_(gt(_minv(fx1, fx2), _maxv(ax, bx))))
+    cond = and_(cond, not_(gt(_minv(ax, bx), _maxv(fx1, fx2))))
+    cond = and_(cond, not_(gt(_minv(fy1, fy2), _maxv(ay, by))))
+    return and_(cond, not_(gt(_minv(ay, by), _maxv(fy1, fy2))))
+
+
 def rope_length(length_design, dist_stage):
     """原版 Bungee 总长 = length + 30 设计px（末尾链段为不足30的余数）。"""
     return (length_design + 30.0) * A.S
@@ -68,7 +97,7 @@ def build():
         ("paused", 0), ("hudWasDown", 0),
         ("ri", 1), ("r0", 1), ("ropeCount", 0), ("si", 1), ("cr", 1),
         ("dx", 0), ("dy", 0), ("dd", 0), ("ff", 0),
-        ("ct", 0), ("cd2", 0), ("tmpD2", 0),
+        ("ct", 0), ("cd2", 0), ("tmpD2", 0), ("sden", 0), ("st", 0),
         ("bubState", 0), ("bubX", 0), ("bubY", 0), ("bubPop", 0), ("popHit", 0), ("ropeExt", 1),
         ("bubTick", 0), ("bubAF", 0), ("bubFF", 0), ("bubFT", 0),
         ("tick", 0), ("segCount", 0), ("cutDone", 0),
@@ -471,41 +500,49 @@ def build():
                     if_(eq(var("cutDone"), 0), [
                         setv("cr", item("segRope", var("si"))),
                         if_(eq(item("ropeActive", var("cr")), 1), [
-                            setv("amx", div(add(item("segAX", var("si")), item("segBX", var("si"))), 2)),
-                            setv("amy", div(add(item("segAY", var("si")), item("segBY", var("si"))), 2)),
-                            if_(gt(var("swdd"), 0), [
-                                setv("ct", div(
-                                    add(mul(sub(var("amx"), var("prevMX")), var("swdx")),
-                                        mul(sub(var("amy"), var("prevMY")), var("swdy"))),
-                                    var("swdd"))),
-                                if_(lt(var("ct"), 0), [setv("ct", 0)]),
-                                if_(gt(var("ct"), 1), [setv("ct", 1)]),
-                                setv("cd2", dist2(
-                                    var("amx"), var("amy"),
-                                    add(var("prevMX"), mul(var("ct"), var("swdx"))),
-                                    add(var("prevMY"), mul(var("ct"), var("swdy"))))),
-                                if_(lt(var("cd2"), CUT_R * CUT_R), [
-                                    replace_list("ropeActive", var("cr"), 0),
-                                    replace_list("rLife", var("cr"), 60),
-                                    setv("rt", div(
-                                        add(sub(item("segJ", var("si")), 1), var("ct")),
-                                        item("segN", var("si")))),
-                                    setv("rn0", ceilv(div(item("ropeLen", var("cr")),
-                                                          30.0 * A.S))),
-                                    if_(lt(var("rn0"), 1), [setv("rn0", 1)]),
-                                    setv("rsi", floorv(mul(var("rt"), var("rn0")))),
-                                    if_(lt(var("rsi"), 0), [setv("rsi", 0)]),
-                                    if_(gt(var("rsi"), sub(var("rn0"), 1)), [
-                                        setv("rsi", sub(var("rn0"), 1)),
-                                    ]),
-                                    replace_list("stubLen", var("cr"), add(
-                                        mul(var("rsi"), div(item("ropeLen", var("cr")),
-                                                            var("rn0"))),
-                                        30.0 * A.S)),
-                                    setv("cutSnd", join("rope_bleak_", rand(1, 4))),
-                                    play_sound(var("cutSnd", string=True)),
-                                    setv("cutDone", 1),
+                            # 原版用手指滑动线段与每段绳子做精确线段相交判定；
+                            # 不用“中点附近半径”判定，避免划过糖果附近凭空切绳。
+                            *_seg_prep(
+                                item("segAX", var("si")), item("segAY", var("si")),
+                                item("segBX", var("si")), item("segBY", var("si")),
+                                var("prevMX"), var("prevMY"), mx(), my()),
+                            if_(_seg_hit(
+                                item("segAX", var("si")), item("segAY", var("si")),
+                                item("segBX", var("si")), item("segBY", var("si")),
+                                var("prevMX"), var("prevMY"), mx(), my()), [
+                                # 相交参数 t 用于计算原版切断后的残绳长度
+                                setv("sden", sub(mul(var("dx"), var("swdy")),
+                                                 mul(var("dy"), var("swdx")))),
+                                ifelse(not_(eq(var("sden"), 0)), [
+                                    setv("st", div(
+                                        sub(mul(sub(var("prevMX"), item("segAX", var("si"))),
+                                                var("swdy")),
+                                            mul(sub(var("prevMY"), item("segAY", var("si"))),
+                                                var("swdx"))),
+                                        var("sden"))),
+                                ], [setv("st", 0.5)]),
+                                if_(lt(var("st"), 0), [setv("st", 0)]),
+                                if_(gt(var("st"), 1), [setv("st", 1)]),
+                                replace_list("ropeActive", var("cr"), 0),
+                                replace_list("rLife", var("cr"), 60),
+                                setv("rt", div(
+                                    add(sub(item("segJ", var("si")), 1), var("st")),
+                                    item("segN", var("si")))),
+                                setv("rn0", ceilv(div(item("ropeLen", var("cr")),
+                                                      30.0 * A.S))),
+                                if_(lt(var("rn0"), 1), [setv("rn0", 1)]),
+                                setv("rsi", floorv(mul(var("rt"), var("rn0")))),
+                                if_(lt(var("rsi"), 0), [setv("rsi", 0)]),
+                                if_(gt(var("rsi"), sub(var("rn0"), 1)), [
+                                    setv("rsi", sub(var("rn0"), 1)),
                                 ]),
+                                replace_list("stubLen", var("cr"), add(
+                                    mul(var("rsi"), div(item("ropeLen", var("cr")),
+                                                        var("rn0"))),
+                                    30.0 * A.S)),
+                                setv("cutSnd", join("rope_bleak_", rand(1, 4))),
+                                play_sound(var("cutSnd", string=True)),
+                                setv("cutDone", 1),
                             ]),
                         ]),
                     ]),
