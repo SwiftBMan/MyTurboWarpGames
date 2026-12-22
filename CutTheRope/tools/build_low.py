@@ -763,7 +763,7 @@ def build():
     P.add_sprite("Target", OM.target_costumes(P, A), visible=False, size=SPR_SIZE,
                  layer=4, scripts=target_scripts)
     blink_scripts = [
-        ([when_flag(), hide(), forever([
+        ([when_flag(), hide(), setv("bOn", 0), forever([
             ifelse(eq(var("blinkOn"), 1), [
                 gotoxy(var("targetX"), var("targetY")),
                 ifelse(eq(var("blinkK"), 0), [
@@ -771,13 +771,16 @@ def build():
                 ], [
                     switch_costume("blink55"),
                 ]),
-                show(),
-            ], [hide()]),
-            wait(0),
+                if_(eq(var("bOn"), 0), [show(), setv("bOn", 1)]),
+                wait(0),
+            ], [
+                if_(eq(var("bOn"), 1), [hide(), setv("bOn", 0)]),
+                wait(0.05),
+            ]),
         ])], 60, 60),
     ]
     P.add_sprite("Blink", OM.blink_costumes(P, A), visible=False, size=SPR_SIZE,
-                 layer=5, scripts=blink_scripts)
+                 layer=5, local_vars={"bOn": 0}, scripts=blink_scripts)
 
     # ---------------- 挂钩 / 绳索（最多 4 组，各自本地 hIdx） -------------
     def ridx():
@@ -786,21 +789,29 @@ def build():
     for i in range(1, MAX_ROPE + 1):
         def hook_scripts(prefix):
             return [
-                ([when_flag(), hide(), forever([
+                ([when_flag(), hide(), setv("hOn", 0), setv("hC", 0), forever([
                     ifelse(and_(eq(var("ready"), 1),
                                 lt(sub(var("hIdx"), 1), item("L_rc", var("level")))), [
-                        switch_costume_expr(join(prefix, item("hookVar", ridx()))),
+                        if_(not_(eq(item("hookVar", ridx()), var("hC"))), [
+                            switch_costume_expr(join(prefix, item("hookVar", ridx()))),
+                            setv("hC", item("hookVar", ridx())),
+                        ]),
                         gotoxy(item("hookX", ridx()), item("hookY", ridx())),
-                        show(),
-                    ], [hide()]),
-                    wait(0),
+                        if_(eq(var("hOn"), 0), [show(), setv("hOn", 1)]),
+                        wait(0),
+                    ], [
+                        if_(eq(var("hOn"), 1), [hide(), setv("hOn", 0)]),
+                        wait(0.05),
+                    ]),
                 ])], 60, 60),
             ]
         # 原版层级：钉子底图(帧0)在绳索下方（layer 6），前景高光(帧1)压绳（layer 8）
         P.add_sprite("HookBack%d" % i, spr_costumes("hb1", "hb2"), visible=False, size=SPR_SIZE,
-                     layer=6, local_vars={"hIdx": i}, scripts=hook_scripts("hb"))
+                     layer=6, local_vars={"hIdx": i, "hOn": 0, "hC": 0},
+                     scripts=hook_scripts("hb"))
         P.add_sprite("HookFront%d" % i, spr_costumes("hf1", "hf2"), visible=False, size=SPR_SIZE,
-                     layer=8, local_vars={"hIdx": i}, scripts=hook_scripts("hf"))
+                     layer=8, local_vars={"hIdx": i, "hOn": 0, "hC": 0},
+                     scripts=hook_scripts("hf"))
 
     # 绳索视觉线段克隆池：与高档同色同线宽，沿二次下垂曲线/断绳垂段绘制
     rope_img = A.rope_line_png(anchor="center", width=40, length=150, thickness=26)
@@ -817,7 +828,7 @@ def build():
         ([when_flag(), hide(), setv("myIdx", 0), repeat(SEG_POOL, [
             chgv("myIdx", 1), create_clone(),
         ]), hide()], 60, 60),
-        ([when_clone(), forever([
+        ([when_clone(), setv("cOn", 0), setv("cKey", -1), setv("cGhost", -1), forever([
             ifelse(and_(eq(var("ready"), 1),
                         lt(var("myIdx"), add(var("segCount"), 1))), [
                 setv("cuax", item("segAX", var("myIdx"))),
@@ -838,18 +849,35 @@ def build():
                                [setv("dirBase", add(atan(div(var("cudx"), var("cudy"))), 180))])]),
                 pointdir(add(var("dirBase"), 90)),
                 setsize(mul(div(var("cudd"), A.S), 1.15)),
-                set_effect("GHOST", item("segGhost", var("myIdx"))),
-                ifelse(gt(item("segFlash", var("myIdx")), 0),
-                       [switch_costume("segW")],
-                       [switch_costume_expr(join("rc", item("segPal", var("myIdx"))))]),
-                show(),
-            ], [hide()]),
-            wait(0),
+                if_(not_(eq(item("segGhost", var("myIdx")), var("cGhost"))), [
+                    set_effect("GHOST", item("segGhost", var("myIdx"))),
+                    setv("cGhost", item("segGhost", var("myIdx"))),
+                ]),
+                ifelse(gt(item("segFlash", var("myIdx")), 0), [
+                    if_(not_(eq(var("cKey"), 100)), [
+                        switch_costume("segW"),
+                        setv("cKey", 100),
+                    ]),
+                ], [
+                    if_(not_(eq(var("cKey"), item("segPal", var("myIdx")))), [
+                        switch_costume_expr(join("rc", item("segPal", var("myIdx")))),
+                        setv("cKey", item("segPal", var("myIdx"))),
+                    ]),
+                ]),
+                if_(eq(var("cOn"), 0), [show(), setv("cOn", 1)]),
+                wait(0),
+            ], [
+                if_(eq(var("cOn"), 1), [
+                    hide(), setv("cOn", 0), setv("cKey", -1), setv("cGhost", -1),
+                ]),
+                wait(0.05),
+            ]),
         ])], 260, 60),
     ]
     P.add_sprite("RopeSeg", rope_costs, visible=False, layer=7,
                  local_vars={"myIdx": 0, "cuax": 0, "cuay": 0, "cubx": 0,
-                             "cuby": 0, "cudx": 0, "cudy": 0, "cudd": 0},
+                             "cuby": 0, "cudx": 0, "cudy": 0, "cudd": 0,
+                             "cOn": 0, "cKey": -1, "cGhost": -1},
                  scripts=seg_scripts)
 
     # ---------------- 糖果 ----------------------------------------------
@@ -883,7 +911,7 @@ def build():
     # 原版 doCandyBlink：开场 1s 后播一次糖果旋转高光(5..14, 0.07s/帧) + 两次帧15闪光(0.3s)
     fx_names = ["fx%d" % i for i in range(5, 16)]
     fx_scripts = [
-        ([when_flag(), hide()], 60, 60),
+        ([when_flag(), hide(), setv("fxOn", 0)], 60, 60),
         ([when_flag(), forever([
             ifelse(and_(and_(eq(var("ready"), 1), eq(var("state"), 0)),
                         and_(not_(lt(var("cbTick"), 30)), lt(var("cbTick"), 56))), [
@@ -898,25 +926,30 @@ def build():
                     switch_costume("fx15"),
                 ]),
                 show(),
-            ], [hide(), clear_effects()]),
-            wait(0),
+                setv("fxOn", 1),
+                wait(0),
+            ], [
+                if_(eq(var("fxOn"), 1), [hide(), clear_effects(), setv("fxOn", 0)]),
+                wait(0.05),
+            ]),
         ])], 60, 180),
     ]
     P.add_sprite("CandyFx", spr_costumes(*fx_names), visible=False, size=SPR_SIZE * 0.71,
-                 layer=10, scripts=fx_scripts)
+                 layer=10, local_vars={"fxOn": 0}, scripts=fx_scripts)
 
     # ---------------- 泡泡（HD 原版帧：attached/flight/pop） -------------
     bub_names = (["bub_a%d" % i for i in range(4)]
                  + ["bub_f%d" % i for i in range(14)]
                  + ["bub_p%d" % i for i in range(12)])
     bub_scripts = [
-        ([when_flag(), hide()], 60, 60),
+        ([when_flag(), hide(), setv("bOn", 0)], 60, 60),
         ([when_flag(), forever([
             ifelse(and_(eq(var("ready"), 1), eq(var("bubState"), 1)), [
                 gotoxy(var("bubX"), var("bubY")),
                 # SD attached 仅第 0 帧有像素（1..3 为空白帧），空泡固定用第 0 帧
                 switch_costume("bub_a0"),
-                show(),
+                if_(eq(var("bOn"), 0), [show(), setv("bOn", 1)]),
+                wait(0),
             ], [
                 ifelse(eq(var("bubState"), 2), [
                     gotoxy(var("bubX"), var("bubY")),
@@ -926,22 +959,26 @@ def build():
                         if_(gt(var("bubFF"), 13), [setv("bubFF", 0)]),
                     ]),
                     switch_costume_expr(join("bub_f", var("bubFF"))),
-                    show(),
+                    if_(eq(var("bOn"), 0), [show(), setv("bOn", 1)]),
+                    wait(0),
                 ], [
                     ifelse(eq(var("bubState"), 3), [
                         gotoxy(var("bubX"), var("bubY")),
                         switch_costume_expr(join("bub_p", var("bubPop"))),
-                        show(),
+                        if_(eq(var("bOn"), 0), [show(), setv("bOn", 1)]),
                         chgv("bubPop", 1),
                         if_(gt(var("bubPop"), 11), [setv("bubState", 4)]),
-                    ], [hide()]),
+                        wait(0),
+                    ], [
+                        if_(eq(var("bOn"), 1), [hide(), setv("bOn", 0)]),
+                        wait(0.05),
+                    ]),
                 ]),
             ]),
-            wait(0),
         ])], 60, 200),
     ]
     P.add_sprite("Bubble", spr_costumes(*bub_names), visible=False, size=SPR_SIZE,
-                 layer=11, scripts=bub_scripts)
+                 layer=11, local_vars={"bOn": 0}, scripts=bub_scripts)
 
     # ---------------- 三颗星星（HD 原版旋转光晕动画 + 上下浮动） -----------------
     star_names = ["s%d" % i for i in range(18)]
@@ -981,21 +1018,28 @@ def build():
     fx_names = ["sfx%d" % i for i in range(13)]
     for idx in range(1, 4):
         fx_scripts = [
-            ([when_flag(), hide()], 60, 60),
+            ([when_flag(), hide(), setv("fOn", 0)], 60, 60),
             ([when_flag(), forever([
                 ifelse(and_(eq(var("ready"), 1), eq(item("fxOn", idx), 1)), [
                     setv("fxF", floorv(div(sub(var("tick"), item("fxT", idx)), 1.5))),
                     ifelse(lt(var("fxF"), 13), [
                         gotoxy(item("fxX", idx), item("fxY", idx)),
                         switch_costume_expr(join("sfx", var("fxF"))),
-                        show(),
-                    ], [hide(), replace_list("fxOn", idx, 0)]),
-                ], [hide()]),
-                wait(0),
+                        if_(eq(var("fOn"), 0), [show(), setv("fOn", 1)]),
+                        wait(0),
+                    ], [
+                        replace_list("fxOn", idx, 0),
+                        if_(eq(var("fOn"), 1), [hide(), setv("fOn", 0)]),
+                        wait(0),
+                    ]),
+                ], [
+                    if_(eq(var("fOn"), 1), [hide(), setv("fOn", 0)]),
+                    wait(0.05),
+                ]),
             ])], 60, 200),
         ]
         P.add_sprite("StarFx%d" % idx, spr_costumes(*fx_names), visible=False, size=SPR_SIZE,
-                     layer=13, local_vars={"fxF": 0}, scripts=fx_scripts)
+                     layer=13, local_vars={"fxF": 0, "fOn": 0}, scripts=fx_scripts)
 
     # ---------------- 原版教程图形（虚线/箭头 + 手指） ----------------
     sign_costs = []

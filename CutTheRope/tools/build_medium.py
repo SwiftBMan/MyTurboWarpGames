@@ -920,6 +920,7 @@ def build():
                                item("hookY", add(var("r0"), i - 1))),
                         show(),
                     ], [hide()]),
+                    wait(0),
                 ])], 60, 60),
             ]
         # 原版层级：钉子底图(帧0)在绳索下方（layer 6），前景高光(帧1)压绳（layer 8）
@@ -972,6 +973,7 @@ def build():
                 ]),
                 show(),
             ], [hide()]),
+            wait(0),
         ])], 260, 60),
     ]
     P.add_sprite("RopeSeg", rope_costs, visible=False, layer=7,
@@ -999,6 +1001,7 @@ def build():
                     show(),
                 ]),
             ]),
+            wait(0),
         ])], 60, 180),
     ]
     P.add_sprite("Candy", costumes_of("candy"), visible=False, size=SPR_SIZE * 0.71,
