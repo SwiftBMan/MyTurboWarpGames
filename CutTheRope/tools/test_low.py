@@ -108,15 +108,20 @@ def main():
             pg.wait_for_timeout(250)
 
         def swipe_stage(sx, sy):
-            # 原版是按住并横向划过绳子切割，不是点击
+            # 原版是按住并横向划过绳子切割；低档无头渲染较慢，在绳子中点停留以保证至少一帧采样到
             x0, y0 = to_page(sx - 30.0, sy)
+            xm, ym = to_page(sx, sy)
             x1, y1 = to_page(sx + 30.0, sy)
             pg.mouse.move(x0, y0)
             pg.wait_for_timeout(80)
             pg.mouse.down()
             pg.wait_for_timeout(450)
-            for i in range(1, 13):
-                pg.mouse.move(x0 + (x1 - x0) * i / 12.0, y0 + (y1 - y0) * i / 12.0)
+            for i in range(1, 7):
+                pg.mouse.move(x0 + (xm - x0) * i / 6.0, y0 + (ym - y0) * i / 6.0)
+                pg.wait_for_timeout(70)
+            pg.wait_for_timeout(700)
+            for i in range(1, 7):
+                pg.mouse.move(xm + (x1 - xm) * i / 6.0, ym + (y1 - ym) * i / 6.0)
                 pg.wait_for_timeout(70)
             pg.mouse.up()
             pg.wait_for_timeout(200)

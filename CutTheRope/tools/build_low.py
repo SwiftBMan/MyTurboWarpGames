@@ -28,7 +28,8 @@ from scratch_builder import (
 OUT = os.path.join(A.ROOT, "build", "low", "ctr_low.sb3")
 LEVELS = ["1_1", "1_2", "1_3", "1_4", "1_5"]
 DT = 1.0 / 30.0
-G = 784.0 * A.S
+# 原版 HD 内部重力 784，内部坐标 2 倍于设计坐标 → 设计重力 392
+G = 392.0 * A.S
 GDT2 = G * DT * DT
 RELAX = 10
 MAX_ROPE = 4
