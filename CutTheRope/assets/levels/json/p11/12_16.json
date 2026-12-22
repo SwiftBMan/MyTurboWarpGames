@@ -1,0 +1,268 @@
+{
+ "id": "p11_l15",
+ "source": "12_16.xml",
+ "chapter": {
+  "index": 11,
+  "box": 12,
+  "labelKey": "BOX12_LABEL",
+  "name": "Spooky Box"
+ },
+ "level": {
+  "index": 15,
+  "number": 16
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 58,
+    "y": 307
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 58,
+    "y": 215,
+    "length": 50,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 63,
+    "y": 162,
+    "group": 0,
+    "angle": 300
+   }
+  },
+  {
+   "type": "ghost",
+   "attrs": {
+    "x": 248,
+    "y": 163,
+    "bouncer": "true",
+    "bubble": "true",
+    "grab": "false",
+    "radius": 100,
+    "angle": -45
+   }
+  },
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 56,
+    "y": 423,
+    "group": 0,
+    "angle": 270
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 279,
+    "y": 65
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 141,
+    "y": 272,
+    "path": "0,-300",
+    "moveSpeed": 30,
+    "timeout": 8
+   }
+  },
+  {
+   "type": "ghost",
+   "attrs": {
+    "x": 53,
+    "y": 372,
+    "bouncer": "true",
+    "bubble": "true",
+    "grab": "false",
+    "radius": 100,
+    "angle": 0
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 141,
+    "y": 338,
+    "path": "0,-300",
+    "moveSpeed": 30,
+    "timeout": 10
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 141,
+    "y": 404,
+    "path": "0,-300",
+    "moveSpeed": 30,
+    "timeout": 12
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 257,
+    "y": 416,
+    "radius": 30
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 58,
+     "y": 307
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 58,
+     "y": 215,
+     "length": 50,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 63,
+     "y": 162,
+     "group": 0,
+     "angle": 300
+    }
+   },
+   {
+    "type": "ghost",
+    "attrs": {
+     "x": 248,
+     "y": 163,
+     "bouncer": "true",
+     "bubble": "true",
+     "grab": "false",
+     "radius": 100,
+     "angle": -45
+    }
+   },
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 56,
+     "y": 423,
+     "group": 0,
+     "angle": 270
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 279,
+     "y": 65
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 141,
+     "y": 272,
+     "path": "0,-300",
+     "moveSpeed": 30,
+     "timeout": 8
+    }
+   },
+   {
+    "type": "ghost",
+    "attrs": {
+     "x": 53,
+     "y": 372,
+     "bouncer": "true",
+     "bubble": "true",
+     "grab": "false",
+     "radius": 100,
+     "angle": 0
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 141,
+     "y": 338,
+     "path": "0,-300",
+     "moveSpeed": 30,
+     "timeout": 10
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 141,
+     "y": 404,
+     "path": "0,-300",
+     "moveSpeed": 30,
+     "timeout": 12
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 257,
+     "y": 416,
+     "radius": 30
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

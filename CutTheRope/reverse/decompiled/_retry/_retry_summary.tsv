@@ -1,0 +1,7 @@
+GameScene	simulationUpdate:	0x2c1d1	ok:decompile
+Spikes	initWithPosX:Y:Width:AndAngle:Toggled:	0x74939	fail:exception: Cannot invoke "ghidra.app.decompiler.DecompiledFunction.getC()" because the return value of "ghidra.app.decompiler.DecompileResults.getDecompiledFunction()" is null
+Transporter	initWithId:x:y:width:length:rotation:velocity:manual:	0xe5621	fail:exception: Cannot invoke "ghidra.app.decompiler.DecompiledFunction.getC()" because the return value of "ghidra.app.decompiler.DecompileResults.getDecompiledFunction()" is null
+BoxGap	initWithPosX:Y:angle:radius:activeTime:	0xddf41	fail:exception: Cannot invoke "ghidra.app.decompiler.DecompiledFunction.getC()" because the return value of "ghidra.app.decompiler.DecompileResults.getDecompiledFunction()" is null
+Bungee	initWithHead:AtX:Y:Tail:AtTX:TY:andLength:	0x73459	fail:exception: Cannot invoke "ghidra.app.decompiler.DecompiledFunction.getC()" because the return value of "ghidra.app.decompiler.DecompileResults.getDecompiledFunction()" is null
+Bungee	roll:placingWithOffset:	0x738a1	fail:exception: Cannot invoke "ghidra.app.decompiler.DecompiledFunction.getC()" because the return value of "ghidra.app.decompiler.DecompileResults.getDecompiledFunction()" is null
+GhostBouncer	initWithPosX:Y:Width:AndAngle:	0x9ac41	fail:exception: Cannot invoke "ghidra.app.decompiler.DecompiledFunction.getC()" because the return value of "ghidra.app.decompiler.DecompileResults.getDecompiledFunction()" is null

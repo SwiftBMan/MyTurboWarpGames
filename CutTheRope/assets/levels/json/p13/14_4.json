@@ -1,0 +1,215 @@
+{
+ "id": "p13_l03",
+ "source": "14_4.xml",
+ "chapter": {
+  "index": 13,
+  "box": 14,
+  "labelKey": "BOX14_LABEL",
+  "name": "Lantern Box"
+ },
+ "level": {
+  "index": 3,
+  "number": 4
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "lantern",
+   "attrs": {
+    "x": 41,
+    "y": 103,
+    "candyCaptured": "true"
+   }
+  },
+  {
+   "type": "lantern",
+   "attrs": {
+    "x": 164,
+    "y": 101,
+    "candyCaptured": "true"
+   }
+  },
+  {
+   "type": "lantern",
+   "attrs": {
+    "x": 286,
+    "y": 102,
+    "candyCaptured": "true"
+   }
+  },
+  {
+   "type": "steamTube",
+   "attrs": {
+    "x": 167,
+    "y": 280,
+    "angle": 0
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 41,
+    "y": 362
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 166,
+    "y": 192,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 42,
+    "y": 194,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 285,
+    "y": 189,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "bouncer1",
+   "attrs": {
+    "x": 35,
+    "y": 249,
+    "angle": 20,
+    "size": 1
+   }
+  },
+  {
+   "type": "bouncer1",
+   "attrs": {
+    "x": 293,
+    "y": 249,
+    "angle": -20,
+    "size": 1
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 286,
+    "y": 385,
+    "radius": 30
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "lantern",
+    "attrs": {
+     "x": 41,
+     "y": 103,
+     "candyCaptured": "true"
+    }
+   },
+   {
+    "type": "lantern",
+    "attrs": {
+     "x": 164,
+     "y": 101,
+     "candyCaptured": "true"
+    }
+   },
+   {
+    "type": "lantern",
+    "attrs": {
+     "x": 286,
+     "y": 102,
+     "candyCaptured": "true"
+    }
+   },
+   {
+    "type": "steamTube",
+    "attrs": {
+     "x": 167,
+     "y": 280,
+     "angle": 0
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 41,
+     "y": 362
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 166,
+     "y": 192,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 42,
+     "y": 194,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 285,
+     "y": 189,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "bouncer1",
+    "attrs": {
+     "x": 35,
+     "y": 249,
+     "angle": 20,
+     "size": 1
+    }
+   },
+   {
+    "type": "bouncer1",
+    "attrs": {
+     "x": 293,
+     "y": 249,
+     "angle": -20,
+     "size": 1
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 286,
+     "y": 385,
+     "radius": 30
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

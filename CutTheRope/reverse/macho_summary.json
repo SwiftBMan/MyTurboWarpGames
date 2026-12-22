@@ -1,0 +1,265 @@
+{
+ "cputype": "0xc",
+ "segments": [
+  {
+   "name": "__PAGEZERO",
+   "vmaddr": "0x0",
+   "vmsize": "0x4000",
+   "fileoff": "0x0",
+   "filesize": "0x0"
+  },
+  {
+   "name": "__TEXT",
+   "vmaddr": "0x4000",
+   "vmsize": "0x31c000",
+   "fileoff": "0x0",
+   "filesize": "0x31c000"
+  },
+  {
+   "name": "__DATA",
+   "vmaddr": "0x320000",
+   "vmsize": "0x78000",
+   "fileoff": "0x31c000",
+   "filesize": "0x74000"
+  },
+  {
+   "name": "__LINKEDIT",
+   "vmaddr": "0x398000",
+   "vmsize": "0x2c000",
+   "fileoff": "0x390000",
+   "filesize": "0x284b0"
+  }
+ ],
+ "sections": [
+  {
+   "segment": "__TEXT",
+   "section": "__text",
+   "addr": "0x8660",
+   "size": 2617916,
+   "offset": "0x4660"
+  },
+  {
+   "segment": "__TEXT",
+   "section": "__stub_helper",
+   "addr": "0x28789c",
+   "size": 6900,
+   "offset": "0x28389c"
+  },
+  {
+   "segment": "__TEXT",
+   "section": "__cstring",
+   "addr": "0x289390",
+   "size": 335215,
+   "offset": "0x285390"
+  },
+  {
+   "segment": "__TEXT",
+   "section": "__objc_methname",
+   "addr": "0x2db0ff",
+   "size": 182750,
+   "offset": "0x2d70ff"
+  },
+  {
+   "segment": "__TEXT",
+   "section": "__objc_classname",
+   "addr": "0x307add",
+   "size": 14141,
+   "offset": "0x303add"
+  },
+  {
+   "segment": "__TEXT",
+   "section": "__objc_methtype",
+   "addr": "0x30b21a",
+   "size": 36279,
+   "offset": "0x30721a"
+  },
+  {
+   "segment": "__TEXT",
+   "section": "__gcc_except_tab",
+   "addr": "0x313fd4",
+   "size": 7976,
+   "offset": "0x30ffd4"
+  },
+  {
+   "segment": "__TEXT",
+   "section": "__const",
+   "addr": "0x315f00",
+   "size": 8716,
+   "offset": "0x311f00"
+  },
+  {
+   "segment": "__TEXT",
+   "section": "__ustring",
+   "addr": "0x31810c",
+   "size": 28516,
+   "offset": "0x31410c"
+  },
+  {
+   "segment": "__TEXT",
+   "section": "__bit_hockey",
+   "addr": "0x31f070",
+   "size": 33,
+   "offset": "0x31b070"
+  },
+  {
+   "segment": "__TEXT",
+   "section": "__dof_RACSignal",
+   "addr": "0x31f091",
+   "size": 906,
+   "offset": "0x31b091"
+  },
+  {
+   "segment": "__TEXT",
+   "section": "__dof_RACCompou",
+   "addr": "0x31f41b",
+   "size": 754,
+   "offset": "0x31b41b"
+  },
+  {
+   "segment": "__TEXT",
+   "section": "__symbolstub1",
+   "addr": "0x31f710",
+   "size": 2288,
+   "offset": "0x31b710"
+  },
+  {
+   "segment": "__DATA",
+   "section": "__lazy_symbol",
+   "addr": "0x320000",
+   "size": 2288,
+   "offset": "0x31c000"
+  },
+  {
+   "segment": "__DATA",
+   "section": "__nl_symbol_ptr",
+   "addr": "0x3208f0",
+   "size": 3004,
+   "offset": "0x31c8f0"
+  },
+  {
+   "segment": "__DATA",
+   "section": "__mod_init_func",
+   "addr": "0x3214ac",
+   "size": 8,
+   "offset": "0x31d4ac"
+  },
+  {
+   "segment": "__DATA",
+   "section": "__const",
+   "addr": "0x3214c0",
+   "size": 48248,
+   "offset": "0x31d4c0"
+  },
+  {
+   "segment": "__DATA",
+   "section": "__cfstring",
+   "addr": "0x32d138",
+   "size": 85392,
+   "offset": "0x329138"
+  },
+  {
+   "segment": "__DATA",
+   "section": "__objc_classlist",
+   "addr": "0x341ec8",
+   "size": 2192,
+   "offset": "0x33dec8"
+  },
+  {
+   "segment": "__DATA",
+   "section": "__objc_catlist",
+   "addr": "0x342758",
+   "size": 304,
+   "offset": "0x33e758"
+  },
+  {
+   "segment": "__DATA",
+   "section": "__objc_protolist",
+   "addr": "0x342888",
+   "size": 528,
+   "offset": "0x33e888"
+  },
+  {
+   "segment": "__DATA",
+   "section": "__objc_imageinfo",
+   "addr": "0x342a98",
+   "size": 8,
+   "offset": "0x33ea98"
+  },
+  {
+   "segment": "__DATA",
+   "section": "__objc_const",
+   "addr": "0x342aa0",
+   "size": 259752,
+   "offset": "0x33eaa0"
+  },
+  {
+   "segment": "__DATA",
+   "section": "__objc_selrefs",
+   "addr": "0x382148",
+   "size": 23908,
+   "offset": "0x37e148"
+  },
+  {
+   "segment": "__DATA",
+   "section": "__objc_protorefs",
+   "addr": "0x387eac",
+   "size": 24,
+   "offset": "0x383eac"
+  },
+  {
+   "segment": "__DATA",
+   "section": "__objc_classrefs",
+   "addr": "0x387ec4",
+   "size": 2568,
+   "offset": "0x383ec4"
+  },
+  {
+   "segment": "__DATA",
+   "section": "__objc_superrefs",
+   "addr": "0x3888cc",
+   "size": 1740,
+   "offset": "0x3848cc"
+  },
+  {
+   "segment": "__DATA",
+   "section": "__objc_ivar",
+   "addr": "0x388f98",
+   "size": 11076,
+   "offset": "0x384f98"
+  },
+  {
+   "segment": "__DATA",
+   "section": "__objc_data",
+   "addr": "0x38badc",
+   "size": 21920,
+   "offset": "0x387adc"
+  },
+  {
+   "segment": "__DATA",
+   "section": "__data",
+   "addr": "0x391080",
+   "size": 9344,
+   "offset": "0x38d080"
+  },
+  {
+   "segment": "__DATA",
+   "section": "__bss",
+   "addr": "0x393500",
+   "size": 4468,
+   "offset": "0x0"
+  },
+  {
+   "segment": "__DATA",
+   "section": "__common",
+   "addr": "0x394674",
+   "size": 72,
+   "offset": "0x0"
+  }
+ ],
+ "objc_class_count": 548,
+ "objc_method_count": 7491,
+ "symbol_count": 926,
+ "cstring_count": 8790,
+ "selector_count": 8987,
+ "cfstring_count": 5337
+}

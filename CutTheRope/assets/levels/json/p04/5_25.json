@@ -1,0 +1,316 @@
+{
+ "id": "p04_l24",
+ "source": "5_25.xml",
+ "chapter": {
+  "index": 4,
+  "box": 5,
+  "labelKey": "BOX5_LABEL",
+  "name": "Valentine Box"
+ },
+ "level": {
+  "index": 24,
+  "number": 25
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "true",
+  "ropePhysicsSpeed": 1,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "candyL",
+   "attrs": {
+    "x": 94,
+    "y": 196
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 93,
+    "y": 66,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 290,
+    "y": 201,
+    "angle": 180
+   }
+  },
+  {
+   "type": "candyR",
+   "attrs": {
+    "x": 236,
+    "y": 199
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 161,
+    "y": 405,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 92,
+    "y": 104,
+    "timeout": 8
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 233,
+    "y": 104,
+    "timeout": 8
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 161,
+    "y": 75
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 234,
+    "y": 66,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "R",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 31,
+    "y": 204,
+    "angle": 0
+   }
+  },
+  {
+   "type": "electro",
+   "attrs": {
+    "x": 159,
+    "y": 193,
+    "initialDelay": -4,
+    "offTime": 4.0,
+    "onTime": 2.0,
+    "angle": 90,
+    "size": 5,
+    "toggled": "false"
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 161,
+    "y": 404
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 159,
+    "y": 310,
+    "angle": 90
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 271,
+    "y": 405,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "candyL",
+    "attrs": {
+     "x": 94,
+     "y": 196
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 93,
+     "y": 66,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 290,
+     "y": 201,
+     "angle": 180
+    }
+   },
+   {
+    "type": "candyR",
+    "attrs": {
+     "x": 236,
+     "y": 199
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 161,
+     "y": 405,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 92,
+     "y": 104,
+     "timeout": 8
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 233,
+     "y": 104,
+     "timeout": 8
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 161,
+     "y": 75
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 234,
+     "y": 66,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "R",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 31,
+     "y": 204,
+     "angle": 0
+    }
+   },
+   {
+    "type": "electro",
+    "attrs": {
+     "x": 159,
+     "y": 193,
+     "initialDelay": -4,
+     "offTime": 4.0,
+     "onTime": 2.0,
+     "angle": 90,
+     "size": 5,
+     "toggled": "false"
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 161,
+     "y": 404
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 159,
+     "y": 310,
+     "angle": 90
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 271,
+     "y": 405,
+     "radius": 100
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

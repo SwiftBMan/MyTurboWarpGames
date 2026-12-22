@@ -1,0 +1,448 @@
+{
+ "id": "p03_l09",
+ "source": "4_10.xml",
+ "chapter": {
+  "index": 3,
+  "box": 4,
+  "labelKey": "BOX4_LABEL",
+  "name": "Magic Box"
+ },
+ "level": {
+  "index": 9,
+  "number": 10
+ },
+ "canvas": {
+  "width": 320,
+  "height": 960,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 160,
+    "y": 740
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 163,
+    "y": 630,
+    "length": 70,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 160,
+    "y": 829,
+    "group": 0,
+    "angle": 90
+   }
+  },
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 65,
+    "y": 588,
+    "group": 0,
+    "angle": 270
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 129,
+    "y": 355,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": 60,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "true",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 225,
+    "y": 357,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": 60,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "true",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 244,
+    "y": 453,
+    "group": 1,
+    "angle": 180
+   }
+  },
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 79,
+    "y": 65,
+    "group": 1,
+    "angle": 0
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 161,
+    "y": 860,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 63,
+    "y": 354,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 241,
+    "y": 63
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 48,
+    "y": 186,
+    "angle": 0
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 162,
+    "y": 189
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 238,
+    "y": 192,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "spike4",
+   "attrs": {
+    "x": 217,
+    "y": 599,
+    "angle": 0,
+    "size": 4,
+    "toggled": "false"
+   }
+  },
+  {
+   "type": "spike3",
+   "attrs": {
+    "x": 230,
+    "y": 256,
+    "angle": 0,
+    "size": 3,
+    "toggled": "false"
+   }
+  },
+  {
+   "type": "spike3",
+   "attrs": {
+    "x": 89,
+    "y": 256,
+    "angle": 0,
+    "size": 3,
+    "toggled": "false"
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 63,
+    "y": 554
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 160,
+    "y": 917,
+    "angle": -90
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 251,
+    "y": 556,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 160,
+     "y": 740
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 163,
+     "y": 630,
+     "length": 70,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 160,
+     "y": 829,
+     "group": 0,
+     "angle": 90
+    }
+   },
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 65,
+     "y": 588,
+     "group": 0,
+     "angle": 270
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 129,
+     "y": 355,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": 60,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "true",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 225,
+     "y": 357,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": 60,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "true",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 244,
+     "y": 453,
+     "group": 1,
+     "angle": 180
+    }
+   },
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "group": 1,
+     "angle": 0
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 161,
+     "y": 860,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 63,
+     "y": 354,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 241,
+     "y": 63
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 48,
+     "y": 186,
+     "angle": 0
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 162,
+     "y": 189
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 238,
+     "y": 192,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "spike4",
+    "attrs": {
+     "x": 217,
+     "y": 599,
+     "angle": 0,
+     "size": 4,
+     "toggled": "false"
+    }
+   },
+   {
+    "type": "spike3",
+    "attrs": {
+     "x": 230,
+     "y": 256,
+     "angle": 0,
+     "size": 3,
+     "toggled": "false"
+    }
+   },
+   {
+    "type": "spike3",
+    "attrs": {
+     "x": 89,
+     "y": 256,
+     "angle": 0,
+     "size": 3,
+     "toggled": "false"
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 63,
+     "y": 554
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 160,
+     "y": 917,
+     "angle": -90
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 251,
+     "y": 556,
+     "radius": 100
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

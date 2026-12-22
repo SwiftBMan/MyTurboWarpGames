@@ -1,0 +1,28 @@
+<map>
+<layer name="settings">
+<map width="320" height="960" gridSize="32" />
+<gameDesign special="1" twoParts="false" ropePhysicsSpeed="1.0" water="0" waterSpeed="0" />
+</layer>
+<layer name="Objects">
+<candy x="161" y="842" />
+<star x="174" y="356" timeout="-1" />
+<star x="139" y="599" timeout="-1" />
+<grab x="162" y="751" length="50" wheel="false" gun="false" kickable="false" kicked="false" radius="-1" invisible="false" moveLength="-1" moveVertical="false" moveOffset="0" spider="false" helicopter="false" part="L" hidePath="false" />
+<bubble x="161" y="906" />
+<grab x="98" y="755" length="100" wheel="false" gun="false" kickable="false" kicked="false" radius="60" invisible="false" moveLength="-1" moveVertical="false" moveOffset="0" spider="false" helicopter="false" part="L" hidePath="false" />
+<grab x="196" y="517" length="100" wheel="false" gun="false" kickable="false" kicked="false" radius="60" invisible="false" moveLength="-1" moveVertical="false" moveOffset="0" spider="false" helicopter="false" part="L" hidePath="false" />
+<grab x="114" y="273" length="70" wheel="false" gun="false" kickable="false" kicked="false" radius="60" invisible="false" moveLength="-1" moveVertical="false" moveOffset="0" spider="true" helicopter="false" part="L" hidePath="false" />
+<spike1 x="94" y="600" angle="90" size="1" toggled="false" />
+<spike1 x="179" y="600" angle="90" size="1" toggled="false" />
+<spike1 x="212" y="357" angle="90" size="1" toggled="false" />
+<spike1 x="125" y="357" angle="90" size="1" toggled="false" />
+<target x="256" y="896" />
+<spike1 x="302" y="359" angle="90" size="1" toggled="false" />
+<star x="261" y="355" timeout="-1" />
+<grab x="285" y="99" length="100" wheel="false" gun="false" kickable="false" kicked="false" radius="40" invisible="false" moveLength="250" moveVertical="false" moveOffset="250" spider="false" helicopter="false" part="L" hidePath="false" />
+<spike3 x="91" y="41" angle="0" size="3" toggled="false" />
+<spike3 x="227" y="41" angle="0" size="3" toggled="false" />
+<spike1 x="42" y="357" angle="90" size="1" toggled="false" />
+<hiddenElement x="81" y="356" radius="100" />
+</layer>
+</map>

@@ -1,0 +1,35 @@
+<map>
+<layer name="settings">
+<map gridSize="32" width="640" height="480" />
+<gameDesign special="1" twoParts="false" ropePhysicsSpeed="1.0" water="0" waterSpeed="0" />
+</layer>
+<layer name="Objects">
+<electro x="109" y="232" initialDelay="-2.0" offTime="2.5" onTime="2.0" angle="0" size="5" toggled="false" />
+<electro x="110" y="263" initialDelay="-2.0" offTime="2.5" onTime="2.0" angle="0" size="5" toggled="false" />
+<electro x="322" y="231" initialDelay="-2.0" offTime="2.5" onTime="2.0" angle="0" size="5" toggled="false" />
+<electro x="322" y="265" initialDelay="-2.0" offTime="2.5" onTime="2.0" angle="0" size="5" toggled="false" />
+<electro x="322" y="296" initialDelay="-2.0" offTime="2.5" onTime="2.0" angle="0" size="5" toggled="false" />
+<electro x="518" y="231" initialDelay="-2.0" offTime="2.5" onTime="2.0" angle="0" size="5" toggled="false" />
+<electro x="518" y="263" initialDelay="-2.0" offTime="2.5" onTime="2.0" angle="0" size="5" toggled="false" />
+<electro x="518" y="295" initialDelay="-2.0" offTime="2.5" onTime="2.0" angle="0" size="5" toggled="false" />
+<target x="580" y="58" />
+<bubble x="321" y="329" />
+<bubble x="109" y="328" />
+<bubble x="515" y="330" />
+<star x="109" y="390" timeout="-1" />
+<star x="324" y="387" timeout="-1" />
+<star x="517" y="388" timeout="-1" />
+<grab x="320" y="31" length="100" wheel="false" gun="false" kickable="false" kicked="false" radius="85" invisible="false" moveLength="-1" moveVertical="false" moveOffset="0" spider="false" helicopter="false" part="L" hidePath="false" />
+<grab x="513" y="32" length="100" wheel="false" gun="false" kickable="false" kicked="false" radius="85" invisible="false" moveLength="-1" moveVertical="false" moveOffset="0" spider="false" helicopter="false" part="L" hidePath="false" />
+<pump x="33" y="150" angle="0" />
+<pump x="227" y="152" angle="0" />
+<pump x="423" y="151" angle="0" />
+<pump x="108" y="440" angle="270" />
+<pump x="324" y="441" angle="270" />
+<pump x="516" y="441" angle="270" />
+<candy x="113" y="153" />
+<grab x="115" y="58" length="60" wheel="false" gun="false" kickable="false" kicked="false" radius="-1" invisible="false" moveLength="-1" moveVertical="false" moveOffset="0" spider="false" helicopter="false" part="L" hidePath="false" />
+<electro x="519" y="326" initialDelay="-2.0" offTime="2.5" onTime="2.0" angle="0" size="5" toggled="false" />
+<hiddenElement x="218" y="440" radius="100" />
+</layer>
+</map>

@@ -1,0 +1,810 @@
+{
+ "id": "p11_l00",
+ "source": "12_1.xml",
+ "chapter": {
+  "index": 11,
+  "box": 12,
+  "labelKey": "BOX12_LABEL",
+  "name": "Spooky Box"
+ },
+ "level": {
+  "index": 0,
+  "number": 1
+ },
+ "canvas": {
+  "gridSize": 32,
+  "width": 320,
+  "height": 480
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "target",
+   "attrs": {
+    "x": 202,
+    "y": 65
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 202,
+    "y": 125,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 270,
+    "y": 225,
+    "length": 75,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 270,
+    "y": 330
+   }
+  },
+  {
+   "type": "bouncer1",
+   "attrs": {
+    "x": 287,
+    "y": 415,
+    "angle": -9,
+    "size": 1
+   }
+  },
+  {
+   "type": "bouncer1",
+   "attrs": {
+    "x": 118,
+    "y": 420,
+    "angle": 1,
+    "size": 1
+   }
+  },
+  {
+   "type": "ghost",
+   "attrs": {
+    "x": 202,
+    "y": 420,
+    "bouncer": "true",
+    "bubble": "true",
+    "grab": "false",
+    "radius": 30,
+    "angle": -1
+   }
+  },
+  {
+   "type": "bouncer1",
+   "attrs": {
+    "x": 36,
+    "y": 415,
+    "angle": 9,
+    "size": 1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 50,
+    "y": 380,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 270,
+    "y": 380,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 65,
+    "y": 65,
+    "radius": 30
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 202,
+    "y": 225,
+    "length": 55,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": 55,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects",
+  "ru",
+  "es",
+  "en",
+  "br",
+  "ja",
+  "de",
+  "it",
+  "zh",
+  "fr",
+  "ko",
+  "nl"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "target",
+    "attrs": {
+     "x": 202,
+     "y": 65
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 202,
+     "y": 125,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 270,
+     "y": 225,
+     "length": 75,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 270,
+     "y": 330
+    }
+   },
+   {
+    "type": "bouncer1",
+    "attrs": {
+     "x": 287,
+     "y": 415,
+     "angle": -9,
+     "size": 1
+    }
+   },
+   {
+    "type": "bouncer1",
+    "attrs": {
+     "x": 118,
+     "y": 420,
+     "angle": 1,
+     "size": 1
+    }
+   },
+   {
+    "type": "ghost",
+    "attrs": {
+     "x": 202,
+     "y": 420,
+     "bouncer": "true",
+     "bubble": "true",
+     "grab": "false",
+     "radius": 30,
+     "angle": -1
+    }
+   },
+   {
+    "type": "bouncer1",
+    "attrs": {
+     "x": 36,
+     "y": 415,
+     "angle": 9,
+     "size": 1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 50,
+     "y": 380,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 270,
+     "y": 380,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 65,
+     "y": 65,
+     "radius": 30
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 202,
+     "y": 225,
+     "length": 55,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": 55,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   }
+  ],
+  "ru": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 5,
+     "y": 241,
+     "locale": "ru",
+     "text": "Призрак имеет несколько форм. Нажимайте, чтобы переключать их.",
+     "width": 160
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 194,
+     "y": 338,
+     "locale": "ru",
+     "angle": -70,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "es": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 5,
+     "y": 261,
+     "locale": "es",
+     "text": "El fantasma tiene diversas formas.  Toca para cambiarlas.",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 216,
+     "y": 346,
+     "locale": "es",
+     "angle": -60,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "en": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 5,
+     "y": 270,
+     "locale": "en",
+     "text": "Ghost has several forms. Tap to switch them.",
+     "width": 220
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 219,
+     "y": 350,
+     "locale": "en",
+     "angle": -50,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "br": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 6,
+     "y": 254,
+     "locale": "br",
+     "text": "O Fantasma tem várias formas. Toque para trocá-las.",
+     "width": 190
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 212,
+     "y": 342,
+     "locale": "br",
+     "angle": -70,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "ja": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 5,
+     "y": 234,
+     "locale": "ja",
+     "text": "オバケには*いくつかの形態が*あります。*タップすると*これを変えることが*できます。",
+     "width": 190
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 205,
+     "y": 342,
+     "locale": "ja",
+     "angle": -70,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "de": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 7,
+     "y": 254,
+     "locale": "de",
+     "text": "Der Geist hat verschiedene Formen. Tippe ihn an, um sie zu wechseln.",
+     "width": 180
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 211,
+     "y": 341,
+     "locale": "de",
+     "angle": -70,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "it": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 6,
+     "y": 262,
+     "locale": "it",
+     "text": "Il fantasma ha diverse forme. Tocca per passare da una all'altra.",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 202,
+     "y": 341,
+     "locale": "it",
+     "angle": -70,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "zh": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 31,
+     "y": 270,
+     "locale": "zh",
+     "text": "幽灵*有多种*形态。*触按*可以*切换*形态。",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 199,
+     "y": 331,
+     "locale": "zh",
+     "angle": -80,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "fr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 2,
+     "y": 248,
+     "locale": "fr",
+     "text": "Le fantôme a plusieurs formes. Touche pour les changer.",
+     "width": 180
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 191,
+     "y": 337,
+     "locale": "fr",
+     "angle": -90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "ko": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 9,
+     "y": 266,
+     "locale": "ko",
+     "text": "유령은 여러 모양으로 나타납니다. 유령을 터치하여 모양을 바꾸세요.",
+     "width": 180
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 206,
+     "y": 339,
+     "locale": "ko",
+     "angle": -70,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "nl": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 7,
+     "y": 264,
+     "locale": "nl",
+     "text": "Het spookje heeft allerlei vormen. Tik om van vorm te wisselen.",
+     "width": 190
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 214,
+     "y": 339,
+     "locale": "nl",
+     "angle": -60,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ]
+ },
+ "localized": {
+  "ru": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 5,
+     "y": 241,
+     "locale": "ru",
+     "text": "Призрак имеет несколько форм. Нажимайте, чтобы переключать их.",
+     "width": 160
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 194,
+     "y": 338,
+     "locale": "ru",
+     "angle": -70,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "es": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 5,
+     "y": 261,
+     "locale": "es",
+     "text": "El fantasma tiene diversas formas.  Toca para cambiarlas.",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 216,
+     "y": 346,
+     "locale": "es",
+     "angle": -60,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "en": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 5,
+     "y": 270,
+     "locale": "en",
+     "text": "Ghost has several forms. Tap to switch them.",
+     "width": 220
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 219,
+     "y": 350,
+     "locale": "en",
+     "angle": -50,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "br": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 6,
+     "y": 254,
+     "locale": "br",
+     "text": "O Fantasma tem várias formas. Toque para trocá-las.",
+     "width": 190
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 212,
+     "y": 342,
+     "locale": "br",
+     "angle": -70,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "ja": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 5,
+     "y": 234,
+     "locale": "ja",
+     "text": "オバケには*いくつかの形態が*あります。*タップすると*これを変えることが*できます。",
+     "width": 190
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 205,
+     "y": 342,
+     "locale": "ja",
+     "angle": -70,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "de": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 7,
+     "y": 254,
+     "locale": "de",
+     "text": "Der Geist hat verschiedene Formen. Tippe ihn an, um sie zu wechseln.",
+     "width": 180
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 211,
+     "y": 341,
+     "locale": "de",
+     "angle": -70,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "it": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 6,
+     "y": 262,
+     "locale": "it",
+     "text": "Il fantasma ha diverse forme. Tocca per passare da una all'altra.",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 202,
+     "y": 341,
+     "locale": "it",
+     "angle": -70,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "zh": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 31,
+     "y": 270,
+     "locale": "zh",
+     "text": "幽灵*有多种*形态。*触按*可以*切换*形态。",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 199,
+     "y": 331,
+     "locale": "zh",
+     "angle": -80,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "fr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 2,
+     "y": 248,
+     "locale": "fr",
+     "text": "Le fantôme a plusieurs formes. Touche pour les changer.",
+     "width": 180
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 191,
+     "y": 337,
+     "locale": "fr",
+     "angle": -90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "ko": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 9,
+     "y": 266,
+     "locale": "ko",
+     "text": "유령은 여러 모양으로 나타납니다. 유령을 터치하여 모양을 바꾸세요.",
+     "width": 180
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 206,
+     "y": 339,
+     "locale": "ko",
+     "angle": -70,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "nl": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 7,
+     "y": 264,
+     "locale": "nl",
+     "text": "Het spookje heeft allerlei vormen. Tik om van vorm te wisselen.",
+     "width": 190
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 214,
+     "y": 339,
+     "locale": "nl",
+     "angle": -60,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ]
+ }
+}

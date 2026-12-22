@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>UIRequiredDeviceCapabilities</key>
+	<dict/>
+	<key>appleId</key>
+	<string>jony.ive@apple.com</string>
+	<key>artistId</key>
+	<integer>286038741</integer>
+	<key>artistName</key>
+	<string>EA Chillingo</string>
+	<key>asset-info</key>
+	<dict>
+		<key>file-size</key>
+		<integer>48680289</integer>
+		<key>flavor</key>
+		<string>10:purple</string>
+	</dict>
+	<key>bundleDisplayName</key>
+	<string>Cut the Rope</string>
+	<key>bundleShortVersionString</key>
+	<string>2.6</string>
+	<key>bundleVersion</key>
+	<string>2.6</string>
+	<key>copyright</key>
+	<string>© ZeptoLab</string>
+	<key>drmVersionNumber</key>
+	<integer>0</integer>
+	<key>fileExtension</key>
+	<string>.app</string>
+	<key>gameCenterEnabled</key>
+	<true/>
+	<key>gameCenterEverEnabled</key>
+	<true/>
+	<key>genre</key>
+	<string>Games</string>
+	<key>genreId</key>
+	<integer>6014</integer>
+	<key>is-purchased-redownload</key>
+	<true/>
+	<key>itemId</key>
+	<integer>380293530</integer>
+	<key>itemName</key>
+	<string>Cut the Rope Original™</string>
+	<key>kind</key>
+	<string>software</string>
+	<key>playlistName</key>
+	<string>EA Chillingo</string>
+	<key>product-type</key>
+	<string>ios-app</string>
+	<key>purchaseDate</key>
+	<date>2009-08-26T19:12:18Z</date>
+	<key>rating</key>
+	<dict>
+		<key>content</key>
+		<string>Advisory.NO.UNRESTRICTED_WEB_ACCESS and Advisory.NO.GAMBLING_CONTESTS</string>
+		<key>label</key>
+		<string>4+</string>
+		<key>rank</key>
+		<integer>100</integer>
+		<key>system</key>
+		<string>itunes-games</string>
+	</dict>
+	<key>releaseDate</key>
+	<string>2010-10-05T02:01:58Z</string>
+	<key>s</key>
+	<integer>143441</integer>
+	<key>softwareIcon57x57URL</key>
+	<string>http://a696.phobos.apple.com/us/r30/Purple2/v4/57/2e/c3/572ec341-c56a-00c6-7486-fe80c30d709c/icon114x114.png</string>
+	<key>softwareIconNeedsShine</key>
+	<false/>
+	<key>softwareSupportedDeviceIds</key>
+	<array>
+		<integer>2</integer>
+		<integer>4</integer>
+		<integer>9</integer>
+	</array>
+	<key>softwareVersionBundleId</key>
+	<string>com.chillingo.cuttherope</string>
+	<key>softwareVersionExternalIdentifier</key>
+	<integer>813147401</integer>
+	<key>softwareVersionExternalIdentifiers</key>
+	<array>
+		<integer>16568362</integer>
+		<integer>186342633</integer>
+		<integer>595182959</integer>
+		<integer>642532713</integer>
+		<integer>710092700</integer>
+		<integer>811043565</integer>
+		<integer>811729051</integer>
+		<integer>813147401</integer>
+	</array>
+	<key>subgenres</key>
+	<array>
+		<dict>
+			<key>genre</key>
+			<string>Puzzle</string>
+			<key>genreId</key>
+			<integer>7012</integer>
+		</dict>
+		<dict>
+			<key>genre</key>
+			<string>Family</string>
+			<key>genreId</key>
+			<integer>7009</integer>
+		</dict>
+	</array>
+	<key>userName</key>
+	<string></string>
+	<key>vendorId</key>
+	<integer>18604</integer>
+	<key>versionRestrictions</key>
+	<integer>16843008</integer>
+</dict>
+</plist>

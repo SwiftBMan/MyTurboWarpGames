@@ -1,0 +1,722 @@
+{
+ "id": "p00_l05",
+ "source": "1_6.xml",
+ "chapter": {
+  "index": 0,
+  "box": 1,
+  "labelKey": "BOX1_LABEL",
+  "name": "Cardboard Box"
+ },
+ "level": {
+  "index": 5,
+  "number": 6
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "star",
+   "attrs": {
+    "x": 161,
+    "y": 371,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 163,
+    "y": 293,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 160,
+    "y": 432
+   }
+  },
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 160,
+    "y": 217
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 163,
+    "y": 152,
+    "length": 50,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 161,
+    "y": 293
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 161,
+    "y": 91,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "tutorialText",
+   "attrs": {
+    "x": 20,
+    "y": 80,
+    "locale": "en",
+    "text": "Don't let the candy leave the box",
+    "width": 120
+   }
+  },
+  {
+   "type": "tutorial09",
+   "attrs": {
+    "x": 79,
+    "y": 65,
+    "locale": "en",
+    "moveSpeed": 100,
+    "rotateSpeed": 100
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 45,
+    "y": 291,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects",
+  "Ru",
+  "Fr",
+  "De",
+  "It",
+  "Ja",
+  "Es",
+  "Zh",
+  "Ko",
+  "Br",
+  "Tr",
+  "Nl"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "star",
+    "attrs": {
+     "x": 161,
+     "y": 371,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 163,
+     "y": 293,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 160,
+     "y": 432
+    }
+   },
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 160,
+     "y": 217
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 163,
+     "y": 152,
+     "length": 50,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 161,
+     "y": 293
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 161,
+     "y": 91,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 80,
+     "locale": "en",
+     "text": "Don't let the candy leave the box",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "locale": "en",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 45,
+     "y": 291,
+     "radius": 100
+    }
+   }
+  ],
+  "Ru": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 80,
+     "locale": "ru",
+     "text": "Не дайте леденцу вылететь за пределы коробки",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "locale": "ru",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 80,
+     "locale": "fr",
+     "text": "Ne laissez pas le bonbon sortir de la boîte",
+     "width": 110
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "locale": "fr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 14,
+     "y": 80,
+     "locale": "de",
+     "text": "Lass die Süßigkeit nicht aus der Box",
+     "width": 140
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "locale": "de",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 80,
+     "locale": "it",
+     "text": "Non far uscire il bonbon dalla scatola",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "locale": "it",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 80,
+     "locale": "ja",
+     "text": "キャンディが*箱から*出ない*ように*注意*しましょう",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "locale": "ja",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 80,
+     "locale": "es",
+     "text": "No dejes que el caramelo se salga de la caja.",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "locale": "es",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 28,
+     "y": 96,
+     "locale": "zh",
+     "text": "切勿让糖果离开盒子",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 81,
+     "y": 79,
+     "locale": "zh",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 80,
+     "locale": "ko",
+     "text": "사탕이 상자 *밖으로 나오지 않게 *하세요.",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "locale": "ko",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 80,
+     "locale": "br",
+     "text": "Não deixe os doces saírem da caixa",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "locale": "br",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 80,
+     "locale": "tr",
+     "text": "Şekerin kutudan çıkmamasını sağla",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "locale": "tr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 80,
+     "locale": "nl",
+     "text": "Zorg dat het snoepje in de doos blijft",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "locale": "nl",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ]
+ },
+ "localized": {
+  "Ru": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 80,
+     "locale": "ru",
+     "text": "Не дайте леденцу вылететь за пределы коробки",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "locale": "ru",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 80,
+     "locale": "fr",
+     "text": "Ne laissez pas le bonbon sortir de la boîte",
+     "width": 110
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "locale": "fr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 14,
+     "y": 80,
+     "locale": "de",
+     "text": "Lass die Süßigkeit nicht aus der Box",
+     "width": 140
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "locale": "de",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 80,
+     "locale": "it",
+     "text": "Non far uscire il bonbon dalla scatola",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "locale": "it",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 80,
+     "locale": "ja",
+     "text": "キャンディが*箱から*出ない*ように*注意*しましょう",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "locale": "ja",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 80,
+     "locale": "es",
+     "text": "No dejes que el caramelo se salga de la caja.",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "locale": "es",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 28,
+     "y": 96,
+     "locale": "zh",
+     "text": "切勿让糖果离开盒子",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 81,
+     "y": 79,
+     "locale": "zh",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 80,
+     "locale": "ko",
+     "text": "사탕이 상자 *밖으로 나오지 않게 *하세요.",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "locale": "ko",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 80,
+     "locale": "br",
+     "text": "Não deixe os doces saírem da caixa",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "locale": "br",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 80,
+     "locale": "tr",
+     "text": "Şekerin kutudan çıkmamasını sağla",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "locale": "tr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 80,
+     "locale": "nl",
+     "text": "Zorg dat het snoepje in de doos blijft",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 65,
+     "locale": "nl",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ]
+ }
+}

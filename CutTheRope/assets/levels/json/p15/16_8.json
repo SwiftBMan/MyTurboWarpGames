@@ -1,0 +1,404 @@
+{
+ "id": "p15_l07",
+ "source": "16_8.xml",
+ "chapter": {
+  "index": 15,
+  "box": 16,
+  "labelKey": "BOX16_LABEL",
+  "name": "Pillow Box"
+ },
+ "level": {
+  "index": 7,
+  "number": 8
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1,
+  "water": 0,
+  "waterSpeed": 0,
+  "nightLevel": "true"
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 48,
+    "y": 112
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 152,
+    "y": 307
+   }
+  },
+  {
+   "type": "lightBulb",
+   "attrs": {
+    "x": 265,
+    "y": 111,
+    "bulbNumber": "first",
+    "litRadius": 57
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 50,
+    "y": 211,
+    "length": 60,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "true",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false",
+    "bindBulb": "false",
+    "bulbNumber": "first"
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 266,
+    "y": 205,
+    "length": 60,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "true",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false",
+    "bindBulb": "true",
+    "bulbNumber": "first"
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 156,
+    "y": 249,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 154,
+    "y": 152,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 155,
+    "y": 198,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 55,
+    "y": 416,
+    "group": 0,
+    "angle": 270
+   }
+  },
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 271,
+    "y": 415,
+    "group": 1,
+    "angle": 270
+   }
+  },
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 128,
+    "y": 416,
+    "group": 0,
+    "angle": 270
+   }
+  },
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 195,
+    "y": 418,
+    "group": 1,
+    "angle": 270
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 268,
+    "y": 359
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 48,
+    "y": 111
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 51,
+    "y": 355
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 263,
+    "y": 115
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 191,
+    "y": 82,
+    "angle": "90http://business.vesti.ua/34792-v-ukraine-vvodjat-novye-pravila-ocenki-nedvizhimosti",
+    "isCloneable": "false"
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 131,
+    "y": 82,
+    "angle": "90http://business.vesti.ua/34792-v-ukraine-vvodjat-novye-pravila-ocenki-nedvizhimosti",
+    "isCloneable": "false"
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 264,
+    "y": 278,
+    "radius": 30
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 48,
+     "y": 112
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 152,
+     "y": 307
+    }
+   },
+   {
+    "type": "lightBulb",
+    "attrs": {
+     "x": 265,
+     "y": 111,
+     "bulbNumber": "first",
+     "litRadius": 57
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 50,
+     "y": 211,
+     "length": 60,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "true",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false",
+     "bindBulb": "false",
+     "bulbNumber": "first"
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 266,
+     "y": 205,
+     "length": 60,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "true",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false",
+     "bindBulb": "true",
+     "bulbNumber": "first"
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 156,
+     "y": 249,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 154,
+     "y": 152,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 155,
+     "y": 198,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 55,
+     "y": 416,
+     "group": 0,
+     "angle": 270
+    }
+   },
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 271,
+     "y": 415,
+     "group": 1,
+     "angle": 270
+    }
+   },
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 128,
+     "y": 416,
+     "group": 0,
+     "angle": 270
+    }
+   },
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 195,
+     "y": 418,
+     "group": 1,
+     "angle": 270
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 268,
+     "y": 359
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 48,
+     "y": 111
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 51,
+     "y": 355
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 263,
+     "y": 115
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 191,
+     "y": 82,
+     "angle": "90http://business.vesti.ua/34792-v-ukraine-vvodjat-novye-pravila-ocenki-nedvizhimosti",
+     "isCloneable": "false"
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 131,
+     "y": 82,
+     "angle": "90http://business.vesti.ua/34792-v-ukraine-vvodjat-novye-pravila-ocenki-nedvizhimosti",
+     "isCloneable": "false"
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 264,
+     "y": 278,
+     "radius": 30
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

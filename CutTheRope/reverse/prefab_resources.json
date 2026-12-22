@@ -1,0 +1,1072 @@
+{
+ "source": "反编译代码 createWithResID 调用静态扫描（tools/export_prefab_refs.py）；元素创建主体在 GameScene.show（GameScene.c 行 1074-4452）",
+ "total_refs": 114,
+ "files": 19,
+ "unresolved": 0,
+ "by_file": {
+  "BoxGapContainer.c": [
+   {
+    "line": 148,
+    "owner": "BoxGapContainer addChild:withID:",
+    "kind": "image",
+    "res_id": 178,
+    "res_name": "obj_mouse.raw",
+    "quad": null,
+    "snippet": "createWithResID_ ((ID)PTR_GameObject_00388014,PTR_s_createWithResID__0038229c,0xb2)"
+   },
+   {
+    "line": 162,
+    "owner": "BoxGapContainer addChild:withID:",
+    "kind": "image",
+    "res_id": 178,
+    "res_name": "obj_mouse.raw",
+    "quad": null,
+    "snippet": "createWithResID_((ID)PTR_Animation_00388018,puVar2,0xb2)"
+   }
+  ],
+  "GameController.c": [
+   {
+    "line": 236,
+    "owner": "GameController updateCandyMagnetCountAnimate:",
+    "kind": "quad",
+    "res_id": 236,
+    "res_name": "hud_buttons_magnet.png",
+    "quad": 5,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xec,5)"
+   },
+   {
+    "line": 458,
+    "owner": "GameController updateHintsCountAnimated:ForceShining:",
+    "kind": "quad",
+    "res_id": 231,
+    "res_name": "hud_buttons_hint.png",
+    "quad": 4,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xe7,4)"
+   },
+   {
+    "line": 465,
+    "owner": "GameController updateHintsCountAnimated:ForceShining:",
+    "kind": "quad",
+    "res_id": 231,
+    "res_name": "hud_buttons_hint.png",
+    "quad": 5,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xe7,5)"
+   },
+   {
+    "line": 523,
+    "owner": "GameController updateSuperpowersCountAnimated:ForceShining:",
+    "kind": "quad",
+    "res_id": 237,
+    "res_name": "hud_buttons_sp.png",
+    "quad": 5,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xed,5)"
+   },
+   {
+    "line": 885,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 237,
+    "res_name": "hud_buttons_sp.png",
+    "quad": 1,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xed,1)"
+   },
+   {
+    "line": 887,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 237,
+    "res_name": "hud_buttons_sp.png",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar38,0xed,0)"
+   },
+   {
+    "line": 888,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 237,
+    "res_name": "hud_buttons_sp.png",
+    "quad": 1,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar38,0xed,1)"
+   },
+   {
+    "line": 889,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 237,
+    "res_name": "hud_buttons_sp.png",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar38,0xed,0)"
+   },
+   {
+    "line": 918,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 236,
+    "res_name": "hud_buttons_magnet.png",
+    "quad": 1,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar38,0xec,1)"
+   },
+   {
+    "line": 919,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 236,
+    "res_name": "hud_buttons_magnet.png",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar38,0xec,0)"
+   },
+   {
+    "line": 920,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 236,
+    "res_name": "hud_buttons_magnet.png",
+    "quad": 1,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar38,0xec,1)"
+   },
+   {
+    "line": 921,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 236,
+    "res_name": "hud_buttons_magnet.png",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar38,0xec,0)"
+   },
+   {
+    "line": 942,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 236,
+    "res_name": "hud_buttons_magnet.png",
+    "quad": 3,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar38,0xec,3)"
+   },
+   {
+    "line": 1020,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 236,
+    "res_name": "hud_buttons_magnet.png",
+    "quad": 5,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar38,0xec,5)"
+   },
+   {
+    "line": 1036,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 231,
+    "res_name": "hud_buttons_hint.png",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar38,0xe7,0)"
+   },
+   {
+    "line": 1037,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 231,
+    "res_name": "hud_buttons_hint.png",
+    "quad": 1,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar38,0xe7,1)"
+   },
+   {
+    "line": 1038,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 231,
+    "res_name": "hud_buttons_hint.png",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar38,0xe7,0)"
+   },
+   {
+    "line": 1039,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 231,
+    "res_name": "hud_buttons_hint.png",
+    "quad": 1,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar38,0xe7,1)"
+   },
+   {
+    "line": 1051,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 231,
+    "res_name": "hud_buttons_hint.png",
+    "quad": 1,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar38,0xe7,1)"
+   },
+   {
+    "line": 1092,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 231,
+    "res_name": "hud_buttons_hint.png",
+    "quad": 2,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar38,0xe7,2)"
+   },
+   {
+    "line": 1096,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 237,
+    "res_name": "hud_buttons_sp.png",
+    "quad": 4,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar38,0xed,4)"
+   },
+   {
+    "line": 1141,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 237,
+    "res_name": "hud_buttons_sp.png",
+    "quad": 2,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar38,0xed,2)"
+   },
+   {
+    "line": 1204,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 237,
+    "res_name": "hud_buttons_sp.png",
+    "quad": 5,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar38,0xed,5)"
+   },
+   {
+    "line": 1253,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 231,
+    "res_name": "hud_buttons_hint.png",
+    "quad": 4,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar38,0xe7,4)"
+   },
+   {
+    "line": 1258,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 231,
+    "res_name": "hud_buttons_hint.png",
+    "quad": 5,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar38,0xe7,5)"
+   },
+   {
+    "line": 1277,
+    "owner": "GameController createGameView",
+    "kind": "quad",
+    "res_id": 222,
+    "res_name": "menu_result.jpeg",
+    "quad": 14,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar38,0xde,0xe)"
+   },
+   {
+    "line": 2214,
+    "owner": "GameController createTutorialForMagnet",
+    "kind": "quad",
+    "res_id": 236,
+    "res_name": "hud_buttons_magnet.png",
+    "quad": 1,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xec,1)"
+   },
+   {
+    "line": 2216,
+    "owner": "GameController createTutorialForMagnet",
+    "kind": "quad",
+    "res_id": 236,
+    "res_name": "hud_buttons_magnet.png",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar60,0xec,0)"
+   },
+   {
+    "line": 2217,
+    "owner": "GameController createTutorialForMagnet",
+    "kind": "quad",
+    "res_id": 236,
+    "res_name": "hud_buttons_magnet.png",
+    "quad": 1,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar60,0xec,1)"
+   },
+   {
+    "line": 2218,
+    "owner": "GameController createTutorialForMagnet",
+    "kind": "quad",
+    "res_id": 236,
+    "res_name": "hud_buttons_magnet.png",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar60,0xec,0)"
+   },
+   {
+    "line": 2248,
+    "owner": "GameController createTutorialForMagnet",
+    "kind": "quad",
+    "res_id": 236,
+    "res_name": "hud_buttons_magnet.png",
+    "quad": 2,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar60,0xec,2)"
+   },
+   {
+    "line": 2250,
+    "owner": "GameController createTutorialForMagnet",
+    "kind": "quad",
+    "res_id": 236,
+    "res_name": "hud_buttons_magnet.png",
+    "quad": 2,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar60,0xec,2)"
+   },
+   {
+    "line": 2328,
+    "owner": "GameController createTutorialForMagnet",
+    "kind": "quad",
+    "res_id": 227,
+    "res_name": "tutorial_signs.raw",
+    "quad": 9,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar60,0xe3,9)"
+   },
+   {
+    "line": 2464,
+    "owner": "GameController createTutorialForMagnet",
+    "kind": "quad",
+    "res_id": 227,
+    "res_name": "tutorial_signs.raw",
+    "quad": 8,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar60,0xe3,8)"
+   }
+  ],
+  "GameScene.c": [
+   {
+    "line": 225,
+    "owner": "GameScene init",
+    "kind": "quad",
+    "res_id": 227,
+    "res_name": "tutorial_signs.raw",
+    "quad": 9,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xe3,9)"
+   },
+   {
+    "line": 688,
+    "owner": "GameScene createEarthImageWithOffsetX:Y:",
+    "kind": "quad",
+    "res_id": 215,
+    "res_name": "obj_star_idle.jpeg",
+    "quad": 88,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xd7,0x58)"
+   },
+   {
+    "line": 1650,
+    "owner": "GameScene show",
+    "kind": "quad",
+    "res_id": 219,
+    "res_name": "obj_candy_01.raw",
+    "quad": 0,
+    "snippet": "createWithResID_Quad__00382348, 0xdb,0)"
+   },
+   {
+    "line": 1714,
+    "owner": "GameScene show",
+    "kind": "image",
+    "res_id": 224,
+    "res_name": "obj_candy_fx.raw",
+    "quad": null,
+    "snippet": "createWithResID__0038229c,0xe0)"
+   },
+   {
+    "line": 8736,
+    "owner": "GameScene operatePump:",
+    "kind": "image",
+    "res_id": 168,
+    "res_name": "obj_pump.raw",
+    "quad": null,
+    "snippet": "createWithResID_((ID)PTR_Image_00387f1c,PTR_s_createWithResID__0038229c,0xa8)"
+   },
+   {
+    "line": 9880,
+    "owner": "GameScene spiderBusted:",
+    "kind": "quad",
+    "res_id": 166,
+    "res_name": "obj_spider.raw",
+    "quad": 11,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xa6,0xb)"
+   },
+   {
+    "line": 10144,
+    "owner": "GameScene spiderWon:",
+    "kind": "quad",
+    "res_id": 166,
+    "res_name": "obj_spider.raw",
+    "quad": 12,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xa6,0xc)"
+   },
+   {
+    "line": 10487,
+    "owner": "GameScene popBubbleAtX:Y:",
+    "kind": "image",
+    "res_id": 210,
+    "res_name": "obj_bubble_pop.raw",
+    "quad": null,
+    "snippet": "createWithResID_((ID)PTR_Animation_00388018,PTR_s_createWithResID__0038229c,0xd2)"
+   },
+   {
+    "line": 15736,
+    "owner": "GameScene createHudStars",
+    "kind": "image",
+    "res_id": 216,
+    "res_name": "hud_star.raw",
+    "quad": null,
+    "snippet": "createWithResID_((ID)PTR_Animation_00388018,puVar8,0xd8)"
+   }
+  ],
+  "Ghost.c": [
+   {
+    "line": 163,
+    "owner": "Ghost initWithPosition:PossibleStatesMask:GrabRadius:BouncerAngle:Bubbles:Bungees:Bouncers:",
+    "kind": "quad",
+    "res_id": 174,
+    "res_name": "obj_ghost.raw",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xae,0)"
+   },
+   {
+    "line": 228,
+    "owner": "Ghost initWithPosition:PossibleStatesMask:GrabRadius:BouncerAngle:Bubbles:Bungees:Bouncers:",
+    "kind": "quad",
+    "res_id": 174,
+    "res_name": "obj_ghost.raw",
+    "quad": 1,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar20,0xae,1)"
+   },
+   {
+    "line": 603,
+    "owner": "Ghost resetToState:",
+    "kind": "quad",
+    "res_id": 211,
+    "res_name": "obj_bubble_attached.raw",
+    "quad": 3,
+    "snippet": "createWithResID_Quad_ ((ID)puVar15,PTR_s_createWithResID_Quad__00382348,0xd3,uVar22 % 3 + 1)"
+   },
+   {
+    "line": 649,
+    "owner": "Ghost resetToState:",
+    "kind": "quad",
+    "res_id": 211,
+    "res_name": "obj_bubble_attached.raw",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar14,0xd3,0)"
+   },
+   {
+    "line": 655,
+    "owner": "Ghost resetToState:",
+    "kind": "image",
+    "res_id": 209,
+    "res_name": "obj_bubble_flight.raw",
+    "quad": null,
+    "snippet": "createWithResID_ ((ID)PTR_CandyInGhostBubbleAnimation_00388240,PTR_s_createWithResID__0038229c ,0xd1)"
+   }
+  ],
+  "GhostBubble.c": [
+   {
+    "line": 138,
+    "owner": "GhostBubble addSupportingCloudsTimelines",
+    "kind": "quad",
+    "res_id": 175,
+    "res_name": "obj_ghost_bubbles.raw",
+    "quad": 4,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xaf,4)"
+   },
+   {
+    "line": 314,
+    "owner": "GhostBubble addSupportingCloudsTimelines",
+    "kind": "quad",
+    "res_id": 175,
+    "res_name": "obj_ghost_bubbles.raw",
+    "quad": 3,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar66,0xaf,3)"
+   },
+   {
+    "line": 472,
+    "owner": "GhostBubble addSupportingCloudsTimelines",
+    "kind": "quad",
+    "res_id": 175,
+    "res_name": "obj_ghost_bubbles.raw",
+    "quad": 3,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar66,0xaf,3)"
+   },
+   {
+    "line": 629,
+    "owner": "GhostBubble addSupportingCloudsTimelines",
+    "kind": "quad",
+    "res_id": 175,
+    "res_name": "obj_ghost_bubbles.raw",
+    "quad": 4,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar66,0xaf,4)"
+   },
+   {
+    "line": 776,
+    "owner": "GhostBubble addSupportingCloudsTimelines",
+    "kind": "quad",
+    "res_id": 175,
+    "res_name": "obj_ghost_bubbles.raw",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar66,0xaf,0)"
+   }
+  ],
+  "GhostGrab.c": [
+   {
+    "line": 119,
+    "owner": "GhostGrab initWithPositionX:PositionY:",
+    "kind": "quad",
+    "res_id": 175,
+    "res_name": "obj_ghost_bubbles.raw",
+    "quad": 3,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xaf,3)"
+   },
+   {
+    "line": 281,
+    "owner": "GhostGrab initWithPositionX:PositionY:",
+    "kind": "quad",
+    "res_id": 175,
+    "res_name": "obj_ghost_bubbles.raw",
+    "quad": 2,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar44,0xaf,2)"
+   },
+   {
+    "line": 425,
+    "owner": "GhostGrab initWithPositionX:PositionY:",
+    "kind": "quad",
+    "res_id": 175,
+    "res_name": "obj_ghost_bubbles.raw",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar44,0xaf,0)"
+   }
+  ],
+  "GhostMorphingCloud.c": [
+   {
+    "line": 23,
+    "owner": "GhostMorphingCloud init",
+    "kind": "image",
+    "res_id": 175,
+    "res_name": "obj_ghost_bubbles.raw",
+    "quad": null,
+    "snippet": "createWithResID_((ID)PTR_Image_00387f1c,PTR_s_createWithResID__0038229c,0xaf)"
+   }
+  ],
+  "GhostMorpingParticles.c": [
+   {
+    "line": 116,
+    "owner": "GhostMorpingParticles initWithTotalParticles:",
+    "kind": "image",
+    "res_id": 175,
+    "res_name": "obj_ghost_bubbles.raw",
+    "quad": null,
+    "snippet": "createWithResID_((ID)PTR_Image_00387f1c,PTR_s_createWithResID__0038229c,0xaf)"
+   }
+  ],
+  "GhostSupportingClouds.c": [
+   {
+    "line": 80,
+    "owner": "GhostSupportingClouds initWithPosition:SupportedElement:",
+    "kind": "quad",
+    "res_id": 175,
+    "res_name": "obj_ghost_bubbles.raw",
+    "quad": 1,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xaf,1)"
+   },
+   {
+    "line": 82,
+    "owner": "GhostSupportingClouds initWithPosition:SupportedElement:",
+    "kind": "quad",
+    "res_id": 175,
+    "res_name": "obj_ghost_bubbles.raw",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar21,0xaf,0)"
+   }
+  ],
+  "Grab.c": [
+   {
+    "line": 892,
+    "owner": "Grab setRadius:",
+    "kind": "image",
+    "res_id": 0,
+    "res_name": "zeptolab.png",
+    "quad": null,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,uVar11,0)"
+   },
+   {
+    "line": 901,
+    "owner": "Grab setRadius:",
+    "kind": "image",
+    "res_id": 1,
+    "res_name": "loaderbar_full.png",
+    "quad": null,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar2,uVar11,1)"
+   },
+   {
+    "line": 914,
+    "owner": "Grab setRadius:",
+    "kind": "quad",
+    "res_id": 214,
+    "res_name": "obj_hook_auto.raw",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xd6,0)"
+   },
+   {
+    "line": 923,
+    "owner": "Grab setRadius:",
+    "kind": "quad",
+    "res_id": 214,
+    "res_name": "obj_hook_auto.raw",
+    "quad": 1,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar2,0xd6,1)"
+   },
+   {
+    "line": 966,
+    "owner": "Grab setRadius:",
+    "kind": "quad",
+    "res_id": 164,
+    "res_name": "obj_hook_regulated.raw",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xa4,0)"
+   },
+   {
+    "line": 978,
+    "owner": "Grab setRadius:",
+    "kind": "quad",
+    "res_id": 164,
+    "res_name": "obj_hook_regulated.raw",
+    "quad": 1,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar2,0xa4,1)"
+   },
+   {
+    "line": 982,
+    "owner": "Grab setRadius:",
+    "kind": "quad",
+    "res_id": 164,
+    "res_name": "obj_hook_regulated.raw",
+    "quad": 2,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar2,0xa4,2)"
+   },
+   {
+    "line": 988,
+    "owner": "Grab setRadius:",
+    "kind": "quad",
+    "res_id": 164,
+    "res_name": "obj_hook_regulated.raw",
+    "quad": 3,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar2,0xa4,3)"
+   },
+   {
+    "line": 1050,
+    "owner": "Grab setMoveLength:Vertical:Offset:",
+    "kind": "image",
+    "res_id": 165,
+    "res_name": "obj_hook_movable.raw",
+    "quad": null,
+    "snippet": "createWithResID_ ((ID)PTR_HorizontallyTiledImage_0038819c,PTR_s_createWithResID__0038229c,0xa5)"
+   },
+   {
+    "line": 1097,
+    "owner": "Grab setMoveLength:Vertical:Offset:",
+    "kind": "quad",
+    "res_id": 165,
+    "res_name": "obj_hook_movable.raw",
+    "quad": 3,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xa5,3)"
+   },
+   {
+    "line": 1110,
+    "owner": "Grab setMoveLength:Vertical:Offset:",
+    "kind": "quad",
+    "res_id": 165,
+    "res_name": "obj_hook_movable.raw",
+    "quad": 4,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar5,0xa5,4)"
+   },
+   {
+    "line": 1191,
+    "owner": "Grab setBee",
+    "kind": "quad",
+    "res_id": 170,
+    "res_name": "obj_bee.raw",
+    "quad": 1,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xaa,1)"
+   },
+   {
+    "line": 1201,
+    "owner": "Grab setBee",
+    "kind": "image",
+    "res_id": 170,
+    "res_name": "obj_bee.raw",
+    "quad": null,
+    "snippet": "createWithResID_((ID)PTR_Animation_00388018,PTR_s_createWithResID__0038229c,0xaa)"
+   },
+   {
+    "line": 1267,
+    "owner": "Grab setSpider:",
+    "kind": "image",
+    "res_id": 166,
+    "res_name": "obj_spider.raw",
+    "quad": null,
+    "snippet": "createWithResID_((ID)PTR_Animation_00388018,PTR_s_createWithResID__0038229c,0xa6)"
+   }
+  ],
+  "Lantern.c": [
+   {
+    "line": 119,
+    "owner": "Lantern initWithPosition:",
+    "kind": "quad",
+    "res_id": 177,
+    "res_name": "obj_lantern.raw",
+    "quad": 1,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xb1,1)"
+   },
+   {
+    "line": 188,
+    "owner": "Lantern initWithPosition:",
+    "kind": "quad",
+    "res_id": 177,
+    "res_name": "obj_lantern.raw",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar66,0xb1,0)"
+   },
+   {
+    "line": 240,
+    "owner": "Lantern initWithPosition:",
+    "kind": "quad",
+    "res_id": 177,
+    "res_name": "obj_lantern.raw",
+    "quad": 2,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar66,0xb1,2)"
+   },
+   {
+    "line": 303,
+    "owner": "Lantern initWithPosition:",
+    "kind": "quad",
+    "res_id": 177,
+    "res_name": "obj_lantern.raw",
+    "quad": 3,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar66,0xb1,IVar72 + 3)"
+   }
+  ],
+  "LightBulb.c": [
+   {
+    "line": 70,
+    "owner": "LightBulb init",
+    "kind": "quad",
+    "res_id": 179,
+    "res_name": "obj_lighter.jpeg",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_GameObject_00388014,PTR_s_createWithResID_Quad__00382348,0xb3,0)"
+   },
+   {
+    "line": 85,
+    "owner": "LightBulb init",
+    "kind": "quad",
+    "res_id": 179,
+    "res_name": "obj_lighter.jpeg",
+    "quad": 1,
+    "snippet": "createWithResID_Quad_((ID)PTR_GameObject_00388014,puVar3,0xb3,1)"
+   },
+   {
+    "line": 91,
+    "owner": "LightBulb init",
+    "kind": "quad",
+    "res_id": 179,
+    "res_name": "obj_lighter.jpeg",
+    "quad": 2,
+    "snippet": "createWithResID_Quad_((ID)PTR_GameObject_00388014,puVar3,0xb3,2)"
+   },
+   {
+    "line": 97,
+    "owner": "LightBulb init",
+    "kind": "image",
+    "res_id": 179,
+    "res_name": "obj_lighter.jpeg",
+    "quad": null,
+    "snippet": "createWithResID_ ((ID)PTR_Animation_00388018,PTR_s_createWithResID__0038229c,0xb3)"
+   }
+  ],
+  "RotatedCircle.c": [
+   {
+    "line": 46,
+    "owner": "RotatedCircle init",
+    "kind": "quad",
+    "res_id": 171,
+    "res_name": "obj_vinil.jpeg",
+    "quad": 2,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xab,2)"
+   },
+   {
+    "line": 62,
+    "owner": "RotatedCircle init",
+    "kind": "quad",
+    "res_id": 171,
+    "res_name": "obj_vinil.jpeg",
+    "quad": 2,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar6,0xab,2)"
+   },
+   {
+    "line": 73,
+    "owner": "RotatedCircle init",
+    "kind": "quad",
+    "res_id": 171,
+    "res_name": "obj_vinil.jpeg",
+    "quad": 3,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar6,0xab,3)"
+   },
+   {
+    "line": 78,
+    "owner": "RotatedCircle init",
+    "kind": "quad",
+    "res_id": 171,
+    "res_name": "obj_vinil.jpeg",
+    "quad": 1,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar6,0xab,1)"
+   },
+   {
+    "line": 84,
+    "owner": "RotatedCircle init",
+    "kind": "quad",
+    "res_id": 171,
+    "res_name": "obj_vinil.jpeg",
+    "quad": 1,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar6,0xab,1)"
+   },
+   {
+    "line": 92,
+    "owner": "RotatedCircle init",
+    "kind": "quad",
+    "res_id": 171,
+    "res_name": "obj_vinil.jpeg",
+    "quad": 5,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar6,0xab,5)"
+   },
+   {
+    "line": 98,
+    "owner": "RotatedCircle init",
+    "kind": "quad",
+    "res_id": 171,
+    "res_name": "obj_vinil.jpeg",
+    "quad": 5,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar6,0xab,5)"
+   },
+   {
+    "line": 103,
+    "owner": "RotatedCircle init",
+    "kind": "quad",
+    "res_id": 171,
+    "res_name": "obj_vinil.jpeg",
+    "quad": 4,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar6,0xab,4)"
+   },
+   {
+    "line": 111,
+    "owner": "RotatedCircle init",
+    "kind": "quad",
+    "res_id": 171,
+    "res_name": "obj_vinil.jpeg",
+    "quad": 4,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar6,0xab,4)"
+   },
+   {
+    "line": 118,
+    "owner": "RotatedCircle init",
+    "kind": "quad",
+    "res_id": 171,
+    "res_name": "obj_vinil.jpeg",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar6,0xab,0)"
+   },
+   {
+    "line": 122,
+    "owner": "RotatedCircle init",
+    "kind": "quad",
+    "res_id": 171,
+    "res_name": "obj_vinil.jpeg",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar6,0xab,0)"
+   },
+   {
+    "line": 128,
+    "owner": "RotatedCircle init",
+    "kind": "quad",
+    "res_id": 171,
+    "res_name": "obj_vinil.jpeg",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar6,0xab,0)"
+   },
+   {
+    "line": 136,
+    "owner": "RotatedCircle init",
+    "kind": "quad",
+    "res_id": 171,
+    "res_name": "obj_vinil.jpeg",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar6,0xab,0)"
+   }
+  ],
+  "SlowMotionCandy.c": [
+   {
+    "line": 92,
+    "owner": "SlowMotionCandy createCandy",
+    "kind": "quad",
+    "res_id": 219,
+    "res_name": "obj_candy_01.raw",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xdb,0)"
+   },
+   {
+    "line": 104,
+    "owner": "SlowMotionCandy createCandy",
+    "kind": "quad",
+    "res_id": 219,
+    "res_name": "obj_candy_01.raw",
+    "quad": 1,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar2,0xdb,1)"
+   },
+   {
+    "line": 111,
+    "owner": "SlowMotionCandy createCandy",
+    "kind": "quad",
+    "res_id": 219,
+    "res_name": "obj_candy_01.raw",
+    "quad": 2,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar2,0xdb,2)"
+   }
+  ],
+  "Sock.c": [
+   {
+    "line": 20,
+    "owner": "Sock createAnimations",
+    "kind": "image",
+    "res_id": 169,
+    "res_name": "obj_hat.jpeg",
+    "quad": null,
+    "snippet": "createWithResID_((ID)PTR_Animation_00388018,PTR_s_createWithResID__0038229c,0xa9)"
+   }
+  ],
+  "Star.c": [
+   {
+    "line": 94,
+    "owner": "Star createAnimations",
+    "kind": "image",
+    "res_id": 215,
+    "res_name": "obj_star_idle.jpeg",
+    "quad": null,
+    "snippet": "createWithResID_ ((ID)PTR_Animation_00388018,PTR_s_createWithResID__0038229c,0xd7)"
+   },
+   {
+    "line": 258,
+    "owner": "Star createAnimations",
+    "kind": "image",
+    "res_id": 215,
+    "res_name": "obj_star_idle.jpeg",
+    "quad": null,
+    "snippet": "createWithResID_((ID)PTR_Animation_00388018,PTR_s_createWithResID__0038229c,0xd7)"
+   },
+   {
+    "line": 274,
+    "owner": "Star createAnimations",
+    "kind": "image",
+    "res_id": 215,
+    "res_name": "obj_star_idle.jpeg",
+    "quad": null,
+    "snippet": "createWithResID_((ID)PTR_Animation_00388018,puVar25,0xd7)"
+   },
+   {
+    "line": 285,
+    "owner": "Star createAnimations",
+    "kind": "image",
+    "res_id": 215,
+    "res_name": "obj_star_idle.jpeg",
+    "quad": null,
+    "snippet": "createWithResID_((ID)PTR_Animation_00388018,puVar25,0xd7)"
+   },
+   {
+    "line": 298,
+    "owner": "Star createAnimations",
+    "kind": "image",
+    "res_id": 215,
+    "res_name": "obj_star_idle.jpeg",
+    "quad": null,
+    "snippet": "createWithResID_((ID)PTR_Animation_00388018,puVar25,0xd7)"
+   }
+  ],
+  "SteamTube.c": [
+   {
+    "line": 66,
+    "owner": "SteamTube initWithPosition:Angle:",
+    "kind": "quad",
+    "res_id": 176,
+    "res_name": "obj_pipe.raw",
+    "quad": 0,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xb0,0)"
+   },
+   {
+    "line": 84,
+    "owner": "SteamTube initWithPosition:Angle:",
+    "kind": "quad",
+    "res_id": 176,
+    "res_name": "obj_pipe.raw",
+    "quad": 1,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar7,0xb0,1)"
+   },
+   {
+    "line": 858,
+    "owner": "SteamTube adjustSteam",
+    "kind": "image",
+    "res_id": 176,
+    "res_name": "obj_pipe.raw",
+    "quad": null,
+    "snippet": "createWithResID_((ID)PTR_Animation_00388018,puVar14,0xb0)"
+   }
+  ],
+  "TransporterPlate.c": [
+   {
+    "line": 40,
+    "owner": "TransporterPlate initWithWidth:height:arrow:",
+    "kind": "quad",
+    "res_id": 167,
+    "res_name": "obj_conveyor.raw",
+    "quad": 4,
+    "snippet": "createWithResID_Quad_ ((ID)PTR_Image_00387f1c,PTR_s_createWithResID_Quad__00382348,0xa7,4)"
+   },
+   {
+    "line": 53,
+    "owner": "TransporterPlate initWithWidth:height:arrow:",
+    "kind": "quad",
+    "res_id": 167,
+    "res_name": "obj_conveyor.raw",
+    "quad": 5,
+    "snippet": "createWithResID_Quad_((ID)PTR_Image_00387f1c,puVar2,0xa7,5)"
+   }
+  ],
+  "_retry/GameScene.c": [
+   {
+    "line": 1783,
+    "owner": "GameScene simulationUpdate:",
+    "kind": "image",
+    "res_id": 224,
+    "res_name": "obj_candy_fx.raw",
+    "quad": null,
+    "snippet": "createWithResID:\",0xe0)"
+   },
+   {
+    "line": 2252,
+    "owner": "GameScene simulationUpdate:",
+    "kind": "image",
+    "res_id": 208,
+    "res_name": "obj_star_disappear.raw",
+    "quad": null,
+    "snippet": "createWithResID:\",0xd0)"
+   },
+   {
+    "line": 4049,
+    "owner": "GameScene simulationUpdate:",
+    "kind": "image",
+    "res_id": 219,
+    "res_name": "obj_candy_01.raw",
+    "quad": null,
+    "snippet": "createWithResID:\",0xdb,param_1, uVar135)"
+   }
+  ]
+ }
+}

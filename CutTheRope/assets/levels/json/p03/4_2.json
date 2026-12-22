@@ -1,0 +1,292 @@
+{
+ "id": "p03_l01",
+ "source": "4_2.xml",
+ "chapter": {
+  "index": 3,
+  "box": 4,
+  "labelKey": "BOX4_LABEL",
+  "name": "Magic Box"
+ },
+ "level": {
+  "index": 1,
+  "number": 2
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "target",
+   "attrs": {
+    "x": 167,
+    "y": 126
+   }
+  },
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 164,
+    "y": 81,
+    "group": 0,
+    "angle": 90
+   }
+  },
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 218,
+    "y": 424,
+    "group": 0,
+    "angle": -180
+   }
+  },
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 164,
+    "y": 247
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 245,
+    "y": 164,
+    "length": 80,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 83,
+    "y": 164,
+    "length": 80,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 165,
+    "y": 345,
+    "length": 70,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 242,
+    "y": 287,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 77,
+    "y": 424,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 76,
+    "y": 345,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 49,
+    "y": 130,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "target",
+    "attrs": {
+     "x": 167,
+     "y": 126
+    }
+   },
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 164,
+     "y": 81,
+     "group": 0,
+     "angle": 90
+    }
+   },
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 218,
+     "y": 424,
+     "group": 0,
+     "angle": -180
+    }
+   },
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 164,
+     "y": 247
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 245,
+     "y": 164,
+     "length": 80,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 83,
+     "y": 164,
+     "length": 80,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 165,
+     "y": 345,
+     "length": 70,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 242,
+     "y": 287,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 77,
+     "y": 424,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 76,
+     "y": 345,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 49,
+     "y": 130,
+     "radius": 100
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

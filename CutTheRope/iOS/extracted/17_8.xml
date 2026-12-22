@@ -1,0 +1,65 @@
+<map>
+<layer name="settings">
+<map width="320" height="480" gridSize="32" />
+<gameDesign twoParts="false" ropePhysicsSpeed="1" water="0" waterSpeed="0" nightLevel="false" />
+</layer>
+<layer name="Objects">
+<candy x="58" y="140" />
+<target x="275" y="418" />
+<transporter x="55" y="361" type="manual" direction="forward" velocity="10" angle="90" width="50" length="170" />
+<steamTube x="59" y="201" angle="0" />
+<star x="55" y="401" timeout="-1" />
+<transporter x="36" y="342" type="manual" direction="backward" velocity="10" angle="0" width="50" length="265" />
+<bubble x="56" y="398" />
+<bouncer1 x="46" y="448" angle="16" size="1" />
+<star x="206" y="402" timeout="-1" />
+<bubble x="207" y="399" />
+<bouncer1 x="197" y="449" angle="16" size="1" />
+<star x="56" y="53" timeout="-1" />
+<hiddenElement x="192" y="107" radius="30" />
+</layer>
+<layer name="ru">
+<tutorial04 x="172" y="262" locale="ru" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="142" y="93" locale="ru" text="Объекты могут переходить с одного конвейера на другой." width="100" />
+</layer>
+<layer name="en">
+<tutorial04 x="174" y="261" locale="en" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="142" y="93" locale="en" text="You can shift an object from one Belt to another." width="100" />
+</layer>
+<layer name="fr">
+<tutorial04 x="174" y="261" locale="fr" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="142" y="69" locale="fr" text="Vous pouvez faire passer un objet d'un tapis roulant à un autre" width="100" />
+</layer>
+<layer name="de">
+<tutorial04 x="174" y="261" locale="de" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="142" y="93" locale="de" text="Du kannst ein Objekt von einem Band auf ein anderes verschieben" width="100" />
+</layer>
+<layer name="ko">
+<tutorial04 x="174" y="261" locale="ko" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="143" y="119" locale="ko" text="한 벨트에서 다른 벨트로 물건을 옮길 수 있습니다" width="100" />
+</layer>
+<layer name="zh">
+<tutorial04 x="174" y="261" locale="zh" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="142" y="144" locale="zh" text="您可以*将物体*从一条传送带*转移到另一条。" width="100" />
+</layer>
+<layer name="ja">
+<tutorial04 x="174" y="261" locale="ja" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="142" y="109" locale="ja" text="目標は、1つの*ベルトから*別の*ベルトに*移すことが*できるよ。" width="100" />
+</layer>
+<layer name="es">
+<tutorial04 x="174" y="261" locale="es" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="142" y="93" locale="es" text="Puedes mover un objeto de una Cinta a otra" width="100" />
+</layer>
+<layer name="it">
+<tutorial04 x="174" y="261" locale="it" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="142" y="93" locale="it" text="Puoi spostare un oggetto da un nastro all'altro" width="100" />
+</layer>
+<layer name="nl">
+<tutorial04 x="174" y="261" locale="nl" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="142" y="93" locale="nl" text="Je kunt een voorwerp van de ene Band naar de andere verschuiven" width="100" />
+</layer>
+<layer name="br">
+<tutorial04 x="174" y="261" locale="br" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="142" y="93" locale="br" text="Você pode transferir um objeto de uma Correia para outra" width="100" />
+</layer>
+</map>

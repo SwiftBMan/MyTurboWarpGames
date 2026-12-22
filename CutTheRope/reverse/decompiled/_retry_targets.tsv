@@ -1,0 +1,7 @@
+GameScene	simulationUpdate:	0x2c1d1
+Spikes	initWithPosX:Y:Width:AndAngle:Toggled:	0x74939
+Transporter	initWithId:x:y:width:length:rotation:velocity:manual:	0xe5621
+BoxGap	initWithPosX:Y:angle:radius:activeTime:	0xddf41
+Bungee	initWithHead:AtX:Y:Tail:AtTX:TY:andLength:	0x73459
+Bungee	roll:placingWithOffset:	0x738a1
+GhostBouncer	initWithPosX:Y:Width:AndAngle:	0x9ac41

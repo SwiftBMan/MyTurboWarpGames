@@ -1,0 +1,190 @@
+{
+ "id": "p09_l04",
+ "source": "10_5.xml",
+ "chapter": {
+  "index": 9,
+  "box": 10,
+  "labelKey": "BOX10_LABEL",
+  "name": "Buzz Box"
+ },
+ "level": {
+  "index": 4,
+  "number": 5
+ },
+ "canvas": {
+  "gridSize": 32,
+  "width": 320,
+  "height": 480
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 162,
+    "y": 184,
+    "length": 70,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "path": "RW60",
+    "hidePath": "false",
+    "moveSpeed": 40
+   }
+  },
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 222,
+    "y": 267
+   }
+  },
+  {
+   "type": "gravitySwitch",
+   "attrs": {
+    "x": 160,
+    "y": 410
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 65,
+    "y": 418
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 276,
+    "y": 57,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 32,
+    "y": 78,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 243,
+    "y": 359,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 273,
+    "y": 431,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 162,
+     "y": 184,
+     "length": 70,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "path": "RW60",
+     "hidePath": "false",
+     "moveSpeed": 40
+    }
+   },
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 222,
+     "y": 267
+    }
+   },
+   {
+    "type": "gravitySwitch",
+    "attrs": {
+     "x": 160,
+     "y": 410
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 65,
+     "y": 418
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 276,
+     "y": 57,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 32,
+     "y": 78,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 243,
+     "y": 359,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 273,
+     "y": 431,
+     "radius": 100
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

@@ -1,0 +1,836 @@
+{
+ "id": "p15_l00",
+ "source": "16_1.xml",
+ "chapter": {
+  "index": 15,
+  "box": 16,
+  "labelKey": "BOX16_LABEL",
+  "name": "Pillow Box"
+ },
+ "level": {
+  "index": 0,
+  "number": 1
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1,
+  "water": 0,
+  "waterSpeed": 0,
+  "nightLevel": "true"
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 94,
+    "y": 47,
+    "length": 55,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false",
+    "bindBulb": "false",
+    "bulbNumber": "first"
+   }
+  },
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 91,
+    "y": 147
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 100,
+    "y": 253,
+    "length": 110,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false",
+    "bindBulb": "true",
+    "bulbNumber": "first"
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 220,
+    "y": 253,
+    "length": 110,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false",
+    "bindBulb": "true",
+    "bulbNumber": "first"
+   }
+  },
+  {
+   "type": "lightBulb",
+   "attrs": {
+    "x": 160,
+    "y": 214,
+    "bulbNumber": "first",
+    "litRadius": 97
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 96,
+    "y": 401
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 160,
+    "y": 118,
+    "length": 70,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false",
+    "bindBulb": "true",
+    "bulbNumber": "first"
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 227,
+    "y": 156,
+    "radius": 30
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 95,
+    "y": 330,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 78,
+    "y": 356,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 111,
+    "y": 356,
+    "timeout": -1
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects",
+  "en",
+  "ru",
+  "fr",
+  "de",
+  "es",
+  "it",
+  "nl",
+  "br",
+  "ko",
+  "zh",
+  "ja"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 94,
+     "y": 47,
+     "length": 55,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false",
+     "bindBulb": "false",
+     "bulbNumber": "first"
+    }
+   },
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 91,
+     "y": 147
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 100,
+     "y": 253,
+     "length": 110,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false",
+     "bindBulb": "true",
+     "bulbNumber": "first"
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 220,
+     "y": 253,
+     "length": 110,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false",
+     "bindBulb": "true",
+     "bulbNumber": "first"
+    }
+   },
+   {
+    "type": "lightBulb",
+    "attrs": {
+     "x": 160,
+     "y": 214,
+     "bulbNumber": "first",
+     "litRadius": 97
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 96,
+     "y": 401
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 160,
+     "y": 118,
+     "length": 70,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false",
+     "bindBulb": "true",
+     "bulbNumber": "first"
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 227,
+     "y": 156,
+     "radius": 30
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 95,
+     "y": 330,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 78,
+     "y": 356,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 111,
+     "y": 356,
+     "timeout": -1
+    }
+   }
+  ],
+  "en": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 169,
+     "y": 322,
+     "locale": "en",
+     "text": "Illuminate Om Nom to wake him up ",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 163,
+     "y": 411,
+     "locale": "en",
+     "angle": 0,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "ru": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 158,
+     "y": 404,
+     "locale": "ru",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 166,
+     "y": 322,
+     "locale": "ru",
+     "text": "Посветите на Ам Няма, чтобы его разбудить",
+     "width": 120
+    }
+   }
+  ],
+  "fr": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 160,
+     "y": 405,
+     "locale": "fr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 168,
+     "y": 321,
+     "locale": "fr",
+     "text": "Éclairez Om Nom pour le réveiller",
+     "width": 120
+    }
+   }
+  ],
+  "de": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 166,
+     "y": 328,
+     "locale": "de",
+     "text": "Beleuchte Om Nom, um ihn aufzuwecken",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 155,
+     "y": 411,
+     "locale": "de",
+     "angle": 45,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "es": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 169,
+     "y": 323,
+     "locale": "es",
+     "text": "Ilumina a Om Nom para despertarlo",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 156,
+     "y": 391,
+     "locale": "es",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "it": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 161,
+     "y": 415,
+     "locale": "it",
+     "angle": 45,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 152,
+     "y": 329,
+     "locale": "it",
+     "text": "Illumina Om Nom per svegliarlo ",
+     "width": 120
+    }
+   }
+  ],
+  "nl": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 143,
+     "y": 311,
+     "locale": "nl",
+     "text": "Schijn op Om Nom om hem wakker te maken ",
+     "width": 160
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 159,
+     "y": 403,
+     "locale": "nl",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "br": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 157,
+     "y": 402,
+     "locale": "br",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 135,
+     "y": 317,
+     "locale": "br",
+     "text": "Ilumine Om Nom para acordá-lo",
+     "width": 160
+    }
+   }
+  ],
+  "ko": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 158,
+     "y": 405,
+     "locale": "ko",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 135,
+     "y": 321,
+     "locale": "ko",
+     "text": "Om Nom 에게 조명을 비춰 잠을 깨우세요",
+     "width": 160
+    }
+   }
+  ],
+  "zh": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 161,
+     "y": 404,
+     "locale": "zh",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 116,
+     "y": 319,
+     "locale": "zh",
+     "text": "照亮 Om Nom 让他醒来",
+     "width": 160
+    }
+   }
+  ],
+  "ja": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 157,
+     "y": 402,
+     "locale": "ja",
+     "angle": 45,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 162,
+     "y": 318,
+     "locale": "ja",
+     "text": "Om Nom に*光を当てて*彼を起こす",
+     "width": 120
+    }
+   }
+  ]
+ },
+ "localized": {
+  "en": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 169,
+     "y": 322,
+     "locale": "en",
+     "text": "Illuminate Om Nom to wake him up ",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 163,
+     "y": 411,
+     "locale": "en",
+     "angle": 0,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "ru": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 158,
+     "y": 404,
+     "locale": "ru",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 166,
+     "y": 322,
+     "locale": "ru",
+     "text": "Посветите на Ам Няма, чтобы его разбудить",
+     "width": 120
+    }
+   }
+  ],
+  "fr": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 160,
+     "y": 405,
+     "locale": "fr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 168,
+     "y": 321,
+     "locale": "fr",
+     "text": "Éclairez Om Nom pour le réveiller",
+     "width": 120
+    }
+   }
+  ],
+  "de": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 166,
+     "y": 328,
+     "locale": "de",
+     "text": "Beleuchte Om Nom, um ihn aufzuwecken",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 155,
+     "y": 411,
+     "locale": "de",
+     "angle": 45,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "es": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 169,
+     "y": 323,
+     "locale": "es",
+     "text": "Ilumina a Om Nom para despertarlo",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 156,
+     "y": 391,
+     "locale": "es",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "it": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 161,
+     "y": 415,
+     "locale": "it",
+     "angle": 45,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 152,
+     "y": 329,
+     "locale": "it",
+     "text": "Illumina Om Nom per svegliarlo ",
+     "width": 120
+    }
+   }
+  ],
+  "nl": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 143,
+     "y": 311,
+     "locale": "nl",
+     "text": "Schijn op Om Nom om hem wakker te maken ",
+     "width": 160
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 159,
+     "y": 403,
+     "locale": "nl",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "br": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 157,
+     "y": 402,
+     "locale": "br",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 135,
+     "y": 317,
+     "locale": "br",
+     "text": "Ilumine Om Nom para acordá-lo",
+     "width": 160
+    }
+   }
+  ],
+  "ko": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 158,
+     "y": 405,
+     "locale": "ko",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 135,
+     "y": 321,
+     "locale": "ko",
+     "text": "Om Nom 에게 조명을 비춰 잠을 깨우세요",
+     "width": 160
+    }
+   }
+  ],
+  "zh": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 161,
+     "y": 404,
+     "locale": "zh",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 116,
+     "y": 319,
+     "locale": "zh",
+     "text": "照亮 Om Nom 让他醒来",
+     "width": 160
+    }
+   }
+  ],
+  "ja": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 157,
+     "y": 402,
+     "locale": "ja",
+     "angle": 45,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 162,
+     "y": 318,
+     "locale": "ja",
+     "text": "Om Nom に*光を当てて*彼を起こす",
+     "width": 120
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,268 @@
+{
+ "id": "p05_l12",
+ "source": "6_13.xml",
+ "chapter": {
+  "index": 5,
+  "box": 6,
+  "labelKey": "BOX6_LABEL",
+  "name": "Toy box"
+ },
+ "level": {
+  "index": 12,
+  "number": 13
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "bouncer2",
+   "attrs": {
+    "x": 106,
+    "y": 407,
+    "angle": 0,
+    "size": 2
+   }
+  },
+  {
+   "type": "bouncer2",
+   "attrs": {
+    "x": 278,
+    "y": 354,
+    "angle": -80,
+    "size": 2
+   }
+  },
+  {
+   "type": "bouncer2",
+   "attrs": {
+    "x": 41,
+    "y": 353,
+    "angle": 80,
+    "size": 2
+   }
+  },
+  {
+   "type": "bouncer2",
+   "attrs": {
+    "x": 23,
+    "y": 250,
+    "angle": 80,
+    "size": 2
+   }
+  },
+  {
+   "type": "bouncer2",
+   "attrs": {
+    "x": 298,
+    "y": 252,
+    "angle": -80,
+    "size": 2
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 91,
+    "y": 348,
+    "angle": 0
+   }
+  },
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 213,
+    "y": 339
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 43,
+    "y": 95
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 106,
+    "y": 240,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 70,
+    "y": 197,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 127,
+    "y": 191,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "bouncer2",
+   "attrs": {
+    "x": 212,
+    "y": 407,
+    "angle": 0,
+    "size": 2
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 100,
+    "y": 207
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 256,
+    "y": 99,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "bouncer2",
+    "attrs": {
+     "x": 106,
+     "y": 407,
+     "angle": 0,
+     "size": 2
+    }
+   },
+   {
+    "type": "bouncer2",
+    "attrs": {
+     "x": 278,
+     "y": 354,
+     "angle": -80,
+     "size": 2
+    }
+   },
+   {
+    "type": "bouncer2",
+    "attrs": {
+     "x": 41,
+     "y": 353,
+     "angle": 80,
+     "size": 2
+    }
+   },
+   {
+    "type": "bouncer2",
+    "attrs": {
+     "x": 23,
+     "y": 250,
+     "angle": 80,
+     "size": 2
+    }
+   },
+   {
+    "type": "bouncer2",
+    "attrs": {
+     "x": 298,
+     "y": 252,
+     "angle": -80,
+     "size": 2
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 91,
+     "y": 348,
+     "angle": 0
+    }
+   },
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 213,
+     "y": 339
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 43,
+     "y": 95
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 106,
+     "y": 240,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 70,
+     "y": 197,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 127,
+     "y": 191,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "bouncer2",
+    "attrs": {
+     "x": 212,
+     "y": 407,
+     "angle": 0,
+     "size": 2
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 100,
+     "y": 207
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 256,
+     "y": 99,
+     "radius": 100
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

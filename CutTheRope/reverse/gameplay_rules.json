@@ -1,0 +1,351 @@
+{
+ "source": "Ghidra 12.2 反编译 CutTheRope (iOS 2.6, ARMv7) 核心类，所有数值均来自反编译代码与二进制常量，未做推测",
+ "decompiled": {
+  "dir": "CutTheRope/reverse/decompiled",
+  "classes": 48,
+  "methodsOk": 761,
+  "methodsFailed": 6,
+  "recovered": [
+   "GameScene simulationUpdate:"
+  ],
+  "failedFallbackAsm": "CutTheRope/reverse/decompiled/_retry/failed_methods_asm.txt",
+  "failedMethods": [
+   "Spikes initWithPosX:Y:Width:AndAngle:Toggled:",
+   "Transporter initWithId:x:y:width:length:rotation:velocity:manual:",
+   "BoxGap initWithPosX:Y:angle:radius:activeTime:",
+   "Bungee initWithHead:AtX:Y:Tail:AtTX:TY:andLength:",
+   "Bungee roll:placingWithOffset:",
+   "GhostBouncer initWithPosX:Y:Width:AndAngle:"
+  ]
+ },
+ "rope_physics_sfe": {
+  "files": [
+   "decompiled/MaterialPoint.c",
+   "decompiled/ConstraintedPoint.c",
+   "decompiled/ConstraintSystem.c",
+   "decompiled/_sfe/sfe.c (FUN_0008e8b4 / FUN_0008e634)"
+  ],
+  "integration": {
+   "type": "Verlet",
+   "step": "posDelta = (pos - prevPos) + a*dt^2; v = posDelta/dt; prevPos = pos; pos = pos + posDelta",
+   "first_step": "prevPos 初始为 FLT_MAX(0x4f000000)，首次更新时置为当前 pos",
+   "totalForce": "totalForce = (disableGravity?0 : weight*globalGravity) + Σ forces",
+   "acceleration": "a = invWeight * totalForce = globalGravity + Σ forces / weight",
+   "weight_semantics": "MaterialPoint init 默认 weight=1, invWeight=1；setWeight(w) → invWeight = 1/w，gravity.y = 784 * w（当 globalGravity 为 0 时单独生效）"
+  },
+  "global_gravity": {
+   "vector": [
+    0.0,
+    784.0
+   ],
+   "unit_note": "设计坐标 320x480，y 轴向下；面积极小单位为像素/秒^2（来自 GameScene init 写入 0x44440000=784.0f）",
+   "gravity_switch": "GameScene 将 gravity.y 在 +784.0 与 -784.0 之间切换（0xc4440000=-784.0f），并播放音效 id 0x49 / 0x4a"
+  },
+  "constraint_solver": {
+   "function": "FUN_0008e634 (sfe ConstraintedPoint::relax)",
+   "pinned": "ConstraintedPoint.pin 是 Vector2；pin.x == -1.0 表示自由点，否则每帧 pos = pin（固定点直接吸附，不参与迭代）",
+   "constraint_types": {
+    "1": "最大长度约束（绳子）：仅当 d > restLength 时修正",
+    "2": "最小长度约束（刚性/撑杆）：仅当 d < restLength 时修正"
+   },
+   "correction": [
+    "D = cp.pos - pos ; d = sqrt(Dx^2 + Dy^2)；若 d==0 视为 (1,1) 方向",
+    "k = max(d, 1.0)",
+    "delta = D * (d - restLength) / (k * (invWeightA + invWeightB))",
+    "posA += invWeightA * delta ; if B 未 pinned: posB -= invWeightB * delta"
+   ],
+   "iteration": "ConstraintSystem.update 对每个 part 执行一次积分 FUN_0008e8b4，再重复 relaxationTimes 轮：逐个 part 调用 FUN_0008e634（内部遍历该点的全部约束）",
+   "relaxationTimes_default": 1,
+   "note": "Bungee init 未能反编译，若其修改 relaxationTimes 需看 failed_methods_asm.txt"
+  },
+  "bungee_rope_class": {
+   "class": "Bungee : ConstraintSystem（所有 grab 的绳子与 bungee 弹性绳都是该类）",
+   "spacing_strengthen": {
+    "sd": 33.0,
+    "hd_flag": 63.0,
+    "source": "double @0x74070 / 0x74078"
+   },
+   "strengthen": "对每个 part：非 tail 的 setWeight(0.5)；且从第 2 个点起（计数 uVar9 从 1 递增）在 bungeeAnchor 与该 part 之间 addConstraint(restLength = idx * spacing, type=1)",
+   "update": "非 tail 点执行积分；然后 relaxationTimes 轮约束松弛；若 cutTime > 0 且计数值 < 1.95 且 forceWhite，调用 removePart(cut)",
+   "setCut": "cut = index; cutTime = 2.0f; forceWhite = 1",
+   "removePart": "立即移除该点所在约束并插入一个新点（复制 pos 与 prevPos），用 restLength=30.0、type=1 连到原前驱；之后所有非 tail 点 setWeight(1e-5)（0x3727c5ac，近似无质量）",
+   "getLength": "返回相邻 parts 距离总和",
+   "roll_rollBack": "围绕转轴卷起/放下绳段，新约束 restLength = 剩余序号 * spacing(33/63)，type=1",
+   "grab_cutTheRope": "setCut(parts.count - 2); removePart(parts.count - 2); candyNumber = -1"
+  }
+ },
+ "grab_wheel": {
+  "source": "decompiled/Grab.c",
+  "rotate_step": "handleWheelRotate: 比较鼠标与把手中心夹角差（getRotateAngleForStart:End:Center:），>180° 归一化为 -360°，<-180° 归一化为 +360°；角度增量按把手移动阈值量化为 ±1°/±2°/±4°（高动量标志 PTR_DAT_00320914 控制 ±2 与 ±4）",
+  "roll_threshold": {
+   "sound": "进入手柄旋转时播放音效 0x47",
+   "condition": "仅当 rope.getLength() 低于阈值才调用 roll(±1)",
+   "thresholds": {
+    "normal": 2000.0,
+    "one_flag": 1000.0,
+    "other_flag": 500.0,
+    "both_flags": 500.0
+   }
+  }
+ },
+ "spikes": {
+  "source": "decompiled/Spikes.c",
+  "toggled_states": "setToggled: 取值 -1..4（断言限制），getToggled 返回 toggled",
+  "electro": "electro 为真时用 electroTimer 在 0..1 间线性计时，到达端点时触发 turnElectroOn / turnElectroOff",
+  "hit_cooldown": "hitTimer 计时结束（hitTimer 归 0 时）设置 0.5f 冷却并把 hitTimes 归零",
+  "toggled_valid_values": "-1, 1, 2, 3（0 与 >3 会触发断言失败），toggled 原样存储",
+  "electro_cycle": "turnElectroOn: electroOn=1、playTimeline:1、electroTimer=onTime、playSoundLooped 0x3f（循环电流声）、超能力激活时 playBoundsAnim:3；turnElectroOff: electroOn=0、playTimeline:0、electroTimer=offTime、stopSound 0x3f、stopBoundsAnim。update 里 electroTimer 线性递减（FUN_0008297c(timer,0,1.0,dt)），归零时按 electroOn 状态切换 ON/OFF",
+  "hit_window": "update 里 hitTimer 递减，归零时重置 hitTimer=0.5 且 hitTimes=0（每 0.5 秒清零一次命中计数）",
+  "rotateSpikes": "翻转 spikesNormal；移除 timeline 2 后重建：第 0 关键帧取当前 rotation；主关键帧角度 = origRotation + (spikesNormal ? 90.0 : 0.0)，时间 = (转角/90.0) * 0.3 秒；播放 timeline 2 并置 updateRotation=1、翻转 rotateButton.scaleX 符号；timelineFinished: 时 updateRotation=0",
+  "superpower": "delegate.isSuperpowerActive 控制 playBoundsAnim:3/stopBoundsAnim"
+ },
+ "constants_read_from_binary": {
+  "0x44440000": 784.0,
+  "0xc4440000": -784.0,
+  "0x3f000000": 0.5,
+  "0x3727c5ac": 1e-05,
+  "0x43020000": 130.0,
+  "double@0x74070": 33.0,
+  "double@0x74078": 63.0,
+  "double@0x741d0": 1.95,
+  "double@0x6b608": 2000.0,
+  "double@0x6b610": 500.0,
+  "double@0x6b618": 1000.0,
+  "double@0x6b620": 180.0,
+  "double@0x6b624": -180.0,
+  "double@0x6b628": 360.0,
+  "double@0x6b62c": -360.0,
+  "lantern_release_delay": {
+   "becomeCandyAware": 0.5,
+   "releaseCandy": 0.01
+  },
+  "lantern_random_delay": {
+   "fire": "rand01*0.4",
+   "innerCandy": "rand01*0.2 + 0.2"
+  },
+  "lantern_touch_radius_double": {
+   "both_hd": 140.0,
+   "normal": 35.0,
+   "one_flag": 70.0
+  },
+  "rotated_circle_double": {
+   "slope": -0.03,
+   "intercept": 22.5
+  },
+  "spikes_rotate": {
+   "base_time": 0.3,
+   "angle_step": 90.0,
+   "normal_offset": 0.0,
+   "toggled_offset": 90.0
+  },
+  "scoring": {
+   "time_cap_seconds": 30.0,
+   "time_rate": 100.0,
+   "star_bonus": 1000
+  }
+ },
+ "next_targets": [
+  "Grab.update: 碰撞/吸附/切断检测顺序",
+  "GameScene simulationUpdate: 绳索/糖果/各机关每帧判定总表（已恢复，254KB）",
+  "Transporter / RotatedCircle / SteamTube / Lantern / LightBulb / BoxGap / Star / Ghost 状态机"
+ ],
+ "grab_update": {
+  "source": "decompiled/Grab.c",
+  "anchor_sync": "若 isDrawnByTransporter 或 launcher：把 rope.bungeeAnchor 的 pos 设为 grab 自身 (x,y)，并把 bungeeAnchor.pin 设为该 pos（强制锚点跟随）",
+  "launcher_speed": "launcher 模式下 launcherSpeed 在 130.0 与 30.0 之间缓动（launcherIncreaseSpeed=false: 130→30；true: 200→30），每帧把 mover.moveSpeed 设为 launcherSpeed；到端点时翻转 launcherIncreaseSpeed",
+  "hide_radius": "hideRadius 计时：radiusAlpha -= 1.5*dt，归零后 radius=-1 且 hideRadius=0",
+  "wheel_scale": "wheelImage2 (按钮) 的 scale = clamp(1 - ropeLength*factor/norm, 下限, 上限)；HD 与非 HD 用不同归一常量",
+  "bee": "bee 存在时按其到 mover 当前目标点的 x 方向差设置旋转目标角 ±10.0（|dx|<=15 时为 0），缓动到目标（tween 25.0 速度参数）",
+  "wheel_touch": "handleWheelTouch: 仅记录 lastWheelTouch 点（Vector）",
+  "rotate_angle": "getRotateAngleForStart:End:Center: = (atan2f(start-center) - atan2f(end-center)) * DAT_0006b2c8 / DAT_0006b2d0（弧度转度）",
+  "setRadius": "radius==-1 时创建隐藏 back/front 图（resID 0xd4/0xd5 随机二选一并 doRestoreCutTransparency）；否则 radius 生效：back/front 用 resID 0xd6、默认隐藏、radiusAlpha=0.4(0x3ecccccd)、hideRadius=0；用 FUN_0009f260(x,y,radius,vertexCount,verts) 生成圆周顶点（vertexCount 默认 16，偶数翻转强制，高分辨率标志时先除以 2）；wheel==1 时创建 resID 0xa4 的 wheelImage/wheelImage2/wheelHighlight/wheelImage3 层级并 wheelDirty=1"
+ },
+ "boxgap": {
+  "source": "decompiled/BoxGap.c",
+  "can_catch": "dist(candy.pos, gap.(x,y)) < radius 时可捕获",
+  "catch": "candyPoint=candy；candy.disableGravity=1；candy.pos=candy.prevPos=mouseAppearCandyPos；candy.posDelta=(0,0)；gapMouse setDrawQuad:24；gapMouse playTimeline:6；candyMover playTimeline:0；播放音效 0x5d",
+  "release": "candy.disableGravity=0；candyPoint=nil；makeInactive；播放音效 0x5e",
+  "holding": "isHoldingCandy = (candyPoint != nil)"
+ },
+ "star": {
+  "source": "decompiled/Star.c",
+  "states": "setState(0)=未收集/点亮态：idle 可见，offIdle 隐藏；setState(1)=已收集/熄灭态：idle 隐藏，offIdle 可见；同时写入对应颜色常量（DAT_0032098c / DAT_00320990）并关闭 passColorToChilds",
+  "effects": "setState(state, effect=1)：state 0 播放 lightUp 特效 + 随机音效 (0x60 或 0x61)；state 1 播放 lightDown 特效",
+  "lightDown_finish": "lightDown 时间轴的 keyframe index==3 时回调 setState(1, effect=0)",
+  "timelineFinished": "lightUp/lightDown 时间轴结束即隐藏对应特效层",
+  "lightbulb": "setIsLitByLightBulb: 调 clearAllEffects、置 isLitByLightBulbChanged=1 并记录布尔值（用于 Pillow Box 灯光照射状态）"
+ },
+ "lightbulb": {
+  "source": "decompiled/LightBulb.c",
+  "setLitRadius": "记录 litRadius，并设置 light 子对象 scale = litRadius*DAT_000c6c98 / norm（普通/单个HD标志/双标志取不同 norm 常量 DAT_000c6c80/88/90）"
+ },
+ "steamtube": {
+  "source": "decompiled/SteamTube.c",
+  "states": "steamState 0..2；operateTube: state0→1 播 0x59；state1→2 播 0x58；state2→0 播 0x5a；state 0/2 时 unaff_r8=1 作为气球/阀门 timeline 参数，1 时=0",
+  "side_effect": "operateTube 末尾 adjustSteam()；若 valve 的第 1/2 条 timeline 都不在 state==1，则对 valve playTimeline(flag)",
+  "note": "steam 的受力/推动在 GameScene simulationUpdate 中处理（文件已恢复）"
+ },
+ "ghost": {
+  "source": "decompiled/Ghost.c",
+  "states": "ghostState 用位掩码 possibleStatesMask 选择状态（4 位循环，跳过未允许状态）：resetToNextState 逐位左移并在超出 4 位时回到 bit1(2)",
+  "touch": "cyclingEnabled 时 onTouchDown：若点击点到 ghost 中心距离 d < 阈值（普通/HD 不同 double 常量 DAT_00097170/78/68）则 resetToNextState 并返回 true",
+  "note": "Ghost 由 grab/bouncer/bubble 子对象组成，resetToState 会重组这些子对象与外观（见 Ghost.c 405 行起）"
+ },
+ "transporter": {
+  "source": "decompiled/Transporter.c",
+  "bindObject": "若对象不在 boundObjects 中：加入列表，调用对象的 willBind，取 bindPoint 经 vecToLocalSpace 转局部坐标后 setPositionOnTransporter；若局部坐标超过 height*0.5，则强制设为 transitionDist 并沿本地 x 取 vecToWorldSpace 后回写 setBindPoint；objectsDistributed=0",
+  "note": "update/moveBoundObjects/distributeObjects/objectsTooCloseToEnd 负责传送带移动与出口分发，见 Transporter.c"
+ },
+ "sock": {
+  "source": "decompiled/Sock.c",
+  "update": "仅 GameObject.update + 若 mover 存在则 updateRotation（袜子本身无额外逻辑，吸附规则在 simulationUpdate）",
+  "collisionRadius": "基准 30.0，HD/标志组合取 2 个不同常量（DAT_0007d384/388）"
+ },
+ "reminder": "simulationUpdate 已完整恢复（254KB，506 处 objc_msgSend），其主体是各类碰撞/机关判定的内联逻辑，按机关拆解时以该文件为准",
+ "lantern": {
+  "source": "decompiled/Lantern.c",
+  "singleton": "全局 DAT_00393c38 指向当前被提灯捕获的糖果（最多一个）",
+  "update": "每帧把捕获糖果的 pos 与 prevPos 同步为提灯自身 pos；若 lanternState != 1 则 setLanternState(1)",
+  "onTouchDown": "仅当 lanternState==1 且触点与提灯中心距离 < 阈值（分辨率相关 double 常量 DAT_000ce300 / ce308 / ce310）时调用 initiateReleasingCandy 并返回 true",
+  "releaseCandy": "candy.disableGravity=0；candy.pos = lantern.pos；candy.prevPos = lantern.prevPos；DAT_00393c38=nil",
+  "captureCandy": "音效 0x5b；单例=糖果；candy.disableGravity=1；candy.pos=candy.prevPos=提灯 pos；遍历所有提灯：setLanternState(1)，idleForm/activeForm/innerCandy 各 playTimeline:0；fire.scaleX=1.4(0x3fb33333)、scaleY=1.0、color=DAT_000ce680/ce688；delayedDispatcher.cancelAllDispatches；fire 延迟 rand01*0.4 后 playTimeline:2，innerCandy 延迟 rand01*0.2+0.2 后 playTimeline:2（rand01=arc4random()/2^32）",
+  "initiateReleasingCandy": "音效 0x5c；遍历所有提灯：idleForm/activeForm/innerCandy playTimeline:1；若 fire 的 timeline 2 处于 state==1 则 stopCurrentTimeline；fire.color=DAT_00320990；delayedDispatcher.cancelAllDispatches；延迟 0.5s 调 becomeCandyAware；本提灯延迟 0.01s 调 releaseCandy",
+  "touch_thresholds": {
+   "both_hd_flags": 140.0,
+   "normal": 35.0,
+   "one_flag": 70.0
+  }
+ },
+ "rotated_circle": {
+  "source": "decompiled/RotatedCircle.c",
+  "updateChildPositions": "把 vinilCenter 对齐圆心；vinilBL/TL/BR/TR 与 Highlight/Controller 贴图按 size/scaleX/scaleY 计算四角偏移（0.5*(1-scale) 等）；公式含 d = (size*DAT_0008d810 + DAT_0008d818)，hires 标志×2，双标志×4",
+  "containsSameObjectWithCircle": "先比较 x/y/size 三元组，完全相同直接返回 false；否则遍历 containedObjects，若对方 getObjectIndex 返回 != -1 则判定共享同一对象，返回 true",
+  "containsSameObjectWithAnotherCircle": "333-407 行，用于两个旋转圆盘连通判定"
+ },
+ "pump": {
+  "source": "decompiled/Pump.c",
+  "updateRotation": "t1 = x - bb_width*0.5; t2 = x + bb_width*0.5（同一 y）；angle(弧度) = rotation * DAT_0007be90 / DAT_0007be98；用 FUN_0007b5ec 分别绕 (x,y) 旋转角度与角度+π 得到两端口坐标",
+  "airflow": "吹气 airflow 的受力与粒子在 GameScene simulationUpdate 内处理（见 simulation_update 章节）"
+ },
+ "simulation_update": {
+  "source": "decompiled/_retry/GameScene.c（506 处 objc_msgSend；主循环内联逻辑）",
+  "section_order": [
+   "0-716: 开场/触摸处理、FingerCut 寿命递减（life 以 10.0 为上限的时间轴 tween，到期 removeObject）",
+   "716-805: layer/UI 与 camera 更新，camera.moveToX:Y:Immediate: 只在 freezeCamera==0 时执行",
+   "894-1237: bungees 遍历：Grab 绳索创建 Bungee（setRope:、playSound 0x3b 与 0x50）、spider 状态与 spiderWon、hasTimeline 0xb 判断",
+   "1486-1651: grubs/ghosts 遍历：setBubble、setCyclingEnabled、resetToState",
+   "1733-1826: 动态绳/卷扬提升（restLengthFor/addConstraint/changeRestLengthTo）",
+   "1866-2016: 糖果/球体碰撞：setIsLitByLightBulb、handleBallCollisionsC1:C2:delta:diameter:",
+   "2066-2680: 泡泡（bubble）及气球（bubble=Thing）循环：popBubbleAtX:Y:、setBubble、releaseAllRopes、removeChildWithID、unbindObectFromTransporters；播放音效与移除",
+   "2739-2870: pumps/steamTubes 更新：operatePump、operateSteamTube、operateTube",
+   "2878-3033: lanterns 更新：getAllLanterns、lanternState、capture/release 时间轴（playTimeline:、jumpToTrack:KeyFrame:、callObject:Selector:Param:afterDelay:）",
+   "3102-3242: transport 对象增删与 applyImpulse:Delta:",
+   "3295-3466: transporters 更新：isManual/isActive 分支、updateRotation",
+   "3740-3861: 糖果撞击 bounce：先按 delta 平移 candy.pos 与 candy.prevPos，再 handleBounce:Pt:Delta:；随后播放 timeline/音效/callObject afterDelay",
+   "3887-3918: razors 更新：cutWithRazor:OrLine1:Line2:Immediate:",
+   "3960-4100: spikes 碰撞：状态==2 用 isHittingRectWithPos:PrevPos:Size:（扫掠线段），否则用 isHittingRectWithCenter:Size:；命中则粒子 startSystem:5、addChild、playSound 0x32、releaseAllRopes、0.3 秒后 gameLost（delay 0x3e99999a）",
+   "4135-4171: 超级反弹尖刺：handleSpikeSuperpowerBounce:Pt:Delta:",
+   "4480-4579: 风/蒸汽推力：直接对相关糖果的 pos 与 prevPos 同时加同一 delta（保持速度不变地平移）",
+   "4584-4596: boxGaps 更新：isHoldingCandy、canCatchCandy、catchCandy、releaseAllRopes；special==4 时执行重置块",
+   "4686-4769: stars 更新与收集：距离判定阈值随分辨率/标志在 10/15、40/60、30 等 double 常量间切换，收集后 playTimeline、collectBlueStar",
+   "4819-4880: 断开绳端处理：removeObject、setWeight、applyImpulse:Delta:",
+   "4964-5049: 泡泡/气流对糖果施加 applyImpulse:Delta:（速度变化量 = 冲量/质量相关计算）",
+   "5054-5126: Om Nom 张嘴判定：canOpenMouth → mouthOpen=1、播放 timeline 7、无灯泡时再播 timeline 4、playSound 0x35、mouthCloseTimer 以 0→1 计 1 秒；canCloseMouth 决定闭嘴；嘴部 timeline 到 index==0xb 且糖果已入口（FUN_000f5720）→ gameWon",
+   "5130-5180: 所有糖果 pointOutOfScreen 时触发 gameLost（delay 参数 1.0；noLightBulbs 标志用于避免重复触发）"
+  ],
+  "notes": [
+   "上述行号为 _retry/GameScene.c 中 simulationUpdate 函数内相对行号",
+   "碰撞与推动为内联代码，未逐条还原到每个机关的全部 if 分支；移植时直接按对应行号查证"
+  ]
+ },
+ "scoring_and_flow": {
+  "calculateScore": "timeBonus = time<=30 ? floor((30-time)*100.0/10)*10 : 0；starBonus = starsCollected * 1000；score = ceil(starBonus + timeBonus)",
+  "GameScene.gameWon": [
+   "dd.cancelAllDispatches；stopTargetExAnims；disableAllSuperpowers；target playTimeline:6；音效 0x33",
+   "若糖果磁铁生效则 stopSound 0x69；candyBubble 存在则 popBubble:",
+   "noCandy=1；candy.passTransformationsToChilds=1；candyMain/candyTop 的 scaleX/scaleY 归 1",
+   "重建 candy 的 timeline 0：从糖果当前位置移动到 target 上方（y + 10，高清标志时 +20），带缩放 0.71(0x3f35c28f) 与颜色渐变；playTimeline:0，加入 aniPool 并设 delegate=aniPool",
+   "延迟 2.0s（0x40000000）回调 gameSceneDelegate.gameWon；calculateScore；releaseAllRopes:0；Flurry 事件；boxGaps.levelWon；若 pack==0 且 level==DAT_003209ac 则设置 setSuperpowerTutorialShown:1"
+  ],
+  "GameScene.gameLost": "dd.cancelAllDispatches；target playTimeline:5；nightLevel 时隐藏 zz1/zz2；音效 0x36；延迟 1.0s 调 animateLevelRestart；通知 gameSceneDelegate.gameLost",
+  "GameController.levelWon": "音效 0x48；遍历糖果向 gameView 调用 levelWon:；unlockNextLevel；埋点 keys: level、stars_collected_on_level、blue_star_collected；埋点数据含 getString 文本 key",
+  "GameController.levelLost": "转发 gameView levelLost",
+  "GameController.unlockNextLevel": "pack, level = rootController.getPack/getLevel；若 level<24 且 isTrialPack==false 且 getUnlockedForPack:Level:(pack, level+1)==0 → setUnlocked:1 forLevel:level+1",
+  "GameController.gameWon/gameLost": "分别调用 levelWon / levelLost（内购/关卡包流程）"
+ },
+ "sound_map": {
+  "file": "CutTheRope/reverse/sound_map.json (由 tools/export_sound_map.py 生成)",
+  "mechanism": "CTRResourceMgr init 调用 setResList:&DAT_00322050；资源表每项 12 字节 {NSString* name; int type_flag; int field2}（type_flag=2 为 .caf 音效，4 为 strings.xml）；资源 ID 等于表下标；CtrlSoundMgr.playSound:(int)id 经 ResourceMgr.getResource:(id) 直接取 resources 数组第 id 项，SoundMgr.playSound: 广播到通道 0..15（playSound:inChannelFrom:To: 0,0xf）",
+  "table_entry_count": 505,
+  "sound_count": 67,
+  "verified_bindings": {
+   "0x2f": "tap.caf",
+   "0x30": "bubble_break.caf",
+   "0x31": "bubble.caf",
+   "0x32": "candy_break.caf（尖刺命中/失败）",
+   "0x33": "monster_chewing.caf（gameWon）",
+   "0x34": "monster_close.caf（Om Nom 闭嘴）",
+   "0x35": "monster_open.caf（Om Nom 张嘴）",
+   "0x36": "monster_sad.caf（gameLost）",
+   "0x37-0x3a": "rope_bleak_1..4.caf",
+   "0x3b": "rope_get.caf（Grab 接绳）",
+   "0x3c-0x3e": "star_1..3.caf",
+   "0x3f": "electric.caf（Spikes 电流循环）",
+   "0x40-0x43": "pump_1..4.caf",
+   "0x44": "spider_activate.caf",
+   "0x45": "spider_fall.caf",
+   "0x46": "spider_win.caf",
+   "0x47": "wheel.caf（转盘拖拽）",
+   "0x48": "win.caf（GameController.levelWon）",
+   "0x49": "gravity_off.caf",
+   "0x4a": "gravity_on.caf",
+   "0x4b": "candy_link.caf",
+   "0x4c": "teleport.caf",
+   "0x4d": "bouncer.caf",
+   "0x50": "buzz.caf",
+   "0x54": "sp_field_bounce.caf",
+   "0x55": "sp_field.caf",
+   "0x58": "steam_start.caf（SteamTube state1→2）",
+   "0x59": "steam_start_2.caf（state0→1）",
+   "0x5a": "steam_end.caf（state2→0）",
+   "0x5b": "latern_teleport_in.caf（Lantern 捕获）",
+   "0x5c": "latern_teleport_out.caf（Lantern 释放）",
+   "0x5d": "mouse_idle.caf（BoxGap 捕获）",
+   "0x5e": "mouse_tap.caf（BoxGap 释放）",
+   "0x5f": "mouse_rustle.caf（BoxGap 待机）",
+   "0x60-0x61": "star_light01/02.caf（Star 点亮随机）",
+   "0x62-0x64": "monster_sleep01..03.caf",
+   "0x69": "magnet_idle.caf",
+   "0x6a": "transporter_drop.caf",
+   "0x6b": "transporter_move.caf",
+   "0x4e": "spike_rotate_in.caf",
+   "0x4f": "spike_rotate_out.caf"
+  },
+  "note": "67 个 .caf 全部有对应 WAV（assets/audio/sfx 与 music）；部分音效以 基址|随机偏移 方式播放（如 0x37-0x3a、0x3c-0x3e、0x40-0x43、0x60-0x61、0x62-0x64），静态文本扫描无法全部列出，需按代码表达式核对"
+ },
+ "render_pipeline": {
+  "decompiled_refs": [
+   "reverse/decompiled/_render/ (GameView, Image, Animation, Font, FontGeneric, Text, Texture2D, View, ColoredText, HorizontallyTiledImage, StretchableImage, AnimationHelper, Camera2D)",
+   "reverse/decompiled/_render_funcs/FUN.c (calculateTopLeft、UV 四顶点、圆顶点生成、move_towards)"
+  ],
+  "canvas": "设计坐标 320×480，原点左上、y 向下（hint 触摸轨迹/关卡 XML 均为此坐标系）",
+  "element_fields": "x,y,width,height,rotation(度),rotationCenterX/Y,scaleX/Y,translateX/Y,skewX/Y,color(rgba),anchor,parentAnchor,passTransformationsToChilds,passColorToChilds,blendingMode",
+  "anchor_bits": {
+   "layout": "位域：X 轴 0x1=左 0x2=中 0x4=右；Y 轴 0x8=上 0x10=中 0x20=下",
+   "default_anchor": "0x9 = 0x1|0x8（左+上，不偏移）",
+   "default_parentAnchor": "0xFF（特例：直接 drawX=x, drawY=y）",
+   "setAnchors:": "同时设置 parentAnchor 与 anchor 为传入位掩码"
+  },
+  "calculateTopLeft": "FUN_000b9f54（每次 preDraw 前调用，param=this）：\n1) 若 parentAnchor==0xFF：drawX=x，drawY=y\n2) 否则以父节点左上为基准：drawX = parent.drawX + x + parent.width*px，drawY = parent.drawY + y + parent.height*py，其中 px 由 parentAnchor 的 X 位决定（0x1→0，0x2→0.5，0x4→1），py 由 Y 位决定（0x8→0，0x10→0.5，0x20→1）\n3) 再应用本元素 anchor：drawX -= width*ax（0x2→0.5，0x4→1，0x1→0），drawY -= height*ay（0x10→0.5，0x20→1，0x8→0）",
+  "preDraw_transform": "有 rotation/scale/skew/translate 任一非默认时 glPushMatrix：\n1) 旋转枢轴 P=(drawX+width/2+rotationCenterX, drawY+height/2+rotationCenterY)；若 rotation≠0：Translate(P) · RotateZ(rotation°) · Translate(-P)\n2) 若 scale≠(1,1)：若 scaleInRotationCenter==0 先以精灵中心 (drawX+width/2, drawY+height/2) 为枢轴缩放，否则以 P 为枢轴：平移枢轴 · Scale(scaleX,scaleY,1) · 平移回；skew 非零时追加斜切矩阵\n3) 若 translate≠(0,0)：glTranslatef(translateX, translateY,0)\n绘制结束 postDraw 对应 glPopMatrix + 还原颜色/混合",
+  "image_draw": "Image::draw 先检查 visible，preDraw 后：quad==-1 画整张纹理（drawX,drawY,width,height），否则 drawQuad：顶点顺序为 (X,Y) (X+w,Y) (X+w? 实际 TL,TR,BL,BR 三角形带)，其中 X=drawX, Y=drawY；若 doRestoreCutTransparency 为真，X+=quad.ox, Y+=quad.oy，且元素 width/height 被设为 preCutWidth/preCutHeight（用于锚点与旋转枢轴），绘制矩形尺寸取 quad 的 w/h",
+  "quad_uv": "Texture2D::setQuad:At: 调用 FUN_0009f1dc：UV 直接由像素矩形计算 u=x/invWidth?（乘 1/textureWidth），v=y/textureHeight，不做垂直翻转 → atlas_frames.json 中 quads 的 x,y 即图集 PNG 的像素坐标（左上原点）",
+  "blending": "blendingMode 0/2 → glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)；1 → (GL_ONE? 0x1, GL_ONE_MINUS_SRC_ALPHA=0x303)；2 为叠加变体（0x302, 1）",
+  "gameview_draw": "GameView::draw 遍历可见子节点依次 draw；第 3 个子节点（index==2）绘制前强制关闭纹理、开启混合并画一层全屏半透明遮罩（dim 效果）；之后若首子节点 dimTime>0 再按 1-dimTime/dimDuration 画渐暗遮罩",
+  "helpers": {
+   "FUN_0008297c": "move_towards(value*, target, rate, dt)：每帧向 target 移动 rate*dt，越过则钳制到 target；到达返回 1，否则 0（计时器递减/缓动通用）",
+   "FUN_0009f260": "生成圆周顶点 (x + r·cos(k·step), y + r·sin(k·step))，step = 2π/count（Grab.radius 光圈用）",
+   "FUN_0009f1dc": "由矩形 (x,y,w,h) 与纹理宽高倒数生成 4 组 UV（TL,TR,BL,BR，v 不翻转）"
+  }
+ }
+}

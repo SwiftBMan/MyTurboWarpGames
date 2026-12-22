@@ -1,0 +1,864 @@
+{
+ "id": "p15_l01",
+ "source": "16_2.xml",
+ "chapter": {
+  "index": 15,
+  "box": 16,
+  "labelKey": "BOX16_LABEL",
+  "name": "Pillow Box"
+ },
+ "level": {
+  "index": 1,
+  "number": 2
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1,
+  "water": 0,
+  "waterSpeed": 0,
+  "nightLevel": "true"
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "target",
+   "attrs": {
+    "x": 160,
+    "y": 409
+   }
+  },
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 44,
+    "y": 309
+   }
+  },
+  {
+   "type": "lightBulb",
+   "attrs": {
+    "x": 261,
+    "y": 159,
+    "bulbNumber": "first",
+    "litRadius": 65
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 262,
+    "y": 68,
+    "length": 60,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": 130,
+    "moveVertical": "false",
+    "moveOffset": 130,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false",
+    "bindBulb": "true",
+    "bulbNumber": "first"
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 97,
+    "y": 366
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 46,
+    "y": 193,
+    "length": 80,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false",
+    "bindBulb": "false",
+    "bulbNumber": "first"
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 156,
+    "y": 308,
+    "length": 80,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false",
+    "bindBulb": "false",
+    "bulbNumber": "first"
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 50,
+    "y": 423,
+    "length": 80,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false",
+    "bindBulb": "false",
+    "bulbNumber": "first"
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 86,
+    "y": 194,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 167,
+    "y": 196,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 126,
+    "y": 195,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 257,
+    "y": 411,
+    "radius": 30
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects",
+  "en",
+  "ru",
+  "fr",
+  "de",
+  "es",
+  "it",
+  "nl",
+  "br",
+  "ko",
+  "zh",
+  "ja"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "target",
+    "attrs": {
+     "x": 160,
+     "y": 409
+    }
+   },
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 44,
+     "y": 309
+    }
+   },
+   {
+    "type": "lightBulb",
+    "attrs": {
+     "x": 261,
+     "y": 159,
+     "bulbNumber": "first",
+     "litRadius": 65
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 262,
+     "y": 68,
+     "length": 60,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": 130,
+     "moveVertical": "false",
+     "moveOffset": 130,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false",
+     "bindBulb": "true",
+     "bulbNumber": "first"
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 97,
+     "y": 366
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 46,
+     "y": 193,
+     "length": 80,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false",
+     "bindBulb": "false",
+     "bulbNumber": "first"
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 156,
+     "y": 308,
+     "length": 80,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false",
+     "bindBulb": "false",
+     "bulbNumber": "first"
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 50,
+     "y": 423,
+     "length": 80,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false",
+     "bindBulb": "false",
+     "bulbNumber": "first"
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 86,
+     "y": 194,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 167,
+     "y": 196,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 126,
+     "y": 195,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 257,
+     "y": 411,
+     "radius": 30
+    }
+   }
+  ],
+  "en": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 139,
+     "y": 253,
+     "locale": "en",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 157,
+     "y": 215,
+     "locale": "en",
+     "text": "Illuminate stars to activate them",
+     "width": 140
+    }
+   }
+  ],
+  "ru": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 139,
+     "y": 255,
+     "locale": "ru",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 162,
+     "y": 215,
+     "locale": "ru",
+     "text": "Посветите на звезды, чтобы их активировать",
+     "width": 140
+    }
+   }
+  ],
+  "fr": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 139,
+     "y": 253,
+     "locale": "fr",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 160,
+     "y": 216,
+     "locale": "fr",
+     "text": "Éclairez les étoiles pour les activer",
+     "width": 140
+    }
+   }
+  ],
+  "de": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 140,
+     "y": 254,
+     "locale": "de",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 159,
+     "y": 216,
+     "locale": "de",
+     "text": "Beleuchte die Sterne, um sie zu aktivieren",
+     "width": 140
+    }
+   }
+  ],
+  "es": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 140,
+     "y": 254,
+     "locale": "es",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 158,
+     "y": 217,
+     "locale": "es",
+     "text": "Ilumina a las estrellas para activarlas",
+     "width": 140
+    }
+   }
+  ],
+  "it": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 140,
+     "y": 254,
+     "locale": "it",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 159,
+     "y": 225,
+     "locale": "it",
+     "text": "Illumina le stelle per attivarle",
+     "width": 140
+    }
+   }
+  ],
+  "nl": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 139,
+     "y": 253,
+     "locale": "nl",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 171,
+     "y": 223,
+     "locale": "nl",
+     "text": "Schijn op sterren om ze te activeren",
+     "width": 120
+    }
+   }
+  ],
+  "br": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 139,
+     "y": 252,
+     "locale": "br",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 162,
+     "y": 226,
+     "locale": "br",
+     "text": "Ilumine estrelas para ativá-las",
+     "width": 140
+    }
+   }
+  ],
+  "ko": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 139,
+     "y": 254,
+     "locale": "ko",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 168,
+     "y": 232,
+     "locale": "ko",
+     "text": "별에 조명을 비춰 움직이게 하세요",
+     "width": 120
+    }
+   }
+  ],
+  "zh": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 137,
+     "y": 253,
+     "locale": "zh",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 173,
+     "y": 229,
+     "locale": "zh",
+     "text": "照亮星星 即可激活",
+     "width": 120
+    }
+   }
+  ],
+  "ja": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 137,
+     "y": 254,
+     "locale": "ja",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 157,
+     "y": 231,
+     "locale": "ja",
+     "text": "スターに*光を当て て*アクティブ化する",
+     "width": 150
+    }
+   }
+  ]
+ },
+ "localized": {
+  "en": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 139,
+     "y": 253,
+     "locale": "en",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 157,
+     "y": 215,
+     "locale": "en",
+     "text": "Illuminate stars to activate them",
+     "width": 140
+    }
+   }
+  ],
+  "ru": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 139,
+     "y": 255,
+     "locale": "ru",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 162,
+     "y": 215,
+     "locale": "ru",
+     "text": "Посветите на звезды, чтобы их активировать",
+     "width": 140
+    }
+   }
+  ],
+  "fr": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 139,
+     "y": 253,
+     "locale": "fr",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 160,
+     "y": 216,
+     "locale": "fr",
+     "text": "Éclairez les étoiles pour les activer",
+     "width": 140
+    }
+   }
+  ],
+  "de": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 140,
+     "y": 254,
+     "locale": "de",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 159,
+     "y": 216,
+     "locale": "de",
+     "text": "Beleuchte die Sterne, um sie zu aktivieren",
+     "width": 140
+    }
+   }
+  ],
+  "es": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 140,
+     "y": 254,
+     "locale": "es",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 158,
+     "y": 217,
+     "locale": "es",
+     "text": "Ilumina a las estrellas para activarlas",
+     "width": 140
+    }
+   }
+  ],
+  "it": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 140,
+     "y": 254,
+     "locale": "it",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 159,
+     "y": 225,
+     "locale": "it",
+     "text": "Illumina le stelle per attivarle",
+     "width": 140
+    }
+   }
+  ],
+  "nl": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 139,
+     "y": 253,
+     "locale": "nl",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 171,
+     "y": 223,
+     "locale": "nl",
+     "text": "Schijn op sterren om ze te activeren",
+     "width": 120
+    }
+   }
+  ],
+  "br": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 139,
+     "y": 252,
+     "locale": "br",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 162,
+     "y": 226,
+     "locale": "br",
+     "text": "Ilumine estrelas para ativá-las",
+     "width": 140
+    }
+   }
+  ],
+  "ko": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 139,
+     "y": 254,
+     "locale": "ko",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 168,
+     "y": 232,
+     "locale": "ko",
+     "text": "별에 조명을 비춰 움직이게 하세요",
+     "width": 120
+    }
+   }
+  ],
+  "zh": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 137,
+     "y": 253,
+     "locale": "zh",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 173,
+     "y": 229,
+     "locale": "zh",
+     "text": "照亮星星 即可激活",
+     "width": 120
+    }
+   }
+  ],
+  "ja": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 137,
+     "y": 254,
+     "locale": "ja",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 157,
+     "y": 231,
+     "locale": "ja",
+     "text": "スターに*光を当て て*アクティブ化する",
+     "width": 150
+    }
+   }
+  ]
+ }
+}

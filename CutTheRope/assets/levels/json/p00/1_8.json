@@ -1,0 +1,784 @@
+{
+ "id": "p00_l07",
+ "source": "1_8.xml",
+ "chapter": {
+  "index": 0,
+  "box": 1,
+  "labelKey": "BOX1_LABEL",
+  "name": "Cardboard Box"
+ },
+ "level": {
+  "index": 7,
+  "number": 8
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 266,
+    "y": 161
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 155,
+    "y": 250,
+    "length": 95,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 153,
+    "y": 89,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 155,
+    "y": 430
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 37,
+    "y": 254,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 152,
+    "y": 41,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 276,
+    "y": 254,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 252,
+    "y": 367
+   }
+  },
+  {
+   "type": "tutorialText",
+   "attrs": {
+    "x": 17,
+    "y": 301,
+    "locale": "en",
+    "text": "You can restart the level by pressing the",
+    "width": 200
+   }
+  },
+  {
+   "type": "tutorial08",
+   "attrs": {
+    "x": 85,
+    "y": 373,
+    "locale": "en",
+    "moveSpeed": 100,
+    "rotateSpeed": 100
+   }
+  },
+  {
+   "type": "tutorialText",
+   "attrs": {
+    "x": 85,
+    "y": 348,
+    "locale": "en",
+    "text": "button",
+    "width": 100
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 48,
+    "y": 114,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects",
+  "Ru",
+  "Fr",
+  "De",
+  "It",
+  "Ja",
+  "Es",
+  "Zh",
+  "Ko",
+  "Br",
+  "Tr",
+  "Nl"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 266,
+     "y": 161
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 155,
+     "y": 250,
+     "length": 95,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 153,
+     "y": 89,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 155,
+     "y": 430
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 37,
+     "y": 254,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 152,
+     "y": 41,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 276,
+     "y": 254,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 252,
+     "y": 367
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 17,
+     "y": 301,
+     "locale": "en",
+     "text": "You can restart the level by pressing the",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 85,
+     "y": 373,
+     "locale": "en",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 85,
+     "y": 348,
+     "locale": "en",
+     "text": "button",
+     "width": 100
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 48,
+     "y": 114,
+     "radius": 100
+    }
+   }
+  ],
+  "Ru": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 17,
+     "y": 304,
+     "locale": "ru",
+     "text": "Вы можете перезапустить уровень, нажав кнопку",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 190,
+     "y": 371,
+     "locale": "ru",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 27,
+     "y": 285,
+     "locale": "fr",
+     "text": "Vous pouvez redémarrer le niveau en appuyant sur le bouton",
+     "width": 180
+    }
+   },
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 163,
+     "y": 371,
+     "locale": "fr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 167,
+     "y": 372,
+     "locale": "de",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 31,
+     "y": 282,
+     "locale": "de",
+     "text": "Tippe zum Neustarten des Levels dieses Symbol an",
+     "width": 150
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 17,
+     "y": 304,
+     "locale": "it",
+     "text": "Puoi ricominciare il livello premendo il tasto",
+     "width": 180
+    }
+   },
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 150,
+     "y": 374,
+     "locale": "it",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 17,
+     "y": 304,
+     "locale": "ja",
+     "text": "このボタンで*ステージを*やり直す*ことが*できます",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 190,
+     "y": 371,
+     "locale": "ja",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 17,
+     "y": 304,
+     "locale": "es",
+     "text": "Puedes reinciar el nivel tocando el botón",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 203,
+     "y": 352,
+     "locale": "es",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 29,
+     "y": 325,
+     "locale": "zh",
+     "text": "按下这个按钮            就可以重新开始这一关",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 170,
+     "y": 344,
+     "locale": "zh",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 53,
+     "y": 276,
+     "locale": "ko",
+     "text": "버튼을 누르면 *해당 레벨을 처음부터 *다시 시작해요.",
+     "width": 210
+    }
+   },
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 39,
+     "y": 306,
+     "locale": "ko",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 17,
+     "y": 304,
+     "locale": "br",
+     "text": "Você pode reiniciar o nível, pressionando o botão",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 157,
+     "y": 373,
+     "locale": "br",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 17,
+     "y": 304,
+     "locale": "tr",
+     "text": "Düğmeye basarak seviyeyi yeniden başlatabilirsin",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 190,
+     "y": 371,
+     "locale": "tr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 6,
+     "y": 304,
+     "locale": "nl",
+     "text": "Je kunt het level opnieuw opstarten met een druk op de knop",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 202,
+     "y": 375,
+     "locale": "nl",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ]
+ },
+ "localized": {
+  "Ru": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 17,
+     "y": 304,
+     "locale": "ru",
+     "text": "Вы можете перезапустить уровень, нажав кнопку",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 190,
+     "y": 371,
+     "locale": "ru",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 27,
+     "y": 285,
+     "locale": "fr",
+     "text": "Vous pouvez redémarrer le niveau en appuyant sur le bouton",
+     "width": 180
+    }
+   },
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 163,
+     "y": 371,
+     "locale": "fr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 167,
+     "y": 372,
+     "locale": "de",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 31,
+     "y": 282,
+     "locale": "de",
+     "text": "Tippe zum Neustarten des Levels dieses Symbol an",
+     "width": 150
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 17,
+     "y": 304,
+     "locale": "it",
+     "text": "Puoi ricominciare il livello premendo il tasto",
+     "width": 180
+    }
+   },
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 150,
+     "y": 374,
+     "locale": "it",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 17,
+     "y": 304,
+     "locale": "ja",
+     "text": "このボタンで*ステージを*やり直す*ことが*できます",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 190,
+     "y": 371,
+     "locale": "ja",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 17,
+     "y": 304,
+     "locale": "es",
+     "text": "Puedes reinciar el nivel tocando el botón",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 203,
+     "y": 352,
+     "locale": "es",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 29,
+     "y": 325,
+     "locale": "zh",
+     "text": "按下这个按钮            就可以重新开始这一关",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 170,
+     "y": 344,
+     "locale": "zh",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 53,
+     "y": 276,
+     "locale": "ko",
+     "text": "버튼을 누르면 *해당 레벨을 처음부터 *다시 시작해요.",
+     "width": 210
+    }
+   },
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 39,
+     "y": 306,
+     "locale": "ko",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 17,
+     "y": 304,
+     "locale": "br",
+     "text": "Você pode reiniciar o nível, pressionando o botão",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 157,
+     "y": 373,
+     "locale": "br",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 17,
+     "y": 304,
+     "locale": "tr",
+     "text": "Düğmeye basarak seviyeyi yeniden başlatabilirsin",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 190,
+     "y": 371,
+     "locale": "tr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 6,
+     "y": 304,
+     "locale": "nl",
+     "text": "Je kunt het level opnieuw opstarten met een druk op de knop",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial08",
+    "attrs": {
+     "x": 202,
+     "y": 375,
+     "locale": "nl",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ]
+ }
+}

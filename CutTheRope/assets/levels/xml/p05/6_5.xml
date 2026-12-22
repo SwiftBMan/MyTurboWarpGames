@@ -1,0 +1,71 @@
+<map>
+<layer name="settings">
+<map width="320" height="480" gridSize="32" />
+<gameDesign special="1" twoParts="false" ropePhysicsSpeed="1" water="0" waterSpeed="0" nightLevel="false" />
+</layer>
+<layer name="Objects">
+<candy x="246" y="117" />
+<target x="160" y="42" />
+<bouncer1 x="255" y="190" angle="-30" size="1" />
+<bouncer1 x="54" y="242" angle="40" size="1" />
+<bouncer1 x="261" y="311" angle="-30" size="1" />
+<bouncer1 x="60" y="373" angle="30" size="1" />
+<bouncer1 x="260" y="437" angle="-30" size="1" />
+<star x="260" y="308" path="RW40" moveSpeed="100" rotateSpeed="100" timeout="-1" />
+<grab x="247" y="13" length="70" wheel="false" gun="false" kickable="false" kicked="false" radius="-1" invisible="false" moveLength="-1" moveVertical="false" moveOffset="0" spider="false" helicopter="false" part="L" hidePath="false" bindBulb="false" bulbNumber="first" />
+<bubble x="174" y="401" />
+<star x="61" y="368" path="RC40" moveSpeed="100" rotateSpeed="100" timeout="-1" />
+<star x="77" y="213" timeout="-1" />
+<hiddenElement x="49" y="431" radius="100" />
+</layer>
+<layer name="en">
+<tutorialText x="98" y="228" locale="en" text="Candy will bounce away from this platform" width="120" />
+<tutorial04 x="175" y="200" locale="en" angle="180" moveSpeed="100" rotateSpeed="100" />
+</layer>
+<layer name="ru">
+<tutorialText x="98" y="230" locale="ru" text="Леденец отскакивает от таких платформ" width="100" />
+<tutorial04 x="175" y="199" locale="ru" angle="180" moveSpeed="100" rotateSpeed="100" />
+</layer>
+<layer name="de">
+<tutorialText x="99" y="218" locale="de" text="Die Süßigkeit wird von der Plattform hüpfen" width="100" />
+<tutorial04 x="174" y="199" locale="de" angle="180" moveSpeed="100" rotateSpeed="100" />
+</layer>
+<layer name="fr">
+<tutorial04 x="171" y="200" locale="fr" angle="180" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="98" y="219" locale="fr" text="Le bonbon rebondira hors de cette plate-forme" width="100" />
+</layer>
+<layer name="It">
+<tutorialText x="98" y="223" locale="it" text="Il bonbon rimbalzerà fuori dalla piattaforma" width="100" />
+<tutorial04 x="172" y="200" locale="it" angle="180" moveSpeed="100" rotateSpeed="100" />
+</layer>
+<layer name="ja">
+<tutorialText x="106" y="225" locale="ja" text="この*プラットホームに*乗った*キャンディは*弾んで*跳ね返ります" width="110" />
+<tutorial04 x="179" y="200" locale="ja" angle="180" moveSpeed="100" rotateSpeed="100" />
+</layer>
+<layer name="es">
+<tutorial04 x="175" y="199" locale="es" angle="180" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="98" y="225" locale="es" text="El caramelo rebota al tocar esta plataforma." width="100" />
+</layer>
+<layer name="zh">
+<tutorialText x="105" y="223" locale="zh" text="糖果将从
+这个平台上弹走" width="100" />
+<tutorial04 x="175" y="201" locale="zh" angle="180" moveSpeed="100" rotateSpeed="100" />
+</layer>
+<layer name="ko">
+<tutorial04 x="174" y="200" locale="ko" angle="180" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="104" y="225" locale="ko" text="여기에서는 사탕이 *튕겨요." width="100" />
+</layer>
+<layer name="br">
+<tutorialText x="98" y="225" locale="br" text="Doces quicarão para longe desta plataforma
+" width="100" />
+<tutorial04 x="174" y="199" locale="br" angle="180" moveSpeed="100" rotateSpeed="100" />
+</layer>
+<layer name="tr">
+<tutorial04 x="173" y="198" locale="tr" angle="180" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="98" y="224" locale="tr" text="Bu platformdan şeker sıçrayacak" width="100" />
+</layer>
+<layer name="nl">
+<tutorialText x="107" y="225" locale="nl" text="Het snoepje stuitert tegen dit oppervlak" width="100" />
+<tutorial04 x="169" y="202" locale="nl" angle="180" moveSpeed="100" rotateSpeed="100" />
+</layer>
+</map>

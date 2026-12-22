@@ -1,0 +1,12 @@
+{
+ "_note": "背景 = 原版纯色底 + 原版 GroundFog.png 贴图；y_top/y_bottom 为屏幕像素（448 高基准），属拟合近似",
+ "base": "GroundLight",
+ "base_rgb": [
+  0.094118,
+  0.12549,
+  0.156863
+ ],
+ "fog_y_top": -5.0,
+ "fog_y_bottom": 630.0,
+ "ref_error": 0.01046
+}

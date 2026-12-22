@@ -1,0 +1,778 @@
+{
+ "id": "p00_l13",
+ "source": "1_14.xml",
+ "chapter": {
+  "index": 0,
+  "box": 1,
+  "labelKey": "BOX1_LABEL",
+  "name": "Cardboard Box"
+ },
+ "level": {
+  "index": 13,
+  "number": 14
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 64,
+    "y": 310
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 244,
+    "y": 77
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 66,
+    "y": 248,
+    "length": 60,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 65,
+    "y": 424
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 143,
+    "y": 159,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": 75,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 238,
+    "y": 201
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 65,
+    "y": 425,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 63,
+    "y": 195,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 239,
+    "y": 201,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "tutorialText",
+   "attrs": {
+    "x": 118,
+    "y": 324,
+    "locale": "en",
+    "text": "Having trouble completing the level? Unleash Superpowers of Om Nom!",
+    "width": 180
+   }
+  },
+  {
+   "type": "tutorial09",
+   "attrs": {
+    "x": 203,
+    "y": 313,
+    "locale": "en",
+    "moveSpeed": 100,
+    "rotateSpeed": 100
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 193,
+    "y": 426,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects",
+  "Ru",
+  "Fr",
+  "De",
+  "It",
+  "Ja",
+  "Es",
+  "Zh",
+  "Ko",
+  "Br",
+  "Tr",
+  "Nl"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 64,
+     "y": 310
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 244,
+     "y": 77
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 66,
+     "y": 248,
+     "length": 60,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 65,
+     "y": 424
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 143,
+     "y": 159,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": 75,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 238,
+     "y": 201
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 65,
+     "y": 425,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 63,
+     "y": 195,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 239,
+     "y": 201,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 118,
+     "y": 324,
+     "locale": "en",
+     "text": "Having trouble completing the level? Unleash Superpowers of Om Nom!",
+     "width": 180
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 203,
+     "y": 313,
+     "locale": "en",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 193,
+     "y": 426,
+     "radius": 100
+    }
+   }
+  ],
+  "Ru": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 118,
+     "y": 324,
+     "locale": "ru",
+     "text": "Не удается пройти уровень? Суперсилы Ам Няма помогут вам!",
+     "width": 180
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 205,
+     "y": 312,
+     "locale": "ru",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 129,
+     "y": 325,
+     "locale": "fr",
+     "text": "Le niveau est trop dur ? Utilise les super-pouvoirs de Om Nom !",
+     "width": 160
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 206,
+     "y": 313,
+     "locale": "fr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 132,
+     "y": 323,
+     "locale": "de",
+     "text": "Probleme mit dem Level? Entfessele Om Noms Superkräfte!",
+     "width": 160
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 210,
+     "y": 312,
+     "locale": "de",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 137,
+     "y": 312,
+     "locale": "it",
+     "text": "Non riesci a completare il livello? Scatena i superpoteri di Om Nom!",
+     "width": 140
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 202,
+     "y": 301,
+     "locale": "it",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 147,
+     "y": 312,
+     "locale": "ja",
+     "text": "なかなか*クリア*できませんか？*Om Nomの*超能力を*使ってみましょう！",
+     "width": 130
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 208,
+     "y": 298,
+     "locale": "ja",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 137,
+     "y": 312,
+     "locale": "es",
+     "text": "¿Tienes problemas con el nivel? ¡Desata los poderes de Om Nom!",
+     "width": 140
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 202,
+     "y": 297,
+     "locale": "es",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 129,
+     "y": 312,
+     "locale": "zh",
+     "text": "无法*完成*这个关卡*吗？*那就释放* Om Nom *的超能力吧！",
+     "width": 160
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 203,
+     "y": 298,
+     "locale": "zh",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 137,
+     "y": 312,
+     "locale": "ko",
+     "text": "레벨을 완료하기 어려우신가요? Om Nom의 초능력을 써보세요!",
+     "width": 140
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 202,
+     "y": 297,
+     "locale": "ko",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 137,
+     "y": 312,
+     "locale": "br",
+     "text": "Está difícil completar o nível? Liberte os superpoderes de Om Nom!",
+     "width": 140
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 202,
+     "y": 297,
+     "locale": "br",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 137,
+     "y": 312,
+     "locale": "tr",
+     "text": "Duraklatma menüsünde seviyeyi atlayabilirsin",
+     "width": 140
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 202,
+     "y": 297,
+     "locale": "tr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 130,
+     "y": 309,
+     "locale": "nl",
+     "text": "Lukt het niet om je level te halen? Ontketen Om Noms superkrachten!",
+     "width": 160
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 209,
+     "y": 295,
+     "locale": "nl",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ]
+ },
+ "localized": {
+  "Ru": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 118,
+     "y": 324,
+     "locale": "ru",
+     "text": "Не удается пройти уровень? Суперсилы Ам Няма помогут вам!",
+     "width": 180
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 205,
+     "y": 312,
+     "locale": "ru",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 129,
+     "y": 325,
+     "locale": "fr",
+     "text": "Le niveau est trop dur ? Utilise les super-pouvoirs de Om Nom !",
+     "width": 160
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 206,
+     "y": 313,
+     "locale": "fr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 132,
+     "y": 323,
+     "locale": "de",
+     "text": "Probleme mit dem Level? Entfessele Om Noms Superkräfte!",
+     "width": 160
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 210,
+     "y": 312,
+     "locale": "de",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 137,
+     "y": 312,
+     "locale": "it",
+     "text": "Non riesci a completare il livello? Scatena i superpoteri di Om Nom!",
+     "width": 140
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 202,
+     "y": 301,
+     "locale": "it",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 147,
+     "y": 312,
+     "locale": "ja",
+     "text": "なかなか*クリア*できませんか？*Om Nomの*超能力を*使ってみましょう！",
+     "width": 130
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 208,
+     "y": 298,
+     "locale": "ja",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 137,
+     "y": 312,
+     "locale": "es",
+     "text": "¿Tienes problemas con el nivel? ¡Desata los poderes de Om Nom!",
+     "width": 140
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 202,
+     "y": 297,
+     "locale": "es",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 129,
+     "y": 312,
+     "locale": "zh",
+     "text": "无法*完成*这个关卡*吗？*那就释放* Om Nom *的超能力吧！",
+     "width": 160
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 203,
+     "y": 298,
+     "locale": "zh",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 137,
+     "y": 312,
+     "locale": "ko",
+     "text": "레벨을 완료하기 어려우신가요? Om Nom의 초능력을 써보세요!",
+     "width": 140
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 202,
+     "y": 297,
+     "locale": "ko",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 137,
+     "y": 312,
+     "locale": "br",
+     "text": "Está difícil completar o nível? Liberte os superpoderes de Om Nom!",
+     "width": 140
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 202,
+     "y": 297,
+     "locale": "br",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 137,
+     "y": 312,
+     "locale": "tr",
+     "text": "Duraklatma menüsünde seviyeyi atlayabilirsin",
+     "width": 140
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 202,
+     "y": 297,
+     "locale": "tr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 130,
+     "y": 309,
+     "locale": "nl",
+     "text": "Lukt het niet om je level te halen? Ontketen Om Noms superkrachten!",
+     "width": 160
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 209,
+     "y": 295,
+     "locale": "nl",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ]
+ }
+}

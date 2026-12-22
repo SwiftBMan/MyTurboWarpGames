@@ -1,0 +1,845 @@
+{
+ "id": "p09_l00",
+ "source": "10_1.xml",
+ "chapter": {
+  "index": 9,
+  "box": 10,
+  "labelKey": "BOX10_LABEL",
+  "name": "Buzz Box"
+ },
+ "level": {
+  "index": 0,
+  "number": 1
+ },
+ "canvas": {
+  "gridSize": 32,
+  "width": 320,
+  "height": 480
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 162,
+    "y": 131,
+    "length": 40,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 175,
+    "y": 189
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 256,
+    "y": 28,
+    "length": 150,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "path": "0,237,",
+    "hidePath": "false",
+    "moveSpeed": 45
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 65,
+    "y": 256,
+    "length": 150,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "path": "0,-237,",
+    "hidePath": "false",
+    "moveSpeed": 45
+   }
+  },
+  {
+   "type": "spike1",
+   "attrs": {
+    "x": 104,
+    "y": 368,
+    "angle": 90,
+    "size": 1,
+    "toggled": "false"
+   }
+  },
+  {
+   "type": "spike1",
+   "attrs": {
+    "x": 211,
+    "y": 368,
+    "angle": 90,
+    "size": 1,
+    "toggled": "false"
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 158,
+    "y": 425
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 159,
+    "y": 360,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 64,
+    "y": 234,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 253,
+    "y": 238,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 162,
+    "y": 99,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects",
+  "En",
+  "Ru",
+  "De",
+  "Fr",
+  "It",
+  "Ja",
+  "Es",
+  "Zh",
+  "Ko",
+  "Br",
+  "Tr",
+  "Nl"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 162,
+     "y": 131,
+     "length": 40,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 175,
+     "y": 189
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 256,
+     "y": 28,
+     "length": 150,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "path": "0,237,",
+     "hidePath": "false",
+     "moveSpeed": 45
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 65,
+     "y": 256,
+     "length": 150,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "path": "0,-237,",
+     "hidePath": "false",
+     "moveSpeed": 45
+    }
+   },
+   {
+    "type": "spike1",
+    "attrs": {
+     "x": 104,
+     "y": 368,
+     "angle": 90,
+     "size": 1,
+     "toggled": "false"
+    }
+   },
+   {
+    "type": "spike1",
+    "attrs": {
+     "x": 211,
+     "y": 368,
+     "angle": 90,
+     "size": 1,
+     "toggled": "false"
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 158,
+     "y": 425
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 159,
+     "y": 360,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 64,
+     "y": 234,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 253,
+     "y": 238,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 162,
+     "y": 99,
+     "radius": 100
+    }
+   }
+  ],
+  "En": [
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 155,
+     "y": 261,
+     "locale": "en",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 57,
+     "y": 271,
+     "locale": "en",
+     "text": "The bee carries candy along this path",
+     "width": 200
+    }
+   }
+  ],
+  "Ru": [
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 98,
+     "y": 289,
+     "locale": "ru",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 127,
+     "y": 247,
+     "locale": "ru",
+     "text": "Пчела носит леденец по траектории",
+     "width": 100
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 56,
+     "y": 262,
+     "locale": "de",
+     "text": "Die Biene trägt das Bonbon diesen Pfad entlang",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 155,
+     "y": 252,
+     "locale": "de",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 55,
+     "y": 268,
+     "locale": "fr",
+     "text": "L'abeille transporte le bonbon le long de ce chemin",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 155,
+     "y": 252,
+     "locale": "fr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 98,
+     "y": 289,
+     "locale": "it",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 122,
+     "y": 244,
+     "locale": "it",
+     "text": "L'ape trasporta il bonbon lungo questo percorso",
+     "width": 150
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 98,
+     "y": 289,
+     "locale": "ja",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 121,
+     "y": 247,
+     "locale": "ja",
+     "text": "ハチは*この道を*通って*キャンディを*運んで*いきます",
+     "width": 150
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 289,
+     "locale": "es",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 99,
+     "y": 245,
+     "locale": "es",
+     "text": "La abeja transporta el caramelo siguiendo este recorrido",
+     "width": 180
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 61,
+     "y": 288,
+     "locale": "zh",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 131,
+     "y": 263,
+     "locale": "zh",
+     "text": "蜜蜂沿这条路径搬动糖果",
+     "width": 100
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 98,
+     "y": 289,
+     "locale": "ko",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 118,
+     "y": 247,
+     "locale": "ko",
+     "text": "꿀벌은 이 길을 *따라 사탕을 *들고 가요.",
+     "width": 130
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 98,
+     "y": 289,
+     "locale": "br",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 115,
+     "y": 247,
+     "locale": "br",
+     "text": "A abelha carrega doces por este caminho",
+     "width": 150
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 76,
+     "y": 290,
+     "locale": "tr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 100,
+     "y": 254,
+     "locale": "tr",
+     "text": "Arı bu yol boyunca şeker taşır",
+     "width": 150
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 85,
+     "y": 289,
+     "locale": "nl",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 99,
+     "y": 234,
+     "locale": "nl",
+     "text": "De bij draagt het snoepje via deze route met zich mee",
+     "width": 150
+    }
+   }
+  ]
+ },
+ "localized": {
+  "En": [
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 155,
+     "y": 261,
+     "locale": "en",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 57,
+     "y": 271,
+     "locale": "en",
+     "text": "The bee carries candy along this path",
+     "width": 200
+    }
+   }
+  ],
+  "Ru": [
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 98,
+     "y": 289,
+     "locale": "ru",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 127,
+     "y": 247,
+     "locale": "ru",
+     "text": "Пчела носит леденец по траектории",
+     "width": 100
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 56,
+     "y": 262,
+     "locale": "de",
+     "text": "Die Biene trägt das Bonbon diesen Pfad entlang",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 155,
+     "y": 252,
+     "locale": "de",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 55,
+     "y": 268,
+     "locale": "fr",
+     "text": "L'abeille transporte le bonbon le long de ce chemin",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 155,
+     "y": 252,
+     "locale": "fr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 98,
+     "y": 289,
+     "locale": "it",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 122,
+     "y": 244,
+     "locale": "it",
+     "text": "L'ape trasporta il bonbon lungo questo percorso",
+     "width": 150
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 98,
+     "y": 289,
+     "locale": "ja",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 121,
+     "y": 247,
+     "locale": "ja",
+     "text": "ハチは*この道を*通って*キャンディを*運んで*いきます",
+     "width": 150
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 79,
+     "y": 289,
+     "locale": "es",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 99,
+     "y": 245,
+     "locale": "es",
+     "text": "La abeja transporta el caramelo siguiendo este recorrido",
+     "width": 180
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 61,
+     "y": 288,
+     "locale": "zh",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 131,
+     "y": 263,
+     "locale": "zh",
+     "text": "蜜蜂沿这条路径搬动糖果",
+     "width": 100
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 98,
+     "y": 289,
+     "locale": "ko",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 118,
+     "y": 247,
+     "locale": "ko",
+     "text": "꿀벌은 이 길을 *따라 사탕을 *들고 가요.",
+     "width": 130
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 98,
+     "y": 289,
+     "locale": "br",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 115,
+     "y": 247,
+     "locale": "br",
+     "text": "A abelha carrega doces por este caminho",
+     "width": 150
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 76,
+     "y": 290,
+     "locale": "tr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 100,
+     "y": 254,
+     "locale": "tr",
+     "text": "Arı bu yol boyunca şeker taşır",
+     "width": 150
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorial09",
+    "attrs": {
+     "x": 85,
+     "y": 289,
+     "locale": "nl",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 99,
+     "y": 234,
+     "locale": "nl",
+     "text": "De bij draagt het snoepje via deze route met zich mee",
+     "width": 150
+    }
+   }
+  ]
+ }
+}

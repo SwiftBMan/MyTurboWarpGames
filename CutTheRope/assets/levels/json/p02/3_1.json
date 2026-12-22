@@ -1,0 +1,746 @@
+{
+ "id": "p02_l00",
+ "source": "3_1.xml",
+ "chapter": {
+  "index": 2,
+  "box": 3,
+  "labelKey": "BOX3_LABEL",
+  "name": "Foil Box"
+ },
+ "level": {
+  "index": 0,
+  "number": 1
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 63,
+    "y": 376
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 68,
+    "y": 101
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 177,
+    "y": 185,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 162,
+    "y": 376,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 271,
+    "y": 106,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 65,
+    "y": 239,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": 200,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 266,
+    "y": 377
+   }
+  },
+  {
+   "type": "tutorialText",
+   "attrs": {
+    "x": 67,
+    "y": 259,
+    "locale": "en",
+    "text": "Some rope hooks can be moved with your finger",
+    "width": 200
+   }
+  },
+  {
+   "type": "tutorial04",
+   "attrs": {
+    "x": 53,
+    "y": 284,
+    "locale": "en",
+    "angle": 130,
+    "moveSpeed": 100,
+    "rotateSpeed": 100
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 178,
+    "y": 40,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects",
+  "Ru",
+  "Fr",
+  "De",
+  "It",
+  "Ja",
+  "Es",
+  "Zh",
+  "Ko",
+  "Br",
+  "Tr",
+  "Nl"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 63,
+     "y": 376
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 68,
+     "y": 101
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 177,
+     "y": 185,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 162,
+     "y": 376,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 271,
+     "y": 106,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 65,
+     "y": 239,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": 200,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 266,
+     "y": 377
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 67,
+     "y": 259,
+     "locale": "en",
+     "text": "Some rope hooks can be moved with your finger",
+     "width": 200
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 53,
+     "y": 284,
+     "locale": "en",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 178,
+     "y": 40,
+     "radius": 100
+    }
+   }
+  ],
+  "Ru": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 56,
+     "y": 285,
+     "locale": "ru",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 69,
+     "y": 267,
+     "locale": "ru",
+     "text": "Некоторые крепежи можно двигать пальцем",
+     "width": 200
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 43,
+     "y": 283,
+     "locale": "fr",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 78,
+     "y": 243,
+     "locale": "fr",
+     "text": "Certains crochets de corde peuvent être déplacés avec votre doigt",
+     "width": 220
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 44,
+     "y": 282,
+     "locale": "de",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 66,
+     "y": 237,
+     "locale": "de",
+     "text": "Einige Seilhaken kannst du mit dem Finger verschieben.",
+     "width": 200
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 54,
+     "y": 282,
+     "locale": "it",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 72,
+     "y": 255,
+     "locale": "it",
+     "text": "Puoi muovere alcuni ganci di corda con il dito",
+     "width": 200
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 55,
+     "y": 283,
+     "locale": "ja",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 63,
+     "y": 262,
+     "locale": "ja",
+     "text": "指で*動かすことの*できる*ロープフックも*あります",
+     "width": 200
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 52,
+     "y": 289,
+     "locale": "es",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 76,
+     "y": 254,
+     "locale": "es",
+     "text": "Los enganches de algunas cuerdas se pueden mover con el dedo.",
+     "width": 210
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 50,
+     "y": 283,
+     "locale": "zh",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 49,
+     "y": 258,
+     "locale": "zh",
+     "text": "可用你的手指*移动一些绳钩",
+     "width": 150
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 54,
+     "y": 283,
+     "locale": "ko",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 70,
+     "y": 275,
+     "locale": "ko",
+     "text": "어떤 줄 고리는 *손가락으로 *움직일 수 있어요.",
+     "width": 200
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 54,
+     "y": 283,
+     "locale": "br",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 76,
+     "y": 254,
+     "locale": "br",
+     "text": "Alguns ganchos de corda podem ser movidos com o seu dedo",
+     "width": 200
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 53,
+     "y": 285,
+     "locale": "tr",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 59,
+     "y": 260,
+     "locale": "tr",
+     "text": "Bazı ip kancaları parmağınla taşınabilir",
+     "width": 200
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 49,
+     "y": 280,
+     "locale": "nl",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 53,
+     "y": 247,
+     "locale": "nl",
+     "text": "Je kunt sommige touwhaken met je vinger verplaatsen",
+     "width": 200
+    }
+   }
+  ]
+ },
+ "localized": {
+  "Ru": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 56,
+     "y": 285,
+     "locale": "ru",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 69,
+     "y": 267,
+     "locale": "ru",
+     "text": "Некоторые крепежи можно двигать пальцем",
+     "width": 200
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 43,
+     "y": 283,
+     "locale": "fr",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 78,
+     "y": 243,
+     "locale": "fr",
+     "text": "Certains crochets de corde peuvent être déplacés avec votre doigt",
+     "width": 220
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 44,
+     "y": 282,
+     "locale": "de",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 66,
+     "y": 237,
+     "locale": "de",
+     "text": "Einige Seilhaken kannst du mit dem Finger verschieben.",
+     "width": 200
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 54,
+     "y": 282,
+     "locale": "it",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 72,
+     "y": 255,
+     "locale": "it",
+     "text": "Puoi muovere alcuni ganci di corda con il dito",
+     "width": 200
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 55,
+     "y": 283,
+     "locale": "ja",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 63,
+     "y": 262,
+     "locale": "ja",
+     "text": "指で*動かすことの*できる*ロープフックも*あります",
+     "width": 200
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 52,
+     "y": 289,
+     "locale": "es",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 76,
+     "y": 254,
+     "locale": "es",
+     "text": "Los enganches de algunas cuerdas se pueden mover con el dedo.",
+     "width": 210
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 50,
+     "y": 283,
+     "locale": "zh",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 49,
+     "y": 258,
+     "locale": "zh",
+     "text": "可用你的手指*移动一些绳钩",
+     "width": 150
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 54,
+     "y": 283,
+     "locale": "ko",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 70,
+     "y": 275,
+     "locale": "ko",
+     "text": "어떤 줄 고리는 *손가락으로 *움직일 수 있어요.",
+     "width": 200
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 54,
+     "y": 283,
+     "locale": "br",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 76,
+     "y": 254,
+     "locale": "br",
+     "text": "Alguns ganchos de corda podem ser movidos com o seu dedo",
+     "width": 200
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 53,
+     "y": 285,
+     "locale": "tr",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 59,
+     "y": 260,
+     "locale": "tr",
+     "text": "Bazı ip kancaları parmağınla taşınabilir",
+     "width": 200
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 49,
+     "y": 280,
+     "locale": "nl",
+     "angle": 130,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 53,
+     "y": 247,
+     "locale": "nl",
+     "text": "Je kunt sommige touwhaken met je vinger verplaatsen",
+     "width": 200
+    }
+   }
+  ]
+ }
+}

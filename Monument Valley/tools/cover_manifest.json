@@ -1,0 +1,408 @@
+{
+ "camera": {
+  "scale": 0.068059,
+  "center": [
+   2.029858,
+   0.14961,
+   -2.070623
+  ],
+  "near": 2.82,
+  "far": 4.96,
+  "ortho_size": 7.3466
+ },
+ "framing": {
+  "note": "按原版实机截图反推：正交投影下等比缩放 + 平移。zoom 由塔体白色包围盒的高占比定，平移由包围盒中心定。",
+  "ref": "ref/cover_orig.jpg (608x1080)",
+  "ref_tower_white_bbox": [
+   116.0,
+   250.0,
+   490.0,
+   807.0
+  ],
+  "zoom": 1.674251,
+  "target": [
+   239.21,
+   393.93
+  ]
+ },
+ "tower_screen_bbox": [
+  104.78,
+  373.64,
+  186.34,
+  601.51
+ ],
+ "logo_screen_bbox": [
+  37.45,
+  438.89,
+  -333.59,
+  -235.91
+ ],
+ "meshes": [
+  {
+   "name": "bga",
+   "obj": "cover_bga.obj",
+   "texture": "cover_tex_bga",
+   "texture_src": "LevelSelect_Background_Tex",
+   "blend": "default",
+   "cull": false,
+   "tris": 4,
+   "clipped_verts": 0,
+   "bbox": [
+    -79.508,
+    -43.412,
+    -8.884,
+    8.884,
+    61.66,
+    79.008
+   ],
+   "alpha": false
+  },
+  {
+   "name": "bgb",
+   "obj": "cover_bgb.obj",
+   "texture": "cover_tex_bgb",
+   "texture_src": "LevelSelect_BackgroundB_Tex",
+   "blend": "default",
+   "cull": false,
+   "tris": 2,
+   "clipped_verts": 0,
+   "bbox": [
+    -48.039,
+    -44.567,
+    -7.729,
+    7.729,
+    -3.742,
+    48.039
+   ],
+   "alpha": false
+  },
+  {
+   "name": "shadow",
+   "obj": "cover_shadow.obj",
+   "texture": "cover_tex_shadow",
+   "texture_src": "Shadow",
+   "blend": "multiply",
+   "cull": false,
+   "tris": 8,
+   "clipped_verts": 0,
+   "bbox": [
+    -14.997,
+    -22.252,
+    1.517,
+    -1.517,
+    -18.025,
+    14.997
+   ],
+   "alpha": false
+  },
+  {
+   "name": "logo",
+   "obj": "cover_logo.obj",
+   "texture": "cover_tex_logo",
+   "texture_src": "White",
+   "blend": "default",
+   "cull": true,
+   "tris": 1184,
+   "clipped_verts": 0,
+   "bbox": [
+    -26.172,
+    7.08,
+    15.525,
+    -15.142,
+    10.082,
+    26.171
+   ],
+   "alpha": false
+  },
+  {
+   "name": "tower",
+   "obj": "cover_tower.obj",
+   "texture": "cover_tex_tower",
+   "texture_src": "Dreidel",
+   "blend": "default",
+   "cull": true,
+   "tris": 2058,
+   "clipped_verts": 141,
+   "bbox": [
+    -18.483,
+    -19.144,
+    1.353,
+    -1.353,
+    -3.2,
+    18.483
+   ],
+   "alpha": false
+  },
+  {
+   "name": "ped",
+   "obj": "cover_ped.obj",
+   "texture": "cover_tex_ped",
+   "texture_src": "White",
+   "blend": "default",
+   "cull": true,
+   "tris": 12,
+   "clipped_verts": 0,
+   "bbox": [
+    -12.585,
+    -8.843,
+    10.892,
+    -10.892,
+    -7.449,
+    12.585
+   ],
+   "alpha": false
+  },
+  {
+   "name": "portal_petals",
+   "obj": "cover_portal_petals.obj",
+   "texture": "cover_tex_portal_petals",
+   "texture_src": "Prelude_Panning",
+   "blend": "default",
+   "cull": true,
+   "tris": 18,
+   "clipped_verts": 0,
+   "bbox": [
+    -9.427,
+    -12.028,
+    5.497,
+    -5.348,
+    -7.958,
+    9.427
+   ],
+   "alpha": false
+  },
+  {
+   "name": "portal_plate",
+   "obj": "cover_portal_plate.obj",
+   "texture": "cover_tex_portal_plate",
+   "texture_src": "Button_I",
+   "blend": "default",
+   "cull": true,
+   "tris": 174,
+   "clipped_verts": 0,
+   "bbox": [
+    -9.523,
+    -12.133,
+    5.253,
+    -5.253,
+    -7.704,
+    9.523
+   ],
+   "alpha": false
+  },
+  {
+   "name": "icon_Descent",
+   "obj": "cover_icon_Descent.obj",
+   "texture": "cover_tex_icon_Descent",
+   "texture_src": "Icon_Descent",
+   "blend": "additive",
+   "cull": false,
+   "tris": 2,
+   "clipped_verts": 0,
+   "bbox": [
+    -21.749,
+    16.518,
+    20.076,
+    -20.076,
+    17.743,
+    21.749
+   ],
+   "alpha": false
+  },
+  {
+   "name": "icon_Draggers",
+   "obj": "cover_icon_Draggers.obj",
+   "texture": "cover_tex_icon_Draggers",
+   "texture_src": "Icon_Draggers",
+   "blend": "additive",
+   "cull": false,
+   "tris": 2,
+   "clipped_verts": 0,
+   "bbox": [
+    -14.733,
+    -11.37,
+    13.06,
+    -13.06,
+    -10.146,
+    14.733
+   ],
+   "alpha": false
+  },
+  {
+   "name": "icon_GripRotate",
+   "obj": "cover_icon_GripRotate.obj",
+   "texture": "cover_tex_icon_GripRotate",
+   "texture_src": "Icon_GripRotate",
+   "blend": "additive",
+   "cull": false,
+   "tris": 2,
+   "clipped_verts": 0,
+   "bbox": [
+    -9.498,
+    -9.494,
+    13.676,
+    -8.019,
+    -7.403,
+    15.155
+   ],
+   "alpha": false
+  },
+  {
+   "name": "icon_InsideBox",
+   "obj": "cover_icon_InsideBox.obj",
+   "texture": "cover_tex_icon_InsideBox",
+   "texture_src": "Icon_InsideBox",
+   "blend": "additive",
+   "cull": false,
+   "tris": 2,
+   "clipped_verts": 0,
+   "bbox": [
+    -17.05,
+    5.611,
+    21.229,
+    -15.572,
+    7.702,
+    22.707
+   ],
+   "alpha": false
+  },
+  {
+   "name": "icon_Intro",
+   "obj": "cover_icon_Intro.obj",
+   "texture": "cover_tex_icon_Intro",
+   "texture_src": "Icon_Intro",
+   "blend": "additive",
+   "cull": false,
+   "tris": 2,
+   "clipped_verts": 0,
+   "bbox": [
+    -15.155,
+    -9.494,
+    8.019,
+    -13.676,
+    -7.403,
+    9.498
+   ],
+   "alpha": false
+  },
+  {
+   "name": "icon_Keep",
+   "obj": "cover_icon_Keep.obj",
+   "texture": "cover_tex_icon_Keep",
+   "texture_src": "Icon_Keep",
+   "blend": "additive",
+   "cull": false,
+   "tris": 2,
+   "clipped_verts": 0,
+   "bbox": [
+    -22.285,
+    3.735,
+    20.612,
+    -20.612,
+    4.959,
+    22.285
+   ],
+   "alpha": false
+  },
+  {
+   "name": "icon_Labyrinth",
+   "obj": "cover_icon_Labyrinth.obj",
+   "texture": "cover_tex_icon_Labyrinth",
+   "texture_src": "Icon_Labyrinth",
+   "blend": "additive",
+   "cull": false,
+   "tris": 2,
+   "clipped_verts": 0,
+   "bbox": [
+    -22.707,
+    5.611,
+    15.572,
+    -21.229,
+    7.702,
+    17.05
+   ],
+   "alpha": false
+  },
+  {
+   "name": "icon_Prelude",
+   "obj": "cover_icon_Prelude.obj",
+   "texture": "cover_tex_icon_Prelude",
+   "texture_src": "Icon_Prelude",
+   "blend": "additive",
+   "cull": false,
+   "tris": 2,
+   "clipped_verts": 0,
+   "bbox": [
+    -10.114,
+    -6.752,
+    8.441,
+    -8.441,
+    -5.527,
+    10.114
+   ],
+   "alpha": false
+  },
+  {
+   "name": "icon_Spire",
+   "obj": "cover_icon_Spire.obj",
+   "texture": "cover_tex_icon_Spire",
+   "texture_src": "Icon_Spire",
+   "blend": "additive",
+   "cull": false,
+   "tris": 2,
+   "clipped_verts": 0,
+   "bbox": [
+    -17.667,
+    8.354,
+    15.994,
+    -15.994,
+    9.578,
+    17.667
+   ],
+   "alpha": false
+  },
+  {
+   "name": "icon_Zen",
+   "obj": "cover_icon_Zen.obj",
+   "texture": "cover_tex_icon_Zen",
+   "texture_src": "Icon_Zen",
+   "blend": "additive",
+   "cull": false,
+   "tris": 2,
+   "clipped_verts": 0,
+   "bbox": [
+    -26.79,
+    13.776,
+    19.654,
+    -25.311,
+    15.867,
+    21.133
+   ],
+   "alpha": false
+  }
+ ],
+ "fog": {
+  "note": "Custom/HeightFog 的雾项已按编译后 GLSL 复刻：alpha = saturate((dot(worldPos, _Plane.xyz) - _Plane.w) * _Density)，rgb = mix(colour, _FogColour, alpha)；逐顶点混合。",
+  "params": {
+   "colour": [
+    0.19534026,
+    0.22745098,
+    0.21000922
+   ],
+   "density": 0.3,
+   "plane": [
+    1.0,
+    -1.0,
+    1.0,
+    33.0
+   ]
+  },
+  "max_vertex_alpha_step": 1.0,
+  "measured_residual": {
+   "note": "逐顶点混合 vs 逐片元混合的实测差异（build/probe/fog_vf.py，封面相机，塔体覆盖 20594 px）：平均 |Δ| 0.00025，p99 0.0098，最大 0.0205；差异只出现在雾过渡带跨越单个三角形的 0.13% 像素上。",
+   "mean_abs": 0.00025,
+   "p99": 0.0098,
+   "max_abs": 0.0205
+  }
+ }
+}

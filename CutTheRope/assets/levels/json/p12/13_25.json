@@ -1,0 +1,261 @@
+{
+ "id": "p12_l24",
+ "source": "13_25.xml",
+ "chapter": {
+  "index": 12,
+  "box": 13,
+  "labelKey": "BOX13_LABEL",
+  "name": "Steam Box"
+ },
+ "level": {
+  "index": 24,
+  "number": 25
+ },
+ "canvas": {
+  "gridSize": 32,
+  "width": 320,
+  "height": 480
+ },
+ "gameDesign": {
+  "twoParts": "true",
+  "ropePhysicsSpeed": 1,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "candyL",
+   "attrs": {
+    "x": 74,
+    "y": 362
+   }
+  },
+  {
+   "type": "candyR",
+   "attrs": {
+    "x": 263,
+    "y": 364
+   }
+  },
+  {
+   "type": "steamTube",
+   "attrs": {
+    "x": 71,
+    "y": 414,
+    "angle": 0
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 164,
+    "y": 410
+   }
+  },
+  {
+   "type": "steamTube",
+   "attrs": {
+    "x": 166,
+    "y": 66,
+    "angle": " 180"
+   }
+  },
+  {
+   "type": "steamTube",
+   "attrs": {
+    "x": 256,
+    "y": 418,
+    "angle": 0
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 252,
+    "y": 140
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 64,
+    "y": 141
+   }
+  },
+  {
+   "type": "bouncer2",
+   "attrs": {
+    "x": 16,
+    "y": 221,
+    "angle": 90,
+    "size": 2,
+    "path": "290,0",
+    "moveSpeed": 40
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 70,
+    "y": 298,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 164,
+    "y": 155,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 256,
+    "y": 301,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "rotatedCircle",
+   "attrs": {
+    "x": 162,
+    "y": 219,
+    "size": 140,
+    "handleAngle": 0,
+    "oneHandle": "false"
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 33,
+    "y": 444,
+    "radius": 30
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "candyL",
+    "attrs": {
+     "x": 74,
+     "y": 362
+    }
+   },
+   {
+    "type": "candyR",
+    "attrs": {
+     "x": 263,
+     "y": 364
+    }
+   },
+   {
+    "type": "steamTube",
+    "attrs": {
+     "x": 71,
+     "y": 414,
+     "angle": 0
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 164,
+     "y": 410
+    }
+   },
+   {
+    "type": "steamTube",
+    "attrs": {
+     "x": 166,
+     "y": 66,
+     "angle": " 180"
+    }
+   },
+   {
+    "type": "steamTube",
+    "attrs": {
+     "x": 256,
+     "y": 418,
+     "angle": 0
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 252,
+     "y": 140
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 64,
+     "y": 141
+    }
+   },
+   {
+    "type": "bouncer2",
+    "attrs": {
+     "x": 16,
+     "y": 221,
+     "angle": 90,
+     "size": 2,
+     "path": "290,0",
+     "moveSpeed": 40
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 70,
+     "y": 298,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 164,
+     "y": 155,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 256,
+     "y": 301,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "rotatedCircle",
+    "attrs": {
+     "x": 162,
+     "y": 219,
+     "size": 140,
+     "handleAngle": 0,
+     "oneHandle": "false"
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 33,
+     "y": 444,
+     "radius": 30
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

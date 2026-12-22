@@ -1,0 +1,268 @@
+{
+ "id": "p01_l07",
+ "source": "2_8.xml",
+ "chapter": {
+  "index": 1,
+  "box": 2,
+  "labelKey": "BOX2_LABEL",
+  "name": "Fabric Box"
+ },
+ "level": {
+  "index": 7,
+  "number": 8
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 105,
+    "y": 381
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 103,
+    "y": 447,
+    "length": 50,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 240,
+    "y": 94,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 238,
+    "y": 350,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 105,
+    "y": 365
+   }
+  },
+  {
+   "type": "spike4",
+   "attrs": {
+    "x": 167,
+    "y": 251,
+    "angle": 0,
+    "size": 4,
+    "path": "0,0",
+    "rotateSpeed": 90,
+    "toggled": "false"
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 54,
+    "y": 156,
+    "angle": 0
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 239,
+    "y": 420
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 118,
+    "y": 155,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 241,
+    "y": 149,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": 35,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 113,
+    "y": 48,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 105,
+     "y": 381
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 103,
+     "y": 447,
+     "length": 50,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 240,
+     "y": 94,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 238,
+     "y": 350,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 105,
+     "y": 365
+    }
+   },
+   {
+    "type": "spike4",
+    "attrs": {
+     "x": 167,
+     "y": 251,
+     "angle": 0,
+     "size": 4,
+     "path": "0,0",
+     "rotateSpeed": 90,
+     "toggled": "false"
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 54,
+     "y": 156,
+     "angle": 0
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 239,
+     "y": 420
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 118,
+     "y": 155,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 241,
+     "y": 149,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": 35,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 113,
+     "y": 48,
+     "radius": 100
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

@@ -1,0 +1,254 @@
+{
+ "id": "p06_l08",
+ "source": "7_9.xml",
+ "chapter": {
+  "index": 6,
+  "box": 7,
+  "labelKey": "BOX7_LABEL",
+  "name": "Gift Box"
+ },
+ "level": {
+  "index": 8,
+  "number": 9
+ },
+ "canvas": {
+  "gridSize": 32,
+  "width": 320,
+  "height": 480
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 65,
+    "y": 131,
+    "length": 150,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": 60,
+    "moveVertical": "false",
+    "moveOffset": 30,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 260,
+    "y": 132,
+    "length": 150,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": 60,
+    "moveVertical": "false",
+    "moveOffset": 30,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 158,
+    "y": 34,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 161,
+    "y": 288
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 160,
+    "y": 107,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 79,
+    "y": 363,
+    "timeout": 20
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 74,
+    "y": 432
+   }
+  },
+  {
+   "type": "spike2",
+   "attrs": {
+    "x": 143,
+    "y": 425,
+    "angle": 270,
+    "size": 2,
+    "toggled": "false"
+   }
+  },
+  {
+   "type": "spike4",
+   "attrs": {
+    "x": 21,
+    "y": 271,
+    "angle": 270,
+    "size": 4,
+    "toggled": "false"
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 64,
+    "y": 70,
+    "radius": 30
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 65,
+     "y": 131,
+     "length": 150,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": 60,
+     "moveVertical": "false",
+     "moveOffset": 30,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 260,
+     "y": 132,
+     "length": 150,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": 60,
+     "moveVertical": "false",
+     "moveOffset": 30,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 158,
+     "y": 34,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 161,
+     "y": 288
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 160,
+     "y": 107,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 79,
+     "y": 363,
+     "timeout": 20
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 74,
+     "y": 432
+    }
+   },
+   {
+    "type": "spike2",
+    "attrs": {
+     "x": 143,
+     "y": 425,
+     "angle": 270,
+     "size": 2,
+     "toggled": "false"
+    }
+   },
+   {
+    "type": "spike4",
+    "attrs": {
+     "x": 21,
+     "y": 271,
+     "angle": 270,
+     "size": 4,
+     "toggled": "false"
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 64,
+     "y": 70,
+     "radius": 30
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

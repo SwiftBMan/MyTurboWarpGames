@@ -1,0 +1,241 @@
+{
+ "id": "p12_l03",
+ "source": "13_4.xml",
+ "chapter": {
+  "index": 12,
+  "box": 13,
+  "labelKey": "BOX13_LABEL",
+  "name": "Steam Box"
+ },
+ "level": {
+  "index": 3,
+  "number": 4
+ },
+ "canvas": {
+  "gridSize": 32,
+  "width": 320,
+  "height": 480
+ },
+ "gameDesign": {
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "target",
+   "attrs": {
+    "x": 123,
+    "y": 43
+   }
+  },
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 124,
+    "y": 168
+   }
+  },
+  {
+   "type": "steamTube",
+   "attrs": {
+    "x": 123,
+    "y": 219,
+    "angle": 0
+   }
+  },
+  {
+   "type": "steamTube",
+   "attrs": {
+    "x": 206,
+    "y": 327,
+    "angle": 0
+   }
+  },
+  {
+   "type": "steamTube",
+   "attrs": {
+    "x": 122,
+    "y": 432,
+    "angle": 0
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 122,
+    "y": 361,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 46,
+    "y": 161,
+    "angle": 0
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 282,
+    "y": 271,
+    "angle": 180
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 207,
+    "y": 261,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 125,
+    "y": 111,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 46,
+    "y": 264,
+    "angle": 0
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 282,
+    "y": 160,
+    "angle": 180
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 285,
+    "y": 214,
+    "radius": 30
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "target",
+    "attrs": {
+     "x": 123,
+     "y": 43
+    }
+   },
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 124,
+     "y": 168
+    }
+   },
+   {
+    "type": "steamTube",
+    "attrs": {
+     "x": 123,
+     "y": 219,
+     "angle": 0
+    }
+   },
+   {
+    "type": "steamTube",
+    "attrs": {
+     "x": 206,
+     "y": 327,
+     "angle": 0
+    }
+   },
+   {
+    "type": "steamTube",
+    "attrs": {
+     "x": 122,
+     "y": 432,
+     "angle": 0
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 122,
+     "y": 361,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 46,
+     "y": 161,
+     "angle": 0
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 282,
+     "y": 271,
+     "angle": 180
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 207,
+     "y": 261,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 125,
+     "y": 111,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 46,
+     "y": 264,
+     "angle": 0
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 282,
+     "y": 160,
+     "angle": 180
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 285,
+     "y": 214,
+     "radius": 30
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

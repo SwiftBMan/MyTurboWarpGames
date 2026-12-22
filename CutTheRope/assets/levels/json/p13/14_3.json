@@ -1,0 +1,188 @@
+{
+ "id": "p13_l02",
+ "source": "14_3.xml",
+ "chapter": {
+  "index": 13,
+  "box": 14,
+  "labelKey": "BOX14_LABEL",
+  "name": "Lantern Box"
+ },
+ "level": {
+  "index": 2,
+  "number": 3
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "special": 3,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "target",
+   "attrs": {
+    "x": 74,
+    "y": 361
+   }
+  },
+  {
+   "type": "lantern",
+   "attrs": {
+    "x": 276,
+    "y": 311,
+    "path": "0,-180",
+    "moveSpeed": 30,
+    "candyCaptured": "true"
+   }
+  },
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 277,
+    "y": 365,
+    "group": 0,
+    "angle": 270
+   }
+  },
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 70,
+    "y": 90,
+    "group": 0,
+    "angle": 0
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 215,
+    "y": 260,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 215,
+    "y": 171,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 215,
+    "y": 90,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "lantern",
+   "attrs": {
+    "x": 75,
+    "y": 269,
+    "candyCaptured": "true"
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 211,
+    "y": 347,
+    "radius": 30
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "target",
+    "attrs": {
+     "x": 74,
+     "y": 361
+    }
+   },
+   {
+    "type": "lantern",
+    "attrs": {
+     "x": 276,
+     "y": 311,
+     "path": "0,-180",
+     "moveSpeed": 30,
+     "candyCaptured": "true"
+    }
+   },
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 277,
+     "y": 365,
+     "group": 0,
+     "angle": 270
+    }
+   },
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 70,
+     "y": 90,
+     "group": 0,
+     "angle": 0
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 215,
+     "y": 260,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 215,
+     "y": 171,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 215,
+     "y": 90,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "lantern",
+    "attrs": {
+     "x": 75,
+     "y": 269,
+     "candyCaptured": "true"
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 211,
+     "y": 347,
+     "radius": 30
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

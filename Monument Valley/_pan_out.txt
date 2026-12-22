@@ -1,0 +1,12 @@
+state 0:
+  tile 12 center=[2.0, -4.0, -6.0] rect=(2.121,-6.940,3.536,-6.124)
+  tile 5  center=[6.0, 0.0, -9.0] rect=(1.414,-6.532,2.828,-5.715)
+  overlap x=True y=True -> edge=True
+state 1:
+  tile 12 center=[2.0, 0.0, -6.0] rect=(2.121,-3.674,3.536,-2.858)
+  tile 5  center=[6.0, 0.0, -9.0] rect=(1.414,-6.532,2.828,-5.715)
+  overlap x=True y=False -> edge=False
+state 2:
+  tile 12 center=[2.0, 0.0, -6.0] rect=(2.121,-3.674,3.536,-2.858)
+  tile 5  center=[6.0, 6.0, -3.0] rect=(-2.828,0.816,-1.414,1.633)
+  overlap x=False y=False -> edge=False

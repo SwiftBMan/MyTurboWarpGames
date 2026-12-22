@@ -1,0 +1,311 @@
+{
+ "id": "p14_l19",
+ "source": "15_20.xml",
+ "chapter": {
+  "index": 14,
+  "box": 15,
+  "labelKey": "BOX15_LABEL",
+  "name": "Cheese Box"
+ },
+ "level": {
+  "index": 19,
+  "number": 20
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 155,
+    "y": 94
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 158,
+    "y": 435
+   }
+  },
+  {
+   "type": "gap",
+   "attrs": {
+    "x": 65,
+    "y": 328,
+    "angle": 0,
+    "radius": 50,
+    "activeTime": 1.0,
+    "index": 3
+   }
+  },
+  {
+   "type": "gap",
+   "attrs": {
+    "x": 160,
+    "y": 326,
+    "angle": 0,
+    "radius": 50,
+    "activeTime": 1.0,
+    "index": 2
+   }
+  },
+  {
+   "type": "gap",
+   "attrs": {
+    "x": 240,
+    "y": 327,
+    "angle": 0,
+    "radius": 50,
+    "activeTime": 1.0,
+    "index": 1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 70,
+    "y": 275,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 157,
+    "y": 277,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 245,
+    "y": 280,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 163,
+    "y": 220,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 156,
+    "y": 91
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 49,
+    "y": 93,
+    "angle": 0,
+    "isCloneable": "false"
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 269,
+    "y": 94,
+    "angle": 180,
+    "isCloneable": "false"
+   }
+  },
+  {
+   "type": "spike3",
+   "attrs": {
+    "x": 9,
+    "y": 312,
+    "angle": 90,
+    "size": 3,
+    "path": "280,0",
+    "moveSpeed": 60,
+    "toggled": "false"
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 159,
+    "y": 36,
+    "radius": 30
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 155,
+     "y": 94
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 158,
+     "y": 435
+    }
+   },
+   {
+    "type": "gap",
+    "attrs": {
+     "x": 65,
+     "y": 328,
+     "angle": 0,
+     "radius": 50,
+     "activeTime": 1.0,
+     "index": 3
+    }
+   },
+   {
+    "type": "gap",
+    "attrs": {
+     "x": 160,
+     "y": 326,
+     "angle": 0,
+     "radius": 50,
+     "activeTime": 1.0,
+     "index": 2
+    }
+   },
+   {
+    "type": "gap",
+    "attrs": {
+     "x": 240,
+     "y": 327,
+     "angle": 0,
+     "radius": 50,
+     "activeTime": 1.0,
+     "index": 1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 70,
+     "y": 275,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 157,
+     "y": 277,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 245,
+     "y": 280,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 163,
+     "y": 220,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 156,
+     "y": 91
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 49,
+     "y": 93,
+     "angle": 0,
+     "isCloneable": "false"
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 269,
+     "y": 94,
+     "angle": 180,
+     "isCloneable": "false"
+    }
+   },
+   {
+    "type": "spike3",
+    "attrs": {
+     "x": 9,
+     "y": 312,
+     "angle": 90,
+     "size": 3,
+     "path": "280,0",
+     "moveSpeed": 60,
+     "toggled": "false"
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 159,
+     "y": 36,
+     "radius": 30
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

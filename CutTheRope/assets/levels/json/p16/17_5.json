@@ -1,0 +1,272 @@
+{
+ "id": "p16_l04",
+ "source": "17_5.xml",
+ "chapter": {
+  "index": 16,
+  "box": 17,
+  "labelKey": "BOX17_LABEL",
+  "name": "Mechanical"
+ },
+ "level": {
+  "index": 4,
+  "number": 5
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "nightLevel": "false"
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "transporter",
+   "attrs": {
+    "x": 27,
+    "y": 389,
+    "type": "manual",
+    "direction": "forward",
+    "velocity": 10,
+    "angle": 0,
+    "width": 50,
+    "length": 270
+   }
+  },
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 46,
+    "y": 276
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 51,
+    "y": 203,
+    "length": 50,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "part": "L",
+    "bindBulb": "false",
+    "bulbNumber": "first"
+   }
+  },
+  {
+   "type": "transporter",
+   "attrs": {
+    "x": 24,
+    "y": 120,
+    "type": "manual",
+    "direction": "forward",
+    "velocity": 10,
+    "angle": 0,
+    "width": 50,
+    "length": 270
+   }
+  },
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 44,
+    "y": 117,
+    "group": 0,
+    "angle": 90
+   }
+  },
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 48,
+    "y": 387,
+    "group": 0,
+    "angle": 270
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 159,
+    "y": 206,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 216,
+    "y": 207,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 100,
+    "y": 204,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 276,
+    "y": 202
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 157,
+    "y": 204
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 160,
+    "y": 441,
+    "radius": 30
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "transporter",
+    "attrs": {
+     "x": 27,
+     "y": 389,
+     "type": "manual",
+     "direction": "forward",
+     "velocity": 10,
+     "angle": 0,
+     "width": 50,
+     "length": 270
+    }
+   },
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 46,
+     "y": 276
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 51,
+     "y": 203,
+     "length": 50,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "part": "L",
+     "bindBulb": "false",
+     "bulbNumber": "first"
+    }
+   },
+   {
+    "type": "transporter",
+    "attrs": {
+     "x": 24,
+     "y": 120,
+     "type": "manual",
+     "direction": "forward",
+     "velocity": 10,
+     "angle": 0,
+     "width": 50,
+     "length": 270
+    }
+   },
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 44,
+     "y": 117,
+     "group": 0,
+     "angle": 90
+    }
+   },
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 48,
+     "y": 387,
+     "group": 0,
+     "angle": 270
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 159,
+     "y": 206,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 216,
+     "y": 207,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 100,
+     "y": 204,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 276,
+     "y": 202
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 157,
+     "y": 204
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 160,
+     "y": 441,
+     "radius": 30
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

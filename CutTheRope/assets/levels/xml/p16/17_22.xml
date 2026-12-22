@@ -1,0 +1,25 @@
+<map>
+<layer name="settings">
+<map width="320" height="480" gridSize="32" />
+<gameDesign twoParts="true" ropePhysicsSpeed="1" nightLevel="false" />
+</layer>
+<layer name="Objects">
+<candyL x="257" y="120" />
+<grab x="254" y="33" length="53" wheel="false" gun="false" kickable="false" kicked="false" radius="-1" invisible="false" moveLength="-1" moveVertical="false" moveOffset="0" spider="false" part="L" bindBulb="false" bulbNumber="first" />
+<grab x="77" y="32" length="53" wheel="false" gun="false" kickable="false" kicked="false" radius="-1" invisible="false" moveLength="-1" moveVertical="false" moveOffset="0" spider="false" part="R" bindBulb="false" bulbNumber="first" />
+<candyR x="78" y="121" />
+<target x="163" y="58" />
+<transporter x="42" y="179" type="manual" direction="forward" velocity="10" angle="0" width="58" length="237" />
+<star x="77" y="362" timeout="-1" />
+<bubble x="253" y="373" />
+<transporter x="256" y="156" type="manual" direction="forward" velocity="10" angle="-90" width="58" length="240" />
+<bubble x="251" y="289" />
+<bubble x="252" y="207" />
+<star x="255" y="442" timeout="-1" />
+<star x="78" y="73" timeout="-1" />
+<bouncer1 x="66" y="245" angle="48" size="1" />
+<grab x="156" y="318" length="45" wheel="false" gun="false" kickable="false" kicked="false" radius="60" invisible="false" moveLength="-1" moveVertical="false" moveOffset="0" spider="false" part="L" bindBulb="false" bulbNumber="first" />
+<pump x="75" y="416" angle="0" />
+<hiddenElement x="252" y="71" radius="30" />
+</layer>
+</map>

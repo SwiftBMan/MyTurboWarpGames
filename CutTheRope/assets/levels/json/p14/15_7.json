@@ -1,0 +1,313 @@
+{
+ "id": "p14_l06",
+ "source": "15_7.xml",
+ "chapter": {
+  "index": 14,
+  "box": 15,
+  "labelKey": "BOX15_LABEL",
+  "name": "Cheese Box"
+ },
+ "level": {
+  "index": 6,
+  "number": 7
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 286,
+    "y": 154
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 58,
+    "y": 74
+   }
+  },
+  {
+   "type": "gap",
+   "attrs": {
+    "x": 207,
+    "y": 233,
+    "angle": 0,
+    "radius": 50,
+    "activeTime": 1.0,
+    "index": 2
+   }
+  },
+  {
+   "type": "gap",
+   "attrs": {
+    "x": 285,
+    "y": 188,
+    "angle": 0,
+    "radius": 50,
+    "activeTime": 1.0,
+    "index": 1
+   }
+  },
+  {
+   "type": "ghost",
+   "attrs": {
+    "x": 282,
+    "y": 283,
+    "bouncer": "true",
+    "bubble": "true",
+    "grab": "false",
+    "radius": 40,
+    "angle": -30
+   }
+  },
+  {
+   "type": "ghost",
+   "attrs": {
+    "x": 215,
+    "y": 323,
+    "bouncer": "true",
+    "bubble": "true",
+    "grab": "false",
+    "radius": 40,
+    "angle": -30
+   }
+  },
+  {
+   "type": "ghost",
+   "attrs": {
+    "x": 147,
+    "y": 361,
+    "bouncer": "true",
+    "bubble": "true",
+    "grab": "false",
+    "radius": 40,
+    "angle": -30
+   }
+  },
+  {
+   "type": "gap",
+   "attrs": {
+    "x": 136,
+    "y": 274,
+    "angle": 0,
+    "radius": 50,
+    "activeTime": 1.0,
+    "index": 3
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 180,
+    "y": 274,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 255,
+    "y": 232,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 100,
+    "y": 320,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "gap",
+   "attrs": {
+    "x": 49,
+    "y": 322,
+    "angle": 0,
+    "radius": 50,
+    "activeTime": 1.0,
+    "index": 4
+   }
+  },
+  {
+   "type": "ghost",
+   "attrs": {
+    "x": 70,
+    "y": 404,
+    "bouncer": "true",
+    "bubble": "true",
+    "grab": "false",
+    "radius": 40,
+    "angle": -30
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 164,
+    "y": 80,
+    "radius": 30
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 286,
+     "y": 154
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 58,
+     "y": 74
+    }
+   },
+   {
+    "type": "gap",
+    "attrs": {
+     "x": 207,
+     "y": 233,
+     "angle": 0,
+     "radius": 50,
+     "activeTime": 1.0,
+     "index": 2
+    }
+   },
+   {
+    "type": "gap",
+    "attrs": {
+     "x": 285,
+     "y": 188,
+     "angle": 0,
+     "radius": 50,
+     "activeTime": 1.0,
+     "index": 1
+    }
+   },
+   {
+    "type": "ghost",
+    "attrs": {
+     "x": 282,
+     "y": 283,
+     "bouncer": "true",
+     "bubble": "true",
+     "grab": "false",
+     "radius": 40,
+     "angle": -30
+    }
+   },
+   {
+    "type": "ghost",
+    "attrs": {
+     "x": 215,
+     "y": 323,
+     "bouncer": "true",
+     "bubble": "true",
+     "grab": "false",
+     "radius": 40,
+     "angle": -30
+    }
+   },
+   {
+    "type": "ghost",
+    "attrs": {
+     "x": 147,
+     "y": 361,
+     "bouncer": "true",
+     "bubble": "true",
+     "grab": "false",
+     "radius": 40,
+     "angle": -30
+    }
+   },
+   {
+    "type": "gap",
+    "attrs": {
+     "x": 136,
+     "y": 274,
+     "angle": 0,
+     "radius": 50,
+     "activeTime": 1.0,
+     "index": 3
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 180,
+     "y": 274,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 255,
+     "y": 232,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 100,
+     "y": 320,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "gap",
+    "attrs": {
+     "x": 49,
+     "y": 322,
+     "angle": 0,
+     "radius": 50,
+     "activeTime": 1.0,
+     "index": 4
+    }
+   },
+   {
+    "type": "ghost",
+    "attrs": {
+     "x": 70,
+     "y": 404,
+     "bouncer": "true",
+     "bubble": "true",
+     "grab": "false",
+     "radius": 40,
+     "angle": -30
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 164,
+     "y": 80,
+     "radius": 30
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

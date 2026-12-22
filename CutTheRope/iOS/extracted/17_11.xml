@@ -1,0 +1,27 @@
+<map>
+<layer name="settings">
+<map width="320" height="480" gridSize="32" />
+<gameDesign twoParts="false" ropePhysicsSpeed="1.0" nightLevel="false" />
+</layer>
+<layer name="Objects">
+<grab x="140" y="229" length="125" wheel="false" gun="false" kickable="false" kicked="false" radius="-1" invisible="false" moveLength="-1" moveVertical="false" moveOffset="0" spider="false" part="L" bindBulb="false" bulbNumber="first" />
+<candy x="141" y="68" />
+<target x="140" y="291" />
+<transporter x="43" y="454" type="manual" direction="backward" velocity="10" angle="90" width="50" length="400" />
+<steamTube x="59" y="70" angle=" 90" />
+<bubble x="140" y="72" />
+<gravitySwitch x="138" y="404" />
+<spike3 x="194" y="209" angle="90" size="3" toggled="false" />
+<star x="221" y="352" timeout="-1" />
+<star x="221" y="269" timeout="-1" />
+<star x="223" y="185" timeout="-1" />
+<steamTube x="266" y="161" angle=" 270" />
+<steamTube x="266" y="206" angle=" 270" />
+<steamTube x="266" y="250" angle=" 270" />
+<spike3 x="194" y="346" angle="90" size="3" toggled="false" />
+<steamTube x="266" y="384" angle=" 270" />
+<steamTube x="266" y="339" angle=" 270" />
+<steamTube x="266" y="295" angle=" 270" />
+<hiddenElement x="77" y="294" radius="30" />
+</layer>
+</map>

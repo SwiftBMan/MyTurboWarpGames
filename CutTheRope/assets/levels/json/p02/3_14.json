@@ -1,0 +1,818 @@
+{
+ "id": "p02_l13",
+ "source": "3_14.xml",
+ "chapter": {
+  "index": 2,
+  "box": 3,
+  "labelKey": "BOX3_LABEL",
+  "name": "Foil Box"
+ },
+ "level": {
+  "index": 13,
+  "number": 14
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 28,
+    "y": 122
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 33,
+    "y": 51,
+    "length": 40,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 229,
+    "y": 427
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 95,
+    "y": 220,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": 70,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "true",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 289,
+    "y": 303,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 227,
+    "y": 221,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": 65,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "true",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 32,
+    "y": 220,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "electro",
+   "attrs": {
+    "x": 225,
+    "y": 368,
+    "initialDelay": 0.0,
+    "offTime": 2.0,
+    "onTime": 2.0,
+    "angle": 0,
+    "size": 5,
+    "toggled": "false"
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 160,
+    "y": 285,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "tutorialText",
+   "attrs": {
+    "x": 20,
+    "y": 366,
+    "locale": "en",
+    "text": "Avoid the electric sparks",
+    "width": 140
+   }
+  },
+  {
+   "type": "tutorial06",
+   "attrs": {
+    "x": 89,
+    "y": 350,
+    "locale": "en",
+    "moveSpeed": 100,
+    "rotateSpeed": 100
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 174,
+    "y": 82,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects",
+  "Ru",
+  "Fr",
+  "De",
+  "It",
+  "Ja",
+  "Es",
+  "Zh",
+  "Ko",
+  "Br",
+  "Tr",
+  "Nl"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 28,
+     "y": 122
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 33,
+     "y": 51,
+     "length": 40,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 229,
+     "y": 427
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 95,
+     "y": 220,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": 70,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "true",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 289,
+     "y": 303,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 227,
+     "y": 221,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": 65,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "true",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 32,
+     "y": 220,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "electro",
+    "attrs": {
+     "x": 225,
+     "y": 368,
+     "initialDelay": 0.0,
+     "offTime": 2.0,
+     "onTime": 2.0,
+     "angle": 0,
+     "size": 5,
+     "toggled": "false"
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 160,
+     "y": 285,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 366,
+     "locale": "en",
+     "text": "Avoid the electric sparks",
+     "width": 140
+    }
+   },
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 89,
+     "y": 350,
+     "locale": "en",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 174,
+     "y": 82,
+     "radius": 100
+    }
+   }
+  ],
+  "Ru": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 88,
+     "y": 351,
+     "locale": "ru",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 19,
+     "y": 367,
+     "locale": "ru",
+     "text": "Избегайте электрических искр",
+     "width": 140
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 89,
+     "y": 335,
+     "locale": "fr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 351,
+     "locale": "fr",
+     "text": "Évitez les étincelles électriques",
+     "width": 140
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 89,
+     "y": 350,
+     "locale": "de",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 366,
+     "locale": "de",
+     "text": "Weiche den elektrischen Funken aus.",
+     "width": 140
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 88,
+     "y": 351,
+     "locale": "it",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 19,
+     "y": 367,
+     "locale": "it",
+     "text": "Evita le cariche elettriche",
+     "width": 140
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 88,
+     "y": 351,
+     "locale": "ja",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 19,
+     "y": 367,
+     "locale": "ja",
+     "text": "電気スパークは*避け*ましょう",
+     "width": 140
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 88,
+     "y": 351,
+     "locale": "es",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 19,
+     "y": 367,
+     "locale": "es",
+     "text": "Ten cuidado con las chispas.",
+     "width": 140
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 88,
+     "y": 351,
+     "locale": "zh",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 19,
+     "y": 367,
+     "locale": "zh",
+     "text": "避开电火花",
+     "width": 140
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 88,
+     "y": 351,
+     "locale": "ko",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 19,
+     "y": 367,
+     "locale": "ko",
+     "text": "전기 불꽃을 *피하세요.",
+     "width": 140
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 88,
+     "y": 351,
+     "locale": "br",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 19,
+     "y": 367,
+     "locale": "br",
+     "text": "Evite as faíscas elétricas",
+     "width": 140
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 88,
+     "y": 351,
+     "locale": "tr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 19,
+     "y": 367,
+     "locale": "tr",
+     "text": "Elektrik kıvılcımlarından kaçın",
+     "width": 140
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 88,
+     "y": 351,
+     "locale": "nl",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 19,
+     "y": 367,
+     "locale": "nl",
+     "text": "Probeer de stroomvonken te ontwijken",
+     "width": 140
+    }
+   }
+  ]
+ },
+ "localized": {
+  "Ru": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 88,
+     "y": 351,
+     "locale": "ru",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 19,
+     "y": 367,
+     "locale": "ru",
+     "text": "Избегайте электрических искр",
+     "width": 140
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 89,
+     "y": 335,
+     "locale": "fr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 351,
+     "locale": "fr",
+     "text": "Évitez les étincelles électriques",
+     "width": 140
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 89,
+     "y": 350,
+     "locale": "de",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 20,
+     "y": 366,
+     "locale": "de",
+     "text": "Weiche den elektrischen Funken aus.",
+     "width": 140
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 88,
+     "y": 351,
+     "locale": "it",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 19,
+     "y": 367,
+     "locale": "it",
+     "text": "Evita le cariche elettriche",
+     "width": 140
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 88,
+     "y": 351,
+     "locale": "ja",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 19,
+     "y": 367,
+     "locale": "ja",
+     "text": "電気スパークは*避け*ましょう",
+     "width": 140
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 88,
+     "y": 351,
+     "locale": "es",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 19,
+     "y": 367,
+     "locale": "es",
+     "text": "Ten cuidado con las chispas.",
+     "width": 140
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 88,
+     "y": 351,
+     "locale": "zh",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 19,
+     "y": 367,
+     "locale": "zh",
+     "text": "避开电火花",
+     "width": 140
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 88,
+     "y": 351,
+     "locale": "ko",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 19,
+     "y": 367,
+     "locale": "ko",
+     "text": "전기 불꽃을 *피하세요.",
+     "width": 140
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 88,
+     "y": 351,
+     "locale": "br",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 19,
+     "y": 367,
+     "locale": "br",
+     "text": "Evite as faíscas elétricas",
+     "width": 140
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 88,
+     "y": 351,
+     "locale": "tr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 19,
+     "y": 367,
+     "locale": "tr",
+     "text": "Elektrik kıvılcımlarından kaçın",
+     "width": 140
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 88,
+     "y": 351,
+     "locale": "nl",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 19,
+     "y": 367,
+     "locale": "nl",
+     "text": "Probeer de stroomvonken te ontwijken",
+     "width": 140
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+<map>
+<layer name="settings">
+<map width="320" height="480" gridSize="32" />
+<gameDesign twoParts="false" ropePhysicsSpeed="1.0" nightLevel="false" />
+</layer>
+<layer name="Objects">
+<transporter x="41" y="341" type="manual" direction="forward" velocity="10" angle="0" width="65" length="150" />
+<transporter x="42" y="411" type="manual" direction="forward" velocity="10" angle="0" width="60" length="150" />
+<steamTube x="156" y="320" angle="0" />
+<target x="253" y="141" />
+<candy x="158" y="266" />
+<star x="76" y="80" timeout="-1" />
+<star x="157" y="398" timeout="-1" />
+<bouncer1 x="86" y="404" angle="9" size="1" />
+<steamTube x="253" y="320" angle="0" />
+<bubble x="86" y="339" />
+<star x="253" y="267" timeout="-1" />
+<hiddenElement x="158" y="82" radius="30" />
+</layer>
+</map>

@@ -1,0 +1,256 @@
+{
+ "id": "p08_l05",
+ "source": "9_6.xml",
+ "chapter": {
+  "index": 8,
+  "box": 9,
+  "labelKey": "BOX9_LABEL",
+  "name": "Toolbox"
+ },
+ "level": {
+  "index": 5,
+  "number": 6
+ },
+ "canvas": {
+  "gridSize": 32,
+  "width": 320,
+  "height": 480
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "gravitySwitch",
+   "attrs": {
+    "x": 58,
+    "y": 210
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 258,
+    "y": 323
+   }
+  },
+  {
+   "type": "bouncer2",
+   "attrs": {
+    "x": 160,
+    "y": 95,
+    "angle": 0,
+    "size": 2
+   }
+  },
+  {
+   "type": "bouncer2",
+   "attrs": {
+    "x": 159,
+    "y": 366,
+    "angle": 0,
+    "size": 2
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 160,
+    "y": 186,
+    "path": "RW65",
+    "moveSpeed": 65,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 160,
+    "y": 209,
+    "path": "RC40",
+    "moveSpeed": 60,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 160,
+    "y": 209,
+    "path": "RW10",
+    "moveSpeed": 20,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 58,
+    "y": 313,
+    "angle": 0
+   }
+  },
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 155,
+    "y": 299
+   }
+  },
+  {
+   "type": "spike3",
+   "attrs": {
+    "x": 158,
+    "y": 439,
+    "angle": 0,
+    "size": 3,
+    "path": "0,-120",
+    "moveSpeed": 30,
+    "toggled": "false"
+   }
+  },
+  {
+   "type": "spike3",
+   "attrs": {
+    "x": 159,
+    "y": 160,
+    "angle": 0,
+    "size": 3,
+    "path": "0,-120",
+    "moveSpeed": 30,
+    "toggled": "false"
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 161,
+    "y": 449,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "gravitySwitch",
+    "attrs": {
+     "x": 58,
+     "y": 210
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 258,
+     "y": 323
+    }
+   },
+   {
+    "type": "bouncer2",
+    "attrs": {
+     "x": 160,
+     "y": 95,
+     "angle": 0,
+     "size": 2
+    }
+   },
+   {
+    "type": "bouncer2",
+    "attrs": {
+     "x": 159,
+     "y": 366,
+     "angle": 0,
+     "size": 2
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 160,
+     "y": 186,
+     "path": "RW65",
+     "moveSpeed": 65,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 160,
+     "y": 209,
+     "path": "RC40",
+     "moveSpeed": 60,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 160,
+     "y": 209,
+     "path": "RW10",
+     "moveSpeed": 20,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 58,
+     "y": 313,
+     "angle": 0
+    }
+   },
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 155,
+     "y": 299
+    }
+   },
+   {
+    "type": "spike3",
+    "attrs": {
+     "x": 158,
+     "y": 439,
+     "angle": 0,
+     "size": 3,
+     "path": "0,-120",
+     "moveSpeed": 30,
+     "toggled": "false"
+    }
+   },
+   {
+    "type": "spike3",
+    "attrs": {
+     "x": 159,
+     "y": 160,
+     "angle": 0,
+     "size": 3,
+     "path": "0,-120",
+     "moveSpeed": 30,
+     "toggled": "false"
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 161,
+     "y": 449,
+     "radius": 100
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

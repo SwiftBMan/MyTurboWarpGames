@@ -1,0 +1,807 @@
+{
+ "id": "p08_l00",
+ "source": "9_1.xml",
+ "chapter": {
+  "index": 8,
+  "box": 9,
+  "labelKey": "BOX9_LABEL",
+  "name": "Toolbox"
+ },
+ "level": {
+  "index": 0,
+  "number": 1
+ },
+ "canvas": {
+  "gridSize": 32,
+  "width": 320,
+  "height": 480
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "star",
+   "attrs": {
+    "x": 159,
+    "y": 306,
+    "path": "RW100",
+    "moveSpeed": 100,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 161,
+    "y": 308,
+    "path": "RW50",
+    "moveSpeed": 50,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 162,
+    "y": 308,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 53,
+    "y": 128
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 56,
+    "y": 46,
+    "length": 50,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 226,
+    "y": 334
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 256,
+    "y": 45,
+    "length": 260,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "spike4",
+   "attrs": {
+    "x": 99,
+    "y": 365,
+    "angle": -70,
+    "size": 4,
+    "toggled": 1
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 281,
+    "y": 444,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects",
+  "Ru",
+  "en",
+  "It",
+  "Ja",
+  "De",
+  "Fr",
+  "Es",
+  "Zh",
+  "Ko",
+  "Br",
+  "Tr",
+  "Nl"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "star",
+    "attrs": {
+     "x": 159,
+     "y": 306,
+     "path": "RW100",
+     "moveSpeed": 100,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 161,
+     "y": 308,
+     "path": "RW50",
+     "moveSpeed": 50,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 162,
+     "y": 308,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 53,
+     "y": 128
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 56,
+     "y": 46,
+     "length": 50,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 226,
+     "y": 334
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 256,
+     "y": 45,
+     "length": 260,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "spike4",
+    "attrs": {
+     "x": 99,
+     "y": 365,
+     "angle": -70,
+     "size": 4,
+     "toggled": 1
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 281,
+     "y": 444,
+     "radius": 100
+    }
+   }
+  ],
+  "Ru": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 126,
+     "y": 401,
+     "locale": "ru",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 146,
+     "y": 392,
+     "locale": "ru",
+     "text": "Поворачивайте пилу с помощью этой кнопки",
+     "width": 150
+    }
+   }
+  ],
+  "en": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 143,
+     "y": 393,
+     "locale": "en",
+     "text": "Turn the blades with this button",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 126,
+     "y": 401,
+     "locale": "en",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 126,
+     "y": 401,
+     "locale": "it",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 152,
+     "y": 392,
+     "locale": "it",
+     "text": "Attiva le lame con questo tasto",
+     "width": 150
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 126,
+     "y": 401,
+     "locale": "ja",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 146,
+     "y": 377,
+     "locale": "ja",
+     "text": "このボタンで*ブレードを*ON/OFF*できます",
+     "width": 150
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 126,
+     "y": 401,
+     "locale": "de",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 152,
+     "y": 392,
+     "locale": "de",
+     "text": "Schalte die Klingen mit dieser Taste an und aus.",
+     "width": 155
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 126,
+     "y": 401,
+     "locale": "fr",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 146,
+     "y": 392,
+     "locale": "fr",
+     "text": "Active les lames avec ce bouton",
+     "width": 150
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 133,
+     "y": 411,
+     "locale": "es",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 147,
+     "y": 380,
+     "locale": "es",
+     "text": "Utiliza este botón para activar o desactivar las cuchillas.",
+     "width": 180
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 126,
+     "y": 401,
+     "locale": "zh",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 146,
+     "y": 395,
+     "locale": "zh",
+     "text": "用此按钮转动叶片",
+     "width": 150
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 126,
+     "y": 407,
+     "locale": "ko",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 132,
+     "y": 386,
+     "locale": "ko",
+     "text": "버튼을 누르면 *칼날의 작동을 *제어할 수 있어요.",
+     "width": 150
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 126,
+     "y": 401,
+     "locale": "br",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 152,
+     "y": 392,
+     "locale": "br",
+     "text": "Alterne as lâminas com este botão",
+     "width": 150
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 126,
+     "y": 401,
+     "locale": "tr",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 135,
+     "y": 393,
+     "locale": "tr",
+     "text": "Bu düğmeyle bıçaklara geç",
+     "width": 150
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 130,
+     "y": 401,
+     "locale": "nl",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 146,
+     "y": 392,
+     "locale": "nl",
+     "text": "Draai de messen met deze knop",
+     "width": 150
+    }
+   }
+  ]
+ },
+ "localized": {
+  "Ru": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 126,
+     "y": 401,
+     "locale": "ru",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 146,
+     "y": 392,
+     "locale": "ru",
+     "text": "Поворачивайте пилу с помощью этой кнопки",
+     "width": 150
+    }
+   }
+  ],
+  "en": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 143,
+     "y": 393,
+     "locale": "en",
+     "text": "Turn the blades with this button",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 126,
+     "y": 401,
+     "locale": "en",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 126,
+     "y": 401,
+     "locale": "it",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 152,
+     "y": 392,
+     "locale": "it",
+     "text": "Attiva le lame con questo tasto",
+     "width": 150
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 126,
+     "y": 401,
+     "locale": "ja",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 146,
+     "y": 377,
+     "locale": "ja",
+     "text": "このボタンで*ブレードを*ON/OFF*できます",
+     "width": 150
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 126,
+     "y": 401,
+     "locale": "de",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 152,
+     "y": 392,
+     "locale": "de",
+     "text": "Schalte die Klingen mit dieser Taste an und aus.",
+     "width": 155
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 126,
+     "y": 401,
+     "locale": "fr",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 146,
+     "y": 392,
+     "locale": "fr",
+     "text": "Active les lames avec ce bouton",
+     "width": 150
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 133,
+     "y": 411,
+     "locale": "es",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 147,
+     "y": 380,
+     "locale": "es",
+     "text": "Utiliza este botón para activar o desactivar las cuchillas.",
+     "width": 180
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 126,
+     "y": 401,
+     "locale": "zh",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 146,
+     "y": 395,
+     "locale": "zh",
+     "text": "用此按钮转动叶片",
+     "width": 150
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 126,
+     "y": 407,
+     "locale": "ko",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 132,
+     "y": 386,
+     "locale": "ko",
+     "text": "버튼을 누르면 *칼날의 작동을 *제어할 수 있어요.",
+     "width": 150
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 126,
+     "y": 401,
+     "locale": "br",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 152,
+     "y": 392,
+     "locale": "br",
+     "text": "Alterne as lâminas com este botão",
+     "width": 150
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 126,
+     "y": 401,
+     "locale": "tr",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 135,
+     "y": 393,
+     "locale": "tr",
+     "text": "Bu düğmeyle bıçaklara geç",
+     "width": 150
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 130,
+     "y": 401,
+     "locale": "nl",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 146,
+     "y": 392,
+     "locale": "nl",
+     "text": "Draai de messen met deze knop",
+     "width": 150
+    }
+   }
+  ]
+ }
+}

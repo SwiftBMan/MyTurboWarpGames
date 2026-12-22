@@ -1,0 +1,217 @@
+{
+ "id": "p14_l13",
+ "source": "15_14.xml",
+ "chapter": {
+  "index": 14,
+  "box": 15,
+  "labelKey": "BOX15_LABEL",
+  "name": "Cheese Box"
+ },
+ "level": {
+  "index": 13,
+  "number": 14
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 169,
+    "y": 417
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 49,
+    "y": 67
+   }
+  },
+  {
+   "type": "gap",
+   "attrs": {
+    "x": 50,
+    "y": 335,
+    "angle": 0,
+    "radius": 50,
+    "activeTime": 1.0,
+    "index": 2
+   }
+  },
+  {
+   "type": "gap",
+   "attrs": {
+    "x": 268,
+    "y": 336,
+    "angle": 0,
+    "radius": 50,
+    "activeTime": 1.0,
+    "index": 1
+   }
+  },
+  {
+   "type": "steamTube",
+   "attrs": {
+    "x": 74,
+    "y": 160,
+    "angle": " 90"
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 168,
+    "y": 417
+   }
+  },
+  {
+   "type": "gravitySwitch",
+   "attrs": {
+    "x": 269,
+    "y": 418
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 266,
+    "y": 69,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 170,
+    "y": 69,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 218,
+    "y": 69,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 117,
+    "y": 69,
+    "radius": 30
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 169,
+     "y": 417
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 49,
+     "y": 67
+    }
+   },
+   {
+    "type": "gap",
+    "attrs": {
+     "x": 50,
+     "y": 335,
+     "angle": 0,
+     "radius": 50,
+     "activeTime": 1.0,
+     "index": 2
+    }
+   },
+   {
+    "type": "gap",
+    "attrs": {
+     "x": 268,
+     "y": 336,
+     "angle": 0,
+     "radius": 50,
+     "activeTime": 1.0,
+     "index": 1
+    }
+   },
+   {
+    "type": "steamTube",
+    "attrs": {
+     "x": 74,
+     "y": 160,
+     "angle": " 90"
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 168,
+     "y": 417
+    }
+   },
+   {
+    "type": "gravitySwitch",
+    "attrs": {
+     "x": 269,
+     "y": 418
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 266,
+     "y": 69,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 170,
+     "y": 69,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 218,
+     "y": 69,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 117,
+     "y": 69,
+     "radius": 30
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

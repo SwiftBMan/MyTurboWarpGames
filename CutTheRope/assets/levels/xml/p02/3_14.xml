@@ -1,0 +1,64 @@
+<map>
+<layer name="settings">
+<map width="320" height="480" gridSize="32" />
+<gameDesign special="1" twoParts="false" ropePhysicsSpeed="1.0" water="0" waterSpeed="0" />
+</layer>
+<layer name="Objects">
+<candy x="28" y="122" />
+<grab x="33" y="51" length="40" wheel="false" gun="false" kickable="false" kicked="false" radius="-1" invisible="false" moveLength="-1" moveVertical="false" moveOffset="0" spider="false" helicopter="false" part="L" hidePath="false" />
+<target x="229" y="427" />
+<grab x="95" y="220" length="100" wheel="false" gun="false" kickable="false" kicked="false" radius="70" invisible="false" moveLength="-1" moveVertical="false" moveOffset="0" spider="true" helicopter="false" part="L" hidePath="false" />
+<star x="289" y="303" timeout="-1" />
+<grab x="227" y="221" length="100" wheel="false" gun="false" kickable="false" kicked="false" radius="65" invisible="false" moveLength="-1" moveVertical="false" moveOffset="0" spider="true" helicopter="false" part="L" hidePath="false" />
+<star x="32" y="220" timeout="-1" />
+<electro x="225" y="368" initialDelay="0.0" offTime="2.0" onTime="2.0" angle="0" size="5" toggled="false" />
+<star x="160" y="285" timeout="-1" />
+<tutorialText x="20" y="366" locale="en" text="Avoid the electric sparks" width="140" />
+<tutorial06 x="89" y="350" locale="en" moveSpeed="100" rotateSpeed="100" />
+<hiddenElement x="174" y="82" radius="100" />
+</layer>
+<layer name="Ru">
+<tutorial06 x="88" y="351" locale="ru" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="19" y="367" locale="ru" text="Избегайте электрических искр" width="140" />
+</layer>
+<layer name="Fr">
+<tutorial06 x="89" y="335" locale="fr" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="20" y="351" locale="fr" text="Évitez les étincelles électriques" width="140" />
+</layer>
+<layer name="De">
+<tutorial06 x="89" y="350" locale="de" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="20" y="366" locale="de" text="Weiche den elektrischen Funken aus." width="140" />
+</layer>
+<layer name="It">
+<tutorial06 x="88" y="351" locale="it" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="19" y="367" locale="it" text="Evita le cariche elettriche" width="140" />
+</layer>
+<layer name="Ja">
+<tutorial06 x="88" y="351" locale="ja" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="19" y="367" locale="ja" text="電気スパークは*避け*ましょう" width="140" />
+</layer>
+<layer name="Es">
+<tutorial06 x="88" y="351" locale="es" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="19" y="367" locale="es" text="Ten cuidado con las chispas." width="140" />
+</layer>
+<layer name="Zh">
+<tutorial06 x="88" y="351" locale="zh" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="19" y="367" locale="zh" text="避开电火花" width="140" />
+</layer>
+<layer name="Ko">
+<tutorial06 x="88" y="351" locale="ko" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="19" y="367" locale="ko" text="전기 불꽃을 *피하세요." width="140" />
+</layer>
+<layer name="Br">
+<tutorial06 x="88" y="351" locale="br" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="19" y="367" locale="br" text="Evite as faíscas elétricas" width="140" />
+</layer>
+<layer name="Tr">
+<tutorial06 x="88" y="351" locale="tr" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="19" y="367" locale="tr" text="Elektrik kıvılcımlarından kaçın" width="140" />
+</layer>
+<layer name="Nl">
+<tutorial06 x="88" y="351" locale="nl" moveSpeed="100" rotateSpeed="100" />
+<tutorialText x="19" y="367" locale="nl" text="Probeer de stroomvonken te ontwijken" width="140" />
+</layer>
+</map>

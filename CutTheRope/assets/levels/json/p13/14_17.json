@@ -1,0 +1,255 @@
+{
+ "id": "p13_l16",
+ "source": "14_17.xml",
+ "chapter": {
+  "index": 13,
+  "box": 14,
+  "labelKey": "BOX14_LABEL",
+  "name": "Lantern Box"
+ },
+ "level": {
+  "index": 16,
+  "number": 17
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 215,
+    "y": 99,
+    "group": 2,
+    "angle": 90
+   }
+  },
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 129,
+    "y": 278,
+    "group": 0,
+    "angle": 270,
+    "path": "100,0",
+    "moveSpeed": 50
+   }
+  },
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 42,
+    "y": 276,
+    "group": 2,
+    "angle": 270
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 276,
+    "y": 421
+   }
+  },
+  {
+   "type": "lantern",
+   "attrs": {
+    "x": 38,
+    "y": 76,
+    "candyCaptured": "true"
+   }
+  },
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 125,
+    "y": 100,
+    "group": 0,
+    "angle": 90
+   }
+  },
+  {
+   "type": "gravitySwitch",
+   "attrs": {
+    "x": 48,
+    "y": 433
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 141,
+    "y": 349,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 115,
+    "y": 381,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 157,
+    "y": 401,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "lantern",
+   "attrs": {
+    "x": 279,
+    "y": 281,
+    "candyCaptured": "true"
+   }
+  },
+  {
+   "type": "bouncer1",
+   "attrs": {
+    "x": 131,
+    "y": 442,
+    "angle": 0,
+    "size": 1
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 286,
+    "y": 78,
+    "radius": 30
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 215,
+     "y": 99,
+     "group": 2,
+     "angle": 90
+    }
+   },
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 129,
+     "y": 278,
+     "group": 0,
+     "angle": 270,
+     "path": "100,0",
+     "moveSpeed": 50
+    }
+   },
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 42,
+     "y": 276,
+     "group": 2,
+     "angle": 270
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 276,
+     "y": 421
+    }
+   },
+   {
+    "type": "lantern",
+    "attrs": {
+     "x": 38,
+     "y": 76,
+     "candyCaptured": "true"
+    }
+   },
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 125,
+     "y": 100,
+     "group": 0,
+     "angle": 90
+    }
+   },
+   {
+    "type": "gravitySwitch",
+    "attrs": {
+     "x": 48,
+     "y": 433
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 141,
+     "y": 349,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 115,
+     "y": 381,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 157,
+     "y": 401,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "lantern",
+    "attrs": {
+     "x": 279,
+     "y": 281,
+     "candyCaptured": "true"
+    }
+   },
+   {
+    "type": "bouncer1",
+    "attrs": {
+     "x": 131,
+     "y": 442,
+     "angle": 0,
+     "size": 1
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 286,
+     "y": 78,
+     "radius": 30
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

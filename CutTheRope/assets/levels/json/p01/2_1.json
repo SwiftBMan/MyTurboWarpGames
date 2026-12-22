@@ -1,0 +1,780 @@
+{
+ "id": "p01_l00",
+ "source": "2_1.xml",
+ "chapter": {
+  "index": 1,
+  "box": 2,
+  "labelKey": "BOX2_LABEL",
+  "name": "Fabric Box"
+ },
+ "level": {
+  "index": 0,
+  "number": 1
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 161,
+    "y": 220
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 254,
+    "y": 416
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 299,
+    "y": 89,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 20,
+    "y": 89,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 161,
+    "y": 171,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 42,
+    "y": 237,
+    "angle": 0
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 277,
+    "y": 233,
+    "angle": 180
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 162,
+    "y": 88,
+    "length": 110,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 161,
+    "y": 334,
+    "angle": -90
+   }
+  },
+  {
+   "type": "tutorialText",
+   "attrs": {
+    "x": 22,
+    "y": 357,
+    "locale": "en",
+    "text": "Tap the Air Cushion to blow objects",
+    "width": 180
+   }
+  },
+  {
+   "type": "tutorial04",
+   "attrs": {
+    "x": 101,
+    "y": 347,
+    "locale": "en",
+    "angle": 180,
+    "moveSpeed": 100,
+    "rotateSpeed": 100
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 51,
+    "y": 422,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects",
+  "Ru",
+  "Fr",
+  "De",
+  "It",
+  "Ja",
+  "Es",
+  "Zh",
+  "Ko",
+  "Br",
+  "Tr",
+  "Nl"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 161,
+     "y": 220
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 254,
+     "y": 416
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 299,
+     "y": 89,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 20,
+     "y": 89,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 161,
+     "y": 171,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 42,
+     "y": 237,
+     "angle": 0
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 277,
+     "y": 233,
+     "angle": 180
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 162,
+     "y": 88,
+     "length": 110,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 161,
+     "y": 334,
+     "angle": -90
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 22,
+     "y": 357,
+     "locale": "en",
+     "text": "Tap the Air Cushion to blow objects",
+     "width": 180
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 101,
+     "y": 347,
+     "locale": "en",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 51,
+     "y": 422,
+     "radius": 100
+    }
+   }
+  ],
+  "Ru": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 104,
+     "y": 350,
+     "locale": "ru",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 22,
+     "y": 357,
+     "locale": "ru",
+     "text": "Нажмите на подушку, чтобы подуть на леденец",
+     "width": 180
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 101,
+     "y": 347,
+     "locale": "fr",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 22,
+     "y": 357,
+     "locale": "fr",
+     "text": "Tapotez le coussin d'air pour pousser les objets",
+     "width": 180
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 102,
+     "y": 347,
+     "locale": "de",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 23,
+     "y": 357,
+     "locale": "de",
+     "text": "Tippe das Luftkissen an, um Gegenstände wegzublasen",
+     "width": 180
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 104,
+     "y": 350,
+     "locale": "it",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 22,
+     "y": 357,
+     "locale": "it",
+     "text": "Tocca il cuscino d'aria per soffiare sugli oggetti e spostarli",
+     "width": 180
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 104,
+     "y": 350,
+     "locale": "ja",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 22,
+     "y": 357,
+     "locale": "ja",
+     "text": "エアー*クッションを*タップ*して*いろいろな*ものを*吹き飛ばし*ましょう",
+     "width": 180
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 104,
+     "y": 350,
+     "locale": "es",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 22,
+     "y": 357,
+     "locale": "es",
+     "text": "Aprieta el fuelle para soplar aire y mover objetos.",
+     "width": 180
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 104,
+     "y": 350,
+     "locale": "zh",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 22,
+     "y": 357,
+     "locale": "zh",
+     "text": "触按气垫以吹起物品 ",
+     "width": 180
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 104,
+     "y": 350,
+     "locale": "ko",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 6,
+     "y": 360,
+     "locale": "ko",
+     "text": "공기 주머니를 터치하면 *물건을 날려 보내요.",
+     "width": 180
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 104,
+     "y": 350,
+     "locale": "br",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 13,
+     "y": 357,
+     "locale": "br",
+     "text": "Toque a almofada de ar para soprar objetos",
+     "width": 170
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 104,
+     "y": 350,
+     "locale": "tr",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 22,
+     "y": 357,
+     "locale": "tr",
+     "text": "Nesneleri patlatmak için Hava Yastığına dokun ",
+     "width": 180
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 104,
+     "y": 350,
+     "locale": "nl",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 22,
+     "y": 357,
+     "locale": "nl",
+     "text": "Tik op het luchtkussen om voorwerpen weg te blazen",
+     "width": 180
+    }
+   }
+  ]
+ },
+ "localized": {
+  "Ru": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 104,
+     "y": 350,
+     "locale": "ru",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 22,
+     "y": 357,
+     "locale": "ru",
+     "text": "Нажмите на подушку, чтобы подуть на леденец",
+     "width": 180
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 101,
+     "y": 347,
+     "locale": "fr",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 22,
+     "y": 357,
+     "locale": "fr",
+     "text": "Tapotez le coussin d'air pour pousser les objets",
+     "width": 180
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 102,
+     "y": 347,
+     "locale": "de",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 23,
+     "y": 357,
+     "locale": "de",
+     "text": "Tippe das Luftkissen an, um Gegenstände wegzublasen",
+     "width": 180
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 104,
+     "y": 350,
+     "locale": "it",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 22,
+     "y": 357,
+     "locale": "it",
+     "text": "Tocca il cuscino d'aria per soffiare sugli oggetti e spostarli",
+     "width": 180
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 104,
+     "y": 350,
+     "locale": "ja",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 22,
+     "y": 357,
+     "locale": "ja",
+     "text": "エアー*クッションを*タップ*して*いろいろな*ものを*吹き飛ばし*ましょう",
+     "width": 180
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 104,
+     "y": 350,
+     "locale": "es",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 22,
+     "y": 357,
+     "locale": "es",
+     "text": "Aprieta el fuelle para soplar aire y mover objetos.",
+     "width": 180
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 104,
+     "y": 350,
+     "locale": "zh",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 22,
+     "y": 357,
+     "locale": "zh",
+     "text": "触按气垫以吹起物品 ",
+     "width": 180
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 104,
+     "y": 350,
+     "locale": "ko",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 6,
+     "y": 360,
+     "locale": "ko",
+     "text": "공기 주머니를 터치하면 *물건을 날려 보내요.",
+     "width": 180
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 104,
+     "y": 350,
+     "locale": "br",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 13,
+     "y": 357,
+     "locale": "br",
+     "text": "Toque a almofada de ar para soprar objetos",
+     "width": 170
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 104,
+     "y": 350,
+     "locale": "tr",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 22,
+     "y": 357,
+     "locale": "tr",
+     "text": "Nesneleri patlatmak için Hava Yastığına dokun ",
+     "width": 180
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 104,
+     "y": 350,
+     "locale": "nl",
+     "angle": 180,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 22,
+     "y": 357,
+     "locale": "nl",
+     "text": "Tik op het luchtkussen om voorwerpen weg te blazen",
+     "width": 180
+    }
+   }
+  ]
+ }
+}

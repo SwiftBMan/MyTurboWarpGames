@@ -1,0 +1,313 @@
+{
+ "id": "p13_l04",
+ "source": "14_5.xml",
+ "chapter": {
+  "index": 13,
+  "box": 14,
+  "labelKey": "BOX14_LABEL",
+  "name": "Lantern Box"
+ },
+ "level": {
+  "index": 4,
+  "number": 5
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "target",
+   "attrs": {
+    "x": 122,
+    "y": 426
+   }
+  },
+  {
+   "type": "lantern",
+   "attrs": {
+    "x": 206,
+    "y": 63,
+    "candyCaptured": "true"
+   }
+  },
+  {
+   "type": "spike4",
+   "attrs": {
+    "x": 166,
+    "y": 131,
+    "angle": 0,
+    "size": 4,
+    "toggled": 1
+   }
+  },
+  {
+   "type": "spike4",
+   "attrs": {
+    "x": 75,
+    "y": 206,
+    "angle": 90,
+    "size": 4,
+    "toggled": 2
+   }
+  },
+  {
+   "type": "spike4",
+   "attrs": {
+    "x": 167,
+    "y": 296,
+    "angle": 0,
+    "size": 4,
+    "toggled": 2
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 129,
+    "y": 163,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "lantern",
+   "attrs": {
+    "x": 126,
+    "y": 253,
+    "candyCaptured": "true"
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 211,
+    "y": 160,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "lantern",
+   "attrs": {
+    "x": 125,
+    "y": 62,
+    "candyCaptured": "true"
+   }
+  },
+  {
+   "type": "lantern",
+   "attrs": {
+    "x": 212,
+    "y": 253,
+    "candyCaptured": "true"
+   }
+  },
+  {
+   "type": "spike4",
+   "attrs": {
+    "x": 253,
+    "y": 206,
+    "angle": 90,
+    "size": 4,
+    "toggled": 2
+   }
+  },
+  {
+   "type": "spike4",
+   "attrs": {
+    "x": 75,
+    "y": 376,
+    "angle": 90,
+    "size": 4,
+    "toggled": 1
+   }
+  },
+  {
+   "type": "spike4",
+   "attrs": {
+    "x": 253,
+    "y": 377,
+    "angle": 90,
+    "size": 4,
+    "toggled": 1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 212,
+    "y": 432,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 211,
+    "y": 428
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 50,
+    "y": 62,
+    "radius": 30
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "target",
+    "attrs": {
+     "x": 122,
+     "y": 426
+    }
+   },
+   {
+    "type": "lantern",
+    "attrs": {
+     "x": 206,
+     "y": 63,
+     "candyCaptured": "true"
+    }
+   },
+   {
+    "type": "spike4",
+    "attrs": {
+     "x": 166,
+     "y": 131,
+     "angle": 0,
+     "size": 4,
+     "toggled": 1
+    }
+   },
+   {
+    "type": "spike4",
+    "attrs": {
+     "x": 75,
+     "y": 206,
+     "angle": 90,
+     "size": 4,
+     "toggled": 2
+    }
+   },
+   {
+    "type": "spike4",
+    "attrs": {
+     "x": 167,
+     "y": 296,
+     "angle": 0,
+     "size": 4,
+     "toggled": 2
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 129,
+     "y": 163,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "lantern",
+    "attrs": {
+     "x": 126,
+     "y": 253,
+     "candyCaptured": "true"
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 211,
+     "y": 160,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "lantern",
+    "attrs": {
+     "x": 125,
+     "y": 62,
+     "candyCaptured": "true"
+    }
+   },
+   {
+    "type": "lantern",
+    "attrs": {
+     "x": 212,
+     "y": 253,
+     "candyCaptured": "true"
+    }
+   },
+   {
+    "type": "spike4",
+    "attrs": {
+     "x": 253,
+     "y": 206,
+     "angle": 90,
+     "size": 4,
+     "toggled": 2
+    }
+   },
+   {
+    "type": "spike4",
+    "attrs": {
+     "x": 75,
+     "y": 376,
+     "angle": 90,
+     "size": 4,
+     "toggled": 1
+    }
+   },
+   {
+    "type": "spike4",
+    "attrs": {
+     "x": 253,
+     "y": 377,
+     "angle": 90,
+     "size": 4,
+     "toggled": 1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 212,
+     "y": 432,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 211,
+     "y": 428
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 50,
+     "y": 62,
+     "radius": 30
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

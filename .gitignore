@@ -1,0 +1,24 @@
+# 构建产物：只保留最终 sb3，测试用的临时副本由 mvpaths.temp_project 自动清理
+build/prelude/*.sb3
+!build/prelude/prelude.sb3
+build/prelude/*.png
+build/prelude/*.obj
+build/prelude/*.json
+build/shots/_old/
+
+# 依赖 / 缓存
+**/__pycache__/
+*.pyc
+Monument Valley/.venv/
+Monument Valley/Library/
+
+# 反编译与解包产物（可从原始包重新生成，体积大）
+Monument Valley/iOS/
+ReverseEngineeringTools/
+Monument Valley/build/
+Monument Valley/backups/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.screenshots/

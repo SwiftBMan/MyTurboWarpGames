@@ -1,0 +1,24 @@
+<map>
+<layer name="settings">
+<map width="320" height="480" gridSize="32" />
+<gameDesign twoParts="false" ropePhysicsSpeed="1" water="0" waterSpeed="0" nightLevel="false" />
+</layer>
+<layer name="Objects">
+<candy x="186" y="377" />
+<target x="50" y="56" />
+<transporter x="187" y="332" type="manual" direction="forward" velocity="10" angle="90" width="55" length="240" />
+<grab x="189" y="461" length="50" wheel="false" gun="false" kickable="false" kicked="false" radius="-1" invisible="false" moveLength="-1" moveVertical="false" moveOffset="0" spider="false" helicopter="false" part="L" hidePath="false" bindBulb="false" bulbNumber="first" />
+<bubble x="188" y="378" />
+<bubble x="186" y="194" />
+<sock x="183" y="60" group="0" angle="90" />
+<sock x="78" y="278" group="0" angle="0" />
+<sock x="125" y="325" group="1" angle="270" />
+<sock x="269" y="205" group="1" angle="180" />
+<star x="243" y="205" timeout="-1" />
+<star x="120" y="89" timeout="-1" />
+<star x="50" y="202" timeout="-1" />
+<bouncer1 x="121" y="48" angle="0" size="1" />
+<hiddenElement x="60" y="337" radius="30" />
+<hidden01 x="277" y="95" angle="19" drawing="21" />
+</layer>
+</map>

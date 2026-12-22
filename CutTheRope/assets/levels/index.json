@@ -1,0 +1,6774 @@
+{
+ "levelCount": 425,
+ "chapterCount": 17,
+ "chapters": [
+  {
+   "index": 0,
+   "box": 1,
+   "labelKey": "BOX1_LABEL",
+   "name": "Cardboard Box",
+   "levels": [
+    {
+     "id": "p00_l00",
+     "level": 1,
+     "source": "1_1.xml",
+     "json": "assets/levels/json/p00/1_1.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1,
+      "tutorial01": 5,
+      "tutorial04": 1,
+      "tutorial10": 1,
+      "tutorialText": 2
+     }
+    },
+    {
+     "id": "p00_l01",
+     "level": 2,
+     "source": "1_2.xml",
+     "json": "assets/levels/json/p00/1_2.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1,
+      "tutorial09": 1,
+      "tutorialText": 1
+     }
+    },
+    {
+     "id": "p00_l02",
+     "level": 3,
+     "source": "1_3.xml",
+     "json": "assets/levels/json/p00/1_3.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p00_l03",
+     "level": 4,
+     "source": "1_4.xml",
+     "json": "assets/levels/json/p00/1_4.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p00_l04",
+     "level": 5,
+     "source": "1_5.xml",
+     "json": "assets/levels/json/p00/1_5.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1,
+      "tutorial04": 1,
+      "tutorial05": 1,
+      "tutorialText": 2
+     }
+    },
+    {
+     "id": "p00_l05",
+     "level": 6,
+     "source": "1_6.xml",
+     "json": "assets/levels/json/p00/1_6.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1,
+      "tutorial09": 1,
+      "tutorialText": 1
+     }
+    },
+    {
+     "id": "p00_l06",
+     "level": 7,
+     "source": "1_7.xml",
+     "json": "assets/levels/json/p00/1_7.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 6,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p00_l07",
+     "level": 8,
+     "source": "1_8.xml",
+     "json": "assets/levels/json/p00/1_8.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1,
+      "tutorial08": 1,
+      "tutorialText": 2
+     }
+    },
+    {
+     "id": "p00_l08",
+     "level": 9,
+     "source": "1_9.xml",
+     "json": "assets/levels/json/p00/1_9.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p00_l09",
+     "level": 10,
+     "source": "1_10.xml",
+     "json": "assets/levels/json/p00/1_10.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1,
+      "tutorial04": 1,
+      "tutorialText": 1
+     }
+    },
+    {
+     "id": "p00_l10",
+     "level": 11,
+     "source": "1_11.xml",
+     "json": "assets/levels/json/p00/1_11.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 7,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p00_l11",
+     "level": 12,
+     "source": "1_12.xml",
+     "json": "assets/levels/json/p00/1_12.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1,
+      "tutorial09": 1,
+      "tutorialText": 1
+     }
+    },
+    {
+     "id": "p00_l12",
+     "level": 13,
+     "source": "1_13.xml",
+     "json": "assets/levels/json/p00/1_13.json",
+     "objectTypes": {
+      "bubble": 3,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p00_l13",
+     "level": 14,
+     "source": "1_14.xml",
+     "json": "assets/levels/json/p00/1_14.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1,
+      "tutorial09": 1,
+      "tutorialText": 1
+     }
+    },
+    {
+     "id": "p00_l14",
+     "level": 15,
+     "source": "1_15.xml",
+     "json": "assets/levels/json/p00/1_15.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 6,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p00_l15",
+     "level": 16,
+     "source": "1_16.xml",
+     "json": "assets/levels/json/p00/1_16.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 4,
+      "hidden02": 1,
+      "hiddenElement": 1,
+      "spike2": 2,
+      "star": 3,
+      "target": 1,
+      "tutorial06": 1,
+      "tutorialText": 1
+     }
+    },
+    {
+     "id": "p00_l16",
+     "level": 17,
+     "source": "1_17.xml",
+     "json": "assets/levels/json/p00/1_17.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "spike2": 1,
+      "spike3": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p00_l17",
+     "level": 18,
+     "source": "1_18.xml",
+     "json": "assets/levels/json/p00/1_18.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 5,
+      "hiddenElement": 1,
+      "spike1": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p00_l18",
+     "level": 19,
+     "source": "1_19.xml",
+     "json": "assets/levels/json/p00/1_19.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "spike2": 1,
+      "spike4": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p00_l19",
+     "level": 20,
+     "source": "1_20.xml",
+     "json": "assets/levels/json/p00/1_20.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "spike4": 2,
+      "star": 3,
+      "target": 1,
+      "tutorial01": 5,
+      "tutorial07": 2,
+      "tutorialText": 1
+     }
+    },
+    {
+     "id": "p00_l20",
+     "level": 21,
+     "source": "1_21.xml",
+     "json": "assets/levels/json/p00/1_21.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p00_l21",
+     "level": 22,
+     "source": "1_22.xml",
+     "json": "assets/levels/json/p00/1_22.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "spike4": 2,
+      "star": 3,
+      "target": 1,
+      "tutorial01": 2,
+      "tutorial07": 4,
+      "tutorialText": 1
+     }
+    },
+    {
+     "id": "p00_l22",
+     "level": 23,
+     "source": "1_23.xml",
+     "json": "assets/levels/json/p00/1_23.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 6,
+      "hiddenElement": 1,
+      "spike4": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p00_l23",
+     "level": 24,
+     "source": "1_24.xml",
+     "json": "assets/levels/json/p00/1_24.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1,
+      "tutorial09": 1,
+      "tutorialText": 1
+     }
+    },
+    {
+     "id": "p00_l24",
+     "level": 25,
+     "source": "1_25.xml",
+     "json": "assets/levels/json/p00/1_25.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 6,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "box": 2,
+   "labelKey": "BOX2_LABEL",
+   "name": "Fabric Box",
+   "levels": [
+    {
+     "id": "p01_l00",
+     "level": 1,
+     "source": "2_1.xml",
+     "json": "assets/levels/json/p01/2_1.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 3,
+      "star": 3,
+      "target": 1,
+      "tutorial04": 1,
+      "tutorialText": 1
+     }
+    },
+    {
+     "id": "p01_l01",
+     "level": 2,
+     "source": "2_2.xml",
+     "json": "assets/levels/json/p01/2_2.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p01_l02",
+     "level": 3,
+     "source": "2_3.xml",
+     "json": "assets/levels/json/p01/2_3.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 2,
+      "spike1": 1,
+      "spike4": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p01_l03",
+     "level": 4,
+     "source": "2_4.xml",
+     "json": "assets/levels/json/p01/2_4.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 6,
+      "hiddenElement": 1,
+      "pump": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p01_l04",
+     "level": 5,
+     "source": "2_5.xml",
+     "json": "assets/levels/json/p01/2_5.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "pump": 1,
+      "spike2": 1,
+      "spike4": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p01_l05",
+     "level": 6,
+     "source": "2_6.xml",
+     "json": "assets/levels/json/p01/2_6.json",
+     "objectTypes": {
+      "bubble": 20,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p01_l06",
+     "level": 7,
+     "source": "2_7.xml",
+     "json": "assets/levels/json/p01/2_7.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "pump": 2,
+      "spike1": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p01_l07",
+     "level": 8,
+     "source": "2_8.xml",
+     "json": "assets/levels/json/p01/2_8.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 1,
+      "spike4": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p01_l08",
+     "level": 9,
+     "source": "2_9.xml",
+     "json": "assets/levels/json/p01/2_9.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "spike1": 2,
+      "star": 3,
+      "target": 1,
+      "tutorial09": 1,
+      "tutorialText": 1
+     }
+    },
+    {
+     "id": "p01_l09",
+     "level": 10,
+     "source": "2_10.xml",
+     "json": "assets/levels/json/p01/2_10.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p01_l10",
+     "level": 11,
+     "source": "2_11.xml",
+     "json": "assets/levels/json/p01/2_11.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 5,
+      "hiddenElement": 1,
+      "spike1": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p01_l11",
+     "level": 12,
+     "source": "2_12.xml",
+     "json": "assets/levels/json/p01/2_12.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 5,
+      "spike4": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p01_l12",
+     "level": 13,
+     "source": "2_13.xml",
+     "json": "assets/levels/json/p01/2_13.json",
+     "objectTypes": {
+      "bubble": 5,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p01_l13",
+     "level": 14,
+     "source": "2_14.xml",
+     "json": "assets/levels/json/p01/2_14.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 6,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p01_l14",
+     "level": 15,
+     "source": "2_15.xml",
+     "json": "assets/levels/json/p01/2_15.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 2,
+      "spike1": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p01_l15",
+     "level": 16,
+     "source": "2_16.xml",
+     "json": "assets/levels/json/p01/2_16.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 5,
+      "hiddenElement": 1,
+      "pump": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p01_l16",
+     "level": 17,
+     "source": "2_17.xml",
+     "json": "assets/levels/json/p01/2_17.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 1,
+      "star": 3,
+      "target": 1,
+      "tutorial09": 1,
+      "tutorialText": 1
+     }
+    },
+    {
+     "id": "p01_l17",
+     "level": 18,
+     "source": "2_18.xml",
+     "json": "assets/levels/json/p01/2_18.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 5,
+      "hidden01": 1,
+      "hiddenElement": 1,
+      "spike1": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p01_l18",
+     "level": 19,
+     "source": "2_19.xml",
+     "json": "assets/levels/json/p01/2_19.json",
+     "objectTypes": {
+      "bubble": 10,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "spike4": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p01_l19",
+     "level": 20,
+     "source": "2_20.xml",
+     "json": "assets/levels/json/p01/2_20.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p01_l20",
+     "level": 21,
+     "source": "2_21.xml",
+     "json": "assets/levels/json/p01/2_21.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p01_l21",
+     "level": 22,
+     "source": "2_22.xml",
+     "json": "assets/levels/json/p01/2_22.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 1,
+      "spike2": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p01_l22",
+     "level": 23,
+     "source": "2_23.xml",
+     "json": "assets/levels/json/p01/2_23.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "pump": 3,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p01_l23",
+     "level": 24,
+     "source": "2_24.xml",
+     "json": "assets/levels/json/p01/2_24.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "pump": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p01_l24",
+     "level": 25,
+     "source": "2_25.xml",
+     "json": "assets/levels/json/p01/2_25.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 2,
+      "star": 3,
+      "target": 1
+     }
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "box": 3,
+   "labelKey": "BOX3_LABEL",
+   "name": "Foil Box",
+   "levels": [
+    {
+     "id": "p02_l00",
+     "level": 1,
+     "source": "3_1.xml",
+     "json": "assets/levels/json/p02/3_1.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1,
+      "tutorial04": 1,
+      "tutorialText": 1
+     }
+    },
+    {
+     "id": "p02_l01",
+     "level": 2,
+     "source": "3_2.xml",
+     "json": "assets/levels/json/p02/3_2.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "spike1": 1,
+      "spike4": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l02",
+     "level": 3,
+     "source": "3_3.xml",
+     "json": "assets/levels/json/p02/3_3.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 4,
+      "hidden03": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l03",
+     "level": 4,
+     "source": "3_4.xml",
+     "json": "assets/levels/json/p02/3_4.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "spike4": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l04",
+     "level": 5,
+     "source": "3_5.xml",
+     "json": "assets/levels/json/p02/3_5.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "spike2": 1,
+      "spike4": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l05",
+     "level": 6,
+     "source": "3_6.xml",
+     "json": "assets/levels/json/p02/3_6.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "spike2": 3,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l06",
+     "level": 7,
+     "source": "3_7.xml",
+     "json": "assets/levels/json/p02/3_7.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 5,
+      "hiddenElement": 1,
+      "spike1": 6,
+      "spike3": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l07",
+     "level": 8,
+     "source": "3_8.xml",
+     "json": "assets/levels/json/p02/3_8.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "spike1": 1,
+      "spike2": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l08",
+     "level": 9,
+     "source": "3_9.xml",
+     "json": "assets/levels/json/p02/3_9.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l09",
+     "level": 10,
+     "source": "3_10.xml",
+     "json": "assets/levels/json/p02/3_10.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "spike2": 1,
+      "spike4": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l10",
+     "level": 11,
+     "source": "3_11.xml",
+     "json": "assets/levels/json/p02/3_11.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l11",
+     "level": 12,
+     "source": "3_12.xml",
+     "json": "assets/levels/json/p02/3_12.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "pump": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l12",
+     "level": 13,
+     "source": "3_13.xml",
+     "json": "assets/levels/json/p02/3_13.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "spike3": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l13",
+     "level": 14,
+     "source": "3_14.xml",
+     "json": "assets/levels/json/p02/3_14.json",
+     "objectTypes": {
+      "candy": 1,
+      "electro": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1,
+      "tutorial06": 1,
+      "tutorialText": 1
+     }
+    },
+    {
+     "id": "p02_l14",
+     "level": 15,
+     "source": "3_15.xml",
+     "json": "assets/levels/json/p02/3_15.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "electro": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l15",
+     "level": 16,
+     "source": "3_16.xml",
+     "json": "assets/levels/json/p02/3_16.json",
+     "objectTypes": {
+      "candy": 1,
+      "electro": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l16",
+     "level": 17,
+     "source": "3_17.xml",
+     "json": "assets/levels/json/p02/3_17.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 8,
+      "hiddenElement": 1,
+      "pump": 7,
+      "spike4": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l17",
+     "level": 18,
+     "source": "3_18.xml",
+     "json": "assets/levels/json/p02/3_18.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "electro": 2,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l18",
+     "level": 19,
+     "source": "3_19.xml",
+     "json": "assets/levels/json/p02/3_19.json",
+     "objectTypes": {
+      "candy": 1,
+      "electro": 3,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l19",
+     "level": 20,
+     "source": "3_20.xml",
+     "json": "assets/levels/json/p02/3_20.json",
+     "objectTypes": {
+      "candy": 1,
+      "electro": 2,
+      "grab": 4,
+      "hidden02": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l20",
+     "level": 21,
+     "source": "3_21.xml",
+     "json": "assets/levels/json/p02/3_21.json",
+     "objectTypes": {
+      "bubble": 29,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 6,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l21",
+     "level": 22,
+     "source": "3_22.xml",
+     "json": "assets/levels/json/p02/3_22.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "electro": 3,
+      "grab": 3,
+      "hiddenElement": 1,
+      "spike2": 1,
+      "spike3": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l22",
+     "level": 23,
+     "source": "3_23.xml",
+     "json": "assets/levels/json/p02/3_23.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "electro": 6,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l23",
+     "level": 24,
+     "source": "3_24.xml",
+     "json": "assets/levels/json/p02/3_24.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "spike3": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p02_l24",
+     "level": 25,
+     "source": "3_25.xml",
+     "json": "assets/levels/json/p02/3_25.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "electro": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 7,
+      "star": 3,
+      "target": 1
+     }
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "box": 4,
+   "labelKey": "BOX4_LABEL",
+   "name": "Magic Box",
+   "levels": [
+    {
+     "id": "p03_l00",
+     "level": 1,
+     "source": "4_1.xml",
+     "json": "assets/levels/json/p03/4_1.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1,
+      "tutorial04": 1,
+      "tutorialText": 1
+     }
+    },
+    {
+     "id": "p03_l01",
+     "level": 2,
+     "source": "4_2.xml",
+     "json": "assets/levels/json/p03/4_2.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l02",
+     "level": 3,
+     "source": "4_3.xml",
+     "json": "assets/levels/json/p03/4_3.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hidden02": 1,
+      "hiddenElement": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1,
+      "tutorial09": 1,
+      "tutorialText": 1
+     }
+    },
+    {
+     "id": "p03_l03",
+     "level": 4,
+     "source": "4_4.xml",
+     "json": "assets/levels/json/p03/4_4.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l04",
+     "level": 5,
+     "source": "4_5.xml",
+     "json": "assets/levels/json/p03/4_5.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l05",
+     "level": 6,
+     "source": "4_6.xml",
+     "json": "assets/levels/json/p03/4_6.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "pump": 2,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l06",
+     "level": 7,
+     "source": "4_7.xml",
+     "json": "assets/levels/json/p03/4_7.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "electro": 4,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l07",
+     "level": 8,
+     "source": "4_8.xml",
+     "json": "assets/levels/json/p03/4_8.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 3,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l08",
+     "level": 9,
+     "source": "4_9.xml",
+     "json": "assets/levels/json/p03/4_9.json",
+     "objectTypes": {
+      "bubble": 5,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l09",
+     "level": 10,
+     "source": "4_10.xml",
+     "json": "assets/levels/json/p03/4_10.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "pump": 2,
+      "sock": 4,
+      "spike3": 2,
+      "spike4": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l10",
+     "level": 11,
+     "source": "4_11.xml",
+     "json": "assets/levels/json/p03/4_11.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 5,
+      "hiddenElement": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l11",
+     "level": 12,
+     "source": "4_12.xml",
+     "json": "assets/levels/json/p03/4_12.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 6,
+      "hiddenElement": 1,
+      "spike1": 8,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l12",
+     "level": 13,
+     "source": "4_13.xml",
+     "json": "assets/levels/json/p03/4_13.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l13",
+     "level": 14,
+     "source": "4_14.xml",
+     "json": "assets/levels/json/p03/4_14.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "electro": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 4,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l14",
+     "level": 15,
+     "source": "4_15.xml",
+     "json": "assets/levels/json/p03/4_15.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "pump": 1,
+      "spike1": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l15",
+     "level": 16,
+     "source": "4_16.xml",
+     "json": "assets/levels/json/p03/4_16.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l16",
+     "level": 17,
+     "source": "4_17.xml",
+     "json": "assets/levels/json/p03/4_17.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "sock": 4,
+      "spike3": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l17",
+     "level": 18,
+     "source": "4_18.xml",
+     "json": "assets/levels/json/p03/4_18.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l18",
+     "level": 19,
+     "source": "4_19.xml",
+     "json": "assets/levels/json/p03/4_19.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "sock": 2,
+      "spike1": 4,
+      "spike3": 1,
+      "spike4": 6,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l19",
+     "level": 20,
+     "source": "4_20.xml",
+     "json": "assets/levels/json/p03/4_20.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 2,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l20",
+     "level": 21,
+     "source": "4_21.xml",
+     "json": "assets/levels/json/p03/4_21.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 2,
+      "hidden03": 1,
+      "hiddenElement": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l21",
+     "level": 22,
+     "source": "4_22.xml",
+     "json": "assets/levels/json/p03/4_22.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 1,
+      "sock": 2,
+      "spike1": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l22",
+     "level": 23,
+     "source": "4_23.xml",
+     "json": "assets/levels/json/p03/4_23.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "sock": 4,
+      "spike2": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l23",
+     "level": 24,
+     "source": "4_24.xml",
+     "json": "assets/levels/json/p03/4_24.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p03_l24",
+     "level": 25,
+     "source": "4_25.xml",
+     "json": "assets/levels/json/p03/4_25.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "box": 5,
+   "labelKey": "BOX5_LABEL",
+   "name": "Valentine Box",
+   "levels": [
+    {
+     "id": "p04_l00",
+     "level": 1,
+     "source": "5_1.xml",
+     "json": "assets/levels/json/p04/5_1.json",
+     "objectTypes": {
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1,
+      "tutorial09": 1,
+      "tutorialText": 1
+     }
+    },
+    {
+     "id": "p04_l01",
+     "level": 2,
+     "source": "5_2.xml",
+     "json": "assets/levels/json/p04/5_2.json",
+     "objectTypes": {
+      "bubble": 3,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l02",
+     "level": 3,
+     "source": "5_3.xml",
+     "json": "assets/levels/json/p04/5_3.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "spike1": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l03",
+     "level": 4,
+     "source": "5_4.xml",
+     "json": "assets/levels/json/p04/5_4.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l04",
+     "level": 5,
+     "source": "5_5.xml",
+     "json": "assets/levels/json/p04/5_5.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "spike1": 1,
+      "spike2": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l05",
+     "level": 6,
+     "source": "5_6.xml",
+     "json": "assets/levels/json/p04/5_6.json",
+     "objectTypes": {
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 5,
+      "hiddenElement": 1,
+      "spike1": 3,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l06",
+     "level": 7,
+     "source": "5_7.xml",
+     "json": "assets/levels/json/p04/5_7.json",
+     "objectTypes": {
+      "bubble": 6,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 2,
+      "hidden02": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "spike1": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l07",
+     "level": 8,
+     "source": "5_8.xml",
+     "json": "assets/levels/json/p04/5_8.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l08",
+     "level": 9,
+     "source": "5_9.xml",
+     "json": "assets/levels/json/p04/5_9.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 6,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l09",
+     "level": 10,
+     "source": "5_10.xml",
+     "json": "assets/levels/json/p04/5_10.json",
+     "objectTypes": {
+      "bubble": 4,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l10",
+     "level": 11,
+     "source": "5_11.xml",
+     "json": "assets/levels/json/p04/5_11.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l11",
+     "level": 12,
+     "source": "5_12.xml",
+     "json": "assets/levels/json/p04/5_12.json",
+     "objectTypes": {
+      "bubble": 8,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 1,
+      "spike2": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l12",
+     "level": 13,
+     "source": "5_13.xml",
+     "json": "assets/levels/json/p04/5_13.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l13",
+     "level": 14,
+     "source": "5_14.xml",
+     "json": "assets/levels/json/p04/5_14.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l14",
+     "level": 15,
+     "source": "5_15.xml",
+     "json": "assets/levels/json/p04/5_15.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 8,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l15",
+     "level": 16,
+     "source": "5_16.xml",
+     "json": "assets/levels/json/p04/5_16.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l16",
+     "level": 17,
+     "source": "5_17.xml",
+     "json": "assets/levels/json/p04/5_17.json",
+     "objectTypes": {
+      "bubble": 3,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 6,
+      "hiddenElement": 1,
+      "pump": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l17",
+     "level": 18,
+     "source": "5_18.xml",
+     "json": "assets/levels/json/p04/5_18.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 8,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l18",
+     "level": 19,
+     "source": "5_19.xml",
+     "json": "assets/levels/json/p04/5_19.json",
+     "objectTypes": {
+      "bubble": 8,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l19",
+     "level": 20,
+     "source": "5_20.xml",
+     "json": "assets/levels/json/p04/5_20.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 5,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l20",
+     "level": 21,
+     "source": "5_21.xml",
+     "json": "assets/levels/json/p04/5_21.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "pump": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l21",
+     "level": 22,
+     "source": "5_22.xml",
+     "json": "assets/levels/json/p04/5_22.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 6,
+      "hiddenElement": 1,
+      "spike2": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l22",
+     "level": 23,
+     "source": "5_23.xml",
+     "json": "assets/levels/json/p04/5_23.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l23",
+     "level": 24,
+     "source": "5_24.xml",
+     "json": "assets/levels/json/p04/5_24.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "pump": 3,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p04_l24",
+     "level": 25,
+     "source": "5_25.xml",
+     "json": "assets/levels/json/p04/5_25.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "electro": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 3,
+      "star": 3,
+      "target": 1
+     }
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "box": 6,
+   "labelKey": "BOX6_LABEL",
+   "name": "Toy box",
+   "levels": [
+    {
+     "id": "p05_l00",
+     "level": 1,
+     "source": "6_1.xml",
+     "json": "assets/levels/json/p05/6_1.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l01",
+     "level": 2,
+     "source": "6_2.xml",
+     "json": "assets/levels/json/p05/6_2.json",
+     "objectTypes": {
+      "bouncer1": 3,
+      "bubble": 1,
+      "candy": 1,
+      "hiddenElement": 1,
+      "pump": 3,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l02",
+     "level": 3,
+     "source": "6_3.xml",
+     "json": "assets/levels/json/p05/6_3.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "bubble": 1,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l03",
+     "level": 4,
+     "source": "6_4.xml",
+     "json": "assets/levels/json/p05/6_4.json",
+     "objectTypes": {
+      "bouncer2": 1,
+      "bubble": 1,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "pump": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l04",
+     "level": 5,
+     "source": "6_5.xml",
+     "json": "assets/levels/json/p05/6_5.json",
+     "objectTypes": {
+      "bouncer1": 5,
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l05",
+     "level": 6,
+     "source": "6_6.xml",
+     "json": "assets/levels/json/p05/6_6.json",
+     "objectTypes": {
+      "bouncer2": 2,
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l06",
+     "level": 7,
+     "source": "6_7.xml",
+     "json": "assets/levels/json/p05/6_7.json",
+     "objectTypes": {
+      "bouncer2": 2,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l07",
+     "level": 8,
+     "source": "6_8.xml",
+     "json": "assets/levels/json/p05/6_8.json",
+     "objectTypes": {
+      "bouncer2": 2,
+      "bubble": 2,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l08",
+     "level": 9,
+     "source": "6_9.xml",
+     "json": "assets/levels/json/p05/6_9.json",
+     "objectTypes": {
+      "bouncer1": 5,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l09",
+     "level": 10,
+     "source": "6_10.xml",
+     "json": "assets/levels/json/p05/6_10.json",
+     "objectTypes": {
+      "bouncer2": 2,
+      "bubble": 2,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l10",
+     "level": 11,
+     "source": "6_11.xml",
+     "json": "assets/levels/json/p05/6_11.json",
+     "objectTypes": {
+      "bouncer2": 2,
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 2,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l11",
+     "level": 12,
+     "source": "6_12.xml",
+     "json": "assets/levels/json/p05/6_12.json",
+     "objectTypes": {
+      "bouncer2": 2,
+      "bubble": 3,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l12",
+     "level": 13,
+     "source": "6_13.xml",
+     "json": "assets/levels/json/p05/6_13.json",
+     "objectTypes": {
+      "bouncer2": 6,
+      "bubble": 1,
+      "candy": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l13",
+     "level": 14,
+     "source": "6_14.xml",
+     "json": "assets/levels/json/p05/6_14.json",
+     "objectTypes": {
+      "bouncer2": 1,
+      "bubble": 1,
+      "candy": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l14",
+     "level": 15,
+     "source": "6_15.xml",
+     "json": "assets/levels/json/p05/6_15.json",
+     "objectTypes": {
+      "bouncer1": 4,
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l15",
+     "level": 16,
+     "source": "6_16.xml",
+     "json": "assets/levels/json/p05/6_16.json",
+     "objectTypes": {
+      "bouncer2": 1,
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l16",
+     "level": 17,
+     "source": "6_17.xml",
+     "json": "assets/levels/json/p05/6_17.json",
+     "objectTypes": {
+      "bouncer1": 2,
+      "bubble": 2,
+      "candy": 1,
+      "grab": 3,
+      "hidden03": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l17",
+     "level": 18,
+     "source": "6_18.xml",
+     "json": "assets/levels/json/p05/6_18.json",
+     "objectTypes": {
+      "bouncer2": 1,
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l18",
+     "level": 19,
+     "source": "6_19.xml",
+     "json": "assets/levels/json/p05/6_19.json",
+     "objectTypes": {
+      "bouncer2": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "spike1": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l19",
+     "level": 20,
+     "source": "6_20.xml",
+     "json": "assets/levels/json/p05/6_20.json",
+     "objectTypes": {
+      "bouncer2": 3,
+      "bubble": 3,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l20",
+     "level": 21,
+     "source": "6_21.xml",
+     "json": "assets/levels/json/p05/6_21.json",
+     "objectTypes": {
+      "bouncer2": 1,
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l21",
+     "level": 22,
+     "source": "6_22.xml",
+     "json": "assets/levels/json/p05/6_22.json",
+     "objectTypes": {
+      "bouncer2": 2,
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 3,
+      "spike1": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l22",
+     "level": 23,
+     "source": "6_23.xml",
+     "json": "assets/levels/json/p05/6_23.json",
+     "objectTypes": {
+      "bouncer2": 1,
+      "bubble": 2,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l23",
+     "level": 24,
+     "source": "6_24.xml",
+     "json": "assets/levels/json/p05/6_24.json",
+     "objectTypes": {
+      "bouncer2": 1,
+      "bubble": 3,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p05_l24",
+     "level": 25,
+     "source": "6_25.xml",
+     "json": "assets/levels/json/p05/6_25.json",
+     "objectTypes": {
+      "bouncer1": 13,
+      "bouncer2": 2,
+      "bubble": 2,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "box": 7,
+   "labelKey": "BOX7_LABEL",
+   "name": "Gift Box",
+   "levels": [
+    {
+     "id": "p06_l00",
+     "level": 1,
+     "source": "7_1.xml",
+     "json": "assets/levels/json/p06/7_1.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 2,
+      "star": 3,
+      "target": 1,
+      "tutorial03": 1,
+      "tutorialText": 1
+     }
+    },
+    {
+     "id": "p06_l01",
+     "level": 2,
+     "source": "7_2.xml",
+     "json": "assets/levels/json/p06/7_2.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l02",
+     "level": 3,
+     "source": "7_3.xml",
+     "json": "assets/levels/json/p06/7_3.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 5,
+      "hiddenElement": 1,
+      "pump": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l03",
+     "level": 4,
+     "source": "7_4.xml",
+     "json": "assets/levels/json/p06/7_4.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l04",
+     "level": 5,
+     "source": "7_5.xml",
+     "json": "assets/levels/json/p06/7_5.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "spike1": 1,
+      "spike2": 2,
+      "spike3": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l05",
+     "level": 6,
+     "source": "7_6.xml",
+     "json": "assets/levels/json/p06/7_6.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 4,
+      "spike1": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l06",
+     "level": 7,
+     "source": "7_7.xml",
+     "json": "assets/levels/json/p06/7_7.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 10,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l07",
+     "level": 8,
+     "source": "7_8.xml",
+     "json": "assets/levels/json/p06/7_8.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "spike3": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l08",
+     "level": 9,
+     "source": "7_9.xml",
+     "json": "assets/levels/json/p06/7_9.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "spike2": 1,
+      "spike4": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l09",
+     "level": 10,
+     "source": "7_10.xml",
+     "json": "assets/levels/json/p06/7_10.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 6,
+      "spike4": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l10",
+     "level": 11,
+     "source": "7_11.xml",
+     "json": "assets/levels/json/p06/7_11.json",
+     "objectTypes": {
+      "candy": 1,
+      "electro": 4,
+      "grab": 2,
+      "hiddenElement": 1,
+      "spike4": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l11",
+     "level": 12,
+     "source": "7_12.xml",
+     "json": "assets/levels/json/p06/7_12.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 3,
+      "spike1": 1,
+      "spike2": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l12",
+     "level": 13,
+     "source": "7_13.xml",
+     "json": "assets/levels/json/p06/7_13.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "pump": 1,
+      "spike1": 1,
+      "spike2": 1,
+      "spike4": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l13",
+     "level": 14,
+     "source": "7_14.xml",
+     "json": "assets/levels/json/p06/7_14.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hidden03": 1,
+      "hiddenElement": 1,
+      "pump": 6,
+      "spike1": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l14",
+     "level": 15,
+     "source": "7_15.xml",
+     "json": "assets/levels/json/p06/7_15.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "electro": 2,
+      "grab": 3,
+      "hiddenElement": 1,
+      "pump": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l15",
+     "level": 16,
+     "source": "7_16.xml",
+     "json": "assets/levels/json/p06/7_16.json",
+     "objectTypes": {
+      "bubble": 5,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l16",
+     "level": 17,
+     "source": "7_17.xml",
+     "json": "assets/levels/json/p06/7_17.json",
+     "objectTypes": {
+      "bubble": 3,
+      "candy": 1,
+      "electro": 9,
+      "grab": 4,
+      "hiddenElement": 1,
+      "pump": 3,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l17",
+     "level": 18,
+     "source": "7_18.xml",
+     "json": "assets/levels/json/p06/7_18.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "pump": 1,
+      "spike1": 1,
+      "spike3": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l18",
+     "level": 19,
+     "source": "7_19.xml",
+     "json": "assets/levels/json/p06/7_19.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "electro": 4,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l19",
+     "level": 20,
+     "source": "7_20.xml",
+     "json": "assets/levels/json/p06/7_20.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "spike1": 1,
+      "spike2": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l20",
+     "level": 21,
+     "source": "7_21.xml",
+     "json": "assets/levels/json/p06/7_21.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 2,
+      "spike1": 1,
+      "spike4": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l21",
+     "level": 22,
+     "source": "7_22.xml",
+     "json": "assets/levels/json/p06/7_22.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 5,
+      "spike2": 2,
+      "spike4": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l22",
+     "level": 23,
+     "source": "7_23.xml",
+     "json": "assets/levels/json/p06/7_23.json",
+     "objectTypes": {
+      "bubble": 3,
+      "candy": 1,
+      "electro": 9,
+      "grab": 3,
+      "hiddenElement": 1,
+      "pump": 6,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l23",
+     "level": 24,
+     "source": "7_24.xml",
+     "json": "assets/levels/json/p06/7_24.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "spike2": 1,
+      "spike4": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p06_l24",
+     "level": 25,
+     "source": "7_25.xml",
+     "json": "assets/levels/json/p06/7_25.json",
+     "objectTypes": {
+      "bubble": 3,
+      "candy": 1,
+      "electro": 2,
+      "grab": 8,
+      "hiddenElement": 1,
+      "pump": 1,
+      "spike1": 1,
+      "spike3": 2,
+      "star": 3,
+      "target": 1
+     }
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "box": 8,
+   "labelKey": "BOX8_LABEL",
+   "name": "Cosmic Box",
+   "levels": [
+    {
+     "id": "p07_l00",
+     "level": 1,
+     "source": "8_1.xml",
+     "json": "assets/levels/json/p07/8_1.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "gravitySwitch": 1,
+      "hidden02": 1,
+      "hiddenElement": 1,
+      "spike1": 1,
+      "spike4": 2,
+      "star": 3,
+      "target": 1,
+      "tutorial04": 1,
+      "tutorialText": 1
+     }
+    },
+    {
+     "id": "p07_l01",
+     "level": 2,
+     "source": "8_2.xml",
+     "json": "assets/levels/json/p07/8_2.json",
+     "objectTypes": {
+      "candy": 1,
+      "electro": 2,
+      "grab": 4,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l02",
+     "level": 3,
+     "source": "8_3.xml",
+     "json": "assets/levels/json/p07/8_3.json",
+     "objectTypes": {
+      "bubble": 10,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l03",
+     "level": 4,
+     "source": "8_4.xml",
+     "json": "assets/levels/json/p07/8_4.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "spike4": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l04",
+     "level": 5,
+     "source": "8_5.xml",
+     "json": "assets/levels/json/p07/8_5.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "electro": 1,
+      "grab": 1,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "pump": 3,
+      "spike1": 1,
+      "spike2": 1,
+      "spike4": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l05",
+     "level": 6,
+     "source": "8_6.xml",
+     "json": "assets/levels/json/p07/8_6.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 5,
+      "hiddenElement": 1,
+      "spike1": 1,
+      "spike3": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l06",
+     "level": 7,
+     "source": "8_7.xml",
+     "json": "assets/levels/json/p07/8_7.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 8,
+      "hiddenElement": 1,
+      "spike3": 2,
+      "spike4": 3,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l07",
+     "level": 8,
+     "source": "8_8.xml",
+     "json": "assets/levels/json/p07/8_8.json",
+     "objectTypes": {
+      "candy": 1,
+      "electro": 1,
+      "grab": 6,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l08",
+     "level": 9,
+     "source": "8_9.xml",
+     "json": "assets/levels/json/p07/8_9.json",
+     "objectTypes": {
+      "candy": 1,
+      "electro": 4,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l09",
+     "level": 10,
+     "source": "8_10.xml",
+     "json": "assets/levels/json/p07/8_10.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "pump": 3,
+      "spike1": 1,
+      "spike4": 6,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l10",
+     "level": 11,
+     "source": "8_11.xml",
+     "json": "assets/levels/json/p07/8_11.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 14,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l11",
+     "level": 12,
+     "source": "8_12.xml",
+     "json": "assets/levels/json/p07/8_12.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 4,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "spike2": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l12",
+     "level": 13,
+     "source": "8_13.xml",
+     "json": "assets/levels/json/p07/8_13.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 8,
+      "hiddenElement": 1,
+      "pump": 3,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l13",
+     "level": 14,
+     "source": "8_14.xml",
+     "json": "assets/levels/json/p07/8_14.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "spike4": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l14",
+     "level": 15,
+     "source": "8_15.xml",
+     "json": "assets/levels/json/p07/8_15.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hidden03": 1,
+      "hiddenElement": 1,
+      "pump": 2,
+      "spike1": 1,
+      "spike2": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l15",
+     "level": 16,
+     "source": "8_16.xml",
+     "json": "assets/levels/json/p07/8_16.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 4,
+      "spike2": 1,
+      "spike4": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l16",
+     "level": 17,
+     "source": "8_17.xml",
+     "json": "assets/levels/json/p07/8_17.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "pump": 3,
+      "spike1": 2,
+      "spike3": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l17",
+     "level": 18,
+     "source": "8_18.xml",
+     "json": "assets/levels/json/p07/8_18.json",
+     "objectTypes": {
+      "bubble": 5,
+      "candy": 1,
+      "grab": 2,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l18",
+     "level": 19,
+     "source": "8_19.xml",
+     "json": "assets/levels/json/p07/8_19.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "spike2": 3,
+      "spike3": 2,
+      "spike4": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l19",
+     "level": 20,
+     "source": "8_20.xml",
+     "json": "assets/levels/json/p07/8_20.json",
+     "objectTypes": {
+      "bubble": 6,
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "spike2": 1,
+      "spike4": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l20",
+     "level": 21,
+     "source": "8_21.xml",
+     "json": "assets/levels/json/p07/8_21.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "spike1": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l21",
+     "level": 22,
+     "source": "8_22.xml",
+     "json": "assets/levels/json/p07/8_22.json",
+     "objectTypes": {
+      "bubble": 14,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l22",
+     "level": 23,
+     "source": "8_23.xml",
+     "json": "assets/levels/json/p07/8_23.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "pump": 2,
+      "spike1": 1,
+      "spike2": 2,
+      "spike3": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l23",
+     "level": 24,
+     "source": "8_24.xml",
+     "json": "assets/levels/json/p07/8_24.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 1,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "spike1": 2,
+      "spike2": 2,
+      "spike4": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p07_l24",
+     "level": 25,
+     "source": "8_25.xml",
+     "json": "assets/levels/json/p07/8_25.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "spike1": 4,
+      "star": 3,
+      "target": 1
+     }
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "box": 9,
+   "labelKey": "BOX9_LABEL",
+   "name": "Toolbox",
+   "levels": [
+    {
+     "id": "p08_l00",
+     "level": 1,
+     "source": "9_1.xml",
+     "json": "assets/levels/json/p08/9_1.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "spike4": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l01",
+     "level": 2,
+     "source": "9_2.xml",
+     "json": "assets/levels/json/p08/9_2.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "spike3": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l02",
+     "level": 3,
+     "source": "9_3.xml",
+     "json": "assets/levels/json/p08/9_3.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "spike2": 1,
+      "spike4": 2,
+      "spikesSwitch": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l03",
+     "level": 4,
+     "source": "9_4.xml",
+     "json": "assets/levels/json/p08/9_4.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "spike3": 4,
+      "spikesSwitch": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l04",
+     "level": 5,
+     "source": "9_5.xml",
+     "json": "assets/levels/json/p08/9_5.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "spike3": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l05",
+     "level": 6,
+     "source": "9_6.xml",
+     "json": "assets/levels/json/p08/9_6.json",
+     "objectTypes": {
+      "bouncer2": 2,
+      "candy": 1,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "spike3": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l06",
+     "level": 7,
+     "source": "9_7.xml",
+     "json": "assets/levels/json/p08/9_7.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l07",
+     "level": 8,
+     "source": "9_8.xml",
+     "json": "assets/levels/json/p08/9_8.json",
+     "objectTypes": {
+      "bouncer1": 7,
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "spike2": 3,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l08",
+     "level": 9,
+     "source": "9_9.xml",
+     "json": "assets/levels/json/p08/9_9.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "sock": 4,
+      "spike3": 2,
+      "spikesSwitch": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l09",
+     "level": 10,
+     "source": "9_10.xml",
+     "json": "assets/levels/json/p08/9_10.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "bouncer2": 2,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "spike3": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l10",
+     "level": 11,
+     "source": "9_11.xml",
+     "json": "assets/levels/json/p08/9_11.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "spike2": 1,
+      "spikesSwitch": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l11",
+     "level": 12,
+     "source": "9_12.xml",
+     "json": "assets/levels/json/p08/9_12.json",
+     "objectTypes": {
+      "bouncer1": 4,
+      "bubble": 3,
+      "candyL": 1,
+      "candyR": 1,
+      "hiddenElement": 1,
+      "spike1": 2,
+      "spike3": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l12",
+     "level": 13,
+     "source": "9_13.xml",
+     "json": "assets/levels/json/p08/9_13.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "sock": 4,
+      "spike4": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l13",
+     "level": 14,
+     "source": "9_14.xml",
+     "json": "assets/levels/json/p08/9_14.json",
+     "objectTypes": {
+      "bouncer1": 2,
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "spike3": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l14",
+     "level": 15,
+     "source": "9_15.xml",
+     "json": "assets/levels/json/p08/9_15.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "spike4": 2,
+      "spikesSwitch": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l15",
+     "level": 16,
+     "source": "9_16.xml",
+     "json": "assets/levels/json/p08/9_16.json",
+     "objectTypes": {
+      "bouncer1": 2,
+      "bouncer2": 2,
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l16",
+     "level": 17,
+     "source": "9_17.xml",
+     "json": "assets/levels/json/p08/9_17.json",
+     "objectTypes": {
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 6,
+      "hiddenElement": 1,
+      "spike1": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l17",
+     "level": 18,
+     "source": "9_18.xml",
+     "json": "assets/levels/json/p08/9_18.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 2,
+      "spike2": 6,
+      "spikesSwitch": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l18",
+     "level": 19,
+     "source": "9_19.xml",
+     "json": "assets/levels/json/p08/9_19.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 2,
+      "sock": 2,
+      "spike4": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l19",
+     "level": 20,
+     "source": "9_20.xml",
+     "json": "assets/levels/json/p08/9_20.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "spike2": 2,
+      "spike3": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l20",
+     "level": 21,
+     "source": "9_21.xml",
+     "json": "assets/levels/json/p08/9_21.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 1,
+      "hidden03": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "spike2": 2,
+      "spike4": 3,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l21",
+     "level": 22,
+     "source": "9_22.xml",
+     "json": "assets/levels/json/p08/9_22.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "hiddenElement": 1,
+      "pump": 2,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l22",
+     "level": 23,
+     "source": "9_23.xml",
+     "json": "assets/levels/json/p08/9_23.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "spike4": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l23",
+     "level": 24,
+     "source": "9_24.xml",
+     "json": "assets/levels/json/p08/9_24.json",
+     "objectTypes": {
+      "bubble": 4,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "sock": 2,
+      "spike3": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p08_l24",
+     "level": 25,
+     "source": "9_25.xml",
+     "json": "assets/levels/json/p08/9_25.json",
+     "objectTypes": {
+      "bouncer2": 1,
+      "bubble": 4,
+      "candy": 1,
+      "hiddenElement": 1,
+      "spike4": 6,
+      "star": 3,
+      "target": 1
+     }
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "box": 10,
+   "labelKey": "BOX10_LABEL",
+   "name": "Buzz Box",
+   "levels": [
+    {
+     "id": "p09_l00",
+     "level": 1,
+     "source": "10_1.xml",
+     "json": "assets/levels/json/p09/10_1.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "spike1": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l01",
+     "level": 2,
+     "source": "10_2.xml",
+     "json": "assets/levels/json/p09/10_2.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l02",
+     "level": 3,
+     "source": "10_3.xml",
+     "json": "assets/levels/json/p09/10_3.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "spike1": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l03",
+     "level": 4,
+     "source": "10_4.xml",
+     "json": "assets/levels/json/p09/10_4.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l04",
+     "level": 5,
+     "source": "10_5.xml",
+     "json": "assets/levels/json/p09/10_5.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 1,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l05",
+     "level": 6,
+     "source": "10_6.xml",
+     "json": "assets/levels/json/p09/10_6.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 4,
+      "spike1": 3,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l06",
+     "level": 7,
+     "source": "10_7.xml",
+     "json": "assets/levels/json/p09/10_7.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 1,
+      "spike1": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l07",
+     "level": 8,
+     "source": "10_8.xml",
+     "json": "assets/levels/json/p09/10_8.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l08",
+     "level": 9,
+     "source": "10_9.xml",
+     "json": "assets/levels/json/p09/10_9.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "spike4": 1,
+      "star": 3,
+      "target": 1,
+      "tutorialText": 3
+     }
+    },
+    {
+     "id": "p09_l09",
+     "level": 10,
+     "source": "10_10.xml",
+     "json": "assets/levels/json/p09/10_10.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l10",
+     "level": 11,
+     "source": "10_11.xml",
+     "json": "assets/levels/json/p09/10_11.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "spike2": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l11",
+     "level": 12,
+     "source": "10_12.xml",
+     "json": "assets/levels/json/p09/10_12.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "spike2": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l12",
+     "level": 13,
+     "source": "10_13.xml",
+     "json": "assets/levels/json/p09/10_13.json",
+     "objectTypes": {
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l13",
+     "level": 14,
+     "source": "10_14.xml",
+     "json": "assets/levels/json/p09/10_14.json",
+     "objectTypes": {
+      "bubble": 3,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l14",
+     "level": 15,
+     "source": "10_15.xml",
+     "json": "assets/levels/json/p09/10_15.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 4,
+      "hidden03": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l15",
+     "level": 16,
+     "source": "10_16.xml",
+     "json": "assets/levels/json/p09/10_16.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l16",
+     "level": 17,
+     "source": "10_17.xml",
+     "json": "assets/levels/json/p09/10_17.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 1,
+      "spike4": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l17",
+     "level": 18,
+     "source": "10_18.xml",
+     "json": "assets/levels/json/p09/10_18.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 9,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l18",
+     "level": 19,
+     "source": "10_19.xml",
+     "json": "assets/levels/json/p09/10_19.json",
+     "objectTypes": {
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "spike1": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l19",
+     "level": 20,
+     "source": "10_20.xml",
+     "json": "assets/levels/json/p09/10_20.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "spike1": 3,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l20",
+     "level": 21,
+     "source": "10_21.xml",
+     "json": "assets/levels/json/p09/10_21.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l21",
+     "level": 22,
+     "source": "10_22.xml",
+     "json": "assets/levels/json/p09/10_22.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l22",
+     "level": 23,
+     "source": "10_23.xml",
+     "json": "assets/levels/json/p09/10_23.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l23",
+     "level": 24,
+     "source": "10_24.xml",
+     "json": "assets/levels/json/p09/10_24.json",
+     "objectTypes": {
+      "bubble": 3,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "spike3": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p09_l24",
+     "level": 25,
+     "source": "10_25.xml",
+     "json": "assets/levels/json/p09/10_25.json",
+     "objectTypes": {
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "spike1": 1,
+      "target": 1
+     }
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "box": 11,
+   "labelKey": "BOX11_LABEL",
+   "name": "DJ Box",
+   "levels": [
+    {
+     "id": "p10_l00",
+     "level": 1,
+     "source": "11_1.xml",
+     "json": "assets/levels/json/p10/11_1.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "rotatedCircle": 1,
+      "spike1": 4,
+      "star": 3,
+      "target": 1,
+      "tutorial04": 1,
+      "tutorialText": 1
+     }
+    },
+    {
+     "id": "p10_l01",
+     "level": 2,
+     "source": "11_2.xml",
+     "json": "assets/levels/json/p10/11_2.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "rotatedCircle": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l02",
+     "level": 3,
+     "source": "11_3.xml",
+     "json": "assets/levels/json/p10/11_3.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "rotatedCircle": 2,
+      "spike1": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l03",
+     "level": 4,
+     "source": "11_4.xml",
+     "json": "assets/levels/json/p10/11_4.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "rotatedCircle": 3,
+      "spike3": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l04",
+     "level": 5,
+     "source": "11_5.xml",
+     "json": "assets/levels/json/p10/11_5.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "rotatedCircle": 1,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l05",
+     "level": 6,
+     "source": "11_6.xml",
+     "json": "assets/levels/json/p10/11_6.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "rotatedCircle": 2,
+      "star": 3,
+      "target": 1,
+      "tutorial09": 1,
+      "tutorialText": 1
+     }
+    },
+    {
+     "id": "p10_l06",
+     "level": 7,
+     "source": "11_7.xml",
+     "json": "assets/levels/json/p10/11_7.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "rotatedCircle": 3,
+      "sock": 2,
+      "spike4": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l07",
+     "level": 8,
+     "source": "11_8.xml",
+     "json": "assets/levels/json/p10/11_8.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "rotatedCircle": 2,
+      "spike1": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l08",
+     "level": 9,
+     "source": "11_9.xml",
+     "json": "assets/levels/json/p10/11_9.json",
+     "objectTypes": {
+      "bubble": 4,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "rotatedCircle": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l09",
+     "level": 10,
+     "source": "11_10.xml",
+     "json": "assets/levels/json/p10/11_10.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "rotatedCircle": 1,
+      "spike1": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l10",
+     "level": 11,
+     "source": "11_11.xml",
+     "json": "assets/levels/json/p10/11_11.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "rotatedCircle": 3,
+      "spike1": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l11",
+     "level": 12,
+     "source": "11_12.xml",
+     "json": "assets/levels/json/p10/11_12.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 2,
+      "rotatedCircle": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l12",
+     "level": 13,
+     "source": "11_13.xml",
+     "json": "assets/levels/json/p10/11_13.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "rotatedCircle": 2,
+      "spike1": 3,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l13",
+     "level": 14,
+     "source": "11_14.xml",
+     "json": "assets/levels/json/p10/11_14.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "rotatedCircle": 1,
+      "spike1": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l14",
+     "level": 15,
+     "source": "11_15.xml",
+     "json": "assets/levels/json/p10/11_15.json",
+     "objectTypes": {
+      "bouncer1": 7,
+      "bubble": 3,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "rotatedCircle": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l15",
+     "level": 16,
+     "source": "11_16.xml",
+     "json": "assets/levels/json/p10/11_16.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hidden03": 1,
+      "hiddenElement": 1,
+      "rotatedCircle": 2,
+      "spike3": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l16",
+     "level": 17,
+     "source": "11_17.xml",
+     "json": "assets/levels/json/p10/11_17.json",
+     "objectTypes": {
+      "bubble": 3,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "rotatedCircle": 1,
+      "sock": 2,
+      "spike2": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l17",
+     "level": 18,
+     "source": "11_18.xml",
+     "json": "assets/levels/json/p10/11_18.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "rotatedCircle": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l18",
+     "level": 19,
+     "source": "11_19.xml",
+     "json": "assets/levels/json/p10/11_19.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 2,
+      "rotatedCircle": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l19",
+     "level": 20,
+     "source": "11_20.xml",
+     "json": "assets/levels/json/p10/11_20.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "rotatedCircle": 1,
+      "spike4": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l20",
+     "level": 21,
+     "source": "11_21.xml",
+     "json": "assets/levels/json/p10/11_21.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "rotatedCircle": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l21",
+     "level": 22,
+     "source": "11_22.xml",
+     "json": "assets/levels/json/p10/11_22.json",
+     "objectTypes": {
+      "bouncer2": 5,
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "rotatedCircle": 3,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l22",
+     "level": 23,
+     "source": "11_23.xml",
+     "json": "assets/levels/json/p10/11_23.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "rotatedCircle": 1,
+      "sock": 2,
+      "spike2": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l23",
+     "level": 24,
+     "source": "11_24.xml",
+     "json": "assets/levels/json/p10/11_24.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "rotatedCircle": 2,
+      "sock": 4,
+      "spike2": 2,
+      "spike3": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p10_l24",
+     "level": 25,
+     "source": "11_25.xml",
+     "json": "assets/levels/json/p10/11_25.json",
+     "objectTypes": {
+      "bubble": 6,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "rotatedCircle": 1,
+      "star": 3,
+      "target": 1
+     }
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "box": 12,
+   "labelKey": "BOX12_LABEL",
+   "name": "Spooky Box",
+   "levels": [
+    {
+     "id": "p11_l00",
+     "level": 1,
+     "source": "12_1.xml",
+     "json": "assets/levels/json/p11/12_1.json",
+     "objectTypes": {
+      "bouncer1": 3,
+      "candy": 1,
+      "ghost": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l01",
+     "level": 2,
+     "source": "12_2.xml",
+     "json": "assets/levels/json/p11/12_2.json",
+     "objectTypes": {
+      "candy": 1,
+      "ghost": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "spike1": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l02",
+     "level": 3,
+     "source": "12_3.xml",
+     "json": "assets/levels/json/p11/12_3.json",
+     "objectTypes": {
+      "bouncer2": 1,
+      "candy": 1,
+      "ghost": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "sock": 4,
+      "spike4": 1,
+      "spikesSwitch": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l03",
+     "level": 4,
+     "source": "12_4.xml",
+     "json": "assets/levels/json/p11/12_4.json",
+     "objectTypes": {
+      "candy": 1,
+      "ghost": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "spike3": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l04",
+     "level": 5,
+     "source": "12_5.xml",
+     "json": "assets/levels/json/p11/12_5.json",
+     "objectTypes": {
+      "bouncer2": 4,
+      "candy": 1,
+      "ghost": 3,
+      "grab": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l05",
+     "level": 6,
+     "source": "12_6.xml",
+     "json": "assets/levels/json/p11/12_6.json",
+     "objectTypes": {
+      "candy": 1,
+      "ghost": 2,
+      "grab": 1,
+      "hiddenElement": 1,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l06",
+     "level": 7,
+     "source": "12_7.xml",
+     "json": "assets/levels/json/p11/12_7.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "bouncer2": 2,
+      "candyL": 1,
+      "candyR": 1,
+      "ghost": 2,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l07",
+     "level": 8,
+     "source": "12_8.xml",
+     "json": "assets/levels/json/p11/12_8.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "ghost": 2,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 1,
+      "spike1": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l08",
+     "level": 9,
+     "source": "12_9.xml",
+     "json": "assets/levels/json/p11/12_9.json",
+     "objectTypes": {
+      "candy": 1,
+      "ghost": 2,
+      "grab": 1,
+      "hiddenElement": 1,
+      "sock": 4,
+      "spike1": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l09",
+     "level": 10,
+     "source": "12_10.xml",
+     "json": "assets/levels/json/p11/12_10.json",
+     "objectTypes": {
+      "bouncer2": 1,
+      "candy": 1,
+      "ghost": 1,
+      "hiddenElement": 1,
+      "spike3": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l10",
+     "level": 11,
+     "source": "12_11.xml",
+     "json": "assets/levels/json/p11/12_11.json",
+     "objectTypes": {
+      "candy": 1,
+      "ghost": 2,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "spike2": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l11",
+     "level": 12,
+     "source": "12_12.xml",
+     "json": "assets/levels/json/p11/12_12.json",
+     "objectTypes": {
+      "bouncer2": 2,
+      "candy": 1,
+      "ghost": 3,
+      "hiddenElement": 1,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l12",
+     "level": 13,
+     "source": "12_13.xml",
+     "json": "assets/levels/json/p11/12_13.json",
+     "objectTypes": {
+      "candy": 1,
+      "ghost": 3,
+      "grab": 3,
+      "hiddenElement": 1,
+      "pump": 3,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l13",
+     "level": 14,
+     "source": "12_14.xml",
+     "json": "assets/levels/json/p11/12_14.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "bouncer2": 1,
+      "candy": 1,
+      "ghost": 3,
+      "hidden02": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l14",
+     "level": 15,
+     "source": "12_15.xml",
+     "json": "assets/levels/json/p11/12_15.json",
+     "objectTypes": {
+      "candy": 1,
+      "ghost": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l15",
+     "level": 16,
+     "source": "12_16.xml",
+     "json": "assets/levels/json/p11/12_16.json",
+     "objectTypes": {
+      "candy": 1,
+      "ghost": 2,
+      "grab": 1,
+      "hiddenElement": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l16",
+     "level": 17,
+     "source": "12_17.xml",
+     "json": "assets/levels/json/p11/12_17.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "candy": 1,
+      "ghost": 2,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l17",
+     "level": 18,
+     "source": "12_18.xml",
+     "json": "assets/levels/json/p11/12_18.json",
+     "objectTypes": {
+      "candy": 1,
+      "ghost": 2,
+      "grab": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l18",
+     "level": 19,
+     "source": "12_19.xml",
+     "json": "assets/levels/json/p11/12_19.json",
+     "objectTypes": {
+      "candy": 1,
+      "ghost": 4,
+      "grab": 1,
+      "hiddenElement": 1,
+      "spike4": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l19",
+     "level": 20,
+     "source": "12_20.xml",
+     "json": "assets/levels/json/p11/12_20.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "ghost": 1,
+      "grab": 3,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "spike2": 5,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l20",
+     "level": 21,
+     "source": "12_21.xml",
+     "json": "assets/levels/json/p11/12_21.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "ghost": 2,
+      "grab": 1,
+      "hiddenElement": 1,
+      "spike1": 1,
+      "spike3": 1,
+      "spike4": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l21",
+     "level": 22,
+     "source": "12_22.xml",
+     "json": "assets/levels/json/p11/12_22.json",
+     "objectTypes": {
+      "bouncer1": 5,
+      "bubble": 1,
+      "candy": 1,
+      "ghost": 2,
+      "grab": 2,
+      "hiddenElement": 1,
+      "spike4": 5,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l22",
+     "level": 23,
+     "source": "12_23.xml",
+     "json": "assets/levels/json/p11/12_23.json",
+     "objectTypes": {
+      "candy": 1,
+      "ghost": 2,
+      "grab": 3,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "spike3": 2,
+      "spike4": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l23",
+     "level": 24,
+     "source": "12_24.xml",
+     "json": "assets/levels/json/p11/12_24.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "ghost": 4,
+      "grab": 2,
+      "hiddenElement": 1,
+      "spike3": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p11_l24",
+     "level": 25,
+     "source": "12_25.xml",
+     "json": "assets/levels/json/p11/12_25.json",
+     "objectTypes": {
+      "bouncer1": 7,
+      "bouncer2": 4,
+      "bubble": 1,
+      "candy": 1,
+      "ghost": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "box": 13,
+   "labelKey": "BOX13_LABEL",
+   "name": "Steam Box",
+   "levels": [
+    {
+     "id": "p12_l00",
+     "level": 1,
+     "source": "13_1.xml",
+     "json": "assets/levels/json/p12/13_1.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 2,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l01",
+     "level": 2,
+     "source": "13_2.xml",
+     "json": "assets/levels/json/p12/13_2.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l02",
+     "level": 3,
+     "source": "13_3.xml",
+     "json": "assets/levels/json/p12/13_3.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 2,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l03",
+     "level": 4,
+     "source": "13_4.xml",
+     "json": "assets/levels/json/p12/13_4.json",
+     "objectTypes": {
+      "candy": 1,
+      "hiddenElement": 1,
+      "pump": 4,
+      "star": 3,
+      "steamTube": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l04",
+     "level": 5,
+     "source": "13_5.xml",
+     "json": "assets/levels/json/p12/13_5.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 1,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l05",
+     "level": 6,
+     "source": "13_6.xml",
+     "json": "assets/levels/json/p12/13_6.json",
+     "objectTypes": {
+      "bouncer2": 2,
+      "bubble": 1,
+      "candy": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "star": 3,
+      "steamTube": 2,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l06",
+     "level": 7,
+     "source": "13_7.xml",
+     "json": "assets/levels/json/p12/13_7.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "sock": 2,
+      "star": 3,
+      "steamTube": 1,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l07",
+     "level": 8,
+     "source": "13_8.xml",
+     "json": "assets/levels/json/p12/13_8.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "sock": 2,
+      "spike2": 4,
+      "star": 3,
+      "steamTube": 2,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l08",
+     "level": 9,
+     "source": "13_9.xml",
+     "json": "assets/levels/json/p12/13_9.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hidden03": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l09",
+     "level": 10,
+     "source": "13_10.xml",
+     "json": "assets/levels/json/p12/13_10.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 5,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l10",
+     "level": 11,
+     "source": "13_11.xml",
+     "json": "assets/levels/json/p12/13_11.json",
+     "objectTypes": {
+      "bouncer2": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "spike4": 2,
+      "star": 3,
+      "steamTube": 6,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l11",
+     "level": 12,
+     "source": "13_12.xml",
+     "json": "assets/levels/json/p12/13_12.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 5,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l12",
+     "level": 13,
+     "source": "13_13.xml",
+     "json": "assets/levels/json/p12/13_13.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 1,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l13",
+     "level": 14,
+     "source": "13_14.xml",
+     "json": "assets/levels/json/p12/13_14.json",
+     "objectTypes": {
+      "bouncer1": 5,
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "rotatedCircle": 1,
+      "star": 3,
+      "steamTube": 1,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l14",
+     "level": 15,
+     "source": "13_15.xml",
+     "json": "assets/levels/json/p12/13_15.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "sock": 4,
+      "star": 3,
+      "steamTube": 1,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l15",
+     "level": 16,
+     "source": "13_16.xml",
+     "json": "assets/levels/json/p12/13_16.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l16",
+     "level": 17,
+     "source": "13_17.xml",
+     "json": "assets/levels/json/p12/13_17.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 2,
+      "star": 3,
+      "steamTube": 2,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l17",
+     "level": 18,
+     "source": "13_18.xml",
+     "json": "assets/levels/json/p12/13_18.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "spike4": 1,
+      "star": 3,
+      "steamTube": 5,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l18",
+     "level": 19,
+     "source": "13_19.xml",
+     "json": "assets/levels/json/p12/13_19.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 2,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l19",
+     "level": 20,
+     "source": "13_20.xml",
+     "json": "assets/levels/json/p12/13_20.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "spike1": 1,
+      "spike3": 3,
+      "star": 3,
+      "steamTube": 4,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l20",
+     "level": 21,
+     "source": "13_21.xml",
+     "json": "assets/levels/json/p12/13_21.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 2,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l21",
+     "level": 22,
+     "source": "13_22.xml",
+     "json": "assets/levels/json/p12/13_22.json",
+     "objectTypes": {
+      "bouncer2": 4,
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "hiddenElement": 1,
+      "spike2": 1,
+      "spike4": 1,
+      "star": 3,
+      "steamTube": 6,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l22",
+     "level": 23,
+     "source": "13_23.xml",
+     "json": "assets/levels/json/p12/13_23.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "candy": 1,
+      "ghost": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 2,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l23",
+     "level": 24,
+     "source": "13_24.xml",
+     "json": "assets/levels/json/p12/13_24.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 2,
+      "target": 1
+     }
+    },
+    {
+     "id": "p12_l24",
+     "level": 25,
+     "source": "13_25.xml",
+     "json": "assets/levels/json/p12/13_25.json",
+     "objectTypes": {
+      "bouncer2": 1,
+      "bubble": 2,
+      "candyL": 1,
+      "candyR": 1,
+      "hiddenElement": 1,
+      "rotatedCircle": 1,
+      "star": 3,
+      "steamTube": 3,
+      "target": 1
+     }
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "box": 14,
+   "labelKey": "BOX14_LABEL",
+   "name": "Lantern Box",
+   "levels": [
+    {
+     "id": "p13_l00",
+     "level": 1,
+     "source": "14_1.xml",
+     "json": "assets/levels/json/p13/14_1.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "lantern": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l01",
+     "level": 2,
+     "source": "14_2.xml",
+     "json": "assets/levels/json/p13/14_2.json",
+     "objectTypes": {
+      "bouncer1": 2,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "lantern": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l02",
+     "level": 3,
+     "source": "14_3.xml",
+     "json": "assets/levels/json/p13/14_3.json",
+     "objectTypes": {
+      "hiddenElement": 1,
+      "lantern": 2,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l03",
+     "level": 4,
+     "source": "14_4.xml",
+     "json": "assets/levels/json/p13/14_4.json",
+     "objectTypes": {
+      "bouncer1": 2,
+      "hiddenElement": 1,
+      "lantern": 3,
+      "star": 3,
+      "steamTube": 1,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l04",
+     "level": 5,
+     "source": "14_5.xml",
+     "json": "assets/levels/json/p13/14_5.json",
+     "objectTypes": {
+      "bubble": 1,
+      "hiddenElement": 1,
+      "lantern": 4,
+      "spike4": 6,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l05",
+     "level": 6,
+     "source": "14_6.xml",
+     "json": "assets/levels/json/p13/14_6.json",
+     "objectTypes": {
+      "grab": 3,
+      "hiddenElement": 1,
+      "lantern": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l06",
+     "level": 7,
+     "source": "14_7.xml",
+     "json": "assets/levels/json/p13/14_7.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "lantern": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l07",
+     "level": 8,
+     "source": "14_8.xml",
+     "json": "assets/levels/json/p13/14_8.json",
+     "objectTypes": {
+      "hiddenElement": 1,
+      "lantern": 3,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l08",
+     "level": 9,
+     "source": "14_9.xml",
+     "json": "assets/levels/json/p13/14_9.json",
+     "objectTypes": {
+      "bubble": 1,
+      "hiddenElement": 1,
+      "lantern": 2,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l09",
+     "level": 10,
+     "source": "14_10.xml",
+     "json": "assets/levels/json/p13/14_10.json",
+     "objectTypes": {
+      "bubble": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "lantern": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l10",
+     "level": 11,
+     "source": "14_11.xml",
+     "json": "assets/levels/json/p13/14_11.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "ghost": 2,
+      "grab": 1,
+      "hiddenElement": 1,
+      "lantern": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l11",
+     "level": 12,
+     "source": "14_12.xml",
+     "json": "assets/levels/json/p13/14_12.json",
+     "objectTypes": {
+      "bouncer2": 1,
+      "candy": 1,
+      "ghost": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "lantern": 2,
+      "star": 3,
+      "steamTube": 1,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l12",
+     "level": 13,
+     "source": "14_13.xml",
+     "json": "assets/levels/json/p13/14_13.json",
+     "objectTypes": {
+      "ghost": 2,
+      "hidden03": 1,
+      "hiddenElement": 1,
+      "lantern": 3,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l13",
+     "level": 14,
+     "source": "14_14.xml",
+     "json": "assets/levels/json/p13/14_14.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "lantern": 2,
+      "pump": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l14",
+     "level": 15,
+     "source": "14_15.xml",
+     "json": "assets/levels/json/p13/14_15.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "lantern": 3,
+      "star": 3,
+      "steamTube": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l15",
+     "level": 16,
+     "source": "14_16.xml",
+     "json": "assets/levels/json/p13/14_16.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "lantern": 2,
+      "rotatedCircle": 1,
+      "spike4": 1,
+      "star": 3,
+      "steamTube": 1,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l16",
+     "level": 17,
+     "source": "14_17.xml",
+     "json": "assets/levels/json/p13/14_17.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "lantern": 2,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l17",
+     "level": 18,
+     "source": "14_18.xml",
+     "json": "assets/levels/json/p13/14_18.json",
+     "objectTypes": {
+      "ghost": 3,
+      "hiddenElement": 1,
+      "lantern": 1,
+      "pump": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l18",
+     "level": 19,
+     "source": "14_19.xml",
+     "json": "assets/levels/json/p13/14_19.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "ghost": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "lantern": 2,
+      "pump": 3,
+      "spike1": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l19",
+     "level": 20,
+     "source": "14_20.xml",
+     "json": "assets/levels/json/p13/14_20.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 7,
+      "hiddenElement": 1,
+      "lantern": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l20",
+     "level": 21,
+     "source": "14_21.xml",
+     "json": "assets/levels/json/p13/14_21.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "ghost": 1,
+      "hiddenElement": 1,
+      "lantern": 2,
+      "spike4": 4,
+      "spikesSwitch": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l21",
+     "level": 22,
+     "source": "14_22.xml",
+     "json": "assets/levels/json/p13/14_22.json",
+     "objectTypes": {
+      "grab": 4,
+      "hiddenElement": 1,
+      "lantern": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l22",
+     "level": 23,
+     "source": "14_23.xml",
+     "json": "assets/levels/json/p13/14_23.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "candy": 1,
+      "hiddenElement": 1,
+      "lantern": 4,
+      "star": 3,
+      "steamTube": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l23",
+     "level": 24,
+     "source": "14_24.xml",
+     "json": "assets/levels/json/p13/14_24.json",
+     "objectTypes": {
+      "bubble": 2,
+      "ghost": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "lantern": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p13_l24",
+     "level": 25,
+     "source": "14_25.xml",
+     "json": "assets/levels/json/p13/14_25.json",
+     "objectTypes": {
+      "hiddenElement": 1,
+      "lantern": 6,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "box": 15,
+   "labelKey": "BOX15_LABEL",
+   "name": "Cheese Box",
+   "levels": [
+    {
+     "id": "p14_l00",
+     "level": 1,
+     "source": "15_1.xml",
+     "json": "assets/levels/json/p14/15_1.json",
+     "objectTypes": {
+      "candy": 1,
+      "gap": 2,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l01",
+     "level": 2,
+     "source": "15_2.xml",
+     "json": "assets/levels/json/p14/15_2.json",
+     "objectTypes": {
+      "candy": 1,
+      "gap": 2,
+      "grab": 3,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l02",
+     "level": 3,
+     "source": "15_3.xml",
+     "json": "assets/levels/json/p14/15_3.json",
+     "objectTypes": {
+      "candy": 1,
+      "gap": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l03",
+     "level": 4,
+     "source": "15_4.xml",
+     "json": "assets/levels/json/p14/15_4.json",
+     "objectTypes": {
+      "candy": 1,
+      "gap": 3,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l04",
+     "level": 5,
+     "source": "15_5.xml",
+     "json": "assets/levels/json/p14/15_5.json",
+     "objectTypes": {
+      "candy": 1,
+      "gap": 2,
+      "grab": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l05",
+     "level": 6,
+     "source": "15_6.xml",
+     "json": "assets/levels/json/p14/15_6.json",
+     "objectTypes": {
+      "candy": 1,
+      "gap": 2,
+      "grab": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 1,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l06",
+     "level": 7,
+     "source": "15_7.xml",
+     "json": "assets/levels/json/p14/15_7.json",
+     "objectTypes": {
+      "candy": 1,
+      "gap": 4,
+      "ghost": 4,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l07",
+     "level": 8,
+     "source": "15_8.xml",
+     "json": "assets/levels/json/p14/15_8.json",
+     "objectTypes": {
+      "candy": 1,
+      "gap": 2,
+      "grab": 8,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l08",
+     "level": 9,
+     "source": "15_9.xml",
+     "json": "assets/levels/json/p14/15_9.json",
+     "objectTypes": {
+      "candy": 1,
+      "gap": 3,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l09",
+     "level": 10,
+     "source": "15_10.xml",
+     "json": "assets/levels/json/p14/15_10.json",
+     "objectTypes": {
+      "candy": 1,
+      "gap": 2,
+      "hiddenElement": 1,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l10",
+     "level": 11,
+     "source": "15_11.xml",
+     "json": "assets/levels/json/p14/15_11.json",
+     "objectTypes": {
+      "candy": 1,
+      "gap": 5,
+      "ghost": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l11",
+     "level": 12,
+     "source": "15_12.xml",
+     "json": "assets/levels/json/p14/15_12.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "gap": 2,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l12",
+     "level": 13,
+     "source": "15_13.xml",
+     "json": "assets/levels/json/p14/15_13.json",
+     "objectTypes": {
+      "candy": 1,
+      "gap": 4,
+      "grab": 4,
+      "hidden03": 1,
+      "hiddenElement": 1,
+      "spike1": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l13",
+     "level": 14,
+     "source": "15_14.xml",
+     "json": "assets/levels/json/p14/15_14.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "gap": 2,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 1,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l14",
+     "level": 15,
+     "source": "15_15.xml",
+     "json": "assets/levels/json/p14/15_15.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "gap": 2,
+      "grab": 1,
+      "hiddenElement": 1,
+      "spike3": 2,
+      "spikesSwitch": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l15",
+     "level": 16,
+     "source": "15_16.xml",
+     "json": "assets/levels/json/p14/15_16.json",
+     "objectTypes": {
+      "candy": 1,
+      "gap": 2,
+      "ghost": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 2,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l16",
+     "level": 17,
+     "source": "15_17.xml",
+     "json": "assets/levels/json/p14/15_17.json",
+     "objectTypes": {
+      "candy": 1,
+      "gap": 2,
+      "hiddenElement": 1,
+      "sock": 4,
+      "spike4": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l17",
+     "level": 18,
+     "source": "15_18.xml",
+     "json": "assets/levels/json/p14/15_18.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "gap": 2,
+      "ghost": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "sock": 2,
+      "spike4": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l18",
+     "level": 19,
+     "source": "15_19.xml",
+     "json": "assets/levels/json/p14/15_19.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "candy": 1,
+      "gap": 2,
+      "grab": 1,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "spike2": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l19",
+     "level": 20,
+     "source": "15_20.xml",
+     "json": "assets/levels/json/p14/15_20.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "gap": 3,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 2,
+      "spike3": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l20",
+     "level": 21,
+     "source": "15_21.xml",
+     "json": "assets/levels/json/p14/15_21.json",
+     "objectTypes": {
+      "candy": 1,
+      "gap": 3,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l21",
+     "level": 22,
+     "source": "15_22.xml",
+     "json": "assets/levels/json/p14/15_22.json",
+     "objectTypes": {
+      "candy": 1,
+      "gap": 2,
+      "ghost": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l22",
+     "level": 23,
+     "source": "15_23.xml",
+     "json": "assets/levels/json/p14/15_23.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "gap": 2,
+      "ghost": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l23",
+     "level": 24,
+     "source": "15_24.xml",
+     "json": "assets/levels/json/p14/15_24.json",
+     "objectTypes": {
+      "bouncer1": 2,
+      "candy": 1,
+      "gap": 2,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 1,
+      "target": 1
+     }
+    },
+    {
+     "id": "p14_l24",
+     "level": 25,
+     "source": "15_25.xml",
+     "json": "assets/levels/json/p14/15_25.json",
+     "objectTypes": {
+      "candy": 1,
+      "gap": 2,
+      "grab": 3,
+      "hiddenElement": 1,
+      "sock": 2,
+      "spike1": 1,
+      "star": 3,
+      "steamTube": 1,
+      "target": 1
+     }
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "box": 16,
+   "labelKey": "BOX16_LABEL",
+   "name": "Pillow Box",
+   "levels": [
+    {
+     "id": "p15_l00",
+     "level": 1,
+     "source": "16_1.xml",
+     "json": "assets/levels/json/p15/16_1.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l01",
+     "level": 2,
+     "source": "16_2.xml",
+     "json": "assets/levels/json/p15/16_2.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l02",
+     "level": 3,
+     "source": "16_3.xml",
+     "json": "assets/levels/json/p15/16_3.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 6,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "pump": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l03",
+     "level": 4,
+     "source": "16_4.xml",
+     "json": "assets/levels/json/p15/16_4.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "pump": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l04",
+     "level": 5,
+     "source": "16_5.xml",
+     "json": "assets/levels/json/p15/16_5.json",
+     "objectTypes": {
+      "bouncer1": 2,
+      "bouncer2": 1,
+      "bubble": 4,
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l05",
+     "level": 6,
+     "source": "16_6.xml",
+     "json": "assets/levels/json/p15/16_6.json",
+     "objectTypes": {
+      "bubble": 4,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "star": 3,
+      "steamTube": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l06",
+     "level": 7,
+     "source": "16_7.xml",
+     "json": "assets/levels/json/p15/16_7.json",
+     "objectTypes": {
+      "bouncer1": 5,
+      "bubble": 2,
+      "candy": 1,
+      "ghost": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l07",
+     "level": 8,
+     "source": "16_8.xml",
+     "json": "assets/levels/json/p15/16_8.json",
+     "objectTypes": {
+      "bubble": 4,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "pump": 2,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l08",
+     "level": 9,
+     "source": "16_9.xml",
+     "json": "assets/levels/json/p15/16_9.json",
+     "objectTypes": {
+      "bubble": 4,
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "pump": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l09",
+     "level": 10,
+     "source": "16_10.xml",
+     "json": "assets/levels/json/p15/16_10.json",
+     "objectTypes": {
+      "candy": 1,
+      "ghost": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "star": 3,
+      "steamTube": 1,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l10",
+     "level": 11,
+     "source": "16_11.xml",
+     "json": "assets/levels/json/p15/16_11.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 5,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "pump": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l11",
+     "level": 12,
+     "source": "16_12.xml",
+     "json": "assets/levels/json/p15/16_12.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "sock": 2,
+      "star": 3,
+      "steamTube": 1,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l12",
+     "level": 13,
+     "source": "16_13.xml",
+     "json": "assets/levels/json/p15/16_13.json",
+     "objectTypes": {
+      "candy": 1,
+      "gravitySwitch": 1,
+      "hidden02": 1,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "pump": 2,
+      "star": 3,
+      "steamTube": 6,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l13",
+     "level": 14,
+     "source": "16_14.xml",
+     "json": "assets/levels/json/p15/16_14.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l14",
+     "level": 15,
+     "source": "16_15.xml",
+     "json": "assets/levels/json/p15/16_15.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "spike4": 1,
+      "star": 3,
+      "steamTube": 2,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l15",
+     "level": 16,
+     "source": "16_16.xml",
+     "json": "assets/levels/json/p15/16_16.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "ghost": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "pump": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l16",
+     "level": 17,
+     "source": "16_17.xml",
+     "json": "assets/levels/json/p15/16_17.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 2,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l17",
+     "level": 18,
+     "source": "16_18.xml",
+     "json": "assets/levels/json/p15/16_18.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "ghost": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l18",
+     "level": 19,
+     "source": "16_19.xml",
+     "json": "assets/levels/json/p15/16_19.json",
+     "objectTypes": {
+      "bubble": 2,
+      "candy": 1,
+      "grab": 2,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "star": 3,
+      "steamTube": 2,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l19",
+     "level": 20,
+     "source": "16_20.xml",
+     "json": "assets/levels/json/p15/16_20.json",
+     "objectTypes": {
+      "bubble": 3,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l20",
+     "level": 21,
+     "source": "16_21.xml",
+     "json": "assets/levels/json/p15/16_21.json",
+     "objectTypes": {
+      "bouncer2": 1,
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "sock": 4,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l21",
+     "level": 22,
+     "source": "16_22.xml",
+     "json": "assets/levels/json/p15/16_22.json",
+     "objectTypes": {
+      "bouncer2": 1,
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l22",
+     "level": 23,
+     "source": "16_23.xml",
+     "json": "assets/levels/json/p15/16_23.json",
+     "objectTypes": {
+      "bubble": 3,
+      "candy": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "star": 3,
+      "steamTube": 2,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l23",
+     "level": 24,
+     "source": "16_24.xml",
+     "json": "assets/levels/json/p15/16_24.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "ghost": 2,
+      "grab": 4,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "pump": 1,
+      "star": 3,
+      "target": 1
+     }
+    },
+    {
+     "id": "p15_l24",
+     "level": 25,
+     "source": "16_25.xml",
+     "json": "assets/levels/json/p15/16_25.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "bubble": 2,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "lightBulb": 1,
+      "sock": 2,
+      "star": 3,
+      "steamTube": 1,
+      "target": 1
+     }
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "box": 17,
+   "labelKey": "BOX17_LABEL",
+   "name": "Mechanical",
+   "levels": [
+    {
+     "id": "p16_l00",
+     "level": 1,
+     "source": "17_1.xml",
+     "json": "assets/levels/json/p16/17_1.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1,
+      "transporter": 1
+     }
+    },
+    {
+     "id": "p16_l01",
+     "level": 2,
+     "source": "17_2.xml",
+     "json": "assets/levels/json/p16/17_2.json",
+     "objectTypes": {
+      "bouncer2": 1,
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1,
+      "transporter": 1
+     }
+    },
+    {
+     "id": "p16_l02",
+     "level": 3,
+     "source": "17_3.xml",
+     "json": "assets/levels/json/p16/17_3.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1,
+      "transporter": 1
+     }
+    },
+    {
+     "id": "p16_l03",
+     "level": 4,
+     "source": "17_4.xml",
+     "json": "assets/levels/json/p16/17_4.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "candy": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "sock": 2,
+      "star": 3,
+      "steamTube": 1,
+      "target": 1,
+      "transporter": 2
+     }
+    },
+    {
+     "id": "p16_l04",
+     "level": 5,
+     "source": "17_5.xml",
+     "json": "assets/levels/json/p16/17_5.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1,
+      "transporter": 2
+     }
+    },
+    {
+     "id": "p16_l05",
+     "level": 6,
+     "source": "17_6.xml",
+     "json": "assets/levels/json/p16/17_6.json",
+     "objectTypes": {
+      "bouncer2": 1,
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 1,
+      "target": 1,
+      "transporter": 1
+     }
+    },
+    {
+     "id": "p16_l06",
+     "level": 7,
+     "source": "17_7.xml",
+     "json": "assets/levels/json/p16/17_7.json",
+     "objectTypes": {
+      "bouncer1": 6,
+      "bubble": 2,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1,
+      "transporter": 2
+     }
+    },
+    {
+     "id": "p16_l07",
+     "level": 8,
+     "source": "17_8.xml",
+     "json": "assets/levels/json/p16/17_8.json",
+     "objectTypes": {
+      "bouncer1": 2,
+      "bubble": 2,
+      "candy": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 1,
+      "target": 1,
+      "transporter": 2
+     }
+    },
+    {
+     "id": "p16_l08",
+     "level": 9,
+     "source": "17_9.xml",
+     "json": "assets/levels/json/p16/17_9.json",
+     "objectTypes": {
+      "bouncer1": 2,
+      "bubble": 1,
+      "candy": 1,
+      "hiddenElement": 1,
+      "pump": 2,
+      "star": 3,
+      "target": 1,
+      "transporter": 2
+     }
+    },
+    {
+     "id": "p16_l09",
+     "level": 10,
+     "source": "17_10.xml",
+     "json": "assets/levels/json/p16/17_10.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "star": 3,
+      "target": 1,
+      "transporter": 3
+     }
+    },
+    {
+     "id": "p16_l10",
+     "level": 11,
+     "source": "17_11.xml",
+     "json": "assets/levels/json/p16/17_11.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "spike3": 2,
+      "star": 3,
+      "steamTube": 7,
+      "target": 1,
+      "transporter": 1
+     }
+    },
+    {
+     "id": "p16_l11",
+     "level": 12,
+     "source": "17_12.xml",
+     "json": "assets/levels/json/p16/17_12.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "bubble": 1,
+      "candy": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 2,
+      "target": 1,
+      "transporter": 2
+     }
+    },
+    {
+     "id": "p16_l12",
+     "level": 13,
+     "source": "17_13.xml",
+     "json": "assets/levels/json/p16/17_13.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "bubble": 1,
+      "candy": 1,
+      "hiddenElement": 1,
+      "spike3": 2,
+      "star": 3,
+      "target": 1,
+      "transporter": 4
+     }
+    },
+    {
+     "id": "p16_l13",
+     "level": 14,
+     "source": "17_14.xml",
+     "json": "assets/levels/json/p16/17_14.json",
+     "objectTypes": {
+      "bouncer1": 2,
+      "bubble": 1,
+      "candy": 1,
+      "hiddenElement": 1,
+      "sock": 2,
+      "star": 3,
+      "steamTube": 1,
+      "target": 1,
+      "transporter": 3
+     }
+    },
+    {
+     "id": "p16_l14",
+     "level": 15,
+     "source": "17_15.xml",
+     "json": "assets/levels/json/p16/17_15.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 2,
+      "target": 1,
+      "transporter": 3
+     }
+    },
+    {
+     "id": "p16_l15",
+     "level": 16,
+     "source": "17_16.xml",
+     "json": "assets/levels/json/p16/17_16.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "sock": 4,
+      "star": 3,
+      "target": 1,
+      "transporter": 1
+     }
+    },
+    {
+     "id": "p16_l16",
+     "level": 17,
+     "source": "17_17.xml",
+     "json": "assets/levels/json/p16/17_17.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "pump": 1,
+      "sock": 2,
+      "star": 3,
+      "target": 1,
+      "transporter": 3
+     }
+    },
+    {
+     "id": "p16_l17",
+     "level": 18,
+     "source": "17_18.xml",
+     "json": "assets/levels/json/p16/17_18.json",
+     "objectTypes": {
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "pump": 1,
+      "star": 3,
+      "steamTube": 2,
+      "target": 1,
+      "transporter": 1
+     }
+    },
+    {
+     "id": "p16_l18",
+     "level": 19,
+     "source": "17_19.xml",
+     "json": "assets/levels/json/p16/17_19.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "bubble": 2,
+      "candy": 1,
+      "grab": 1,
+      "hidden01": 1,
+      "hiddenElement": 1,
+      "sock": 4,
+      "star": 3,
+      "target": 1,
+      "transporter": 1
+     }
+    },
+    {
+     "id": "p16_l19",
+     "level": 20,
+     "source": "17_20.xml",
+     "json": "assets/levels/json/p16/17_20.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "gravitySwitch": 1,
+      "hiddenElement": 1,
+      "spike2": 1,
+      "spike4": 1,
+      "star": 3,
+      "steamTube": 2,
+      "target": 1,
+      "transporter": 2
+     }
+    },
+    {
+     "id": "p16_l20",
+     "level": 21,
+     "source": "17_21.xml",
+     "json": "assets/levels/json/p16/17_21.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 10,
+      "hiddenElement": 1,
+      "spike3": 1,
+      "spike4": 1,
+      "star": 3,
+      "target": 1,
+      "transporter": 1
+     }
+    },
+    {
+     "id": "p16_l21",
+     "level": 22,
+     "source": "17_22.xml",
+     "json": "assets/levels/json/p16/17_22.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "bubble": 3,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 3,
+      "hiddenElement": 1,
+      "pump": 1,
+      "star": 3,
+      "target": 1,
+      "transporter": 2
+     }
+    },
+    {
+     "id": "p16_l22",
+     "level": 23,
+     "source": "17_23.xml",
+     "json": "assets/levels/json/p16/17_23.json",
+     "objectTypes": {
+      "bubble": 1,
+      "candy": 1,
+      "grab": 1,
+      "hiddenElement": 1,
+      "star": 3,
+      "steamTube": 4,
+      "target": 1,
+      "transporter": 4
+     }
+    },
+    {
+     "id": "p16_l23",
+     "level": 24,
+     "source": "17_24.xml",
+     "json": "assets/levels/json/p16/17_24.json",
+     "objectTypes": {
+      "bouncer1": 2,
+      "bubble": 1,
+      "candyL": 1,
+      "candyR": 1,
+      "grab": 4,
+      "hiddenElement": 1,
+      "spike1": 2,
+      "star": 3,
+      "steamTube": 2,
+      "target": 1,
+      "transporter": 2
+     }
+    },
+    {
+     "id": "p16_l24",
+     "level": 25,
+     "source": "17_25.xml",
+     "json": "assets/levels/json/p16/17_25.json",
+     "objectTypes": {
+      "bouncer1": 1,
+      "bubble": 1,
+      "candy": 1,
+      "grab": 2,
+      "hiddenElement": 1,
+      "sock": 2,
+      "spike3": 1,
+      "spike4": 1,
+      "star": 3,
+      "steamTube": 1,
+      "target": 1,
+      "transporter": 1
+     }
+    }
+   ]
+  }
+ ]
+}

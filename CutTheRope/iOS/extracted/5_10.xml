@@ -1,0 +1,23 @@
+<map>
+<layer name="settings">
+<map width="320" height="480" gridSize="32" />
+<gameDesign special="1" twoParts="true" ropePhysicsSpeed="1" water="0" waterSpeed="0" />
+</layer>
+<layer name="Objects">
+<target x="162" y="430" />
+<bubble x="96" y="265" />
+<bubble x="222" y="265" />
+<candyL x="101" y="162" />
+<candyR x="221" y="160" />
+<star x="95" y="341" timeout="5" />
+<star x="223" y="341" timeout="5" />
+<star x="161" y="98" timeout="-1" />
+<bubble x="95" y="406" />
+<bubble x="223" y="406" />
+<pump x="33" y="252" angle="0" />
+<pump x="287" y="254" angle="180" />
+<grab x="220" y="63" length="70" wheel="false" gun="false" kickable="false" kicked="false" radius="-1" invisible="false" moveLength="-1" moveVertical="false" moveOffset="0" spider="false" helicopter="false" part="R" hidePath="false" />
+<grab x="100" y="62" length="70" wheel="false" gun="false" kickable="false" kicked="false" radius="-1" invisible="false" moveLength="-1" moveVertical="false" moveOffset="0" spider="false" helicopter="false" part="L" hidePath="false" />
+<hiddenElement x="48" y="63" radius="100" />
+</layer>
+</map>

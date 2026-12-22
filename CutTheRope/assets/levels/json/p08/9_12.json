@@ -1,0 +1,338 @@
+{
+ "id": "p08_l11",
+ "source": "9_12.xml",
+ "chapter": {
+  "index": 8,
+  "box": 9,
+  "labelKey": "BOX9_LABEL",
+  "name": "Toolbox"
+ },
+ "level": {
+  "index": 11,
+  "number": 12
+ },
+ "canvas": {
+  "gridSize": 32,
+  "width": 320,
+  "height": 480
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "true",
+  "ropePhysicsSpeed": 1,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "candyL",
+   "attrs": {
+    "x": 77,
+    "y": 158
+   }
+  },
+  {
+   "type": "candyR",
+   "attrs": {
+    "x": 263,
+    "y": 159
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 170,
+    "y": 48
+   }
+  },
+  {
+   "type": "bouncer1",
+   "attrs": {
+    "x": 55,
+    "y": 303,
+    "angle": 30,
+    "size": 1
+   }
+  },
+  {
+   "type": "bouncer1",
+   "attrs": {
+    "x": 263,
+    "y": 108,
+    "angle": 0,
+    "size": 1
+   }
+  },
+  {
+   "type": "bouncer1",
+   "attrs": {
+    "x": 71,
+    "y": 108,
+    "angle": 0,
+    "size": 1
+   }
+  },
+  {
+   "type": "bouncer1",
+   "attrs": {
+    "x": 272,
+    "y": 303,
+    "angle": -30,
+    "size": 1
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 73,
+    "y": 156
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 161,
+    "y": 277,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 162,
+    "y": 330,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 171,
+    "y": 135,
+    "timeout": 8
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 260,
+    "y": 156
+   }
+  },
+  {
+   "type": "spike3",
+   "attrs": {
+    "x": 116,
+    "y": 363,
+    "angle": 0,
+    "size": 3,
+    "toggled": 1
+   }
+  },
+  {
+   "type": "spike3",
+   "attrs": {
+    "x": 205,
+    "y": 363,
+    "angle": 0,
+    "size": 3,
+    "toggled": 1
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 162,
+    "y": 404
+   }
+  },
+  {
+   "type": "spike1",
+   "attrs": {
+    "x": 135,
+    "y": 135,
+    "angle": 90,
+    "size": 1,
+    "toggled": 1
+   }
+  },
+  {
+   "type": "spike1",
+   "attrs": {
+    "x": 206,
+    "y": 136,
+    "angle": 90,
+    "size": 1,
+    "toggled": 1
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 37,
+    "y": 446,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "candyL",
+    "attrs": {
+     "x": 77,
+     "y": 158
+    }
+   },
+   {
+    "type": "candyR",
+    "attrs": {
+     "x": 263,
+     "y": 159
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 170,
+     "y": 48
+    }
+   },
+   {
+    "type": "bouncer1",
+    "attrs": {
+     "x": 55,
+     "y": 303,
+     "angle": 30,
+     "size": 1
+    }
+   },
+   {
+    "type": "bouncer1",
+    "attrs": {
+     "x": 263,
+     "y": 108,
+     "angle": 0,
+     "size": 1
+    }
+   },
+   {
+    "type": "bouncer1",
+    "attrs": {
+     "x": 71,
+     "y": 108,
+     "angle": 0,
+     "size": 1
+    }
+   },
+   {
+    "type": "bouncer1",
+    "attrs": {
+     "x": 272,
+     "y": 303,
+     "angle": -30,
+     "size": 1
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 73,
+     "y": 156
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 161,
+     "y": 277,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 162,
+     "y": 330,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 171,
+     "y": 135,
+     "timeout": 8
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 260,
+     "y": 156
+    }
+   },
+   {
+    "type": "spike3",
+    "attrs": {
+     "x": 116,
+     "y": 363,
+     "angle": 0,
+     "size": 3,
+     "toggled": 1
+    }
+   },
+   {
+    "type": "spike3",
+    "attrs": {
+     "x": 205,
+     "y": 363,
+     "angle": 0,
+     "size": 3,
+     "toggled": 1
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 162,
+     "y": 404
+    }
+   },
+   {
+    "type": "spike1",
+    "attrs": {
+     "x": 135,
+     "y": 135,
+     "angle": 90,
+     "size": 1,
+     "toggled": 1
+    }
+   },
+   {
+    "type": "spike1",
+    "attrs": {
+     "x": 206,
+     "y": 136,
+     "angle": 90,
+     "size": 1,
+     "toggled": 1
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 37,
+     "y": 446,
+     "radius": 100
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

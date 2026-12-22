@@ -1,0 +1,312 @@
+{
+ "id": "p15_l12",
+ "source": "16_13.xml",
+ "chapter": {
+  "index": 15,
+  "box": 16,
+  "labelKey": "BOX16_LABEL",
+  "name": "Pillow Box"
+ },
+ "level": {
+  "index": 12,
+  "number": 13
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1,
+  "water": 0,
+  "waterSpeed": 0,
+  "nightLevel": "true"
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 151,
+    "y": 368
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 111,
+    "y": 249
+   }
+  },
+  {
+   "type": "lightBulb",
+   "attrs": {
+    "x": 207,
+    "y": 367,
+    "bulbNumber": "first",
+    "litRadius": 50
+   }
+  },
+  {
+   "type": "steamTube",
+   "attrs": {
+    "x": 153,
+    "y": 414,
+    "angle": 0
+   }
+  },
+  {
+   "type": "steamTube",
+   "attrs": {
+    "x": 103,
+    "y": 414,
+    "angle": 0
+   }
+  },
+  {
+   "type": "steamTube",
+   "attrs": {
+    "x": 206,
+    "y": 414,
+    "angle": 0
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 33,
+    "y": 128,
+    "angle": 0,
+    "isCloneable": "false"
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 287,
+    "y": 343,
+    "angle": 180,
+    "isCloneable": "false"
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 164,
+    "y": 200,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 194,
+    "y": 251,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 131,
+    "y": 154,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "steamTube",
+   "attrs": {
+    "x": 107,
+    "y": 75,
+    "angle": " 180"
+   }
+  },
+  {
+   "type": "steamTube",
+   "attrs": {
+    "x": 157,
+    "y": 75,
+    "angle": " 180"
+   }
+  },
+  {
+   "type": "steamTube",
+   "attrs": {
+    "x": 210,
+    "y": 75,
+    "angle": " 180"
+   }
+  },
+  {
+   "type": "gravitySwitch",
+   "attrs": {
+    "x": 275,
+    "y": 444
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 267,
+    "y": 148,
+    "radius": 30
+   }
+  },
+  {
+   "type": "hidden02",
+   "attrs": {
+    "x": 42,
+    "y": 418,
+    "angle": 97,
+    "drawing": 20
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 151,
+     "y": 368
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 111,
+     "y": 249
+    }
+   },
+   {
+    "type": "lightBulb",
+    "attrs": {
+     "x": 207,
+     "y": 367,
+     "bulbNumber": "first",
+     "litRadius": 50
+    }
+   },
+   {
+    "type": "steamTube",
+    "attrs": {
+     "x": 153,
+     "y": 414,
+     "angle": 0
+    }
+   },
+   {
+    "type": "steamTube",
+    "attrs": {
+     "x": 103,
+     "y": 414,
+     "angle": 0
+    }
+   },
+   {
+    "type": "steamTube",
+    "attrs": {
+     "x": 206,
+     "y": 414,
+     "angle": 0
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 33,
+     "y": 128,
+     "angle": 0,
+     "isCloneable": "false"
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 287,
+     "y": 343,
+     "angle": 180,
+     "isCloneable": "false"
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 164,
+     "y": 200,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 194,
+     "y": 251,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 131,
+     "y": 154,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "steamTube",
+    "attrs": {
+     "x": 107,
+     "y": 75,
+     "angle": " 180"
+    }
+   },
+   {
+    "type": "steamTube",
+    "attrs": {
+     "x": 157,
+     "y": 75,
+     "angle": " 180"
+    }
+   },
+   {
+    "type": "steamTube",
+    "attrs": {
+     "x": 210,
+     "y": 75,
+     "angle": " 180"
+    }
+   },
+   {
+    "type": "gravitySwitch",
+    "attrs": {
+     "x": 275,
+     "y": 444
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 267,
+     "y": 148,
+     "radius": 30
+    }
+   },
+   {
+    "type": "hidden02",
+    "attrs": {
+     "x": 42,
+     "y": 418,
+     "angle": 97,
+     "drawing": 20
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

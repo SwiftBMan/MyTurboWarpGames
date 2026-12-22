@@ -1,0 +1,834 @@
+{
+ "id": "p00_l09",
+ "source": "1_10.xml",
+ "chapter": {
+  "index": 0,
+  "box": 1,
+  "labelKey": "BOX1_LABEL",
+  "name": "Cardboard Box"
+ },
+ "level": {
+  "index": 9,
+  "number": 10
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "target",
+   "attrs": {
+    "x": 264,
+    "y": 430
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 88,
+    "y": 189,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": 45,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 216,
+    "y": 352,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": 45,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 152,
+    "y": 270,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": 45,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 39,
+    "y": 110
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 84,
+    "y": 270,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 204,
+    "y": 432,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 148,
+    "y": 354,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 42,
+    "y": 43,
+    "length": 50,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "tutorialText",
+   "attrs": {
+    "x": 129,
+    "y": 51,
+    "locale": "en",
+    "text": "Automatic ropes appear when candy gets into their area",
+    "width": 140
+   }
+  },
+  {
+   "type": "tutorial04",
+   "attrs": {
+    "x": 172,
+    "y": 171,
+    "locale": "en",
+    "moveSpeed": 100,
+    "rotateSpeed": 100
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 264,
+    "y": 80,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects",
+  "Ru",
+  "Fr",
+  "De",
+  "It",
+  "Ja",
+  "Es",
+  "Zh",
+  "Ko",
+  "Br",
+  "Tr",
+  "Nl"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "target",
+    "attrs": {
+     "x": 264,
+     "y": 430
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 88,
+     "y": 189,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": 45,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 216,
+     "y": 352,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": 45,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 152,
+     "y": 270,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": 45,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 39,
+     "y": 110
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 84,
+     "y": 270,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 204,
+     "y": 432,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 148,
+     "y": 354,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 42,
+     "y": 43,
+     "length": 50,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 129,
+     "y": 51,
+     "locale": "en",
+     "text": "Automatic ropes appear when candy gets into their area",
+     "width": 140
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 172,
+     "y": 171,
+     "locale": "en",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 264,
+     "y": 80,
+     "radius": 100
+    }
+   }
+  ],
+  "Ru": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 172,
+     "y": 171,
+     "locale": "ru",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 66,
+     "locale": "ru",
+     "text": "Авто-веревки появляются, когда леденец попадает в их радиус",
+     "width": 220
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 54,
+     "y": 40,
+     "locale": "fr",
+     "text": "Des cordes automatiques apparaissent quand le bonbon pénètre dans leur zone",
+     "width": 260
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 162,
+     "y": 144,
+     "locale": "fr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 99,
+     "y": 47,
+     "locale": "de",
+     "text": "Seile erscheinen automatisch, wenn die Süßigkeit in ihrem Bereich ist",
+     "width": 180
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 172,
+     "y": 170,
+     "locale": "de",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 172,
+     "y": 171,
+     "locale": "it",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 66,
+     "locale": "it",
+     "text": "Le corde automatiche compaiono quando un bonbon si avvicina",
+     "width": 220
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 172,
+     "y": 171,
+     "locale": "ja",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 85,
+     "y": 77,
+     "locale": "ja",
+     "text": "キャンディが*接近すると*自動式ロープが*現われます",
+     "width": 220
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 172,
+     "y": 171,
+     "locale": "es",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 87,
+     "y": 53,
+     "locale": "es",
+     "text": "Las autocuerdas aparecen cuando el caramelo se acerca a ellas.",
+     "width": 220
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 172,
+     "y": 171,
+     "locale": "zh",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 85,
+     "locale": "zh",
+     "text": "自动绳会在糖果进入 相应区域时出现",
+     "width": 220
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 172,
+     "y": 171,
+     "locale": "ko",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 82,
+     "y": 85,
+     "locale": "ko",
+     "text": "사탕이 영역에 들어오면 *자동으로 줄이 이어져요.",
+     "width": 220
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 172,
+     "y": 171,
+     "locale": "br",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 66,
+     "locale": "br",
+     "text": "Cordas aparecem automaticamente quando há doces na área delas",
+     "width": 220
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 172,
+     "y": 171,
+     "locale": "tr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 83,
+     "locale": "tr",
+     "text": "Şeker alanlarına girdiğinde otomatik ipler görünür",
+     "width": 220
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 172,
+     "y": 171,
+     "locale": "nl",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 48,
+     "locale": "nl",
+     "text": "Er verschijnen automatisch touwen wanneer het snoepje er in de buurt komt",
+     "width": 220
+    }
+   }
+  ]
+ },
+ "localized": {
+  "Ru": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 172,
+     "y": 171,
+     "locale": "ru",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 66,
+     "locale": "ru",
+     "text": "Авто-веревки появляются, когда леденец попадает в их радиус",
+     "width": 220
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 54,
+     "y": 40,
+     "locale": "fr",
+     "text": "Des cordes automatiques apparaissent quand le bonbon pénètre dans leur zone",
+     "width": 260
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 162,
+     "y": 144,
+     "locale": "fr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 99,
+     "y": 47,
+     "locale": "de",
+     "text": "Seile erscheinen automatisch, wenn die Süßigkeit in ihrem Bereich ist",
+     "width": 180
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 172,
+     "y": 170,
+     "locale": "de",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 172,
+     "y": 171,
+     "locale": "it",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 66,
+     "locale": "it",
+     "text": "Le corde automatiche compaiono quando un bonbon si avvicina",
+     "width": 220
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 172,
+     "y": 171,
+     "locale": "ja",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 85,
+     "y": 77,
+     "locale": "ja",
+     "text": "キャンディが*接近すると*自動式ロープが*現われます",
+     "width": 220
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 172,
+     "y": 171,
+     "locale": "es",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 87,
+     "y": 53,
+     "locale": "es",
+     "text": "Las autocuerdas aparecen cuando el caramelo se acerca a ellas.",
+     "width": 220
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 172,
+     "y": 171,
+     "locale": "zh",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 85,
+     "locale": "zh",
+     "text": "自动绳会在糖果进入 相应区域时出现",
+     "width": 220
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 172,
+     "y": 171,
+     "locale": "ko",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 82,
+     "y": 85,
+     "locale": "ko",
+     "text": "사탕이 영역에 들어오면 *자동으로 줄이 이어져요.",
+     "width": 220
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 172,
+     "y": 171,
+     "locale": "br",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 66,
+     "locale": "br",
+     "text": "Cordas aparecem automaticamente quando há doces na área delas",
+     "width": 220
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 172,
+     "y": 171,
+     "locale": "tr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 83,
+     "locale": "tr",
+     "text": "Şeker alanlarına girdiğinde otomatik ipler görünür",
+     "width": 220
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 172,
+     "y": 171,
+     "locale": "nl",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 48,
+     "locale": "nl",
+     "text": "Er verschijnen automatisch touwen wanneer het snoepje er in de buurt komt",
+     "width": 220
+    }
+   }
+  ]
+ }
+}

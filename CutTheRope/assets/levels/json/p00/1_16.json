@@ -1,0 +1,892 @@
+{
+ "id": "p00_l15",
+ "source": "1_16.xml",
+ "chapter": {
+  "index": 0,
+  "box": 1,
+  "labelKey": "BOX1_LABEL",
+  "name": "Cardboard Box"
+ },
+ "level": {
+  "index": 15,
+  "number": 16
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 64,
+    "y": 139
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 163,
+    "y": 427
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 162,
+    "y": 68,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 66,
+    "y": 68,
+    "length": 50,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 163,
+    "y": 163,
+    "length": 90,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 162,
+    "y": 259,
+    "length": 130,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "spike2",
+   "attrs": {
+    "x": 161,
+    "y": 329,
+    "angle": 0,
+    "size": 2,
+    "toggled": "false"
+   }
+  },
+  {
+   "type": "spike2",
+   "attrs": {
+    "x": 159,
+    "y": 229,
+    "angle": 0,
+    "size": 2,
+    "toggled": "false"
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 250,
+    "y": 165,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 64,
+    "y": 276,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 248,
+    "y": 275,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "tutorial06",
+   "attrs": {
+    "x": 249,
+    "y": 347,
+    "locale": "en",
+    "moveSpeed": 100,
+    "rotateSpeed": 100
+   }
+  },
+  {
+   "type": "tutorialText",
+   "attrs": {
+    "x": 190,
+    "y": 359,
+    "locale": "en",
+    "text": "Keep the candy away from spikes",
+    "width": 120
+   }
+  },
+  {
+   "type": "hidden02",
+   "attrs": {
+    "x": 269,
+    "y": 426,
+    "angle": 10,
+    "drawing": 2
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 255,
+    "y": 40,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects",
+  "Ru",
+  "Fr",
+  "De",
+  "It",
+  "Ja",
+  "Es",
+  "Zh",
+  "Ko",
+  "Br",
+  "Tr",
+  "Nl"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 64,
+     "y": 139
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 163,
+     "y": 427
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 162,
+     "y": 68,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 66,
+     "y": 68,
+     "length": 50,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 163,
+     "y": 163,
+     "length": 90,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 162,
+     "y": 259,
+     "length": 130,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "spike2",
+    "attrs": {
+     "x": 161,
+     "y": 329,
+     "angle": 0,
+     "size": 2,
+     "toggled": "false"
+    }
+   },
+   {
+    "type": "spike2",
+    "attrs": {
+     "x": 159,
+     "y": 229,
+     "angle": 0,
+     "size": 2,
+     "toggled": "false"
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 250,
+     "y": 165,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 64,
+     "y": 276,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 248,
+     "y": 275,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 249,
+     "y": 347,
+     "locale": "en",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 190,
+     "y": 359,
+     "locale": "en",
+     "text": "Keep the candy away from spikes",
+     "width": 120
+    }
+   },
+   {
+    "type": "hidden02",
+    "attrs": {
+     "x": 269,
+     "y": 426,
+     "angle": 10,
+     "drawing": 2
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 255,
+     "y": 40,
+     "radius": 100
+    }
+   }
+  ],
+  "Ru": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 82,
+     "y": 370,
+     "locale": "ru",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 92,
+     "y": 332,
+     "locale": "ru",
+     "text": "Не дайте леденцу разбиться о шипы",
+     "width": 200
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 190,
+     "y": 359,
+     "locale": "fr",
+     "text": "Gardez le bonbon loin des pointes",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 249,
+     "y": 347,
+     "locale": "fr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 67,
+     "y": 370,
+     "locale": "de",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 96,
+     "y": 335,
+     "locale": "de",
+     "text": "Halte das Bonbon von den Spitzen fern",
+     "width": 180
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 50,
+     "y": 369,
+     "locale": "it",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 62,
+     "y": 331,
+     "locale": "it",
+     "text": "Tieni il bonbon lontano dagli aculei",
+     "width": 200
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 54,
+     "y": 369,
+     "locale": "ja",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 64,
+     "y": 321,
+     "locale": "ja",
+     "text": "キャンディが*トゲに*触れない*ように*注意*しましょう",
+     "width": 200
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 38,
+     "y": 366,
+     "locale": "es",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 60,
+     "y": 329,
+     "locale": "es",
+     "text": "¡Mantén el caramelo alejado de los pinchos!",
+     "width": 200
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 72,
+     "y": 370,
+     "locale": "zh",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 61,
+     "y": 340,
+     "locale": "zh",
+     "text": "让糖果避开尖刺",
+     "width": 200
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 43,
+     "y": 369,
+     "locale": "ko",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 64,
+     "y": 339,
+     "locale": "ko",
+     "text": "뾰족 장애물을 *조심하세요.",
+     "width": 200
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 57,
+     "y": 369,
+     "locale": "br",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 69,
+     "y": 329,
+     "locale": "br",
+     "text": "Mantenha os doces longe dos espinhos",
+     "width": 180
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 62,
+     "y": 370,
+     "locale": "tr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 80,
+     "y": 330,
+     "locale": "tr",
+     "text": "Şekeri dikenlerden uzak tut",
+     "width": 160
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 46,
+     "y": 370,
+     "locale": "nl",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 63,
+     "y": 330,
+     "locale": "nl",
+     "text": "Houd het snoepje uit de buurt van pinnen",
+     "width": 200
+    }
+   }
+  ]
+ },
+ "localized": {
+  "Ru": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 82,
+     "y": 370,
+     "locale": "ru",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 92,
+     "y": 332,
+     "locale": "ru",
+     "text": "Не дайте леденцу разбиться о шипы",
+     "width": 200
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 190,
+     "y": 359,
+     "locale": "fr",
+     "text": "Gardez le bonbon loin des pointes",
+     "width": 120
+    }
+   },
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 249,
+     "y": 347,
+     "locale": "fr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 67,
+     "y": 370,
+     "locale": "de",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 96,
+     "y": 335,
+     "locale": "de",
+     "text": "Halte das Bonbon von den Spitzen fern",
+     "width": 180
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 50,
+     "y": 369,
+     "locale": "it",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 62,
+     "y": 331,
+     "locale": "it",
+     "text": "Tieni il bonbon lontano dagli aculei",
+     "width": 200
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 54,
+     "y": 369,
+     "locale": "ja",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 64,
+     "y": 321,
+     "locale": "ja",
+     "text": "キャンディが*トゲに*触れない*ように*注意*しましょう",
+     "width": 200
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 38,
+     "y": 366,
+     "locale": "es",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 60,
+     "y": 329,
+     "locale": "es",
+     "text": "¡Mantén el caramelo alejado de los pinchos!",
+     "width": 200
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 72,
+     "y": 370,
+     "locale": "zh",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 61,
+     "y": 340,
+     "locale": "zh",
+     "text": "让糖果避开尖刺",
+     "width": 200
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 43,
+     "y": 369,
+     "locale": "ko",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 64,
+     "y": 339,
+     "locale": "ko",
+     "text": "뾰족 장애물을 *조심하세요.",
+     "width": 200
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 57,
+     "y": 369,
+     "locale": "br",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 69,
+     "y": 329,
+     "locale": "br",
+     "text": "Mantenha os doces longe dos espinhos",
+     "width": 180
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 62,
+     "y": 370,
+     "locale": "tr",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 80,
+     "y": 330,
+     "locale": "tr",
+     "text": "Şekeri dikenlerden uzak tut",
+     "width": 160
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorial06",
+    "attrs": {
+     "x": 46,
+     "y": 370,
+     "locale": "nl",
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 63,
+     "y": 330,
+     "locale": "nl",
+     "text": "Houd het snoepje uit de buurt van pinnen",
+     "width": 200
+    }
+   }
+  ]
+ }
+}

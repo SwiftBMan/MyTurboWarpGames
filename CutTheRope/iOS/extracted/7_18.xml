@@ -1,0 +1,21 @@
+<map>
+<layer name="settings">
+<map gridSize="32" width="320" height="480" />
+<gameDesign special="1" twoParts="false" ropePhysicsSpeed="1.0" water="0" waterSpeed="0" />
+</layer>
+<layer name="Objects">
+<candy x="94" y="159" />
+<target x="198" y="429" />
+<grab x="33" y="110" length="55" wheel="false" gun="false" kickable="false" kicked="false" radius="-1" invisible="false" moveLength="250" moveVertical="true" moveOffset="0" spider="false" helicopter="false" part="L" hidePath="false" />
+<grab x="82" y="110" length="90" wheel="false" gun="false" kickable="false" kicked="false" radius="-1" invisible="false" moveLength="-1" moveVertical="false" moveOffset="0" spider="false" helicopter="false" part="L" hidePath="false" />
+<grab x="199" y="224" length="70" wheel="false" gun="false" kickable="false" kicked="false" radius="-1" invisible="false" moveLength="-1" moveVertical="false" moveOffset="0" spider="false" helicopter="false" part="L" hidePath="false" />
+<star x="247" y="114" timeout="-1" />
+<star x="290" y="266" timeout="-1" />
+<star x="287" y="183" timeout="-1" />
+<spike3 x="141" y="307" angle="90" size="3" toggled="false" />
+<pump x="88" y="346" angle="0" />
+<bubble x="252" y="322" />
+<spike1 x="181" y="249" angle="0" size="1" toggled="false" />
+<hiddenElement x="160" y="40" radius="100" />
+</layer>
+</map>

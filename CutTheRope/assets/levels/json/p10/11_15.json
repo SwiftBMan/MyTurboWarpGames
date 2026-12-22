@@ -1,0 +1,444 @@
+{
+ "id": "p10_l14",
+ "source": "11_15.xml",
+ "chapter": {
+  "index": 10,
+  "box": 11,
+  "labelKey": "BOX11_LABEL",
+  "name": "DJ Box"
+ },
+ "level": {
+  "index": 14,
+  "number": 15
+ },
+ "canvas": {
+  "gridSize": 32,
+  "width": 320,
+  "height": 480
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "target",
+   "attrs": {
+    "x": 271,
+    "y": 65
+   }
+  },
+  {
+   "type": "bouncer1",
+   "attrs": {
+    "x": 161,
+    "y": 462,
+    "angle": 0,
+    "size": 1
+   }
+  },
+  {
+   "type": "rotatedCircle",
+   "attrs": {
+    "x": 160,
+    "y": 267,
+    "size": 130,
+    "handleAngle": 67,
+    "oneHandle": "false"
+   }
+  },
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 90,
+    "y": 324
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 269,
+    "y": 261,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": 30,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 243,
+    "y": 174
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 54,
+    "y": 260,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": 30,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 73,
+    "y": 174
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 47,
+    "y": 41,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 160,
+    "y": 260,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 160,
+    "y": 31,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 162,
+    "y": 146,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": 30,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "bouncer1",
+   "attrs": {
+    "x": 274,
+    "y": 424,
+    "angle": -35,
+    "size": 1
+   }
+  },
+  {
+   "type": "bouncer1",
+   "attrs": {
+    "x": 221,
+    "y": 452,
+    "angle": -20,
+    "size": 1
+   }
+  },
+  {
+   "type": "bouncer1",
+   "attrs": {
+    "x": 315,
+    "y": 381,
+    "angle": -60,
+    "size": 1
+   }
+  },
+  {
+   "type": "bouncer1",
+   "attrs": {
+    "x": 101,
+    "y": 452,
+    "angle": 20,
+    "size": 1
+   }
+  },
+  {
+   "type": "bouncer1",
+   "attrs": {
+    "x": 48,
+    "y": 426,
+    "angle": 35,
+    "size": 1
+   }
+  },
+  {
+   "type": "bouncer1",
+   "attrs": {
+    "x": 7,
+    "y": 383,
+    "angle": 60,
+    "size": 1
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 261,
+    "y": 333
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 102,
+    "y": 39,
+    "radius": 30
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "target",
+    "attrs": {
+     "x": 271,
+     "y": 65
+    }
+   },
+   {
+    "type": "bouncer1",
+    "attrs": {
+     "x": 161,
+     "y": 462,
+     "angle": 0,
+     "size": 1
+    }
+   },
+   {
+    "type": "rotatedCircle",
+    "attrs": {
+     "x": 160,
+     "y": 267,
+     "size": 130,
+     "handleAngle": 67,
+     "oneHandle": "false"
+    }
+   },
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 90,
+     "y": 324
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 269,
+     "y": 261,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": 30,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 243,
+     "y": 174
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 54,
+     "y": 260,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": 30,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 73,
+     "y": 174
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 47,
+     "y": 41,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 160,
+     "y": 260,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 160,
+     "y": 31,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 162,
+     "y": 146,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": 30,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "bouncer1",
+    "attrs": {
+     "x": 274,
+     "y": 424,
+     "angle": -35,
+     "size": 1
+    }
+   },
+   {
+    "type": "bouncer1",
+    "attrs": {
+     "x": 221,
+     "y": 452,
+     "angle": -20,
+     "size": 1
+    }
+   },
+   {
+    "type": "bouncer1",
+    "attrs": {
+     "x": 315,
+     "y": 381,
+     "angle": -60,
+     "size": 1
+    }
+   },
+   {
+    "type": "bouncer1",
+    "attrs": {
+     "x": 101,
+     "y": 452,
+     "angle": 20,
+     "size": 1
+    }
+   },
+   {
+    "type": "bouncer1",
+    "attrs": {
+     "x": 48,
+     "y": 426,
+     "angle": 35,
+     "size": 1
+    }
+   },
+   {
+    "type": "bouncer1",
+    "attrs": {
+     "x": 7,
+     "y": 383,
+     "angle": 60,
+     "size": 1
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 261,
+     "y": 333
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 102,
+     "y": 39,
+     "radius": 30
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

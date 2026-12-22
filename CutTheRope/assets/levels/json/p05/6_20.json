@@ -1,0 +1,304 @@
+{
+ "id": "p05_l19",
+ "source": "6_20.xml",
+ "chapter": {
+  "index": 5,
+  "box": 6,
+  "labelKey": "BOX6_LABEL",
+  "name": "Toy box"
+ },
+ "level": {
+  "index": 19,
+  "number": 20
+ },
+ "canvas": {
+  "gridSize": 32,
+  "width": 640,
+  "height": 480
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 566,
+    "y": 103
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 571,
+    "y": 195,
+    "length": 60,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "bouncer2",
+   "attrs": {
+    "x": 346,
+    "y": 413,
+    "angle": 0,
+    "size": 2
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 237,
+    "y": 288,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 349,
+    "y": 286,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "bouncer2",
+   "attrs": {
+    "x": 587,
+    "y": 382,
+    "angle": -32,
+    "size": 2
+   }
+  },
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 110,
+    "y": 292,
+    "group": 0,
+    "angle": 0
+   }
+  },
+  {
+   "type": "sock",
+   "attrs": {
+    "x": 476,
+    "y": 420,
+    "group": 0,
+    "angle": 270
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 350,
+    "y": 129
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 241,
+    "y": 286
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 469,
+    "y": 286,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 567,
+    "y": 105
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 468,
+    "y": 285
+   }
+  },
+  {
+   "type": "bouncer2",
+   "attrs": {
+    "x": 231,
+    "y": 412,
+    "angle": 0,
+    "size": 2
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 100,
+    "y": 101,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 566,
+     "y": 103
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 571,
+     "y": 195,
+     "length": 60,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "bouncer2",
+    "attrs": {
+     "x": 346,
+     "y": 413,
+     "angle": 0,
+     "size": 2
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 237,
+     "y": 288,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 349,
+     "y": 286,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "bouncer2",
+    "attrs": {
+     "x": 587,
+     "y": 382,
+     "angle": -32,
+     "size": 2
+    }
+   },
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 110,
+     "y": 292,
+     "group": 0,
+     "angle": 0
+    }
+   },
+   {
+    "type": "sock",
+    "attrs": {
+     "x": 476,
+     "y": 420,
+     "group": 0,
+     "angle": 270
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 350,
+     "y": 129
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 241,
+     "y": 286
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 469,
+     "y": 286,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 567,
+     "y": 105
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 468,
+     "y": 285
+    }
+   },
+   {
+    "type": "bouncer2",
+    "attrs": {
+     "x": 231,
+     "y": 412,
+     "angle": 0,
+     "size": 2
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 100,
+     "y": 101,
+     "radius": 100
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

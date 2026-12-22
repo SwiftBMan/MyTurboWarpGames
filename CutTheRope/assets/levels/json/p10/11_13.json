@@ -1,0 +1,384 @@
+{
+ "id": "p10_l12",
+ "source": "11_13.xml",
+ "chapter": {
+  "index": 10,
+  "box": 11,
+  "labelKey": "BOX11_LABEL",
+  "name": "DJ Box"
+ },
+ "level": {
+  "index": 12,
+  "number": 13
+ },
+ "canvas": {
+  "gridSize": 32,
+  "width": 320,
+  "height": 480
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "rotatedCircle",
+   "attrs": {
+    "x": 81,
+    "y": 242,
+    "size": 50,
+    "handleAngle": 135,
+    "oneHandle": "true"
+   }
+  },
+  {
+   "type": "rotatedCircle",
+   "attrs": {
+    "x": 242,
+    "y": 242,
+    "size": 50,
+    "handleAngle": 45,
+    "oneHandle": "true"
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 202,
+    "y": 241,
+    "length": 95,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": 55,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 125,
+    "y": 239,
+    "length": 95,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": 55,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 159,
+    "y": 430
+   }
+  },
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 162,
+    "y": 132
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 169,
+    "y": 61,
+    "length": 50,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 51,
+    "y": 48
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 290,
+    "y": 182,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 48,
+    "y": 184,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 161,
+    "y": 431,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "spike1",
+   "attrs": {
+    "x": 239,
+    "y": 183,
+    "angle": 90,
+    "size": 1,
+    "toggled": "false"
+   }
+  },
+  {
+   "type": "spike1",
+   "attrs": {
+    "x": 82,
+    "y": 184,
+    "angle": 90,
+    "size": 1,
+    "toggled": "false"
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 161,
+    "y": 312
+   }
+  },
+  {
+   "type": "spike1",
+   "attrs": {
+    "x": 160,
+    "y": 467,
+    "angle": 0,
+    "size": 1,
+    "toggled": "false"
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 288,
+    "y": 431,
+    "radius": 30
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "rotatedCircle",
+    "attrs": {
+     "x": 81,
+     "y": 242,
+     "size": 50,
+     "handleAngle": 135,
+     "oneHandle": "true"
+    }
+   },
+   {
+    "type": "rotatedCircle",
+    "attrs": {
+     "x": 242,
+     "y": 242,
+     "size": 50,
+     "handleAngle": 45,
+     "oneHandle": "true"
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 202,
+     "y": 241,
+     "length": 95,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": 55,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 125,
+     "y": 239,
+     "length": 95,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": 55,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 159,
+     "y": 430
+    }
+   },
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 162,
+     "y": 132
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 169,
+     "y": 61,
+     "length": 50,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 51,
+     "y": 48
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 290,
+     "y": 182,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 48,
+     "y": 184,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 161,
+     "y": 431,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "spike1",
+    "attrs": {
+     "x": 239,
+     "y": 183,
+     "angle": 90,
+     "size": 1,
+     "toggled": "false"
+    }
+   },
+   {
+    "type": "spike1",
+    "attrs": {
+     "x": 82,
+     "y": 184,
+     "angle": 90,
+     "size": 1,
+     "toggled": "false"
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 161,
+     "y": 312
+    }
+   },
+   {
+    "type": "spike1",
+    "attrs": {
+     "x": 160,
+     "y": 467,
+     "angle": 0,
+     "size": 1,
+     "toggled": "false"
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 288,
+     "y": 431,
+     "radius": 30
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

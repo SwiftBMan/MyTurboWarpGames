@@ -1,0 +1,232 @@
+{
+ "id": "p11_l09",
+ "source": "12_10.xml",
+ "chapter": {
+  "index": 11,
+  "box": 12,
+  "labelKey": "BOX12_LABEL",
+  "name": "Spooky Box"
+ },
+ "level": {
+  "index": 9,
+  "number": 10
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "target",
+   "attrs": {
+    "x": 160,
+    "y": 40
+   }
+  },
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 160,
+    "y": 352
+   }
+  },
+  {
+   "type": "ghost",
+   "attrs": {
+    "x": 162,
+    "y": 275,
+    "bouncer": "true",
+    "bubble": "true",
+    "grab": "false",
+    "radius": 50,
+    "angle": 0
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 290,
+    "y": 215,
+    "path": "-120,0",
+    "moveSpeed": 40,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 160,
+    "y": 470,
+    "path": " 0,-180",
+    "moveSpeed": 20,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 30,
+    "y": 215,
+    "path": "120,0",
+    "moveSpeed": 40,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "bouncer2",
+   "attrs": {
+    "x": 160,
+    "y": 382,
+    "angle": 0,
+    "size": 2
+   }
+  },
+  {
+   "type": "spike3",
+   "attrs": {
+    "x": -20,
+    "y": 315,
+    "angle": 0,
+    "size": 3,
+    "path": "360,0",
+    "moveSpeed": 40,
+    "toggled": "false"
+   }
+  },
+  {
+   "type": "spike3",
+   "attrs": {
+    "x": 340,
+    "y": 330,
+    "angle": 0,
+    "size": 3,
+    "path": "-360,0",
+    "moveSpeed": 40,
+    "toggled": "false"
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 257,
+    "y": 417,
+    "radius": 30
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "target",
+    "attrs": {
+     "x": 160,
+     "y": 40
+    }
+   },
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 160,
+     "y": 352
+    }
+   },
+   {
+    "type": "ghost",
+    "attrs": {
+     "x": 162,
+     "y": 275,
+     "bouncer": "true",
+     "bubble": "true",
+     "grab": "false",
+     "radius": 50,
+     "angle": 0
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 290,
+     "y": 215,
+     "path": "-120,0",
+     "moveSpeed": 40,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 160,
+     "y": 470,
+     "path": " 0,-180",
+     "moveSpeed": 20,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 30,
+     "y": 215,
+     "path": "120,0",
+     "moveSpeed": 40,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "bouncer2",
+    "attrs": {
+     "x": 160,
+     "y": 382,
+     "angle": 0,
+     "size": 2
+    }
+   },
+   {
+    "type": "spike3",
+    "attrs": {
+     "x": -20,
+     "y": 315,
+     "angle": 0,
+     "size": 3,
+     "path": "360,0",
+     "moveSpeed": 40,
+     "toggled": "false"
+    }
+   },
+   {
+    "type": "spike3",
+    "attrs": {
+     "x": 340,
+     "y": 330,
+     "angle": 0,
+     "size": 3,
+     "path": "-360,0",
+     "moveSpeed": 40,
+     "toggled": "false"
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 257,
+     "y": 417,
+     "radius": 30
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

@@ -1,0 +1,292 @@
+{
+ "id": "p09_l08",
+ "source": "10_9.xml",
+ "chapter": {
+  "index": 9,
+  "box": 10,
+  "labelKey": "BOX10_LABEL",
+  "name": "Buzz Box"
+ },
+ "level": {
+  "index": 8,
+  "number": 9
+ },
+ "canvas": {
+  "gridSize": 32,
+  "width": 320,
+  "height": 480
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 26,
+    "y": 73,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": 300,
+    "moveVertical": "true",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 219,
+    "y": 78,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "path": "0,300",
+    "hidePath": "false",
+    "moveSpeed": 60
+   }
+  },
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 121,
+    "y": 151
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 286,
+    "y": 259
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 64,
+    "y": 349,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "spike4",
+   "attrs": {
+    "x": 160,
+    "y": 307,
+    "angle": 60,
+    "size": 4,
+    "toggled": "false"
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 191,
+    "y": 225,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 160,
+    "y": 352,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "tutorialText",
+   "attrs": {
+    "x": 277,
+    "y": 408,
+    "locale": "en",
+    "width": 100
+   }
+  },
+  {
+   "type": "tutorialText",
+   "attrs": {
+    "x": 247,
+    "y": 440,
+    "locale": "en",
+    "width": 100
+   }
+  },
+  {
+   "type": "tutorialText",
+   "attrs": {
+    "x": 181,
+    "y": 429,
+    "locale": "en",
+    "width": 100
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 158,
+    "y": 73,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 26,
+     "y": 73,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": 300,
+     "moveVertical": "true",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 219,
+     "y": 78,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "path": "0,300",
+     "hidePath": "false",
+     "moveSpeed": 60
+    }
+   },
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 121,
+     "y": 151
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 286,
+     "y": 259
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 64,
+     "y": 349,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "spike4",
+    "attrs": {
+     "x": 160,
+     "y": 307,
+     "angle": 60,
+     "size": 4,
+     "toggled": "false"
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 191,
+     "y": 225,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 160,
+     "y": 352,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 277,
+     "y": 408,
+     "locale": "en",
+     "width": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 247,
+     "y": 440,
+     "locale": "en",
+     "width": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 181,
+     "y": 429,
+     "locale": "en",
+     "width": 100
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 158,
+     "y": 73,
+     "radius": 100
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

@@ -1,0 +1,1022 @@
+{
+ "id": "p16_l00",
+ "source": "17_1.xml",
+ "chapter": {
+  "index": 16,
+  "box": 17,
+  "labelKey": "BOX17_LABEL",
+  "name": "Mechanical"
+ },
+ "level": {
+  "index": 0,
+  "number": 1
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0,
+  "nightLevel": "false"
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "transporter",
+   "attrs": {
+    "x": 35,
+    "y": 379,
+    "type": "manual",
+    "direction": "forward",
+    "velocity": 10,
+    "angle": 25,
+    "width": 55,
+    "length": 275
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 215,
+    "y": 292
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 88,
+    "y": 131,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "target",
+   "attrs": {
+    "x": 88,
+    "y": 64
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 153,
+    "y": 62,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false",
+    "bindBulb": "false",
+    "bulbNumber": "first"
+   }
+  },
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 208,
+    "y": 175
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 88,
+    "y": 429,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 275,
+    "y": 62,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false",
+    "bindBulb": "false",
+    "bulbNumber": "first"
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 88,
+    "y": 288,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 210,
+    "y": 63,
+    "radius": 30
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects",
+  "en",
+  "ru",
+  "fr",
+  "de",
+  "ko",
+  "zh",
+  "ja",
+  "es",
+  "it",
+  "nl",
+  "br"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "transporter",
+    "attrs": {
+     "x": 35,
+     "y": 379,
+     "type": "manual",
+     "direction": "forward",
+     "velocity": 10,
+     "angle": 25,
+     "width": 55,
+     "length": 275
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 215,
+     "y": 292
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 88,
+     "y": 131,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "target",
+    "attrs": {
+     "x": 88,
+     "y": 64
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 153,
+     "y": 62,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false",
+     "bindBulb": "false",
+     "bulbNumber": "first"
+    }
+   },
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 208,
+     "y": 175
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 88,
+     "y": 429,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 275,
+     "y": 62,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false",
+     "bindBulb": "false",
+     "bulbNumber": "first"
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 88,
+     "y": 288,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 210,
+     "y": 63,
+     "radius": 30
+    }
+   }
+  ],
+  "en": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 18,
+     "y": 162,
+     "locale": "en",
+     "text": "Drag the Belt to move an object on it",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 134,
+     "y": 253,
+     "locale": "en",
+     "angle": -90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "en",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ],
+  "ru": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 143,
+     "y": 254,
+     "locale": "ru",
+     "angle": -72,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 28,
+     "y": 163,
+     "locale": "ru",
+     "text": "Конвейер двигает объекты на нём.",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "ru",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ],
+  "fr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 18,
+     "y": 135,
+     "locale": "fr",
+     "text": "Faites glisser le tapis roulant pour déplacer un objet placé dessus",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 124,
+     "y": 266,
+     "locale": "fr",
+     "angle": -70,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "fr",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ],
+  "de": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 18,
+     "y": 140,
+     "locale": "de",
+     "text": "Bewege Objekte auf dem Band, indem du es ziehst",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 150,
+     "y": 251,
+     "locale": "de",
+     "angle": -90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "de",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ],
+  "ko": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 14,
+     "y": 145,
+     "locale": "ko",
+     "text": "컨베이어로 물건을 옮기려면 벨트를 드래그하세요",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 127,
+     "y": 259,
+     "locale": "ko",
+     "angle": -70,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "ko",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ],
+  "zh": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 16,
+     "y": 155,
+     "locale": "zh",
+     "text": "拖动*传送带，*移动*它上面的*物体",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 134,
+     "y": 253,
+     "locale": "zh",
+     "angle": -70,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "zh",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ],
+  "ja": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 32,
+     "y": 162,
+     "locale": "ja",
+     "text": "ベルトをドラッグして、*目標の下に動かしてね。",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 134,
+     "y": 256,
+     "locale": "ja",
+     "angle": -70,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "ja",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ],
+  "es": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 18,
+     "y": 142,
+     "locale": "es",
+     "text": "Arrastra la Cinta para mover un objeto por ella",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 134,
+     "y": 253,
+     "locale": "es",
+     "angle": -90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "es",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ],
+  "it": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 18,
+     "y": 141,
+     "locale": "it",
+     "text": "Trascina il nastro per spostarci sopra un oggetto",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 134,
+     "y": 253,
+     "locale": "it",
+     "angle": -90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "it",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ],
+  "nl": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 17,
+     "y": 135,
+     "locale": "nl",
+     "text": "Versleep de Band om er een voorwerp op te laten bewegen",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 115,
+     "y": 268,
+     "locale": "nl",
+     "angle": -75,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "nl",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ],
+  "br": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 18,
+     "y": 143,
+     "locale": "br",
+     "text": "Arraste a Correia para mover um objeto sobre ela",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 134,
+     "y": 253,
+     "locale": "br",
+     "angle": -90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "br",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ]
+ },
+ "localized": {
+  "en": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 18,
+     "y": 162,
+     "locale": "en",
+     "text": "Drag the Belt to move an object on it",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 134,
+     "y": 253,
+     "locale": "en",
+     "angle": -90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "en",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ],
+  "ru": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 143,
+     "y": 254,
+     "locale": "ru",
+     "angle": -72,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 28,
+     "y": 163,
+     "locale": "ru",
+     "text": "Конвейер двигает объекты на нём.",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "ru",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ],
+  "fr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 18,
+     "y": 135,
+     "locale": "fr",
+     "text": "Faites glisser le tapis roulant pour déplacer un objet placé dessus",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 124,
+     "y": 266,
+     "locale": "fr",
+     "angle": -70,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "fr",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ],
+  "de": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 18,
+     "y": 140,
+     "locale": "de",
+     "text": "Bewege Objekte auf dem Band, indem du es ziehst",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 150,
+     "y": 251,
+     "locale": "de",
+     "angle": -90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "de",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ],
+  "ko": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 14,
+     "y": 145,
+     "locale": "ko",
+     "text": "컨베이어로 물건을 옮기려면 벨트를 드래그하세요",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 127,
+     "y": 259,
+     "locale": "ko",
+     "angle": -70,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "ko",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ],
+  "zh": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 16,
+     "y": 155,
+     "locale": "zh",
+     "text": "拖动*传送带，*移动*它上面的*物体",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 134,
+     "y": 253,
+     "locale": "zh",
+     "angle": -70,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "zh",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ],
+  "ja": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 32,
+     "y": 162,
+     "locale": "ja",
+     "text": "ベルトをドラッグして、*目標の下に動かしてね。",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 134,
+     "y": 256,
+     "locale": "ja",
+     "angle": -70,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "ja",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ],
+  "es": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 18,
+     "y": 142,
+     "locale": "es",
+     "text": "Arrastra la Cinta para mover un objeto por ella",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 134,
+     "y": 253,
+     "locale": "es",
+     "angle": -90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "es",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ],
+  "it": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 18,
+     "y": 141,
+     "locale": "it",
+     "text": "Trascina il nastro per spostarci sopra un oggetto",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 134,
+     "y": 253,
+     "locale": "it",
+     "angle": -90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "it",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ],
+  "nl": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 17,
+     "y": 135,
+     "locale": "nl",
+     "text": "Versleep de Band om er een voorwerp op te laten bewegen",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 115,
+     "y": 268,
+     "locale": "nl",
+     "angle": -75,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "nl",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ],
+  "br": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 18,
+     "y": 143,
+     "locale": "br",
+     "text": "Arraste a Correia para mover um objeto sobre ela",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 134,
+     "y": 253,
+     "locale": "br",
+     "angle": -90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorial10",
+    "attrs": {
+     "x": 192,
+     "y": 369,
+     "locale": "br",
+     "path": "-95,49,",
+     "moveSpeed": 100,
+     "rotateSpeed": 0
+    }
+   }
+  ]
+ }
+}

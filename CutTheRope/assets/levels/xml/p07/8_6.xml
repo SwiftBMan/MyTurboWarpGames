@@ -1,0 +1,22 @@
+<map>
+<layer name="settings">
+<map gridSize="32" width="320" height="480" />
+<gameDesign special="1" twoParts="false" ropePhysicsSpeed="1.0" water="0" waterSpeed="0" />
+</layer>
+<layer name="Objects">
+<target x="252" y="255" />
+<candy x="49" y="288" />
+<grab x="70" y="210" length="100" wheel="false" gun="false" kickable="false" kicked="false" radius="40" invisible="false" moveLength="230" moveVertical="false" moveOffset="20" spider="false" helicopter="false" part="L" hidePath="false" />
+<grab x="52" y="438" length="100" wheel="false" gun="false" kickable="false" kicked="false" radius="30" invisible="false" moveLength="130" moveVertical="true" moveOffset="130" spider="false" helicopter="false" part="L" hidePath="false" />
+<star x="116" y="393" timeout="-1" />
+<star x="51" y="47" timeout="-1" />
+<grab x="51" y="137" length="120" wheel="false" gun="false" kickable="false" kicked="false" radius="-1" invisible="false" moveLength="-1" moveVertical="false" moveOffset="0" spider="false" helicopter="false" part="L" hidePath="false" />
+<grab x="281" y="84" length="100" wheel="false" gun="false" kickable="false" kicked="false" radius="40" invisible="false" moveLength="230" moveVertical="false" moveOffset="230" spider="false" helicopter="false" part="L" hidePath="false" />
+<grab x="177" y="439" length="100" wheel="false" gun="false" kickable="false" kicked="false" radius="30" invisible="false" moveLength="130" moveVertical="true" moveOffset="130" spider="false" helicopter="false" part="L" hidePath="false" />
+<spike1 x="175" y="262" angle="90" size="1" toggled="false" />
+<star x="193" y="130" timeout="-1" />
+<spike3 x="245" y="166" angle="0" size="3" toggled="false" />
+<bubble x="250" y="395" />
+<hiddenElement x="193" y="47" radius="100" />
+</layer>
+</map>

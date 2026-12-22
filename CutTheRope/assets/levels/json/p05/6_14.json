@@ -1,0 +1,178 @@
+{
+ "id": "p05_l13",
+ "source": "6_14.xml",
+ "chapter": {
+  "index": 5,
+  "box": 6,
+  "labelKey": "BOX6_LABEL",
+  "name": "Toy box"
+ },
+ "level": {
+  "index": 13,
+  "number": 14
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1.0,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "target",
+   "attrs": {
+    "x": 164,
+    "y": 36
+   }
+  },
+  {
+   "type": "bouncer2",
+   "attrs": {
+    "x": 163,
+    "y": 460,
+    "angle": 0,
+    "size": 2
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 178,
+    "y": 82,
+    "timeout": 3
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 161,
+    "y": 109,
+    "timeout": 3
+   }
+  },
+  {
+   "type": "bubble",
+   "attrs": {
+    "x": 164,
+    "y": 420
+   }
+  },
+  {
+   "type": "pump",
+   "attrs": {
+    "x": 162,
+    "y": 311,
+    "angle": 90
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 144,
+    "y": 82,
+    "timeout": 3
+   }
+  },
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 163,
+    "y": 361
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 60,
+    "y": 225,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "target",
+    "attrs": {
+     "x": 164,
+     "y": 36
+    }
+   },
+   {
+    "type": "bouncer2",
+    "attrs": {
+     "x": 163,
+     "y": 460,
+     "angle": 0,
+     "size": 2
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 178,
+     "y": 82,
+     "timeout": 3
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 161,
+     "y": 109,
+     "timeout": 3
+    }
+   },
+   {
+    "type": "bubble",
+    "attrs": {
+     "x": 164,
+     "y": 420
+    }
+   },
+   {
+    "type": "pump",
+    "attrs": {
+     "x": 162,
+     "y": 311,
+     "angle": 90
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 144,
+     "y": 82,
+     "timeout": 3
+    }
+   },
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 163,
+     "y": 361
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 60,
+     "y": 225,
+     "radius": 100
+    }
+   }
+  ]
+ },
+ "localized": {}
+}

@@ -1,0 +1,755 @@
+{
+ "id": "p05_l00",
+ "source": "6_1.xml",
+ "chapter": {
+  "index": 5,
+  "box": 6,
+  "labelKey": "BOX6_LABEL",
+  "name": "Toy box"
+ },
+ "level": {
+  "index": 0,
+  "number": 1
+ },
+ "canvas": {
+  "width": 320,
+  "height": 480,
+  "gridSize": 32
+ },
+ "gameDesign": {
+  "special": 1,
+  "twoParts": "false",
+  "ropePhysicsSpeed": 1,
+  "water": 0,
+  "waterSpeed": 0
+ },
+ "objectsLayer": "Objects",
+ "objects": [
+  {
+   "type": "target",
+   "attrs": {
+    "x": 266,
+    "y": 333
+   }
+  },
+  {
+   "type": "candy",
+   "attrs": {
+    "x": 207,
+    "y": 149
+   }
+  },
+  {
+   "type": "grab",
+   "attrs": {
+    "x": 126,
+    "y": 55,
+    "length": 100,
+    "wheel": "false",
+    "gun": "false",
+    "kickable": "false",
+    "kicked": "false",
+    "radius": -1,
+    "invisible": "false",
+    "moveLength": -1,
+    "moveVertical": "false",
+    "moveOffset": 0,
+    "spider": "false",
+    "helicopter": "false",
+    "part": "L",
+    "hidePath": "false"
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 149,
+    "y": 234,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 214,
+    "y": 286,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "star",
+   "attrs": {
+    "x": 56,
+    "y": 225,
+    "timeout": -1
+   }
+  },
+  {
+   "type": "bouncer1",
+   "attrs": {
+    "x": 38,
+    "y": 261,
+    "angle": 40,
+    "size": 1
+   }
+  },
+  {
+   "type": "hiddenElement",
+   "attrs": {
+    "x": 62,
+    "y": 416,
+    "radius": 100
+   }
+  }
+ ],
+ "layerOrder": [
+  "settings",
+  "Objects",
+  "En",
+  "Ru",
+  "De",
+  "Fr",
+  "It",
+  "Ja",
+  "Es",
+  "Zh",
+  "Ko",
+  "Br",
+  "Tr",
+  "Nl"
+ ],
+ "layers": {
+  "Objects": [
+   {
+    "type": "target",
+    "attrs": {
+     "x": 266,
+     "y": 333
+    }
+   },
+   {
+    "type": "candy",
+    "attrs": {
+     "x": 207,
+     "y": 149
+    }
+   },
+   {
+    "type": "grab",
+    "attrs": {
+     "x": 126,
+     "y": 55,
+     "length": 100,
+     "wheel": "false",
+     "gun": "false",
+     "kickable": "false",
+     "kicked": "false",
+     "radius": -1,
+     "invisible": "false",
+     "moveLength": -1,
+     "moveVertical": "false",
+     "moveOffset": 0,
+     "spider": "false",
+     "helicopter": "false",
+     "part": "L",
+     "hidePath": "false"
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 149,
+     "y": 234,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 214,
+     "y": 286,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "star",
+    "attrs": {
+     "x": 56,
+     "y": 225,
+     "timeout": -1
+    }
+   },
+   {
+    "type": "bouncer1",
+    "attrs": {
+     "x": 38,
+     "y": 261,
+     "angle": 40,
+     "size": 1
+    }
+   },
+   {
+    "type": "hiddenElement",
+    "attrs": {
+     "x": 62,
+     "y": 416,
+     "radius": 100
+    }
+   }
+  ],
+  "En": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 56,
+     "y": 322,
+     "locale": "en",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 78,
+     "y": 302,
+     "locale": "en",
+     "text": "Candy will bounce away from this platform",
+     "width": 120
+    }
+   }
+  ],
+  "Ru": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 302,
+     "locale": "ru",
+     "text": "Леденец отскакивает от таких платформ",
+     "width": 100
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 56,
+     "y": 323,
+     "locale": "ru",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 65,
+     "y": 323,
+     "locale": "de",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 91,
+     "y": 297,
+     "locale": "de",
+     "text": "Die Süßigkeit wird von der Plattform hüpfen",
+     "width": 90
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 57,
+     "y": 323,
+     "locale": "fr",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 79,
+     "y": 301,
+     "locale": "fr",
+     "text": "Le bonbon rebondira hors de cette plate-forme",
+     "width": 120
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 302,
+     "locale": "it",
+     "text": "Il bonbon rimbalzerà fuori dalla piattaforma",
+     "width": 100
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 56,
+     "y": 323,
+     "locale": "it",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 80,
+     "y": 288,
+     "locale": "ja",
+     "text": "この*プラットホームに*乗った*キャンディは*弾んで*跳ね返ります",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 56,
+     "y": 323,
+     "locale": "ja",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 302,
+     "locale": "es",
+     "text": "El caramelo rebota al tocar esta plataforma.",
+     "width": 100
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 56,
+     "y": 323,
+     "locale": "es",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 96,
+     "y": 310,
+     "locale": "zh",
+     "text": "糖果将从 这个平台上弹走",
+     "width": 100
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 59,
+     "y": 315,
+     "locale": "zh",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 302,
+     "locale": "ko",
+     "text": "여기에서는 사탕이 *튕겨요.",
+     "width": 100
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 65,
+     "y": 322,
+     "locale": "ko",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 77,
+     "y": 302,
+     "locale": "br",
+     "text": "Doces quicarão para longe desta plataforma",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 56,
+     "y": 323,
+     "locale": "br",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 302,
+     "locale": "tr",
+     "text": "Bu platformdan şeker sıçrayacak",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 56,
+     "y": 323,
+     "locale": "tr",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 302,
+     "locale": "nl",
+     "text": "Het snoepje stuitert tegen dit oppervlak",
+     "width": 105
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 56,
+     "y": 323,
+     "locale": "nl",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ]
+ },
+ "localized": {
+  "En": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 56,
+     "y": 322,
+     "locale": "en",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 78,
+     "y": 302,
+     "locale": "en",
+     "text": "Candy will bounce away from this platform",
+     "width": 120
+    }
+   }
+  ],
+  "Ru": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 302,
+     "locale": "ru",
+     "text": "Леденец отскакивает от таких платформ",
+     "width": 100
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 56,
+     "y": 323,
+     "locale": "ru",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "De": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 65,
+     "y": 323,
+     "locale": "de",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 91,
+     "y": 297,
+     "locale": "de",
+     "text": "Die Süßigkeit wird von der Plattform hüpfen",
+     "width": 90
+    }
+   }
+  ],
+  "Fr": [
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 57,
+     "y": 323,
+     "locale": "fr",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   },
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 79,
+     "y": 301,
+     "locale": "fr",
+     "text": "Le bonbon rebondira hors de cette plate-forme",
+     "width": 120
+    }
+   }
+  ],
+  "It": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 302,
+     "locale": "it",
+     "text": "Il bonbon rimbalzerà fuori dalla piattaforma",
+     "width": 100
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 56,
+     "y": 323,
+     "locale": "it",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Ja": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 80,
+     "y": 288,
+     "locale": "ja",
+     "text": "この*プラットホームに*乗った*キャンディは*弾んで*跳ね返ります",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 56,
+     "y": 323,
+     "locale": "ja",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Es": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 302,
+     "locale": "es",
+     "text": "El caramelo rebota al tocar esta plataforma.",
+     "width": 100
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 56,
+     "y": 323,
+     "locale": "es",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Zh": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 96,
+     "y": 310,
+     "locale": "zh",
+     "text": "糖果将从 这个平台上弹走",
+     "width": 100
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 59,
+     "y": 315,
+     "locale": "zh",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Ko": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 302,
+     "locale": "ko",
+     "text": "여기에서는 사탕이 *튕겨요.",
+     "width": 100
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 65,
+     "y": 322,
+     "locale": "ko",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Br": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 77,
+     "y": 302,
+     "locale": "br",
+     "text": "Doces quicarão para longe desta plataforma",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 56,
+     "y": 323,
+     "locale": "br",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Tr": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 302,
+     "locale": "tr",
+     "text": "Bu platformdan şeker sıçrayacak",
+     "width": 150
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 56,
+     "y": 323,
+     "locale": "tr",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ],
+  "Nl": [
+   {
+    "type": "tutorialText",
+    "attrs": {
+     "x": 81,
+     "y": 302,
+     "locale": "nl",
+     "text": "Het snoepje stuitert tegen dit oppervlak",
+     "width": 105
+    }
+   },
+   {
+    "type": "tutorial04",
+    "attrs": {
+     "x": 56,
+     "y": 323,
+     "locale": "nl",
+     "angle": 90,
+     "moveSpeed": 100,
+     "rotateSpeed": 100
+    }
+   }
+  ]
+ }
+}
