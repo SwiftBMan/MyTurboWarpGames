@@ -435,7 +435,7 @@ def build(levels=None, out=None, img_dir=None):
         ("swdx", 0), ("swdy", 0), ("swdd", 1), ("amx", 0), ("amy", 0),
         ("mxD", 160), ("myD", 284),
         ("pointCount", 0), ("p0", 1), ("conCount", 0), ("c0", 1),
-        ("ropeCount", 0), ("r0", 1), ("tailIdx", 1),
+        ("ropeCount", 0), ("r0", 1), ("tailIdx", 1), ("ji", 1),
         ("tFrame", 0), ("tick", 0), ("tutTick", 0), ("ht", 0), ("hpos", 0), ("cbTick", 0),
         # 第二阶段提示（special=1）：h2On=已满足出现条件，h2Tick=淡入计时，ta2=其透明度
         ("h2On", 0), ("h2Tick", 0), ("h2dx", 0), ("h2dy", 0), ("h2d", 0), ("ta2", 0),
@@ -689,6 +689,33 @@ def build(levels=None, out=None, img_dir=None):
     ]
     # 原版每帧约 60Hz：每帧执行 2 个物理子步，每子步各 30 轮等长链约束松弛
     physics = [repeat(SUBSTEPS, integrate + relax)]
+    # 泡泡托举时，糖果被恒定速度硬推着上升，绳索只能靠有限的松弛轮数追回来，
+    # 稳定状态会多出约 4px（一帧的推举量），表现为「停在光圈中心偏上」。
+    # 原版 Bungee 的径向约束（锚点 → 第 j 个节点 = rj × 31.5）本就给出这条硬上限，
+    # 这里只在托举期按同一公式把糖果尾巴夹回绳长内，让它停在原版的停点上。
+    carry_clamp = [
+        if_(eq(var("bubState"), 2), [
+            setv("ri", var("r0")),
+            repeat(var("ropeCount"), [
+                if_(eq(item("rCut", var("ri")), 0), [
+                    setv("an", item("rStart", var("ri"))),
+                    setv("dx", sub(item("pX", var("tailIdx")), item("pX", var("an")))),
+                    setv("dy", sub(item("pY", var("tailIdx")), item("pY", var("an")))),
+                    setv("dd", sqrt(add(mul(var("dx"), var("dx")), mul(var("dy"), var("dy"))))),
+                    setv("kk", add(mul(sub(item("rN", var("ri")), 1), item("rRest", var("ri"))),
+                                   item("cRest", item("rConLast", var("ri"))))),
+                    if_(gt(var("dd"), var("kk")), [
+                        setv("ji", div(var("kk"), var("dd"))),
+                        replace_list("pX", var("tailIdx"),
+                                     add(item("pX", var("an")), mul(var("dx"), var("ji")))),
+                        replace_list("pY", var("tailIdx"),
+                                     add(item("pY", var("an")), mul(var("dy"), var("ji")))),
+                    ]),
+                ]),
+                chgv("ri", 1),
+            ]),
+        ]),
+    ]
     mouse_read = [
         setv("mxD", ex("cr2d_mouseX")),
         setv("myD", ex("cr2d_mouseY")),
@@ -1366,7 +1393,7 @@ def build(levels=None, out=None, img_dir=None):
     ]
     game_procs = [
         ("setup_level", reset_body),
-        ("step", physics + bubble_capture + cut_block + collide),
+        ("step", physics + carry_clamp + bubble_capture + cut_block + collide),
         # 过关后 2s 吃糖期间继续物理：断绳尾段随糖果下落离开画面，挂点侧绳自然下垂
         ("fall", physics),
         ("anim_update", anim_update),
