@@ -23,6 +23,13 @@ LEVEL_NAMES = {
     7: "6 根绳", 8: "2 绳 + 1 泡泡", 9: "3 根长绳", 10: "4 根绳（圆盘）",
 }
 
+# 随包提供的 TurboWarp 桌面版（Windows 7 专用 Legacy 构建，官方 v1.17.1 release）
+# 大小取自官方发布页，文件放在 CutTheRope/TurboWarp/ 下
+TW_FILES = [
+    ("TurboWarp-Legacy-Setup-1.17.1-ia32.exe", "Windows 7 / 8 · 32 位", "118.2 MB"),
+    ("TurboWarp-Legacy-Setup-1.17.1-x64.exe", "Windows 7 / 8 · 64 位", "122.0 MB"),
+]
+
 
 def size_of(name):
     p = os.path.join(CUR, name)
@@ -99,6 +106,12 @@ def main():
         rows.append("<tr><td class=\"c\">第 %d 课</td><td>1-%d</td><td>%s</td><td>%s</td><td>%s</td></tr>"
                     % (n, lv, LEVEL_NAMES.get(lv, ""), gap_text(cfg), cell))
 
+    tw_rows = []
+    for fn, sysname, sz in TW_FILES:
+        tw_rows.append('<tr><td>%s</td><td class="mono" style="display:table-cell;color:#2f3a33">%s</td>'
+                       '<td>%s</td><td><a class="dl" href="../TurboWarp/%s" download>下载</a></td></tr>'
+                       % (sysname, fn, sz, fn))
+
     html = """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -130,6 +143,20 @@ def main():
     <tbody>%s</tbody>
   </table>
 
+  <h2>还没装 TurboWarp？（Windows 7 机房装这两个）</h2>
+  <table>
+    <thead><tr><th>适用系统</th><th>安装包</th><th>大小</th><th>下载</th></tr></thead>
+    <tbody>%s</tbody>
+  </table>
+  <div class="note">
+    <b>装哪个</b>　在「我的电脑 / 此电脑」上右键 →「属性」，看「系统类型」：
+    写 <b>64 位</b> 就点 x64，写 <b>32 位</b> 就点 ia32。装一次就行，以后不用再装。
+    <br><b>为什么是 Legacy 版</b>　TurboWarp 从 1.18 起不再支持 Windows 7，Legacy 1.17.1 是官方为老系统保留的最后一个可安装版本；
+    Windows 10 / 11 装它也能正常用。
+    <br><b>装完第一次打开工程</b>　双击本课下载的 <code>.sb3</code>，若弹出 <b>Extension Security</b>，
+    勾选 <b>Run without sandbox</b> → <b>Allow</b>，再点绿旗。
+  </div>
+
   <div class="note">
     <b>两个文件怎么用</b>　「初始文件」是上课用的，本课那一段被挖空、旁边挂着中文注释；
     「完成版」只在<b>卡住超过 10 分钟</b>时打开对照，不要一开始就抄。第 1 课的完成版就是那 10 只画面积木的版本，
@@ -154,10 +181,10 @@ def main():
 </div>
 </body>
 </html>
-""" % (CSS, "\n    ".join(rows))
+""" % (CSS, "\n    ".join(rows), "\n    ".join(tw_rows))
 
     open(OUT, "w", encoding="utf-8").write(html)
-    print("wrote", OUT, len(html), "bytes,", len(rows), "rows")
+    print("wrote", OUT, len(html), "bytes,", len(rows), "rows,", len(tw_rows), "tw files")
 
 
 if __name__ == "__main__":
