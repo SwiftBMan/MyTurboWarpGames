@@ -6,13 +6,13 @@
 <title>《割绳子》高保真工程 ctr_high.sb3 · 全五关导读与自由创作课（4×90 分钟）</title>
 <style>
 :root{
-  --teal:#0f9b8e; --teal-d:#0b6f66; --teal-l:#e6f5f3;
-  --orange:#ef8a3c; --orange-l:#fdf0e3;
-  --yellow:#ffd54a; --brown:#a9744f;
-  --ink:#24303a; --muted:#5d6b75; --line:#dfe8e6;
-  --bg:#f3f7f6; --paper:#ffffff;
-  --red:#e0564b; --green:#3aa76d;
-  --purple:#6337a8; --purple-l:#f3eefb;
+  --teal:#5aa02c; --teal-d:#3d6f1e; --teal-l:#eef8e0;
+  --orange:#e0524a; --orange-l:#fdecea;
+  --yellow:#ffd54a; --brown:#8a5528;
+  --ink:#3b2415; --muted:#7f6a52; --line:#e8dcc4;
+  --bg:#fff6e6; --paper:#fffdf7;
+  --red:#d8413a; --green:#4f9427;
+  --purple:#8a5528; --purple-l:#fbf3e3;
   --sidebar-w:262px;
 }
 *{box-sizing:border-box;}
@@ -29,14 +29,14 @@ code,pre,.mono{font-family:Consolas,"Cascadia Mono","Courier New",monospace;}
 /* ---------- 侧边导航 ---------- */
 #sidebar{
   position:fixed; left:0; top:0; bottom:0; width:var(--sidebar-w);
-  background:linear-gradient(180deg,#0b6f66 0%,#0a5a53 100%);
-  color:#eafaf7; overflow-y:auto; padding:20px 14px 28px; z-index:50;
+  background:linear-gradient(180deg,#6b3a1f 0%,#4a2413 100%);
+  color:#ffeed6; overflow-y:auto; padding:20px 14px 28px; z-index:50;
 }
 #sidebar .brand{font-size:18px; font-weight:700; padding:6px 10px 2px; color:#fff;}
-#sidebar .brand small{display:block; font-size:12px; font-weight:400; color:#a9ddd6; margin-top:4px;}
+#sidebar .brand small{display:block; font-size:12px; font-weight:400; color:#e2c39c; margin-top:4px;}
 #sidebar nav{margin-top:14px;}
 #sidebar nav a{
-  display:block; color:#d8f0ec; text-decoration:none; padding:9px 12px;
+  display:block; color:#f2ddbb; text-decoration:none; padding:9px 12px;
   border-radius:9px; margin:3px 0; font-size:15px; transition:background .15s;
 }
 #sidebar nav a:hover{background:rgba(255,255,255,.12); color:#fff;}
@@ -47,20 +47,20 @@ code,pre,.mono{font-family:Consolas,"Cascadia Mono","Courier New",monospace;}
   border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.08); color:#fff; font-size:14px;
 }
 #sidebar .side-tools button:hover{background:rgba(255,255,255,.2);}
-#progressWrap{margin-top:14px; padding:0 10px; font-size:12.5px; color:#bfe6e0;}
+#progressWrap{margin-top:14px; padding:0 10px; font-size:12.5px; color:#e2c39c;}
 #progressTrack{height:8px; background:rgba(255,255,255,.18); border-radius:6px; overflow:hidden; margin-top:5px;}
-#progressBar{height:100%; width:0; background:linear-gradient(90deg,#ffd54a,#ef8a3c); border-radius:6px; transition:width .3s;}
+#progressBar{height:100%; width:0; background:linear-gradient(90deg,#ffd24a,#7ec242); border-radius:6px; transition:width .3s;}
 
 /* ---------- 主体 ---------- */
 main{margin-left:var(--sidebar-w); padding:26px 34px 80px; max-width:1080px;}
 section.page{display:block; margin-bottom:46px; scroll-margin-top:18px;}
 .hero{
-  background:linear-gradient(120deg,#0f9b8e 0%,#12b3a3 55%,#3fc7b8 100%);
+  background:linear-gradient(120deg,#3f7a1e 0%,#5aa02c 55%,#74b93c 100%);
   color:#fff; border-radius:18px; padding:34px 36px; margin-bottom:24px;
-  box-shadow:0 10px 28px rgba(11,111,102,.22);
+  box-shadow:0 10px 26px rgba(63,122,30,.28);
 }
 .hero h1{color:#fff; font-size:29px; margin:0 0 10px;}
-.hero p{margin:6px 0; font-size:16.5px; color:#eafffb;}
+.hero p{margin:6px 0; font-size:16.5px; color:#f3ffe6; text-shadow:0 1px 2px rgba(0,0,0,.18);}
 .hero .pills{margin-top:16px;}
 .pill{
   display:inline-block; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35);
@@ -86,42 +86,42 @@ li{margin:5px 0;}
 .grid2>*,.grid3>*{min-width:0;}
 @media (max-width:980px){.grid2,.grid3{grid-template-columns:1fr;}}
 
-table.tb{border-collapse:collapse; width:100%; margin:14px 0; font-size:14.6px; background:#fff;}
+table.tb{border-collapse:collapse; width:100%; margin:14px 0; font-size:14.6px; background:#fffdf7;}
 table.tb th,table.tb td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top;}
 table.tb th{background:var(--teal-l); color:var(--teal-d); font-weight:700;}
-table.tb tr:nth-child(even) td{background:#fafcfc;}
+table.tb tr:nth-child(even) td{background:#fdf7ea;}
 table.tb td.c,table.tb th.c{text-align:center;}
 table.tb td code.inline{white-space:normal;}
 
 .callout{border-radius:12px; padding:14px 18px; margin:16px 0; font-size:15px; border:1px solid;}
 .callout .ct{font-weight:700; display:block; margin-bottom:4px;}
-.tip{background:var(--teal-l); border-color:#9fd9d1;}
+.tip{background:var(--teal-l); border-color:#bfe08f;}
 .tip .ct{color:var(--teal-d);}
-.warn{background:var(--orange-l); border-color:#f3c79b;}
-.warn .ct{color:#b35c17;}
-.orig{background:var(--purple-l); border-color:#cbb7ee;}
+.warn{background:var(--orange-l); border-color:#f2b8b2;}
+.warn .ct{color:#b23a33;}
+.orig{background:var(--purple-l); border-color:#e0c79b;}
 .orig .ct{color:var(--purple);}
 .danger{background:#fdecea; border-color:#f3b6b1;}
 .danger .ct{color:#b5352b;}
 
 .tag{display:inline-block; font-size:12.5px; border-radius:6px; padding:1px 9px; margin-right:6px; font-weight:700;}
 .tag.t1{background:var(--teal-l); color:var(--teal-d);}
-.tag.t2{background:var(--orange-l); color:#b35c17;}
+.tag.t2{background:var(--orange-l); color:#b23a33;}
 .tag.t3{background:var(--purple-l); color:var(--purple);}
 
 /* ---------- 代码块 ---------- */
 .codewrap{position:relative; margin:14px 0;}
 pre{
-  background:#f5f8f7; border:1px solid var(--line); border-left:5px solid var(--teal);
+  background:#fdf6e7; border:1px solid var(--line); border-left:5px solid var(--teal);
   border-radius:10px; padding:14px 16px; overflow-x:auto; font-size:14px; line-height:1.65;
-  color:#22303a; margin:0; white-space:pre; max-width:100%;
+  color:#3b2415; margin:0; white-space:pre; max-width:100%;
 }
-pre.flow{background:#22303a; color:#d8f5ee; border-left-color:var(--yellow); font-size:13.6px; line-height:1.85;}
-code.inline{background:#eef2f1; border-radius:5px; padding:1px 6px; font-size:.92em; color:#0b6f66; overflow-wrap:anywhere; word-break:break-word;}
+pre.flow{background:#2f1d0c; color:#ffe9c2; border-left-color:var(--yellow); font-size:13.6px; line-height:1.85;}
+code.inline{background:#f4e8d2; border-radius:5px; padding:1px 6px; font-size:.92em; color:#6b3a1f; overflow-wrap:anywhere; word-break:break-word;}
 table.tb td,table.tb th{overflow-wrap:break-word; word-break:break-word;}
 .card{min-width:0;}
 .copy-btn{
-  position:absolute; top:8px; right:8px; border:1px solid var(--line); background:#fff;
+  position:absolute; top:8px; right:8px; border:1px solid var(--line); background:#fffdf7;
   color:var(--teal-d); font-size:12.5px; border-radius:7px; padding:3px 12px; cursor:pointer; opacity:.85;
 }
 .copy-btn:hover{opacity:1; background:var(--teal-l);}
@@ -129,21 +129,21 @@ table.tb td,table.tb th{overflow-wrap:break-word; word-break:break-word;}
 
 /* ---------- 答案折叠 ---------- */
 details.answer{
-  border:1px dashed #9fd9d1; background:#f4fbfa; border-radius:10px; padding:8px 16px; margin:10px 0;
+  border:1px dashed #bfe08f; background:#f7fcee; border-radius:10px; padding:8px 16px; margin:10px 0;
 }
 details.answer summary{cursor:pointer; font-weight:700; color:var(--teal-d); outline:none;}
 details.answer[open]{padding-bottom:12px;}
 
 /* ---------- 测验 ---------- */
-.quiz{background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:16px 0;}
+.quiz{background:#fffdf7; border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:16px 0;}
 .quiz .q{font-weight:700; margin:0 0 10px;}
 .quiz .q .qtag{background:var(--orange); color:#fff; font-size:12px; border-radius:6px; padding:1px 8px; margin-right:8px;}
 .quiz .opt{
   display:block; width:100%; text-align:left; margin:7px 0; padding:9px 14px; border-radius:9px;
-  border:1.5px solid var(--line); background:#fafcfc; cursor:pointer; font-size:15px; font-family:inherit;
+  border:1.5px solid var(--line); background:#fdf7ea; cursor:pointer; font-size:15px; font-family:inherit;
 }
 .quiz .opt:hover{border-color:var(--teal); background:var(--teal-l);}
-.quiz .opt.correct{border-color:var(--green); background:#e8f7ef; font-weight:700;}
+.quiz .opt.correct{border-color:var(--green); background:#eef8e0; font-weight:700;}
 .quiz .opt.wrong{border-color:var(--red); background:#fdecea;}
 .quiz .opt:disabled{cursor:default;}
 .quiz .fb{margin:8px 0 0; font-size:14.5px; min-height:20px; font-weight:700;}
@@ -151,8 +151,8 @@ details.answer[open]{padding-bottom:12px;}
 
 /* ---------- 截图 ---------- */
 .shots{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:18px 0;}
-.shot{margin:0; background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 12px 10px; box-shadow:0 2px 10px rgba(36,48,58,.05); min-width:0;}
-.shot img{display:block; width:100%; max-width:282px; height:auto; margin:0 auto; border-radius:8px; border:1px solid #e6edec;}
+.shot{margin:0; background:#fffdf7; border:1px solid var(--line); border-radius:14px; padding:12px 12px 10px; box-shadow:0 2px 10px rgba(36,48,58,.05); min-width:0;}
+.shot img{display:block; width:100%; max-width:282px; height:auto; margin:0 auto; border-radius:8px; border:1px solid #ece0c8;}
 .shot figcaption{font-size:13px; color:var(--muted); margin-top:8px; text-align:center; line-height:1.55;}
 @media (max-width:760px){
   .shots{grid-template-columns:1fr;}
@@ -164,23 +164,23 @@ details.answer[open]{padding-bottom:12px;}
 
 /* ---------- 数字卡 / 流程 ---------- */
 .numgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0;}
-.numcard{background:var(--teal-l); border:1px solid #9fd9d1; border-radius:11px; padding:10px 14px; min-width:0;}
+.numcard{background:var(--teal-l); border:1px solid #bfe08f; border-radius:11px; padding:10px 14px; min-width:0;}
 .numcard b{display:block; font-size:21px; color:var(--teal-d); line-height:1.35;}
 .numcard span{font-size:13px; color:var(--muted);}
 
 /* ---------- 任务单 ---------- */
-.fillline{display:inline-block; min-width:90px; border-bottom:1.5px solid #7a8a93; height:1.5em;}
-.fillinput{border:none; border-bottom:1.5px solid #7a8a93; background:transparent; font:inherit; width:7.5em; min-width:56px; max-width:100%; padding:0 4px; text-align:center; color:var(--teal-d); font-weight:700;}
+.fillline{display:inline-block; min-width:90px; border-bottom:1.5px solid #b79a6c; height:1.5em;}
+.fillinput{border:none; border-bottom:1.5px solid #b79a6c; background:transparent; font:inherit; width:7.5em; min-width:56px; max-width:100%; padding:0 4px; text-align:center; color:var(--teal-d); font-weight:700;}
 .fillinput.w60{width:4.6em; min-width:48px;} .fillinput.w80{width:6.2em;} .fillinput.w120{width:9.5em;} .fillinput.w160{width:13em;}
 .taskcheck{list-style:none; padding-left:6px;}
 .taskcheck li{margin:8px 0;}
 .taskcheck input{width:18px; height:18px; vertical-align:-3px; margin-right:10px; accent-color:var(--teal);}
 .writebox{border:1.5px solid var(--line); border-radius:10px; min-height:74px; background:
-  repeating-linear-gradient(transparent,transparent 31px,#e6edec 32px); margin:8px 0;}
-.progress-global{height:14px; background:#e2ebe9; border-radius:9px; overflow:hidden; margin:10px 0;}
-#sheetProgressBar{height:100%; width:0; background:linear-gradient(90deg,#0f9b8e,#3fc7b8); transition:width .3s;}
+  repeating-linear-gradient(transparent,transparent 31px,#ece0c8 32px); margin:8px 0;}
+.progress-global{height:14px; background:#f0e4cc; border-radius:9px; overflow:hidden; margin:10px 0;}
+#sheetProgressBar{height:100%; width:0; background:linear-gradient(90deg,#5aa02c,#9bd45c); transition:width .3s;}
 table.tb input.cell{width:100%; border:1px solid transparent; background:transparent; font:inherit; padding:4px 6px; border-radius:6px; min-width:64px;}
-table.tb input.cell:focus{border-color:var(--teal); background:#fff; outline:none;}
+table.tb input.cell:focus{border-color:var(--teal); background:#fffdf7; outline:none;}
 
 /* ---------- 课时时间线 ---------- */
 .timeline{border-left:4px solid var(--teal); margin:14px 0 14px 8px; padding-left:20px;}
@@ -208,19 +208,19 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
 @media print{
   #sidebar,.copy-btn,.no-print{display:none !important;}
   main{margin-left:0; padding:0; max-width:none;}
-  body{background:#fff; font-size:12.3px;}
+  body{background:#fffdf7; font-size:12.3px;}
   .card,.quiz,.shot,details.answer,table.tb,.numcard,.callout{box-shadow:none; break-inside:avoid;}
   details.answer > *:not(summary){display:block !important;}
   details.answer:not([open]) > .ans-body{display:block;}
-  .hero{background:#fff !important; color:#000; box-shadow:none; border:2px solid #0b6f66;}
-  .hero h1,.hero p{color:#0b3b36;}
+  .hero{background:#fff !important; color:#000; box-shadow:none; border:2px solid #3f7a1e;}
+  .hero h1,.hero p{color:#24400f;}
   section.page{margin-bottom:18px;}
   pre{white-space:pre-wrap; word-break:break-word;}
   pre.flow{color:#000; background:#f4f4f4;}
   a{color:#000; text-decoration:none;}
   .fillinput{border-bottom:1px solid #000; color:#000;}
 }
-@media (max-width:860px){
+@media (max-width:700px){
   #sidebar{position:static; width:auto;}
   #sidebar nav{display:flex; flex-wrap:wrap;}
   #sidebar nav a{margin:2px;}
@@ -285,7 +285,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
     </div>
     <div class="card">
       <h4 style="margin-top:0">🖥 课件怎么投影</h4>
-      <p class="small" style="margin-top:0">本 HTML 已内嵌全部截图，<b>直接双击打开即可</b>。也可双击同目录 <code class="inline">启动课件服务器.bat</code> 后访问 <code class="inline">http://127.0.0.1:8000/high_1_2.html</code>（该 bat 仅用 Python 起静态服务器，本课不讲 Python）。</p>
+      <p class="small" style="margin-top:0">本 HTML 已内嵌全部截图，<b>直接双击打开即可</b>。整站启动后在「课程」标签页点「高保真工程导读」也能打开，地址形如 <code class="inline">http://127.0.0.1:8790/course/high_1_2.html</code>（启动方式见主课件第 ⑤ 节，本课不讲 Python）。</p>
     </div>
   </div>
 
@@ -1516,7 +1516,7 @@ L_star0[2]=4              → 星星 = starX/starY 第 4、5、6 项</pre>
     <li><b>分发工程</b>：把 <code class="inline">CutTheRope/build/high/ctr_high.sb3</code>（6,408,689 字节，约 6.1 MB）通过共享盘 / U 盘 / 电子教室分发到每台学生机；也可只在教师机演示、学生轮流操作。</li>
     <li><b>TurboWarp 环境</b>：机房浏览器能访问 <a href="https://turbowarp.org/" target="_blank" rel="noopener">turbowarp.org</a>，或提前安装 TurboWarp 离线编辑器；本工程的 cr2d 扩展已内嵌，无需另装扩展。</li>
     <li><b>授权话术</b>：首次打开出现扩展安全提示时，勾选 <b>Run without sandbox</b> 再点 <b>Allow</b>。建议教师机先完整走一遍并截图投在屏幕上。</li>
-    <li><b>课件投影</b>：直接双击 <code class="inline">high_1_2.html</code>（8 张截图已 base64 内嵌，离线可用）；若习惯 <code class="inline">http://</code> 方式，双击同目录 <code class="inline">启动课件服务器.bat</code> 后访问 <code class="inline">http://127.0.0.1:8000/high_1_2.html</code>（Python 仅用于起静态服务器，本课不教 Python）。</li>
+    <li><b>课件投影</b>：直接双击 <code class="inline">high_1_2.html</code>（8 张截图已 base64 内嵌，离线可用）；或按主课件第 ⑤ 节一键启动整站，在「课程」标签页打开本页（地址形如 <code class="inline">http://127.0.0.1:8790/course/high_1_2.html</code>）。</li>
     <li><b>声音</b>：工程内嵌 16 个声音（背景音乐、4 种切绳声、3 种吃星声、Om Nom 音效、胜利/泡泡等），机房若安静可让学生戴耳机；浏览器自动播放策略下，点绿旗属于用户手势，音乐应正常播放。</li>
     <li><b>防覆盖</b>：明确告诉学生实验后不要覆盖原 sb3；网页版「保存到电脑」会下载副本，离线版用「另存为」。</li>
     <li><b>教师预演实验（第 1–2 次课）</b>：课前把实验 A（level=2 + R）、B（移星）、C（GDT2=0.05/0.2）、D（rRest 第 1 项）、E（TutHold）各试一次，确认投影效果与还原路径。</li>

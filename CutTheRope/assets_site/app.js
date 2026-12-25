@@ -4,7 +4,8 @@
 
   var MAN = null;
   var FRAMES = null;
-  var state = { group: 'char', q: '', item: null };
+  var state = { view: 'course', group: 'char', q: '', item: null };
+  var VIEWS = ['course', 'assets', 'game'];
   var $ = function (id) { return document.getElementById(id); };
   var enc = encodeURI;
   /* 素材以站点根（CutTheRope/）为基准，必须用绝对路径，否则会相对到 assets_site/ 下 */
@@ -22,6 +23,83 @@
       if (!r.ok) throw new Error(url + ' ' + r.status);
       return r.json();
     });
+  }
+
+  /* ---------------- 面板切换（课程 / 素材 / 游戏） ---------------- */
+  function switchView(v) {
+    if (VIEWS.indexOf(v) < 0) v = 'course';
+    state.view = v;
+    var btns = $('tabs').getElementsByTagName('button');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].className = btns[i].getAttribute('data-view') === v ? 'on' : '';
+    }
+    VIEWS.forEach(function (k) { $('view-' + k).hidden = k !== v; });
+    $('search').hidden = v !== 'assets';
+    if (v === 'course' && $('course-frame').getAttribute('src') === 'about:blank') {
+      $('course-frame').src = '/course/index.html';
+    }
+    if (v === 'game') renderGame();
+    if (location.hash !== '#' + v) {
+      if (history.replaceState) history.replaceState(null, '', '#' + v);
+      else location.hash = v;
+    }
+  }
+
+  function bindTabs() {
+    var btns = $('tabs').getElementsByTagName('button');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].onclick = function () { switchView(this.getAttribute('data-view')); };
+    }
+    window.onhashchange = function () { switchView((location.hash || '').replace('#', '')); };
+  }
+
+  /* ---------------- 游戏工程 ---------------- */
+  function renderGame() {
+    var box = $('game-body');
+    if (!MAN) { box.textContent = '正在读取工程清单…'; return; }
+    var g = MAN.groups.filter(function (x) { return x.id === 'pack'; })[0];
+    box.innerHTML = '';
+    if (!g) { box.textContent = '没有找到游戏工程（build/high 目录为空）。'; return; }
+
+    var main = null;
+    var levels = [];
+    g.items.forEach(function (it) {
+      if (it.path.indexOf('/levels/') >= 0) levels.push(it);
+      else if (it.file === 'ctr_high.sb3') main = it;
+    });
+
+    if (main) {
+      var hero = el('div', 'game-main');
+      var txt = el('div', 'gm-txt');
+      txt.appendChild(el('h3', null, 'ctr_high.sb3 · 10 关整包'));
+      txt.appendChild(el('p', null, '完整复刻工程，10 关数据驱动，切绳 / 星星 / 泡泡 / 通关判定齐全。文件 ' +
+        main.sizeText + '。'));
+      hero.appendChild(txt);
+      var a = el('a', 'btn', '下载整包');
+      a.href = url(main.path);
+      a.setAttribute('download', main.file);
+      hero.appendChild(a);
+      box.appendChild(hero);
+    }
+
+    if (levels.length) {
+      box.appendChild(el('div', 'game-head',
+        '<h2 style="font-size:18px;margin-top:22px">单关工程</h2>' +
+        '<p>只含 1 关，适合一节课只练一关；导入方式与整包相同。</p>'));
+      var grid = el('div', 'game-grid');
+      levels.forEach(function (it) {
+        var m = /_1_(\d+)$/.exec(it.name);
+        var card = el('div', 'game-card');
+        card.appendChild(el('div', 'gc-lv', m ? 'Lv ' + m[1] : it.name));
+        card.appendChild(el('div', 'gc-file', it.file + ' · ' + it.sizeText));
+        var a2 = el('a', 'btn', '下载单关');
+        a2.href = url(it.path);
+        a2.setAttribute('download', it.file);
+        card.appendChild(a2);
+        grid.appendChild(card);
+      });
+      box.appendChild(grid);
+    }
   }
 
   /* ---------------- 侧栏 ---------------- */
@@ -111,7 +189,7 @@
       frag.appendChild(card);
     });
     grid.appendChild(frag);
-    $('foot-stat').textContent = '当前 ' + list.length + ' 个';
+    $('man-stat').textContent = '当前 ' + list.length + ' 个 / 共 ' + MAN.count + ' 个';
   }
 
   /* ---------------- 抽屉 ---------------- */
@@ -296,7 +374,7 @@
     };
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closeItem();
-      if (e.key === '/' && document.activeElement !== q) {
+      if (e.key === '/' && state.view === 'assets' && document.activeElement !== q) {
         e.preventDefault();
         q.focus();
       }
@@ -304,14 +382,19 @@
   }
 
   function boot() {
+    bindTabs();
+    switchView((location.hash || '').replace('#', '') || 'course');
     fetchJSON('data/manifest.json').then(function (m) {
       MAN = m;
-      $('stat').textContent = m.count + ' 个素材 · ' + m.sizeText + ' · 扫描于 ' + m.generated;
+      $('man-stat').textContent = m.count + ' 个素材 · ' + m.sizeText;
+      $('foot-stat').textContent = m.count + ' 个素材 · 扫描于 ' + m.generated;
       renderGroups();
       renderGrid();
       bind();
+      if (state.view === 'game') renderGame();
     }).catch(function (e) {
-      $('stat').textContent = '素材清单读取失败，请用 server.py 启动（' + e.message + '）';
+      $('man-stat').textContent = '素材清单读取失败，请用 server.py 启动（' + e.message + '）';
+      $('game-body').textContent = '工程清单读取失败，请用 server.py 启动（' + e.message + '）';
     });
   }
 

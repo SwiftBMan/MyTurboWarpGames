@@ -1,11 +1,13 @@
 # -*- coding: utf-8 -*-
-"""割绳子素材站 · 本地一键启动。
+"""割绳子 · 课件与素材站（本地一键启动）。
 
 Python 3.8+ / 仅标准库（Windows 7 + Chrome、macOS 均可）。
 用法：
-    python server.py            # 自动找端口并打开浏览器
-    python server.py 8899       # 指定端口
-站点根目录 = 本项目 CutTheRope/，素材按原始路径直接访问。
+    python server.py                     # 自动找端口并打开浏览器
+    python server.py 8899                # 指定端口
+    python server.py 8899 0.0.0.0        # 绑定所有网卡，供机房局域网访问
+站点根目录 = 本项目 CutTheRope/，课件（/course/）、素材（/assets/）、
+游戏工程（/build/high/）按原始路径直接访问。
 启动时会扫描素材生成 data/manifest.json 与 data/frames.json。
 """
 import http.server
@@ -256,11 +258,11 @@ class Server(socketserver.ThreadingTCPServer):
     daemon_threads = True
 
 
-def free_port(start):
+def free_port(start, host="127.0.0.1"):
     for port in range(start, start + 40):
         s = socket.socket()
         try:
-            s.bind(("127.0.0.1", port))
+            s.bind((host, port))
             return port
         except OSError:
             continue
@@ -316,13 +318,17 @@ def main():
     port = DEFAULT_PORT
     if len(sys.argv) > 1 and sys.argv[1].isdigit():
         port = int(sys.argv[1])
-    port = free_port(port)
+    host = sys.argv[2] if len(sys.argv) > 2 else "127.0.0.1"
+    port = free_port(port, host)
     url = "http://127.0.0.1:%d%s" % (port, ENTRY)
     print("=" * 58)
-    print("  割绳子素材站  正在启动…")
+    print("  割绳子 · 课件与素材站  正在启动…")
     print("  素材：%d 个 / %s" % (man["count"], man["sizeText"]))
     print("  地址：%s" % url)
+    print("  课程 / 素材 / 游戏 三个标签页都在这个地址里。")
     print("  浏览器没自动打开的话，手动复制上面地址。Ctrl+C 停止。")
+    if host != "127.0.0.1":
+        print("  局域网：学生机访问 http://<本机IP>:%d%s" % (port, ENTRY))
     print("=" * 58)
     print("  扫描耗时 %.2fs" % (time.time() - t0))
 
@@ -335,7 +341,7 @@ def main():
             print("  [!] 浏览器没能自动打开，请手动复制上面的地址。")
 
     threading.Thread(target=_open).start()
-    srv = Server(("127.0.0.1", port), Handler)
+    srv = Server((host, port), Handler)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

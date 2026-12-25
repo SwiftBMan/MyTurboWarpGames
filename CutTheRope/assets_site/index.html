@@ -3,41 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>割绳子 · 素材库</title>
+<title>割绳子 · 课件与素材站</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%239cc93f'/></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <div class="brand">
-    <span class="logo">CUT<span>the</span>ROPE</span>
+    <span class="logo">Cut the Rope</span>
     <div class="brand-txt">
-      <h1>素材库</h1>
-      <p id="stat">正在扫描素材…</p>
+      <h1>割绳子 · 课件与素材站</h1>
+      <p>课程 / 素材 / 游戏，一个网站全搞定</p>
     </div>
   </div>
-  <div class="search">
+
+  <nav class="tabs" id="tabs">
+    <button type="button" data-view="course" class="on">课程</button>
+    <button type="button" data-view="assets">素材</button>
+    <button type="button" data-view="game">游戏</button>
+  </nav>
+
+  <div class="search" id="search" hidden>
     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
     <input id="q" type="search" placeholder="搜文件名，比如 candy / bubble / 1_1（按 / 聚焦）">
   </div>
 </header>
 
-<div class="layout">
-  <aside class="side">
-    <nav id="groups"></nav>
-    <div class="side-note">
-      素材按原版路径读取<br>点卡片看大图 / 帧 / 原文件
-    </div>
-  </aside>
+<div class="views">
 
-  <main id="main">
-    <div class="group-head">
-      <h2 id="g-title">角色与机关</h2>
-      <p id="g-desc"></p>
+  <!-- ================= 课程 ================= -->
+  <section class="view" id="view-course">
+    <div class="course-bar">
+      <span class="course-title">《割绳子》第一关 &amp; 第二关 · TurboWarp 编程课</span>
+      <span class="course-links">
+        <a href="/course/high_1_2.html" target="_blank" rel="noopener">高保真工程导读</a>
+        <a href="/course/ad_poster.html" target="_blank" rel="noopener">招生海报</a>
+        <a href="/course/index.html" target="_blank" rel="noopener">新窗口打开</a>
+      </span>
     </div>
-    <div id="grid" class="grid"></div>
-    <div id="empty" class="empty" hidden>没有匹配的素材，换个关键词试试。</div>
-  </main>
+    <iframe id="course-frame" title="割绳子编程课" src="about:blank"></iframe>
+  </section>
+
+  <!-- ================= 素材 ================= -->
+  <section class="view" id="view-assets" hidden>
+    <div class="layout">
+      <aside class="side">
+        <nav id="groups"></nav>
+        <div class="side-note">
+          <b id="man-stat">正在扫描素材…</b><br>
+          素材按原版路径读取<br>点卡片看大图 / 帧 / 原文件
+        </div>
+      </aside>
+
+      <main id="main">
+        <div class="group-head">
+          <h2 id="g-title">角色与机关</h2>
+          <p id="g-desc"></p>
+        </div>
+        <div id="grid" class="grid"></div>
+        <div id="empty" class="empty" hidden>没有匹配的素材，换个关键词试试。</div>
+      </main>
+    </div>
+  </section>
+
+  <!-- ================= 游戏 ================= -->
+  <section class="view pad" id="view-game" hidden>
+    <div class="game-head">
+      <h2>游戏工程</h2>
+      <p>下载 <code class="mono">.sb3</code> 后拖进 TurboWarp 编辑器（或「文件 → 打开」）即可运行；
+        整包 10 关连玩，单关版适合一节课只练一关。</p>
+    </div>
+    <div id="game-body"></div>
+  </section>
+
 </div>
 
 <aside id="drawer" class="drawer" hidden>
@@ -58,7 +96,7 @@
 <div id="mask" class="mask" hidden></div>
 
 <footer class="foot">
-  <span>本地素材站 · Python 3.8+ 标准库 · 无需联网</span>
+  <span>本地课件站 · Python 3.8+ 标准库 · 无需联网</span>
   <span id="foot-stat"></span>
 </footer>
 
