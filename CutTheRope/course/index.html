@@ -14,24 +14,30 @@
 .lcard b{display:block;font-size:15.5px;color:var(--teal-d)}
 .lcard span{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.55}
 .lcard .no{font-size:12px;color:#a8811a;font-weight:700}
+.dlbtn{display:inline-block;padding:8px 14px;border-radius:9px;background:var(--teal);color:#fffdf5;
+  text-decoration:none;font-weight:700;font-size:14px;border:1px solid #3f6b52}
+.dlbtn:hover{background:var(--teal-d)}
+.dlbtn.alt{background:#a8811a;border-color:#8a6a12}
+.dlbtn.alt:hover{background:#8a6a12}
 @media (max-width:980px){.series{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <aside id="sidebar">
   <div class="brand"><i class="ico ico-candy"></i>割绳子 · 12 节课
-    <small>课程目录 · 每课一关</small>
+    <small>课程目录 · 每课补一段逻辑</small>
   </div>
   <nav>
 <div class="grp">课程目录</div>
 <a href="#how">① 怎么用</a>
 <a href="#list">② 12 节课一览</a>
-<a href="#tmpl">③ 90 分钟模板</a>
-<a href="#setup">④ 环境准备</a>
-<a href="#rubric">⑤ 评价量规</a>
-<a href="#care">⑥ 教师备忘</a>
-<a href="#honest">⑦ 简化与近似</a>
-<a href="#more">⑧ 相关页面</a>
+<a href="#files">③ 两个文件</a>
+<a href="#tmpl">④ 90 分钟模板</a>
+<a href="#setup">⑤ 环境准备</a>
+<a href="#rubric">⑥ 评价量规</a>
+<a href="#care">⑦ 教师备忘</a>
+<a href="#honest">⑧ 已实现与差异</a>
+<a href="#more">⑨ 相关页面</a>
 </nav>
   <div class="side-tools">
     <button type="button" onclick="window.print()">打印目录</button>
@@ -43,120 +49,144 @@
 </aside>
 <main>
   <section class="hero">
-    <div class="kicker">12 节课 · 每课 90 分钟 · 每课一关 · 每课一份教案</div>
+    <div class="kicker">12 节课 · 每课 90 分钟 · 每课一份初始工程 + 一份完成工程</div>
     <h1>《割绳子》TurboWarp 编程课</h1>
-    <p>从「一根绳子」做到「会转的挂钩」，最后自己做一关。每节课都有明确的保底目标，做完才谈拔高。</p>
+    <p>不讲「从零画一个糖果」，而是带学生读懂一台真正能跑的 2D 物理引擎：
+    1547 块积木、10 关数据、一套 Verlet 绳索。每节课挖掉其中一段，让学生补回来。</p>
     <div class="pills">
-      <span class="pill">第 1–10 课：复刻原版 1-1 ~ 1-10</span>
-      <span class="pill">第 11 课：自由创作</span>
-      <span class="pill">第 12 课：展评</span>
-      <span class="pill">难度适中 · 当堂必达</span>
+      <span class="pill">第 1–10 课：补 10 段机制，复刻原版 1-1 ~ 1-10</span>
+      <span class="pill">第 11 课：改出一关自己的</span>
+      <span class="pill">第 12 课：展评与知识地图</span>
+      <span class="pill">初始文件 / 完成文件 随课下载</span>
     </div>
   </section>
 <section class="page" id="how">
   <h2 class="sec-title">① 这个系列怎么用（3 分钟读完）</h2>
 
 <div class="card">
-  <p><b>12 节课，每课一份独立教案，每课复刻原版一关。</b>每节课 90 分钟，结构完全一样：</p>
+  <p><b>12 节课，每课一份独立教案，每课在同一个成品工程上补一段逻辑。</b>每节课 90 分钟，结构完全一样：</p>
   <ul>
-    <li><b>保底目标</b>——写在每课第一屏，是「人人下课时必须做到」的硬指标；</li>
-    <li><b>保底路线</b>——分步搭建里标 ★ 的步骤，只做这些就能达标；</li>
-    <li><b>拔高</b>——单独一节，<b>只在剩余时间做</b>，做不完不影响达标，也不作为考核；</li>
+    <li><b>先看懂</b>——工程只有 3 个角色、13 段脚本、5 个自制积木，第 1 课会带学生走一遍；</li>
+    <li><b>本课缺口</b>——每份「初始文件」都已经把素材、关卡数据、渲染、音效装好，
+        <b>只挖掉本课要写的那一段</b>，缺口处挂一条中文注释；</li>
+    <li><b>保底</b>——把缺口补上、能通关，是「人人下课时必须做到」的硬指标；</li>
+    <li><b>拔高</b>——对齐原版的更精确版本（比如线段相交、逐节点约束），<b>只在剩余时间做</b>；</li>
     <li><b>任务单</b>——可打印，每课一张，勾选式打卡。</li>
   </ul>
-  <p>难度设计是「一关一个新东西」：第 1 课搭完整骨架，第 2 课学列表与约束（全系列最难的一节），
-  第 3–10 课每次只加一个机关或一个概念，第 11 课自由创作，第 12 课展评。</p>
+  <p>课与课之间是<b>「一段机制一段机制」往上叠</b>：星星 → 切绳 → 绳长 → 物理 → 泡泡 → 时机 → 输赢 → 同步 → 动画 → 耦合 → 自由创作 → 展评。</p>
 </div>
-<div class="callout warn"><span class="ct">最重要的一条</span>每节课<b>先保证保底完成</b>，再谈拔高。任何一节课如果保底都没做完，就不要开拔高 —— 带着缺口进下一课，学生会在第 2 课卡死。</div>
+<div class="callout warn"><span class="ct">最重要的一条</span>每节课<b>先保证保底完成</b>，再谈拔高。任何一节课如果保底都没做完，就不要开拔高 —— 带着缺口进下一课，学生会在第 2 课（切绳）卡死。</div>
 </section><section class="page" id="list">
   <h2 class="sec-title">② 12 节课一览</h2>
-<table class="tb "><thead><tr><th>课</th><th>关卡</th><th>主题</th><th>本课学什么</th><th>保底产出</th></tr></thead><tbody><tr><td>1</td><td>1-1</td><td>一绳三星</td><td>关卡 1-1 · 1 根绳 · 3 颗星</td><td>保底 = 能通关</td></tr><tr><td>2</td><td>1-2</td><td>三绳摆荡</td><td>关卡 1-2 · 3 根绳 · 3 颗星</td><td>新工具：列表 + 循环 + 约束</td></tr><tr><td>3</td><td>1-3</td><td>长短不一</td><td>关卡 1-3 · 绳长 71 / 71 / 34</td><td>代码不改，只改数据</td></tr><tr><td>4</td><td>1-4</td><td>四面拉绳</td><td>关卡 1-4 · 4 根绳 · 菱形对称</td><td>新概念：防除零</td></tr><tr><td>5</td><td>1-5</td><td>泡泡初现</td><td>关卡 1-5 · 2 根绳 + 1 个泡泡</td><td>新概念：开关变量</td></tr><tr><td>6</td><td>1-6</td><td>泡泡送星</td><td>关卡 1-6 · 1 根绳 + 1 个泡泡</td><td>新概念：状态机（0/1/2）</td></tr><tr><td>7</td><td>1-7</td><td>六绳网格</td><td>关卡 1-7 · 6 根绳 · 蛛网布局</td><td>只改数字，不复制代码</td></tr><tr><td>8</td><td>1-8</td><td>泡泡与双绳</td><td>关卡 1-8 · 2 根绳 + 1 个泡泡</td><td>新习惯：预测 → 验证</td></tr><tr><td>9</td><td>1-9</td><td>长绳高塔</td><td>关卡 1-9 · 3 根绳（含超长绳）</td><td>新理解：绳长 = 活动范围</td></tr><tr><td>10</td><td>1-10</td><td>旋转圆盘</td><td>关卡 1-10 · 4 根绳 · 3 个圆盘</td><td>新工具：锚点旋转</td></tr><tr><td>11</td><td>创作</td><td>改造一关</td><td>选一个方案：加机关 / 改难度 / 换皮</td><td>保底 = 能通关 + 能讲 3 句话</td></tr><tr><td>12</td><td>展评</td><td>展评与回顾</td><td>每人 2 分钟展示</td><td>同一张量规互评</td></tr></tbody></table><div class="series"><a class="lcard" href="l1.html"><b>一绳三星</b><span class="no">第 1 课 · 1-1</span><span>关卡 1-1 · 1 根绳 · 3 颗星</span></a><a class="lcard" href="l2.html"><b>三绳摆荡</b><span class="no">第 2 课 · 1-2</span><span>关卡 1-2 · 3 根绳 · 3 颗星</span></a><a class="lcard" href="l3.html"><b>长短不一</b><span class="no">第 3 课 · 1-3</span><span>关卡 1-3 · 绳长 71 / 71 / 34</span></a><a class="lcard" href="l4.html"><b>四面拉绳</b><span class="no">第 4 课 · 1-4</span><span>关卡 1-4 · 4 根绳 · 菱形对称</span></a><a class="lcard" href="l5.html"><b>泡泡初现</b><span class="no">第 5 课 · 1-5</span><span>关卡 1-5 · 2 根绳 + 1 个泡泡</span></a><a class="lcard" href="l6.html"><b>泡泡送星</b><span class="no">第 6 课 · 1-6</span><span>关卡 1-6 · 1 根绳 + 1 个泡泡</span></a><a class="lcard" href="l7.html"><b>六绳网格</b><span class="no">第 7 课 · 1-7</span><span>关卡 1-7 · 6 根绳 · 蛛网布局</span></a><a class="lcard" href="l8.html"><b>泡泡与双绳</b><span class="no">第 8 课 · 1-8</span><span>关卡 1-8 · 2 根绳 + 1 个泡泡</span></a><a class="lcard" href="l9.html"><b>长绳高塔</b><span class="no">第 9 课 · 1-9</span><span>关卡 1-9 · 3 根绳（含超长绳）</span></a><a class="lcard" href="l10.html"><b>旋转圆盘</b><span class="no">第 10 课 · 1-10</span><span>关卡 1-10 · 4 根绳 · 3 个圆盘</span></a><a class="lcard" href="l11.html"><b>改造一关</b><span class="no">第 11 课 · 创作</span><span>选一个方案：加机关 / 改难度 / 换皮</span></a><a class="lcard" href="l12.html"><b>展评与回顾</b><span class="no">第 12 课 · 展评</span><span>每人 2 分钟展示</span></a></div><p class="small">点任意一张卡片进入该课教案。课内右上角有「上一课 / 下一课」，可以一路翻到底。</p>
+<table class="tb "><thead><tr><th>课</th><th>关卡</th><th>主题</th><th>本课学什么</th><th>缺口（step 里的段）</th><th>保底产出</th></tr></thead><tbody><tr><td>1</td><td>1-1</td><td>星星收集</td><td>关卡 1-1 · 1 根绳 · 3 颗星</td><td>缺口：step 第 11 段（22 块）</td><td>保底 = 吃到三颗星</td></tr><tr><td>2</td><td>1-2</td><td>切绳判定</td><td>关卡 1-2 · 3 根绳</td><td>缺口：step 第 6 段（34 块）</td><td>保底 = 划一根断一根</td></tr><tr><td>3</td><td>1-3</td><td>绳长上限</td><td>关卡 1-3 · 3 根不等长</td><td>缺口：step 第 2 段（14 块）</td><td>保底 = 绳子不能再被拉长</td></tr><tr><td>4</td><td>1-4</td><td>积分与松弛</td><td>关卡 1-4 · 4 根绳</td><td>缺口：step 第 1 段（39 块）</td><td>保底 = 糖果会掉、绳会拉</td></tr><tr><td>5</td><td>1-5</td><td>泡泡吸附</td><td>关卡 1-5 · 2 绳 + 1 泡</td><td>缺口：step 第 3 段（7 块）</td><td>保底 = 糖果能进泡</td></tr><tr><td>6</td><td>1-6</td><td>戳破时机</td><td>关卡 1-6 · 1 绳 + 1 泡</td><td>缺口：step 第 5 段（16 块）</td><td>保底 = 能点破且吃满三颗星</td></tr><tr><td>7</td><td>1-7</td><td>输赢判定</td><td>关卡 1-7 · 6 根绳</td><td>缺口：step 第 14 段（24 块）</td><td>保底 = 能过关也能重开</td></tr><tr><td>8</td><td>1-8</td><td>泡泡跟随</td><td>关卡 1-8 · 2 绳 + 1 泡</td><td>缺口：step 第 4 段（3 块）</td><td>保底 = 泡糖不分离</td></tr><tr><td>9</td><td>1-9</td><td>张嘴动画</td><td>关卡 1-9 · 3 根长绳</td><td>缺口：step 第 13 段（19 块）</td><td>保底 = 靠近张嘴、离开闭嘴</td></tr><tr><td>10</td><td>1-10</td><td>共享变量</td><td>关卡 1-10 · 4 根绳 · radius=45</td><td>缺口：step 第 12 段（1 块）</td><td>拔高 = 圆盘会转</td></tr><tr><td>11</td><td>创作</td><td>自由改造</td><td>三个方向任选其一</td><td>只改一处，改完就验</td><td>保底 = 别人能玩通</td></tr><tr><td>12</td><td>展评</td><td>展评回顾</td><td>每人 2 分钟</td><td>只写事实与建议</td><td>收尾：你已经会改引擎了</td></tr></tbody></table><div class="series"><a class="lcard" href="l1.html"><b>星星收集</b><span class="no">第 1 课 · 1-1</span><span>关卡 1-1 · 1 根绳 · 3 颗星</span></a><a class="lcard" href="l2.html"><b>切绳判定</b><span class="no">第 2 课 · 1-2</span><span>关卡 1-2 · 3 根绳</span></a><a class="lcard" href="l3.html"><b>绳长上限</b><span class="no">第 3 课 · 1-3</span><span>关卡 1-3 · 3 根不等长</span></a><a class="lcard" href="l4.html"><b>积分与松弛</b><span class="no">第 4 课 · 1-4</span><span>关卡 1-4 · 4 根绳</span></a><a class="lcard" href="l5.html"><b>泡泡吸附</b><span class="no">第 5 课 · 1-5</span><span>关卡 1-5 · 2 绳 + 1 泡</span></a><a class="lcard" href="l6.html"><b>戳破时机</b><span class="no">第 6 课 · 1-6</span><span>关卡 1-6 · 1 绳 + 1 泡</span></a><a class="lcard" href="l7.html"><b>输赢判定</b><span class="no">第 7 课 · 1-7</span><span>关卡 1-7 · 6 根绳</span></a><a class="lcard" href="l8.html"><b>泡泡跟随</b><span class="no">第 8 课 · 1-8</span><span>关卡 1-8 · 2 绳 + 1 泡</span></a><a class="lcard" href="l9.html"><b>张嘴动画</b><span class="no">第 9 课 · 1-9</span><span>关卡 1-9 · 3 根长绳</span></a><a class="lcard" href="l10.html"><b>共享变量</b><span class="no">第 10 课 · 1-10</span><span>关卡 1-10 · 4 根绳 · radius=45</span></a><a class="lcard" href="l11.html"><b>自由改造</b><span class="no">第 11 课 · 创作</span><span>三个方向任选其一</span></a><a class="lcard" href="l12.html"><b>展评回顾</b><span class="no">第 12 课 · 展评</span><span>每人 2 分钟</span></a></div><p class="small">点任意一张卡片进入该课教案。课内右上角有「上一课 / 下一课」，可以一路翻到底。</p>
+</section><section class="page" id="files">
+  <h2 class="sec-title">③ 每课两个文件（页面里直接下载）</h2>
+
+<div class="grid2">
+  <div class="card">
+    <h4 style="margin-top:0">① 初始文件 <code class="inline">ctr_course_1_N.sb3</code></h4>
+    <p class="small">素材、关卡数据、渲染、HUD、音效、其余 13 段逻辑<b>全部就位</b>；
+    只挖掉本课那一段（3~39 块），缺口处有一条中文注释，写清「写什么、用哪些变量、怎么验收」。</p>
+    <p class="small mono">build/high/course/ctr_course_1_1.sb3 … 1_10.sb3</p>
+  </div>
+  <div class="card">
+    <h4 style="margin-top:0">② 完成文件 <code class="inline">ctr_high_1_N.sb3</code></h4>
+    <p class="small">同一关的<b>完整可通关版</b>（与原版逻辑一致），供老师备课、学生卡住时对照。
+    不发给学生当起点，避免直接抄。</p>
+    <p class="small mono">build/high/levels/ctr_high_1_1.sb3 … 1_10.sb3</p>
+  </div>
+</div>
+<div class="callout orig"><span class="ct">整包 <code class='inline'>ctr_high.sb3</code> 什么时候用</span>整包是 10 关连打（过关自动进下一关），<code class='inline'>level</code> 变量就是跳关开关。<b>课堂用单关版</b>（列表项号从 1 开始，表格对得上）；整包留给第 11 课自由创作和老师演示。</div>
 </section><section class="page" id="tmpl">
-  <h2 class="sec-title">③ 90 分钟课堂模板（保底 / 拔高双轨）</h2>
+  <h2 class="sec-title">④ 90 分钟课堂模板（保底 / 拔高双轨）</h2>
 
 <div class="grid2">
   <div class="card">
     <h4 style="margin-top:0">固定结构</h4>
-    <div class="timeline"><div class="seg"><span class="time">0–6 分钟</span><br>导入：先玩 30 秒原版（或成品工程），只问 1–2 个问题</div><div class="seg"><span class="time">6–15 分钟</span><br>读图：从关卡数据表读出坐标、绳长、星星位置</div><div class="seg"><span class="time">15–38 分钟</span><br>动手 A：搭数据 / 搭结构（★ 步骤）</div><div class="seg"><span class="time">38–40 分钟</span><br>阶段保存 + 举手验收</div><div class="seg"><span class="time">40–50 分钟</span><br>课间</div><div class="seg"><span class="time">50–58 分钟</span><br>复习 + 复述上一节的关键句</div><div class="seg"><span class="time">58–80 分钟</span><br>动手 B：核心机制（★ 步骤）</div><div class="seg"><span class="time">80–88 分钟</span><br>自测清单逐项打勾，写病历本</div><div class="seg"><span class="time">88–90 分钟</span><br>收作业 + 预告下一课</div></div>
+    <div class="timeline"><div class="seg"><span class="time">0–6 分钟</span><br>先玩：放 30 秒成品，只问 1–2 个问题</div><div class="seg"><span class="time">6–15 分钟</span><br>读数据：在 Stage 的列表里读出本关坐标与项号</div><div class="seg"><span class="time">15–22 分钟</span><br>找缺口：Game → step → 第 N 段 → 点开注释</div><div class="seg"><span class="time">22–38 分钟</span><br>动手 A：按保底代码补上（★ 步骤）</div><div class="seg"><span class="time">38–40 分钟</span><br>阶段保存 + 举手验收</div><div class="seg"><span class="time">40–50 分钟</span><br>课间</div><div class="seg"><span class="time">50–58 分钟</span><br>复习 + 复述上一节的关键句</div><div class="seg"><span class="time">58–80 分钟</span><br>动手 B：调参 / 拔高</div><div class="seg"><span class="time">80–88 分钟</span><br>自测清单逐项打勾，写病历本</div><div class="seg"><span class="time">88–90 分钟</span><br>收作业 + 预告下一课</div></div>
   </div>
   <div class="card">
     <h4 style="margin-top:0">双轨原则</h4>
     <ul>
-      <li><b>先保底</b>：只做标 ★ 的步骤。★ 的数量按「中等速度学生 70 分钟能做完」来定。</li>
-      <li><b>再看时间</b>：剩下多少时间，做多少拔高，按顺序做，前一件没完不开下一件。</li>
-      <li><b>拔高不算考核</b>：量规里的「优秀」看拔高，但「达标」只看保底。</li>
-      <li><b>允许降级</b>：判定精度（比如线段相交）可以降级成「靠近就断」，保底优先。</li>
-      <li><b>不要改布局</b>：提前做完的学生去做拔高，不要去改角色外观 —— 那是 bug 制造机。</li>
+      <li><b>先保底</b>：只补那一段，能通关就算达标。★ 的数量按「中等速度学生 70 分钟能做完」定。</li>
+      <li><b>再看时间</b>：剩下多少时间做多少拔高，按顺序做，前一件没完不开下一件。</li>
+      <li><b>拔高不算考核</b>：量规里的「优秀」看拔高，「达标」只看保底。</li>
+      <li><b>允许降级</b>：切绳判定可以从线段相交降到「靠近就断」，保底优先。</li>
+      <li><b>不许动 render</b>：提前做完的学生去做拔高，不要去改绘制 —— 那是 bug 制造机。</li>
     </ul>
   </div>
 </div>
-<div class="callout tip"><span class="ct">老师每节课只需要盯三件事</span>① 有没有人卡在抄数据；② 有没有人漏改三处循环；③ 下课铃响时，还有谁没通关。其余都可以交给学生互查。</div>
+<div class="callout tip"><span class="ct">老师每节课只需要盯三件事</span>① 扩展加载了没（Run without sandbox）；② 缺口找到没（搜「第 N 课任务」）；③ 下课铃响时，还有谁没通关。其余交给学生互查。</div>
 </section><section class="page" id="setup">
-  <h2 class="sec-title">④ 一次性的环境准备（开学前做一次）</h2>
+  <h2 class="sec-title">⑤ 一次性的环境准备（开学前做一次）</h2>
 
 <div class="grid2">
   <div class="card">
     <h4 style="margin-top:0">软件</h4>
     <ul>
-      <li>TurboWarp 桌面版（离线可用，机房无网也能上）；</li>
+      <li><b>TurboWarp 桌面版</b>（离线可用，机房无网也能上）；或浏览器打开 turbowarp.org；</li>
       <li>课件站：本目录下 <code class="inline">双击启动.bat</code>，或 <code class="inline">python server.py 8790</code>；</li>
-      <li>素材：直接用本站「素材」标签里的原版图片，不需要额外下载。</li>
+      <li>不需要额外下载素材 —— 初始工程里已经打包了图集、音效与 cr2d 扩展。</li>
     </ul>
   </div>
   <div class="card">
-    <h4 style="margin-top:0">每个学生的工程（第 1 课建好）</h4>
-    <ul>
-      <li>舞台 480×360；</li>
-      <li>6 个角色：糖果 / 挂钩 / 星星1-3 / OmNom / 绳子画笔；</li>
-      <li>6 个变量：糖果X、糖果Y、Y速度、绳子存在?、星星数、游戏状态；</li>
-      <li>第 2 课追加 4 个列表：钩X、钩Y、绳长、绳在?。</li>
-    </ul>
+    <h4 style="margin-top:0">打开工程的三步（第一次会卡在这里）</h4>
+    <ol>
+      <li>把 <code class="inline">ctr_course_1_1.sb3</code> 拖进 TurboWarp；</li>
+      <li>弹出 <b>Extension Security</b>：勾 <b>Run without sandbox</b> → 点 <b>Allow</b>；</li>
+      <li>点绿旗。舞台是 <b>480×852</b> 竖屏就对了（画面全由 Game 用 cr2d 画，舞台上没有角色图）。</li>
+    </ol>
   </div>
 </div>
-<div class="callout orig"><span class="ct">教师参考工程（不是学生起点）</span>本仓库 <code class='inline'>build/high/levels/ctr_high_1_1.sb3 … 1_10.sb3</code> 是按原版资产做的<b>高保真复刻</b>（自定义 480×852 舞台），供老师备课、演示、对照用。<b>不要发给学生当起点</b> —— 它的舞台尺寸和课堂版不同，学生会看不懂坐标。课堂版要求学生自己搭 480×360 的简化版。</div>
+<div class="callout warn"><span class="ct">三个最常见的技术问题</span>① <b>舞台全黑</b>：没勾 Run without sandbox；② <b>点了绿旗没反应</b>：改完没保存就点了绿旗，或改在了完成版上；③ <b>看不到列表</b>：列表在 <b>Stage</b> 角色下，不是 Game 里。</div>
 </section><section class="page" id="rubric">
-  <h2 class="sec-title">⑤ 评价量规（12 课通用）</h2>
-<table class="tb "><thead><tr><th>维度</th><th>★ 达标</th><th>★★ 良好</th><th>★★★ 优秀</th></tr></thead><tbody><tr><td>保底完成</td><td>本课 ★ 步骤全部完成</td><td>保底 + 1 项拔高</td><td>保底 + 2 项以上拔高</td></tr><tr><td>能玩</td><td>自己的作品能通关</td><td>同桌也能玩通</td><td>同桌不用教就会玩</td></tr><tr><td>理解</td><td>能说出本课的一个新概念</td><td>能解释为什么这样做</td><td>能讲清自己修过的 bug</td></tr><tr><td>协作</td><td>帮过 1 个同学</td><td>当过小老师</td><td>带过 2 人以上</td></tr><tr><td>习惯</td><td>作品按规则命名并保存</td><td>每次改动后都点绿旗试</td><td>会先画计划再动手</td></tr></tbody></table><p class="small">建议每 3 课打一次星，第 12 课汇总。星数只作参考，不作排名依据。</p>
+  <h2 class="sec-title">⑥ 评价量规（12 课通用）</h2>
+<table class="tb "><thead><tr><th>维度</th><th>★ 达标</th><th>★★ 良好</th><th>★★★ 优秀</th></tr></thead><tbody><tr><td>保底完成</td><td>本课缺口补上、能通关</td><td>保底 + 1 项拔高</td><td>保底 + 2 项以上拔高</td></tr><tr><td>能玩</td><td>自己的作品能通关</td><td>同桌也能玩通</td><td>同桌不用教就会玩</td></tr><tr><td>理解</td><td>能说出本课机制的关键变量</td><td>能解释为什么这样做</td><td>能讲清自己修过的 bug</td></tr><tr><td>协作</td><td>帮过 1 个同学</td><td>当过小老师</td><td>带过 2 人以上</td></tr><tr><td>习惯</td><td>作品按规则命名并保存</td><td>每次改动后都点绿旗试</td><td>会先做备份再大改</td></tr></tbody></table><p class="small">建议每 3 课打一次星，第 12 课汇总。星数只作参考，不作排名依据。</p>
 </section><section class="page" id="care">
-  <h2 class="sec-title">⑥ 教师备忘与常见问题</h2>
+  <h2 class="sec-title">⑦ 教师备忘与常见问题</h2>
 
 <div class="card">
   <h4 style="margin-top:0">六个必背的救场句</h4>
   <ol>
-    <li>「画笔扩展加了吗？」</li>
-    <li>「循环末尾有没有『等待 0 秒』？」</li>
-    <li>「三处循环（画绳 / 解约束 / 切绳）都改了吗？」</li>
-    <li>「乘的是绳长，不是 dx。」</li>
-    <li>「三个『如果』要改成互斥分支。」</li>
-    <li>「先保存，再点绿旗。」</li>
+    <li>「Run without sandbox 勾了吗？」</li>
+    <li>「缺口在第几段？搜『第 N 课任务』。」</li>
+    <li>「列表在 Stage 里，不在 Game 里。」</li>
+    <li>「判定半径用的是平方，不是半径。」</li>
+    <li>「改完先 Ctrl+S，再点绿旗。」</li>
+    <li>「不确定就先开完成版对照，别硬猜。」</li>
   </ol>
 </div>
-<table class="tb "><thead><tr><th>问题</th><th>答案</th></tr></thead><tbody><tr><td>学生电脑没装 TurboWarp 怎么办？</td><td>用课件站的「游戏」标签下载 sb3，网页版 TurboWarp 也能打开，但机房建议离线版</td></tr><tr><td>一节课做不完怎么办？</td><td>砍拔高，不砍保底。保底还做不完，说明 ★ 步骤太多，下一课先补 10 分钟</td></tr><tr><td>有学生 30 分钟就做完了？</td><td>让他当小老师（带 1 人），再去做拔高第 1 项。不要让他改布局</td></tr><tr><td>要不要让学生背代码？</td><td>不要。要背的是「顺序」：初始化 → 画 → 判定 → 结算 → 重置</td></tr><tr><td>学生作品互相抄袭怎么看？</td><td>允许借鉴代码，要求改数据、改外观、能讲清自己的改动</td></tr></tbody></table>
+<table class="tb "><thead><tr><th>问题</th><th>答案</th></tr></thead><tbody><tr><td>学生电脑没装 TurboWarp 怎么办？</td><td>网页版 turbowarp.org 也能打开，但机房建议离线版（扩展提示只需点一次）</td></tr><tr><td>一节课做不完怎么办？</td><td>砍拔高，不砍保底。保底还做不完，说明先修时间不够，下一课先补 10 分钟</td></tr><tr><td>有学生 30 分钟就做完了？</td><td>让他当小老师（带 1 人），再去做拔高第 1 项。不要让他改 render</td></tr><tr><td>要不要让学生背变量名？</td><td>不要背全部，但要能说出本课那 3~5 个（每课页面里都列了）</td></tr><tr><td>学生作品互相抄袭怎么看？</td><td>允许借鉴代码，要求改数据、改难度、能讲清自己的改动</td></tr><tr><td>有人问「为什么 1-10 的圆盘不转」？</td><td>对，原版会转，工程没实现。这是第 10 课的拔高任务，当场表扬提问的学生</td></tr></tbody></table>
 </section><section class="page" id="honest">
-  <h2 class="sec-title">⑦ 关于简化与近似（对学生和听课老师如实说明）</h2>
+  <h2 class="sec-title">⑧ 已实现与已知差异（对学生和听课老师如实说明）</h2>
 
 <div class="card">
-  <p>课堂版是原版的<b>教学简化模型</b>，不是逐像素复刻。已知差异如下，建议在第 1 课就告诉学生一次，第 12 课再回顾一次：</p>
+  <p>这套工程是<b>按原版资产做的复刻</b>，不是逐字节反编译，也不是「看起来像」。已知差异如下，全部可查：</p>
   <ul>
-    <li><b>物理</b>：原版用多节点绳索（每 30 设计像素一段）+ 迭代求解；课堂版用「单段绳 + 位置约束」，摆动形态接近但不完全相同。</li>
-    <li><b>切绳判定</b>：原版是滑动线段与每一段绳的精确相交；课堂保底用「靠近即断」的近似，方案 B 才是线段相交。</li>
-    <li><b>坐标</b>：原版 320×480，课堂 480×360，等比 0.75 缩放并取整，单点误差 ≤ 1 步。</li>
-    <li><b>美术</b>：课堂练习用学生自绘简笔画；素材站的图片仅用于参考对照，不要从截图取像素。</li>
-    <li><b>音效</b>：原版音效可在素材站取用，属于课堂美化，不计入达标。</li>
+    <li><b>已实现</b>：Verlet 绳物理（重力 784 HD / 392 设计、每子步 30 轮松弛、径向约束 31.5）、
+        滑动线段相交切绳、泡泡吸附/托举/扎破、星星收集与 HUD、OmNom 13 条动画时间线、原版图集与音效。</li>
+    <li><b>物理帧率</b>：Scratch 30fps 下每帧跑 2 个物理子步（对齐原版 60Hz），不是 60fps 渲染。</li>
+    <li><b>1-10 圆盘</b>：原版三个锚点 radius=45 会绕圆轨道移动，<b>本工程把锚点当固定点</b>，因此这一关不转。
+        这是第 10 课的拔高任务，不是 bug。</li>
+    <li><b>泡泡吸附判定</b>：原版是方形判定，工程用同量级圆判定（半径 52）。</li>
+    <li><b>坐标</b>：全部使用 320×480 设计坐标（与原版一致），cr2d 绘制时乘 1.5 得到 480×852 舞台；
+        学生改的是列表里的设计坐标，不需要自己换算。</li>
+    <li><b>中文教程文本</b>：拉丁用原版 segoeprb.ttf，中文用 iOS 6 黑体近似渲染成图片，不是原版字体文件。</li>
   </ul>
 </div>
 
 </section><section class="page" id="more">
-  <h2 class="sec-title">⑧ 相关页面</h2>
+  <h2 class="sec-title">⑨ 相关页面</h2>
   <div class="grid3">
-    <a class="lcard" href="high_1_2.html"><b>高保真工程导读</b><span>解读 build/high 的 ctr_high.sb3（教师用，加速版 4 次课）</span></a>
+    <a class="lcard" href="high_1_2.html"><b>高档工程导读</b><span>解读 ctr_high.sb3 的整体架构（教师用）</span></a>
     <a class="lcard" href="ad_poster.html"><b>招生海报</b><span>12 节课的对外说明</span></a>
     <a class="lcard" href="/assets_site/index.html#assets" target="_top"><b>素材站</b><span>原版图片、关卡 JSON、成品工程</span></a>
   </div>
 </section>
 <footer>
   <p>《割绳子》TurboWarp 编程课 · 12 节课系列 · 每课一份独立教案</p>
-  <p class="small">关卡坐标全部来自 <code class="inline">assets/levels/json/p00/1_1…1_10.json</code>（原版 320×480 设计坐标）</p>
+  <p class="small">关卡数据来自 <code class="inline">assets/levels/json/p00/1_1…1_10.json</code>，
+  坐标与 <code class="inline">build/high/levels/ctr_high_1_N.sb3</code> 内的列表完全一致（320×480 设计坐标）</p>
 </footer>
 </main>
 <script>

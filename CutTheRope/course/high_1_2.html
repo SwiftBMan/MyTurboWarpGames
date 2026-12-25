@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>《割绳子》高保真工程 ctr_high.sb3 · 全五关导读与自由创作课（加速版 4×90 分钟）</title>
+<title>《割绳子》高保真工程 ctr_high.sb3 · 全十关导读与自由创作课（加速版 4×90 分钟）</title>
 <style>
 :root{
   --teal:#a3b511; --teal-d:#6d7d08; --teal-l:#eef3c9;
@@ -263,7 +263,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
 <!-- ================= ① 开课准备 ================= -->
 <section class="page" id="start">
   <div class="hero">
-    <h1> ctr_high.sb3 全五关<br>工程导读 + 自由创作课</h1>
+    <h1> ctr_high.sb3 全十关<br>工程导读 + 自由创作课</h1>
     <p>这不是从零搭建课，而是一门「工程师读真实工程、再像设计师一样创作」的课：直接打开本仓库生成的高保真复刻作品 <b>ctr_high.sb3</b>，先读懂全部 5 个关卡在工程里的真实数据结构，再在 sb3 副本上用改数据的方式设计自己的挑战关。</p>
     <p>工程里有 <b>1444 块积木、82 个变量、58 个列表、5 个自制积木</b>，画面由内嵌的 cr2d 画布扩展绘制，绳子是多节点 Verlet 物理模拟，第 5 关还有原版泡泡机制——本课带学生看清它的骨架，而不是逐块复刻它。</p>
     <div class="pills">
@@ -374,8 +374,9 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
 
   <div class="callout orig">
     <span class="ct"> 本课件与同目录《index.html》是什么关系？</span>
-    同目录旧课件 <a href="index.html">index.html</a> 是<b>零基础搭建简化版</b>：用标准 480×360 舞台和简化绳模型，带学生从零搭一个迷你《割绳子》。<br>
-    本文件是<b>工程导读版</b>：直接研读 480×852 竖屏的高保真复刻工程 ctr_high.sb3，它使用真实的多节点 Verlet 物理与原版关卡数据。两份课件的<b>坐标和模型不要混用</b>（详见 <a href="#map">第 ② 板块</a> 的坐标警告）。本文件为独立新增，不修改旧课件与 sb3。
+    同目录 <a href="index.html">index.html</a> 是 <b>12 节课教案</b>：在 ctr_high 这同一套引擎上，每课挖掉并补回一段逻辑
+    （第 1 课星星收集、第 2 课切绳、第 3 课径向约束……），初始工程是 <code class="inline">build/high/course/ctr_course_1_N.sb3</code>。<br>
+    本文件是<b>工程导读版</b>：把 ctr_high.sb3 的整体架构讲一遍，供老师备课与答疑。两份材料的<b>坐标完全一致</b>（都是 320×480 设计坐标，绘制时乘 1.5）。
   </div>
 </section>
 
@@ -470,7 +471,6 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
     <ol style="margin:6px 0">
       <li><b>本工程 / cr2d 世界坐标（320×480，左上原点，y 向下）</b>：<code class="inline">pX/pY、starX/starY、targetX/targetY、hookX/hookY</code> 以及鼠标变量 <code class="inline">mxD/myD</code> 全是这一套。扩展的换算代码是：<code class="inline">鼠标设计X = Scratch鼠标X / 1.5 + 160</code>，<code class="inline">鼠标设计Y = 240 − Scratch鼠标Y / 1.5</code>。原版关卡 JSON 也是这套坐标。</li>
       <li><b>物理绘制偏移 WOFF = 44</b>：320×480 的关卡世界绘制到 480×852 竖屏舞台时整体下移 44 设计像素居中（舞台对应缩放 1.5 倍）。所以积木里的 y=433（Om Nom）画到屏幕上还要加 44。HUD 鼠标命中判定同样用 <code class="inline">鼠标舞台Y = myD + 44</code>。</li>
-      <li><b>旧《index.html》课堂简化卡（480×360 标准舞台）</b>：<code class="inline">舞台X = x − 160</code>，<code class="inline">舞台Y = (240 − y) × 0.75</code>。<b>不要把本工程的数字填进旧课件，反之亦然。</b></li>
     </ol>
   </div>
 
@@ -518,7 +518,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
     <p class="q"><span class="qtag">第 2 题</span>列表 <code class="inline">pX/pY</code>、<code class="inline">starX/starY</code> 里存的坐标属于哪一套？</p>
     <button class="opt" data-opt="a">A. Scratch 标准舞台中心坐标，x 范围 −240..240</button>
     <button class="opt" data-opt="b">B. 320×480 设计世界坐标，左上原点、y 向下，绘制时整体下移 44</button>
-    <button class="opt" data-opt="c">C. 旧课件的 480×360 简化坐标</button>
+    <button class="opt" data-opt="c">C. 关卡中心为原点的舞台坐标</button>
     <p class="fb"></p>
   </div>
 </section>
@@ -1540,7 +1540,7 @@ L_star0[2]=4              → 星星 = starX/starY 第 4、5、6 项</pre>
     <thead><tr><th class="c" style="width:70px">位置</th><th class="c" style="width:70px">答案</th><th>讲解要点</th></tr></thead>
     <tbody>
       <tr><td class="c">工程地图 1</td><td class="c"><b>C</b></td><td><code class="inline">ready</code> 是总开关：setup_level 最后置 1，主循环才执行 step 与 render。</td></tr>
-      <tr><td class="c">工程地图 2</td><td class="c"><b>B</b></td><td>pX/pY、starX 等是 320×480 设计世界坐标（左上原点、y 向下），绘制加 WOFF=44 偏移到 480×852 舞台；不要与旧课件 480×360 坐标混用。</td></tr>
+      <tr><td class="c">工程地图 2</td><td class="c"><b>B</b></td><td>pX/pY、starX 等是 320×480 设计世界坐标（左上原点、y 向下），绘制加 WOFF=44 偏移到 480×852 舞台；12 节课与本源代码使用同一套坐标。</td></tr>
       <tr><td class="c">第一关 1</td><td class="c"><b>B</b></td><td><code class="inline">L_tail[1]=5</code>，质点 5=(156,139) 即糖果；1 号是 inv=0 的锚点。</td></tr>
       <tr><td class="c">第一关 2</td><td class="c"><b>C</b></td><td>切绳条件：按住、上一帧也按住、位移平方 &gt; 4（约 2px），且滑动线段与绳段精确相交。</td></tr>
       <tr><td class="c">第一关 3</td><td class="c"><b>A</b></td><td>绳槽 1 的 hookX/hookY=(159,51)；(52,70) 是第二关左钩，(161,433) 是第一关 Om Nom。</td></tr>
@@ -1648,7 +1648,7 @@ L_star0[2]=4              → 星星 = starX/starY 第 4、5、6 项</pre>
   </details>
   <details class="answer">
     <summary>Q8. 能不能把本工程数字填进旧 index.html 的简化作品，或与 medium/low 版混用？</summary>
-    <div class="ans-body"><p class="small">不能直接混用。三套坐标：①本课件/cr2d 世界 320×480（左上原点 y 向下，绘制 +WOFF 44，舞台 480×852、缩放 1.5）；②旧 index.html 课堂卡 480×360 中心坐标，<code class="inline">X=x−160，Y=(240−y)×0.75</code>；③仓库 medium/low 实体角色版 480×852 舞台坐标，<code class="inline">stageX=(x−160)×1.5，stageY=(284−(y+44))×1.5</code>。本工程的 Verlet 多节点绳物理也与旧课件的单线段简化模型不同，对比讲解时要明确标注。</p></div>
+    <div class="ans-body"><p class="small">能混用的只有「同一套」。坐标口径：①本课件与 12 节课/cr2d 世界 320×480（左上原点 y 向下，绘制 +WOFF 44，舞台 480×852、缩放 1.5）；②仓库 medium/low 实体角色版 480×852 舞台坐标，<code class="inline">stageX=(x−160)×1.5，stageY=(284−(y+44))×1.5</code>。两套差一个 1.5 倍缩放与原点平移，填进对方工程就会整体错位。</p></div>
   </details>
   <details class="answer">
     <summary>Q9. 创作课上学生改完后挂钩和绳子错位、泡泡消失，或开场就剧烈抖动？</summary>
@@ -1696,16 +1696,16 @@ L_star0[2]=4              → 星星 = starX/starY 第 4、5、6 项</pre>
       <li><b>工程数据</b>：对 <code class="inline">build/high/ctr_high.sb3</code> 解压后的 <code class="inline">project.json</code> 实测统计：3 个 target、Stage 82 变量 / 58 列表、Game 1444 块 / 13 顶层帽子 / 5 个自制积木、Hint 6 块、16 声音、1 个内嵌 cr2d 扩展、monitors 为空；本课件所有列表初值（L_*、initPX/initPY、cA/cB/cRest、r*、hook*、star*、target*、TutHold 等）均由脚本从 project.json 直接读出。</li>
       <li><b>机制与行号</b>：<code class="inline">tools/build_high.py</code>——物理常量 L36–49（SUBSTEPS=2、DT=1/60、G=392、RELAX=30、STAR_R=32、WOFF=44；泡泡 BUB_CAP=52、BUB_POP_R=48、BUB_LIFT=1.5 见 L47–49）；绳节点生成 L280–309；setup_level L464–524（泡泡初始化 L504–508）；托举时 ropeExt=1.3 见 L554；泡泡吸附 / 戳破判定 L660–691；切绳判定 L697–745；吃星/张嘴/通关/失败 L776–829；泡泡帧动画与 bubState 3→4 见 L1024–1034；脚本编排（绿旗/reset/win/lose/R/音乐）L1296–1326；Hint 兜底 L1360。舞台 480×852、fps=30 见 <code class="inline">tools/scratch_builder.py</code> L552 与 L646–647；鼠标坐标换算见 <code class="inline">ext/cr2d.js</code> L522–529。</li>
       <li><b>截图（共 8 张）</b>：第 1–2 关 <code class="inline">build/shots/ctr_high_4_level1.png</code>、<code class="inline">ctr_high_1_cut.png</code>、<code class="inline">ctr_high_4_level2.png</code>、<code class="inline">ctr_high_5_l2_cut.png</code>；第 3–5 关 <code class="inline">ctr_high_4_level3.png</code>、<code class="inline">ctr_high_4_level4.png</code>、<code class="inline">ctr_high_4_level5.png</code> 与泡泡运载瞬间 <code class="inline">ctr_high_6_1_5_carry.png</code>。均由 <code class="inline">tools/test_high.py</code> 自动化实跑产出，与当前 ctr_high.sb3 同一次构建；课件以 base64 内嵌，未做像素修改。</li>
-      <li><b>近似与不确定性</b>：① 截图是自动测试在特定帧截取的物理瞬间，切绳后的糖果位置随切绳段、滑动方向与当前摆动状态变化，课件只把截图作为「一次观察样例」，不宣称唯一解法；② 引导手 HandY=187 与原版 tutorial 坐标 (61,179) 存在绘制口径（WOFF/锚点）差异，课件已注明「以画面为准」，未反推拟合；③ 课堂用「质点 / 绳节 / 约束」描述的就是 high 工程真实运行的 Verlet 模型（每帧 2 子步、每子步 30 轮松弛），不是旧课件那种单线段教学简化；旧 index.html 的简化模型仅用于零基础搭建课，两者不可混为一谈。</li>
+      <li><b>近似与不确定性</b>：① 截图是自动测试在特定帧截取的物理瞬间，切绳后的糖果位置随切绳段、滑动方向与当前摆动状态变化，课件只把截图作为「一次观察样例」，不宣称唯一解法；② 引导手 HandY=187 与原版 tutorial 坐标 (61,179) 存在绘制口径（WOFF/锚点）差异，课件已注明「以画面为准」，未反推拟合；③ 课堂用「质点 / 绳节 / 约束」描述的就是 high 工程真实运行的 Verlet 模型（每帧 2 子步、每子步 30 轮松弛），不是教科书里的「单段绳」示意；12 节课与本源工程共用这一套真实模型。</li>
     </ul>
   </div>
 
   <h3>↩ 课件与工程的回滚</h3>
-  <p class="small">本课件（含全五关导读与自由创作工作坊的 v2 版本）只修改了 <code class="inline">CutTheRope/course/high_1_2.html</code> 这一个文件：新增第 ⑤ 板块（第 3–5 关连闯）、第 ⑥ 板块（创作挑战课）、任务单第七至十卡与教师手册对应答案，截图由 4 张增至 8 张；未修改 <code class="inline">ctr_high.sb3</code>、<code class="inline">index.html</code>、<code class="inline">tools/</code> 或 <code class="inline">build/shots/</code> 下任何文件。若不再需要本课件，直接删除该 HTML 即可；课堂实验若误改了 sb3 数据，不保存重新打开原文件即可还原，创作课要求学生一律在 sb3 副本上操作。本任务不涉及 <code class="inline">Monument Valley/tools/</code>，因此无需运行 snapshot.py 或 export/build/shot/cmp/validate 验证闭环。</p>
+  <p class="small">本课件（含全十关导读与自由创作工作坊的 v2 版本）只修改了 <code class="inline">CutTheRope/course/high_1_2.html</code> 这一个文件：新增第 ⑤ 板块（第 3–5 关连闯）、第 ⑥ 板块（创作挑战课）、任务单第七至十卡与教师手册对应答案，截图由 4 张增至 8 张；未修改 <code class="inline">ctr_high.sb3</code>、<code class="inline">index.html</code>、<code class="inline">tools/</code> 或 <code class="inline">build/shots/</code> 下任何文件。若不再需要本课件，直接删除该 HTML 即可；课堂实验若误改了 sb3 数据，不保存重新打开原文件即可还原，创作课要求学生一律在 sb3 副本上操作。本任务不涉及 <code class="inline">Monument Valley/tools/</code>，因此无需运行 snapshot.py 或 export/build/shot/cmp/validate 验证闭环。</p>
 </section>
 
 <footer>
-  本课件为 ctr_high.sb3 全五关导读、安全数据改造与自由创作课（4 次 × 90 分钟），全部事实取自 CutTheRope 原版关卡 JSON、sb3 project.json 实测、tools/build_high.py 与 ext/cr2d.js 源码、tools/test_high.py 自动截图。<br>
+  本课件为 ctr_high.sb3 全十关导读、安全数据改造与自由创作课（4 次 × 90 分钟），全部事实取自 CutTheRope 原版关卡 JSON、sb3 project.json 实测、tools/build_high.py 与 ext/cr2d.js 源码、tools/test_high.py 自动截图。<br>
   单文件离线可用，截图已内嵌；勾选记录仅保存在本机浏览器（localStorage 键 ctr_high_course_progress_v1）。
 </footer>
 </main>

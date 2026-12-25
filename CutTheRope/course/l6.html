@@ -3,29 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第 6 课 · 泡泡上升与扎破时机 ｜《割绳子》TurboWarp 12 节课</title>
+<title>第 6 课 · 什么时候扎破泡泡 ｜《割绳子》TurboWarp 12 节课</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23a3b511'/></svg>">
 <link rel="stylesheet" href="lesson.css">
 </head>
 <body data-lesson="6">
 <aside id="sidebar">
   <div class="brand"><i class="ico ico-candy"></i>割绳子 · 12 节课
-    <small>第 6 课 · 泡泡送星</small>
+    <small>第 6 课 · 戳破时机</small>
   </div>
   <nav>
 <div class="grp">12 节课 · 每课一关</div>
-<a class="" href="l1.html"><b>第 1 课</b> · 一绳三星</a>
-<a class="" href="l2.html"><b>第 2 课</b> · 三绳摆荡</a>
-<a class="" href="l3.html"><b>第 3 课</b> · 长短不一</a>
-<a class="" href="l4.html"><b>第 4 课</b> · 四面拉绳</a>
-<a class="" href="l5.html"><b>第 5 课</b> · 泡泡初现</a>
-<a class="active" href="l6.html"><b>第 6 课</b> · 泡泡送星</a>
-<a class="" href="l7.html"><b>第 7 课</b> · 六绳网格</a>
-<a class="" href="l8.html"><b>第 8 课</b> · 泡泡与双绳</a>
-<a class="" href="l9.html"><b>第 9 课</b> · 长绳高塔</a>
-<a class="" href="l10.html"><b>第 10 课</b> · 旋转圆盘</a>
-<a class="" href="l11.html"><b>第 11 课</b> · 改造一关</a>
-<a class="" href="l12.html"><b>第 12 课</b> · 展评与回顾</a>
+<a class="" href="l1.html"><b>第 1 课</b> · 星星收集</a>
+<a class="" href="l2.html"><b>第 2 课</b> · 切绳判定</a>
+<a class="" href="l3.html"><b>第 3 课</b> · 绳长上限</a>
+<a class="" href="l4.html"><b>第 4 课</b> · 积分与松弛</a>
+<a class="" href="l5.html"><b>第 5 课</b> · 泡泡吸附</a>
+<a class="active" href="l6.html"><b>第 6 课</b> · 戳破时机</a>
+<a class="" href="l7.html"><b>第 7 课</b> · 输赢判定</a>
+<a class="" href="l8.html"><b>第 8 课</b> · 泡泡跟随</a>
+<a class="" href="l9.html"><b>第 9 课</b> · 张嘴动画</a>
+<a class="" href="l10.html"><b>第 10 课</b> · 共享变量</a>
+<a class="" href="l11.html"><b>第 11 课</b> · 自由改造</a>
+<a class="" href="l12.html"><b>第 12 课</b> · 展评回顾</a>
   </nav>
   <div class="side-tools">
     <button type="button" onclick="window.print()">打印本课</button>
@@ -39,194 +39,124 @@
 <main>
 <div class="lessonbar no-print">
   <a href="index.html">← 返回课程目录</a>
-  <span class="mid">第 6 课 / 共 12 课 · 泡泡上升与扎破时机</span>
+  <span class="mid">第 6 课 / 共 12 课 · 什么时候扎破泡泡</span>
   <span><a href="l5.html">← 第 5 课</a> &nbsp; <a href="l7.html">第 7 课 →</a></span>
 </div>
 <section class="hero">
-  <div class="kicker">第 6 课 · 90 分钟 · 状态机</div>
-  <h1>泡泡上升与扎破时机</h1>
-  <p>一根短绳、一个泡泡，糖果要走一个「先下后上再下」的 8 字路线。难点不在代码，在于让三种状态互不打架。</p>
-  <div class="pills"><span class="pill">关卡 1-6 · 1 根绳 + 1 个泡泡</span><span class="pill">新概念：状态机（0/1/2）</span><span class="pill">保底 = 全程路线走通</span></div>
+  <div class="kicker">第 6 课 · 90 分钟 · 时机</div>
+  <h1>什么时候扎破泡泡</h1>
+  <p>泡泡会一直把糖果往上送，你得在对的高度点破它。难点不在代码（16 块），在「早一点吃不到星、晚一点飞出画面」。</p>
+  <div class="pills"><span class="pill">关卡 1-6 · 1 绳 + 1 泡</span><span class="pill">缺口：step 第 5 段（16 块）</span><span class="pill">保底 = 能点破且吃满三颗星</span></div>
 </section><section class="page" id="goal">
   <h2 class="sec-title">一、本课保底目标（人人必达）</h2>
-
-<div class="card">
-  <p><b>本关只有 1 根绳、1 个泡泡，但糖果要走一个「8 字形」路线。</b>下课时必须做到：</p>
-  <ol>
-    <li>糖果被一根短绳（长 38）吊在挂钩下方，位置 (0, 17)；</li>
-    <li>切绳后糖果掉进下方泡泡 (1, -40)，开始上浮；</li>
-    <li>上浮到顶部附近，玩家点破泡泡，糖果掉头落下；</li>
-    <li>糖果落进 Om Nom（0, -144）过关；</li>
-    <li>全程没有「糖果粘在泡里出不来」或「泡破了糖果不动」的情况。</li>
-  </ol>
-  <p><b>一句话验收：</b>下 → 上 → 破 → 下，糖果最后一定要回到 Om Nom 嘴里。</p>
-</div>
-<div class="callout tip"><span class="ct">这节课的难点不是代码，是「状态」</span>糖果在整局里会经历三种状态：<b>吊着 / 泡里 / 自由落体</b>。如果三种状态同时生效（比如泡里还在解绳约束），就会出现「糖果被绳子往回拽」的怪现象。用一个 <code class='inline'>状态</code> 变量把它们分开，是本节课的核心。</div>
-
-</section><section class="page" id="time">
-  <h2 class="sec-title">二、90 分钟怎么排</h2>
+<div class="card"><p><b>下课前 5 分钟，你的作品必须做到：</b></p><ol><li>打开 <b>ctr_course_1_6.sb3</b>：1-6 是 1 根短绳 + 1 个泡泡，三颗星从下到上排成一条竖线；</li><li><b>本课缺口是 step 第 5 段：戳破泡泡</b>（16 块）；</li><li>挖掉后：泡泡会带着糖果一直往上飞，永远出不了泡，也吃不到最上面那颗星；</li><li>补上后：在合适高度点一下泡泡就破，糖果脱出下落；</li><li>本关难点是<b>扎破的时机</b>：早了吃不到上面的星，晚了糖果顶出画面。</li></ol></div>
+</section><section class="page" id="dl">
+  <h2 class="sec-title">二、本课文件（点这里下载，不用去汇总页找）</h2>
 
 <div class="grid2">
   <div class="card">
-    <h4 style="margin-top:0">上半场 0–40 分钟：把一路走通</h4>
-    <div class="timeline"><div class="seg"><span class="time">0–5 分钟 · 观察</span><br>玩原版 1-6：为什么糖果先掉下去、又飞上来、最后还回到嘴里？</div><div class="seg"><span class="time">5–12 分钟 · 画路线</span><br>在纸上画出糖果的「V 字 + 倒 V 字」路线，标出三个关键点。</div><div class="seg"><span class="time">12–20 分钟 ★步骤 1</span><br>填 1 根绳的数据（挂钩 (2, 66)，绳长 38），泡泡摆到 (1, -40)。</div><div class="seg"><span class="time">20–32 分钟 ★步骤 2</span><br>状态变量 0/1/2，三种状态各走各的分支。</div><div class="seg"><span class="time">32–40 分钟 · 阶段验收</span><br>糖果能掉进泡泡并上浮 = 上半场达标。</div></div>
+    <h4 style="margin-top:0">① 初始文件（上课用这个）</h4>
+    <p class="small">素材、关卡数据、渲染、HUD、音效全部就位，<b>只缺本课那一小段逻辑</b>。缺口处挂着一条中文注释。</p>
+    <p><a class="dlbtn" href="../build/high/course/ctr_course_1_6.sb3" download>下载 ctr_course_1_6.sb3</a></p>
+    <p class="small mono">../build/high/course/ctr_course_1_6.sb3</p>
   </div>
   <div class="card">
-    <h4 style="margin-top:0">下半场 50–90 分钟：扎破与落点</h4>
-    <div class="timeline"><div class="seg"><span class="time">50–58 分钟 ★步骤 3</span><br>扎破泡泡 → 状态改回自由落体，速度清零再下落。</div><div class="seg"><span class="time">58–68 分钟 ★步骤 4</span><br>调上浮高度：糖果要升过星星 (1, 112) 才值得扎。</div><div class="seg"><span class="time">68–78 分钟 ★步骤 5</span><br>落点控制：扎破时糖果的 x 决定最后能不能进嘴。</div><div class="seg"><span class="time">78–86 分钟 · 实验</span><br>在 3 个不同高度扎破，记录落点，找出最稳的那一个。</div><div class="seg"><span class="time">86–90 分钟 · 小结</span><br>状态变量和上节课的开关变量有什么区别？</div></div>
+    <h4 style="margin-top:0">② 完成文件（对照用）</h4>
+    <p class="small">本关的<b>完整可通关版</b>，逻辑与原版一致。用来对照你自己写的那段，也用来演示「应该长什么样」。</p>
+    <p><a class="dlbtn alt" href="../build/high/levels/ctr_high_1_6.sb3" download>下载 ctr_high_1_6.sb3</a></p>
+    <p class="small mono">../build/high/levels/ctr_high_1_6.sb3</p>
   </div>
 </div>
-<div class="break-note">40–50 分钟：课间。重点看 3 个同学的状态分支是不是写成了「三个独立的如果」，那样会互相打架。</div>
+<div class="callout tip"><span class="ct">两个文件怎么配合</span>本课和第 5 课是一对：第 5 课「进去」，第 6 课「出来」。两段都补完，泡泡关才算通。</div>
+<div class="card"><ol>
+  <li>装 <b>TurboWarp 桌面版</b>（离线可用），或直接用浏览器打开 turbowarp.org；</li>
+  <li>把 sb3 文件拖进窗口（或「文件 → 从电脑中载入」）；</li>
+  <li>第一次会弹出 <b>Extension Security</b> 提示 —— 这个工程用了自制扩展 <code class="inline">cr2d</code>（Canvas2D 渲染），
+      必须勾选 <b>Run without sandbox</b> 再点 <b>Allow</b>，否则舞台是黑的；</li>
+  <li>点绿旗。舞台比例 <b>480×852</b>，看着是竖屏就对了。</li>
+</ol></div>
 
 </section><section class="page" id="data">
-  <h2 class="sec-title">三、本关数据</h2>
+  <h2 class="sec-title">三、本关数据（工程里的真值，不是估算）</h2>
 
-<figure class="figure"><div class="svg-wrap"><svg viewBox="0 0 320 480" role="img" aria-label="第 6 关关卡坐标示意图"><rect x="0" y="0" width="320" height="480" rx="12" fill="#f7e9cd" stroke="#d8c39a" stroke-width="2"/><line x1="32" y1="0" x2="32" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="64" y1="0" x2="64" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="96" y1="0" x2="96" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="128" y1="0" x2="128" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="160" y1="0" x2="160" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="192" y1="0" x2="192" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="224" y1="0" x2="224" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="256" y1="0" x2="256" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="288" y1="0" x2="288" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="32" x2="320" y2="32" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="64" x2="320" y2="64" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="96" x2="320" y2="96" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="128" x2="320" y2="128" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="160" x2="320" y2="160" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="192" x2="320" y2="192" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="224" x2="320" y2="224" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="256" x2="320" y2="256" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="288" x2="320" y2="288" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="320" x2="320" y2="320" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="352" x2="320" y2="352" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="384" x2="320" y2="384" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="416" x2="320" y2="416" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="448" x2="320" y2="448" stroke="#e7d6b3" stroke-width="1"/><line x1="163" y1="152" x2="160" y2="217" stroke="#a9744f" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="161" cy="293" r="14" fill="rgba(96,182,224,.28)" stroke="#4f9dc4" stroke-width="1.8" stroke-dasharray="5 4"/><text x="156" y="296" font-size="9" fill="#2f6f8f">泡</text><polygon points="161.0,360.0 163.8,367.1 171.5,367.6 165.6,372.5 167.5,379.9 161.0,375.8 154.5,379.9 156.4,372.5 150.5,367.6 158.2,367.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><polygon points="163.0,282.0 165.8,289.1 173.5,289.6 167.6,294.5 169.5,301.9 163.0,297.8 156.5,301.9 158.4,294.5 152.5,289.6 160.2,289.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><polygon points="161.0,80.0 163.8,87.1 171.5,87.6 165.6,92.5 167.5,99.9 161.0,95.8 154.5,99.9 156.4,92.5 150.5,87.6 158.2,87.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><ellipse cx="160" cy="432" rx="19" ry="14" fill="#a3b511" stroke="#6d7d08" stroke-width="2"/><circle cx="154" cy="427" r="3.4" fill="#fffdf5"/><circle cx="166" cy="427" r="3.4" fill="#fffdf5"/><circle cx="154" cy="427" r="1.6" fill="#3a2510"/><circle cx="166" cy="427" r="1.6" fill="#3a2510"/><circle cx="163" cy="152" r="7" fill="#fffdf5" stroke="#8a5528" stroke-width="2.2"/><circle cx="163" cy="152" r="2" fill="#8a5528"/><polygon points="144,210 152,217 144,224" fill="#e0294a"/><polygon points="176,210 168,217 176,224" fill="#e0294a"/><circle cx="160" cy="217" r="9.5" fill="#e0294a" stroke="#a81b34" stroke-width="2"/><circle cx="157" cy="214" r="3" fill="rgba(255,255,255,.6)"/></svg></div><figcaption>第 6 关（1-6）原版设计坐标 320×480，y 向下。虚线=绳子，金色圆点=挂钩，黄色五角星=星星，绿色=Om Nom，红色=糖果。</figcaption></figure>
-<table class="tb"><thead><tr><th>物件</th><th class="c">原版坐标 320×480</th><th class="c">课堂坐标 480×360</th><th>说明</th></tr></thead><tbody><tr><td>糖果</td><td class="c mono">(160, 217)</td><td class="c mono">(0, 17)</td><td>初始位置；切断绳后从这里开始下落</td></tr><tr><td>挂钩 1</td><td class="c mono">(163, 152)</td><td class="c mono">(2, 66)</td><td>挂钩，绳长 50</td></tr><tr><td>星星 1</td><td class="c mono">(161, 371)</td><td class="c mono">(1, -98)</td><td>吃到得 ★</td></tr><tr><td>星星 2</td><td class="c mono">(163, 293)</td><td class="c mono">(2, -40)</td><td>吃到得 ★</td></tr><tr><td>星星 3</td><td class="c mono">(161, 91)</td><td class="c mono">(1, 112)</td><td>吃到得 ★</td></tr><tr><td>Om Nom（目标）</td><td class="c mono">(160, 432)</td><td class="c mono">(0, -144)</td><td>糖果进入判定半径即过关</td></tr><tr><td>泡泡</td><td class="c mono">(161, 293)</td><td class="c mono">(1, -40)</td><td>糖果进泡后上浮</td></tr></tbody></table>
-<div class="callout tip"><span class="ct">坐标怎么换算</span>课堂版把原版 320×480 的世界等比缩小到 0.75，放进标准 480×360 舞台，左右居中：<code class="inline">舞台 x = 原版 x × 0.75 − 120</code>，<code class="inline">舞台 y = 180 − 原版 y × 0.75</code>。取整误差不超过 1 步，对课堂判定没有影响。</div>
-<div class="callout orig"><span class="ct">1-6 是原版的「泡泡教学关」</span>一根 50 长的短绳（课堂 38），糖果吊在离挂钩很近的位置；泡泡正好在糖果下方，接住它之后一路升到顶部，顶部那颗星 (161,91) 就是给「上浮」这件事的奖励。玩家必须在「够高」和「别飞出去」之间选时机扎破。</div>
+<figure class="figure"><div class="svg-wrap"><svg viewBox="0 0 320 480" role="img" aria-label="第 6 关真实绳链几何"><rect x="0" y="0" width="320" height="480" rx="12" fill="#f7e9cd" stroke="#d8c39a" stroke-width="2"/><line x1="32" y1="0" x2="32" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="64" y1="0" x2="64" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="96" y1="0" x2="96" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="128" y1="0" x2="128" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="160" y1="0" x2="160" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="192" y1="0" x2="192" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="224" y1="0" x2="224" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="256" y1="0" x2="256" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="288" y1="0" x2="288" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="32" x2="320" y2="32" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="64" x2="320" y2="64" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="96" x2="320" y2="96" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="128" x2="320" y2="128" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="160" x2="320" y2="160" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="192" x2="320" y2="192" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="224" x2="320" y2="224" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="256" x2="320" y2="256" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="288" x2="320" y2="288" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="320" x2="320" y2="320" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="352" x2="320" y2="352" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="384" x2="320" y2="384" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="416" x2="320" y2="416" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="448" x2="320" y2="448" stroke="#e7d6b3" stroke-width="1"/><circle cx="161" cy="293" r="26" fill="rgba(96,182,224,.22)" stroke="#4f9dc4" stroke-width="1.8" stroke-dasharray="6 4"/><polyline points="163.0,152.0 162.0,173.7 161.0,195.3 160.0,217.0" fill="none" stroke="#a9744f" stroke-width="2.4"/><circle cx="162.0" cy="173.7" r="2.2" fill="#c08a62"/><circle cx="161.0" cy="195.3" r="2.2" fill="#c08a62"/><polygon points="161.0,360.0 163.8,367.1 171.5,367.6 165.6,372.5 167.5,379.9 161.0,375.8 154.5,379.9 156.4,372.5 150.5,367.6 158.2,367.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><polygon points="163.0,282.0 165.8,289.1 173.5,289.6 167.6,294.5 169.5,301.9 163.0,297.8 156.5,301.9 158.4,294.5 152.5,289.6 160.2,289.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><polygon points="161.0,80.0 163.8,87.1 171.5,87.6 165.6,92.5 167.5,99.9 161.0,95.8 154.5,99.9 156.4,92.5 150.5,87.6 158.2,87.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><ellipse cx="160" cy="432" rx="19" ry="14" fill="#a3b511" stroke="#6d7d08" stroke-width="2"/><circle cx="154" cy="427" r="3.2" fill="#fffdf5"/><circle cx="154" cy="427" r="1.5" fill="#3a2510"/><circle cx="166" cy="427" r="3.2" fill="#fffdf5"/><circle cx="166" cy="427" r="1.5" fill="#3a2510"/><circle cx="163" cy="152" r="7" fill="#fffdf5" stroke="#8a5528" stroke-width="2.2"/><circle cx="163" cy="152" r="1.8" fill="#8a5528"/><text x="163" y="141" font-size="9" fill="#8a5528" text-anchor="middle">1</text><circle cx="160" cy="217" r="9.5" fill="#e0294a" stroke="#a81b34" stroke-width="2"/><circle cx="157" cy="214" r="3" fill="rgba(255,255,255,.6)"/></svg></div>
+<figcaption>第 6 关（1-6）的<b>真实绳链几何</b>——不是示意图：折线就是 <code class="inline">initPX/initPY</code> 里每个绳结的位置，
+圆点=锚点（编号 1~1），红球=糖果尾点，黄星=星星。设计坐标 320×480，y 向下。</figcaption></figure>
+<table class="tb "><thead><tr><th>物件</th><th>设计坐标</th><th>在哪张列表的第几项</th><th>说明</th></tr></thead><tbody><tr><td>糖果（尾点）</td><td>(160.0, 217.0)</td><td>initPX/initPY 第 4 项</td><td>整条链的最后一个点，所有物理都作用在它身上</td></tr><tr><td>锚点 1（挂钩）</td><td>(163.0, 152.0)</td><td>initPX/initPY 第 1 项</td><td>inv=0 钉死；这根绳 3 个节点、3 段约束，末端静止长 31.5</td></tr><tr><td>星星 1</td><td>(161, 371)</td><td>starX/starY 第 1 项</td><td>吃到得 ★；上下浮动 ±3 设计px</td></tr><tr><td>星星 2</td><td>(163, 293)</td><td>starX/starY 第 2 项</td><td>吃到得 ★；上下浮动 ±3 设计px</td></tr><tr><td>星星 3</td><td>(161, 91)</td><td>starX/starY 第 3 项</td><td>吃到得 ★；上下浮动 ±3 设计px</td></tr><tr><td>Om Nom</td><td>(160.0, 432.0)</td><td>targetX/targetY 第 1 项</td><td>进嘴判定 30、张嘴 100（设计px）</td></tr><tr><td>泡泡</td><td>(161, 293)</td><td>bubX0/bubY0 第 1 项</td><td>吸附半径 52、戳破半径 48 设计px</td></tr><tr><td>绳结构</td><td>—</td><td>rStart/rN/rC0/rConLast 第 1~1 项</td><td>点 1~4，约束 1~3，共 4 个点 / 3 条约束</td></tr></tbody></table>
+<div class="callout orig"><span class="ct">舞台 480×852 与设计坐标 320×480 的关系</span>工程里的所有坐标都是 <b>320×480 设计坐标</b>（与原版 iPhone 5 一致）；cr2d 扩展绘制时整体乘 <b>1.5</b>，所以舞台是 480×852。<b>你改的是列表里的设计坐标，不用自己乘 1.5</b>——乘 1.5 是渲染层的事。</div>
+<div class="callout tip"><span class="ct">这几张列表在哪看</span>点 <b>Stage</b> 角色 → 变量分类里勾选 <code class='inline'>initPX</code>、<code class='inline'>initPY</code>、<code class='inline'>cRest</code>、<code class='inline'>starX/starY</code> 等列表，编辑器上就会出现列表监视器，可以直接看到每一关的数据切片。单关工程里只有 1 关的数据，所以项号从 1 开始。</div>
 
-</section><section class="page" id="idea">
-  <h2 class="sec-title">四、核心思路：一个变量管三种状态</h2>
+</section><section class="page" id="where">
+  <h2 class="sec-title">四、缺口在哪（这段代码写到哪里）</h2>
 
-<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="flow"><code>状态 = 0  吊着：解绳约束，糖果被钉在 (糖果X, 糖果Y)
-   │ 切绳
-   ▼
-状态 = 1  泡里：糖果跟着泡泡上浮，Y速度 += 0.35（限速 +5）
-   │ 点破
-   ▼
-状态 = 2  自由：Y速度 -= 0.5（限速 −12），落下
-   │
-   └──► 到 Om Nom 距离 &lt; 38 → 过关</code></pre></div>
-<table class="tb "><thead><tr><th>状态值</th><th>含义</th><th>这一帧要做什么</th><th>绝对不能做什么</th></tr></thead><tbody><tr><td>0</td><td>吊着</td><td>解绳约束</td><td>不能加重力，否则糖果会往下沉</td></tr><tr><td>1</td><td>泡里</td><td>上浮 + 跟随泡泡</td><td>不能解绳约束，否则会被拉回去</td></tr><tr><td>2</td><td>自由落体</td><td>加重力</td><td>不能再上浮</td></tr></tbody></table>
-<p class="small">写代码时用「如果 状态 = 0 …… 否则 如果 状态 = 1 …… 否则 ……」这种<b>互斥分支</b>，不要写三个独立的「如果」。独立写的话，状态 = 1 时重力分支也会被执行。</p>
+<div class="card">
+  <p><b>你的代码写在哪？</b>只有三个定位步骤，记住这一条路径，12 节课都一样：</p>
+  <ol>
+    <li>左侧角色列表，点 <b>Game</b>（整个游戏只有 3 个角色：Stage / Game / Hint）；</li>
+    <li>左侧「自制积木」分类里，找到 <b><code class="inline">step</code></b> 这个定义（物理主循环，每秒跑一次，内部再跑 2 个子步）；</li>
+    <li>从上往下数到<b>第 4 段</b>（就是被挖空的位置），那里挂着一条注释：
+        <b>「★★★ 课堂初始工程 · 第 6 课任务」</b>，点开就是逐条要求。</li>
+  </ol>
+  <p>被挖掉的是：<b>第 4 段 · 泡泡上升</b>。它在 <code class="inline">step</code> 里的位置：</p>
+  <table class="tb "><thead><tr><th>段</th><th>积木形态</th><th>块数</th><th>这一段在做什么</th><th></th></tr></thead><tbody><tr><td>1</td><td>repeat 2</td><td>39</td><td>Verlet 积分 + 30 轮松弛</td><td></td></tr><tr><td>2</td><td>if</td><td>14</td><td>径向约束（锚点→第 j 点 ≤ j×31.5）</td><td></td></tr><tr><td>3</td><td>if</td><td>7</td><td>泡泡吸附</td><td></td></tr><tr><td>4</td><td>if</td><td>3</td><td>泡泡跟随糖果（bubX/bubY 贴住糖果）</td><td><b style="color:#c0392b">← 本课缺口</b></td></tr><tr><td>5</td><td>if</td><td>16</td><td>戳破泡泡</td><td></td></tr><tr><td>6</td><td>if</td><td>34</td><td>切绳判定 + 断绳处理</td><td></td></tr><tr><td>7</td><td>if/else</td><td>5</td><td>鼠标按下状态</td><td></td></tr><tr><td>8</td><td>set</td><td>1</td><td>记录 prevMX</td><td></td></tr><tr><td>9</td><td>set</td><td>1</td><td>记录 prevMY</td><td></td></tr><tr><td>10</td><td>set</td><td>1</td><td>星星计数复位</td><td></td></tr><tr><td>11</td><td>repeat 3</td><td>22</td><td>星星收集</td><td></td></tr><tr><td>12</td><td>set</td><td>1</td><td>目标距离 cd2</td><td></td></tr><tr><td>13</td><td>if/else</td><td>19</td><td>OmNom 张嘴</td><td></td></tr><tr><td>14</td><td>if/else</td><td>24</td><td>胜负判定</td><td></td></tr></tbody></table>
+</div>
+<div class="callout tip"><span class="ct">为什么是「点一下」而不是「按住划」</span>原版戳泡泡是<b>点击</b>（mouseDown 且上一帧没按），切绳是<b>滑动</b>。两者在同一个 step 里，靠 <code class='inline'>mouseWasDown</code> 和 <code class='inline'>popHit</code> 区分：戳破那一下会置 <code class='inline'>popHit = 1</code>，切绳那一段看到 popHit=1 就跳过，避免「戳泡泡顺手把绳切了」。</div>
 
-</section><section class="page" id="steps">
-  <h2 class="sec-title">五、分步搭建（标 ★ 的必做）</h2>
+</section><section class="page" id="code">
+  <h2 class="sec-title">五、保底代码（照这个写就能过）</h2>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>如果 &lt;(bubState) = (2)&gt; 那么                        ← 糖果已经在泡里
+  如果 &lt;鼠标按下?&gt; 那么
+    如果 &lt;(mouseWasDown) = (0)&gt; 那么                   ← 刚按下的那一帧（不是按住不放）
+      将 [cd2 v] 设为 (((mxD - bubX) * (mxD - bubX)) + ((myD - bubY) * (myD - bubY)))
+      如果 &lt;(cd2) &lt; (2304)&gt; 那么                      ← 48×48，原版 BUB_POP_R=48
+        将 [bubState v] 设为 (3)                      ← 3 = 泡破了
+        将 [bubPop v] 设为 (0)                        ← 破裂动画从第 0 帧开始
+        将 [popHit v] 设为 (1)                        ← 告诉切绳段：这一下不算切绳
+        播放声音 (bubble_break)
+</code></pre></div><div class="callout warn"><span class="ct">少写 popHit 会出现的怪现象</span>学生补完这一段后经常发现「扎破泡泡的同时绳子也断了」。因为鼠标按下这一帧，切绳段也满足条件。把 <code class='inline'>popHit = 1</code> 写进去，切绳段的条件 <code class='inline'>popHit = 0</code> 就会把它挡掉。</div><div class="goplus"><h4>拔高：扎破时把绳子一起解掉（对齐原版 destroyRopesForCandy）</h4><div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>在「bubState 设为 3」前面追加：
+  将 [ri v] 设为 (r0)
+  重复执行 (ropeCount) 次
+    将 [ropeActive v] 的第 (ri) 项替换为 (0)
+    将 [ri v] 增加 (1)
+  将 [ci v] 设为 (c0)
+  重复执行 (conCount) 次
+    将 [cOn v] 的第 (ci) 项替换为 (0)
+    将 [ci v] 增加 (1)</code></pre></div><p class="why">原版 destroyRopesForCandy 就是干这个：糖果离开泡泡后是「自由落体」，不该再拖着绳头。</p></div>
+</section><section class="page" id="time">
+  <h2 class="sec-title">六、90 分钟怎么排</h2>
 
-<h4>步骤 1 ★ 一个挂钩、一个泡泡</h4>
-<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>删除 [钩X v] 的全部项目
-删除 [钩Y v] 的全部项目
-删除 [绳长 v] 的全部项目
-删除 [绳在? v] 的全部项目
-
-将 [2] 加入 [钩X v]
-
-将 [66] 加入 [钩Y v]
-
-将 [38] 加入 [绳长 v]
-
-将 [1] 加入 [绳在? v]</code></pre></div>
-<p class="small">本关只有 1 根绳，所以循环次数全部改成 1（或者干脆不循环，直接写死）。糖果起点 (0, 17)，泡泡 (1, -40)。</p>
-
-<h4>步骤 2 ★ 状态机</h4>
-<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>// 「糖果」角色
-当 绿旗 被点击
-将 [状态 v] 设为 (0)
-将 [Y速度 v] 设为 (0)
-将 [糖果X v] 设为 (0)
-将 [糖果Y v] 设为 (17)
-移到 x:(糖果X) y:(糖果Y)
-显示
-
-当接收到 [绳断了 v]
-将 [状态 v] 设为 (2)
-
-重复执行
-  如果 &lt;(状态) = (0)&gt; 那么
-    解绳约束
-  否则
-    如果 &lt;(状态) = (2)&gt; 那么
-      如果 &lt;(到 [泡泡 v] 的距离) &lt; (20)&gt; 那么
-        将 [状态 v] 设为 (1)
-        广播 [进泡 v]
-      否则
-        将 [Y速度 v] 增加 (-0.5)
-        如果 &lt;(Y速度) &lt; (-12)&gt; 那么
-          将 [Y速度 v] 设为 (-12)
-        结束
-        将 [糖果Y v] 增加 (Y速度)
-      结束
-    否则
-      // 状态 = 1：在泡里
-      将 [Y速度 v] 增加 (0.35)
-      如果 &lt;(Y速度) &gt; (5)&gt; 那么
-        将 [Y速度 v] 设为 (5)
-      结束
-      将 [糖果Y v] 增加 (Y速度)
-      将 [糖果X v] 设为 (泡X)
-    结束
-  结束
-  移到 x:(糖果X) y:(糖果Y)
-  等待 (0.01) 秒</code></pre></div>
-
-<h4>步骤 3 ★ 扎破泡泡</h4>
-<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>// 「泡泡」角色
-当角色被点击
-如果 &lt;(状态) = (1)&gt; 那么
-  将 [状态 v] 设为 (2)
-  将 [Y速度 v] 设为 (0)        ← 从 0 开始掉，落点才可控
-  隐藏
-结束</code></pre></div>
-<div class="callout tip"><span class="ct">把速度清零是个「手感」决定</span>如果不清零，糖果会带着上浮的 +5 继续往上冲一段才掉头，落点很难控制。清零后它会立刻往下，学生调整扎破高度时才能「所见即所得」。</div>
-
-<h4>步骤 4 ★ 升够高再扎</h4>
-<p><code class="inline">当 状态 = 1 且 糖果Y &gt; 100</code> 时给个提示（比如泡泡变亮），告诉学生「可以扎了」。这是很便宜的体验优化。</p>
-
-<h4>步骤 5 ★ 落点与过关</h4>
-<p>Om Nom 在 (0, -144)。扎破时糖果的 x 已经是 <code class="inline">泡X</code>，所以泡泡的 x 基本决定了落点；而 z 轴没有、只有 y 方向下落，所以只要泡泡 x 靠近 Om Nom 的 x 就能进嘴。</p>
+<div class="grid2">
+  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–5 分钟 · 先玩</span><br>完成版 1-6：切绳 → 进泡 → 升到最高那颗星的高度 → 扎破 → 一路吃星进嘴。</div><div class="seg"><span class="time">5–13 分钟 · 读数据</span><br>三颗星 y = 371 / 293 / 91，泡泡在 (161,293)。看出「扎破点」应该在哪。</div><div class="seg"><span class="time">13–20 分钟 · 找缺口</span><br>初始版：糖果一直往上飞，飞出画面 → lose。这就是缺扎破的现象。</div><div class="seg"><span class="time">20–36 分钟 ★ 写戳破</span><br>点击判定（mouseWasDown=0）+ 距离 48² + 三件事（bubState/popHit/音效）。</div><div class="seg"><span class="time">36–40 分钟 · 验收</span><br>能在指定高度扎破，糖果脱出。</div></div></div>
+  <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 复习</span><br>提问：为什么戳破要判「上一帧没按」？popHit 是给谁看的？</div><div class="seg"><span class="time">55–70 分钟 ★ 调时机</span><br>在三个高度各扎一次，记录吃到几颗星；找出「三颗全吃」的扎破窗口有多宽。</div><div class="seg"><span class="time">70–82 分钟 · 拔高</span><br>补 destroyRopes 那两段循环，对比「拖着绳头飞」的画面差异。</div><div class="seg"><span class="time">82–88 分钟 · 自测</span><br>逐项打勾；把「扎破同时切绳」的坑写进病历本。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>预告：第 7 课讲「胜负判定」——糖果什么时候算进嘴、什么时候算掉出去。</div></div></div>
+</div>
+<div class="break-note">40–50 分钟：课间 10 分钟。提醒学生先保存；老师用这 10 分钟处理扩展加载失败的机器。</div>
 
 </section><section class="page" id="check">
-  <h2 class="sec-title">六、保底验收清单</h2>
-
-<div class="card">
-  <ul class="taskcheck"><li><input type="checkbox" id="c0"><label for="c0">1 根绳正确画出，糖果吊在挂钩下方</label></li><li><input type="checkbox" id="c1"><label for="c1">切绳后糖果下落并进入泡泡</label></li><li><input type="checkbox" id="c2"><label for="c2">在泡里时糖果不会被绳子往回拽（状态互斥生效）</label></li><li><input type="checkbox" id="c3"><label for="c3">点破泡泡，糖果从当前位置开始下落</label></li><li><input type="checkbox" id="c4"><label for="c4">糖果落进 Om Nom 过关</label></li><li><input type="checkbox" id="c5"><label for="c5">按 R 能重来，状态回到 0</label></li><li><input type="checkbox" id="c6"><label for="c6">能说出三种状态分别是什么</label></li></ul>
-</div>
-
-</section><section class="page" id="plus">
-  <h2 class="sec-title">七、只剩时间才做：拔高</h2>
-
-<div class="goplus"><h4>拔高 1 · 泡泡里加「呼吸」动画</h4><p>让泡泡在泡里时大小每秒 ±3% 抖动，糖果跟着抖动。两行代码，观感立刻不一样。</p></div>
-<div class="goplus"><h4>拔高 2 · 三颗星路线挑战</h4><p>三颗星在 (1, −98)、(2, −40)、(1, 112)。中间那颗 (2, −40) 在泡泡位置正上方，会在上浮时自动吃到；顶部那颗 (1, 112) 需要升得够高。让全班比一比谁能「升到最高还能落回嘴里」。</p></div>
-<div class="goplus"><h4>拔高 3 · 多个泡泡</h4><p>再加一个泡泡，糖果可以从一个泡换到另一个泡（状态保持 1，只把「当前泡」换成新的）。这是原版后期关卡的基础。</p></div>
-
-</section><section class="page" id="bugs">
+  <h2 class="sec-title">七、自测清单与两个小测</h2>
+<ul class="taskcheck"><li><input type="checkbox" id="c0"><label for="c0">点一下泡泡能扎破（不是按住划）；</label></li><li><input type="checkbox" id="c1"><label for="c1">扎破后 bubState = 3，泡泡消失/破裂动画播放；</label></li><li><input type="checkbox" id="c2"><label for="c2">扎破后糖果会自由下落，不再被托着走；</label></li><li><input type="checkbox" id="c3"><label for="c3">在正确高度扎破能吃满 3 颗星（三颗星 y=371/293/91）；</label></li><li><input type="checkbox" id="c4"><label for="c4">扎破那一下不会顺便把绳子切断（popHit 生效）；</label></li><li><input type="checkbox" id="c5"><label for="c5">太早扎破糖果落不到最上面的星（说明时机真的影响结果）。</label></li></ul><div class="quiz" data-answer="a" data-ok="对：原版也是一个鼠标，靠「这一下算干什么」的状态位区分。"><p class="q">戳破泡泡和切绳都在 step 里，怎么保证互不干扰？</p><button class="opt" data-opt="a">戳破时置 popHit=1，切绳段看到 popHit=1 就跳过这一帧</button><button class="opt" data-opt="b">用两个不同的按键</button><p class="fb"></p></div><div class="quiz" data-answer="a" data-ok="对：吸附宽松、扎破收紧，是原版调出来的手感。时也要注意别把 48 平方写成 48。"><p class="q">扎破的判定半径为什么比吸附半径小（48 vs 52）？</p><button class="opt" data-opt="a">因为扎破要更精确：吸附宽松是为了好进，扎破太小会导致「明明点到了却不破」</button><button class="opt" data-opt="b">两个值没有关系</button><p class="fb"></p></div>
+</section><section class="page" id="bug">
   <h2 class="sec-title">八、常见 bug 与救场</h2>
-<table class="tb "><thead><tr><th>现象</th><th>最可能的原因</th><th>一句话修法</th></tr></thead><tbody><tr><td>糖果在泡里被绳子拉回</td><td>三个「如果」并列，解约束也执行了</td><td>改成互斥分支（否则 如果）</td></tr><tr><td>泡破了糖果不动</td><td>扎破后没把状态改回 2</td><td>状态 = 2，速度 = 0</td></tr><tr><td>糖果上浮穿过泡泡顶部就停住</td><td>泡泡自己没上升，only糖果在动</td><td>泡泡也要每帧 +3</td></tr><tr><td>落点总偏一边</td><td>泡泡 x 离 Om Nom 太远</td><td>把泡泡 x 调到 Om Nom 正上方附近</td></tr></tbody></table>
-</section><section class="page" id="quiz">
-  <h2 class="sec-title">九、随堂小测</h2>
-
-<div class="quiz" data-answer="a" data-ok="同一帧只能有一种物理在起作用。"><p class="q">三种状态为什么要用「互斥分支」写？</p><button class="opt" data-opt="a">A. 否则一帧里会同时执行两种物理，糖果行为错乱</button><button class="opt" data-opt="b">B. 互斥分支更短</button><button class="opt" data-opt="c">C. 没有区别</button><p class="fb"></p></div>
-<div class="quiz" data-answer="b" data-ok="不清零会带着上浮速度继续冲一段，落点很难预判。"><p class="q">扎破泡泡时把 Y速度 清零，好处是什么？</p><button class="opt" data-opt="a">A. 糖果会更快</button><button class="opt" data-opt="b">B. 糖果立刻掉头，落点可控</button><button class="opt" data-opt="c">C. 省内存</button><p class="fb"></p></div>
-
-</section><section class="page" id="sheet">
-  <h2 class="sec-title">十、学生任务单（可打印）</h2>
+<table class="tb "><thead><tr><th>现象</th><th>原因</th><th>怎么修</th></tr></thead><tbody><tr><td>点泡泡没反应</td><td>距离判的是「鼠标到糖果」/ 半径没平方 / bubState 判断写成 1</td><td>鼠标到泡泡；用 2304；条件是 bubState=2</td></tr><tr><td>按住拖动时泡泡就破了</td><td>漏了 <code class='inline'>mouseWasDown = 0</code> 这一层</td><td>只在「刚按下」那一帧判</td></tr><tr><td>扎破同时绳子也断了</td><td>没写 popHit = 1</td><td>补上，切绳段会自动跳过</td></tr><tr><td>泡泡破了糖果还在往上飞</td><td>只改了 bubState，没改重力方向（其实上升在积分里判 bubState）</td><td>确认 bubState=3（不是 2），积分就不再推它</td></tr><tr><td>泡泡破裂动画卡住</td><td>bubPop 没归 0</td><td>设 bubPop = 0 让 render 从头播</td></tr></tbody></table><div class="callout warn"><span class="ct">修 bug 的顺序</span>先看<b>变量监视器</b>（数值对不对）→ 再看<b>积木是否真的在跑</b>（临时加一个「说」）→ 最后才怀疑物理公式。90% 的「没反应」是条件没进去，不是公式写错。</div>
+</section><section class="page" id="task">
+  <h2 class="sec-title">九、任务单（可打印，做完打勾）</h2>
+<ul class="taskcheck"><li><input type="checkbox" id="t0"><label for="t0">我能一句话区分「吸附」和「扎破」；</label></li><li><input type="checkbox" id="t1"><label for="t1">我的泡泡能点破；</label></li><li><input type="checkbox" id="t2"><label for="t2">我知道 popHit 的作用；</label></li><li><input type="checkbox" id="t3"><label for="t3">我记录了三个扎破高度各吃到几颗星；</label></li><li><input type="checkbox" id="t4"><label for="t4">我能解释 48 与 52 的差别意义；</label></li><li><input type="checkbox" id="t5"><label for="t5">我记录了今天的坑。</label></li></ul><div class="callout tip"><span class="ct">交作业前自查三件事</span>① 文件名改成 <code class='inline'>割绳子_本关号_姓名.sb3</code>；② 点绿旗能通关；③ 能一句话说清「我改的是哪一段、改完发生了什么」。</div>
+</section><section class="page" id="memo">
+  <h2 class="sec-title">十、教师备忘</h2>
 
 <div class="card">
-  <div class="sheet-head"><b>姓名：</b><span class="fillline"></span> <b>班级：</b><span class="fillline"></span></div>
-  <h4>任务一 · 填三种状态</h4>
-  <table class="tb "><thead><tr><th>状态值</th><th>含义</th><th>这一帧做什么</th></tr></thead><tbody><tr><td>0</td><td></td><td></td></tr><tr><td>1</td><td></td><td></td></tr><tr><td>2</td><td></td><td></td></tr></tbody></table>
-  <h4>任务二 · 扎破高度实验</h4>
-  <table class="tb "><thead><tr><th>扎破时糖果 y</th><th>最后落在 x = </th><th>进嘴了吗</th><th>吃到几星</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table>
-  <h4>任务三 · 我的路线图</h4>
-  <div class="writebox" style="min-height:120px"></div>
+  <h4 style="margin-top:0">这一课的难点是「时机」不是「代码」</h4>
+  <p>代码只有十几块，但学生会在「什么时候点」上反复失败。建议：<b>先让他们在完成版上练 3 次找到感觉</b>，
+  再回来写代码；写完后对比「我写的版本」和「完成版」的扎破手感是否一致。</p>
 </div>
-
-</section><section class="page" id="tnote">
-  <h2 class="sec-title">十一、教师备忘</h2>
-
-<ul>
-  <li><b>这节课的思维含量最高：</b>状态机是后面所有「机关」的通用套路，值得多花 5 分钟讲透。</li>
-  <li><b>白板上画三格：</b>吊着 / 泡里 / 自由，各写一句「做什么、不做什么」。学生照着写不会错。</li>
-  <li><b>如果学生卡在「泡破了糖果不动」：</b>让他检查状态是不是还停在 1。</li>
-  <li><b>下节课：</b>绳从 1 根变成 6 根，回到列表 —— 但这次要「批量生成」。</li>
-</ul>
+<div class="callout tip"><span class="ct">一句话验收</span>「升到最高那颗星的高度点一下，糖果掉下来正好扫过三颗星」——本关就通了。</div>
 
 </section>
 <footer>
-  <div class="navnext no-print"><a href="l5.html">← 第 5 课 · 泡泡初现</a><a href="l7.html" style="text-align:right">第 7 课 · 六绳网格 →</a></div>
+  <div class="navnext no-print"><a href="l5.html">← 第 5 课 · 泡泡吸附</a><a href="l7.html" style="text-align:right">第 7 课 · 输赢判定 →</a></div>
   <p>《割绳子》TurboWarp 编程课 · 第 6 课（1-6）· 90 分钟 · 保底优先，拔高只用在剩余时间</p>
-  <p class="small">本页所有坐标来自原版关卡数据 <code class="inline">assets/levels/json/p00/1-6.json</code>（原版 320×480 设计坐标，页面同时给出 480×360 课堂坐标）</p>
+  <p class="small">本页坐标全部取自 <code class="inline">build/high/levels/ctr_high_1_1-6.sb3</code> 与
+  <code class="inline">assets/levels/json/p00/1_6.json</code>
+  （原版 320×480 设计坐标，工程内部一致，舞台按 1.5 倍绘制成 480×852）</p>
 </footer>
 </main>
 
