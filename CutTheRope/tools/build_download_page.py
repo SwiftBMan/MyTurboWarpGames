@@ -17,6 +17,7 @@ from build_course import LESSONS, SEG  # noqa: E402
 
 OUT = os.path.join(ROOT, "course", "download.html")
 CUR = os.path.join(ROOT, "build", "high", "course")
+LEVELS = os.path.join(ROOT, "build", "high", "levels")
 LEVEL_NAMES = {
     1: "1 根绳 + 3 颗星", 2: "3 根绳（最难的一关）", 3: "3 根不等长绳",
     4: "4 根绳（四面拉）", 5: "2 绳 + 1 泡泡", 6: "1 绳 + 1 泡泡（高空星星）",
@@ -31,8 +32,8 @@ TW_FILES = [
 ]
 
 
-def size_of(name):
-    p = os.path.join(CUR, name)
+def size_of(name, d=CUR):
+    p = os.path.join(d, name)
     if not os.path.isfile(p):
         return None, 0
     mb = os.path.getsize(p) / 1048576.0
@@ -91,18 +92,20 @@ def main():
         n, lv = cfg["n"], cfg["level"]
         starter = "ctr_course_1_%d.sb3" % lv
         p, mb = size_of(starter)
-        done = None
+        # 第 1 课的完成版是工具箱版；其余课的完成版就是同源的单关完整工程
         if cfg.get("render"):
-            dp, dmb = size_of("ctr_course_1_%d_done.sb3" % lv)
-            if dp:
-                done = ("ctr_course_1_%d_done.sb3" % lv, dmb)
+            dn, ddir, rel = "ctr_course_1_%d_done.sb3" % lv, CUR, "course"
+        else:
+            dn, ddir, rel = "ctr_high_1_%d.sb3" % lv, LEVELS, "levels"
+        dp, dmb = size_of(dn, ddir)
+        done = (dn, dmb, "../build/high/%s/%s" % (rel, dn)) if dp else None
         cell = ""
         if p:
             cell += ('<a class="dl" href="../build/high/course/%s" download>下载初始文件</a>'
                      '<span class="mono">%s · %.1f MB</span>' % (starter, starter, mb))
         if done:
-            cell += ('<a class="dl alt" href="../build/high/course/%s" download>完成版（对照）</a>'
-                     '<span class="mono">%s · %.1f MB</span>' % (done[0], done[0], done[1]))
+            cell += ('<a class="dl alt" href="%s" download>完成版（对照）</a>'
+                     '<span class="mono">%s · %.1f MB</span>' % (done[2], done[0], done[1]))
         rows.append("<tr><td class=\"c\">第 %d 课</td><td>1-%d</td><td>%s</td><td>%s</td><td>%s</td></tr>"
                     % (n, lv, LEVEL_NAMES.get(lv, ""), gap_text(cfg), cell))
 
@@ -159,8 +162,14 @@ def main():
 
   <div class="note">
     <b>两个文件怎么用</b>　「初始文件」是上课用的，本课那一段被挖空、旁边挂着中文注释；
-    「完成版」只在<b>卡住超过 10 分钟</b>时打开对照，不要一开始就抄。第 1 课的完成版就是那 10 只画面积木的版本，
-    和你自己摆的一模一样，可以逐块比。
+    「完成版」只在<b>卡住超过 10 分钟</b>时打开对照，不要一开始就抄。<b>十节课都有完成版</b>：
+    第 1 课的完成版是那 10 只画面积木的版本（和你自己摆的一模一样，可逐块比），
+    第 2–10 课的完成版与初始文件同源，只有本课那一段不同，对照最准。
+  </div>
+
+  <div class="note">
+    <b>点按钮 = 下载到电脑</b>　绿色的「下载初始文件」和金色的「完成版（对照）」都是<b>下载</b>，
+    不会在浏览器里打开。下载到的 .sb3 一般在「下载」文件夹里，拖进 TurboWarp 即可。
   </div>
 
   <div class="note warn">

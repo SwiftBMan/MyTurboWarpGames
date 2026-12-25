@@ -230,6 +230,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Cache-Control", "no-store")
+        # 工程/安装包一律作为附件下载，避免浏览器把它当成页面「打开」
+        path = urllib.parse.urlparse(self.path).path.lower()
+        if path.endswith((".sb3", ".exe", ".rar", ".zip", ".7z")):
+            name = os.path.basename(path)
+            ascii_name = name.encode("ascii", "ignore").decode("ascii") or "download"
+            self.send_header("Content-Disposition",
+                             "attachment; filename=\"%s\"; filename*=UTF-8''%s"
+                             % (ascii_name, urllib.parse.quote(name)))
         http.server.SimpleHTTPRequestHandler.end_headers(self)
 
     def do_GET(self):
@@ -251,6 +259,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, fmt, *args):
         sys.stdout.write("  %s\n" % (fmt % args))
         sys.stdout.flush()
+
+
+Handler.extensions_map.update({".sb3": "application/octet-stream",
+                               ".exe": "application/octet-stream"})
 
 
 class Server(socketserver.ThreadingTCPServer):
