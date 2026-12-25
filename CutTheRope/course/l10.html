@@ -49,7 +49,7 @@
   <div class="pills"><span class="pill">关卡 1-10 · 4 根绳 · radius=45</span><span class="pill">缺口：step 第 12 段（1 块）</span><span class="pill">拔高 = 圆盘会转</span></div>
 </section><section class="page" id="goal">
   <h2 class="sec-title">一、本课保底目标（人人必达）</h2>
-<div class="card"><p><b>下课前 5 分钟，你的作品必须做到：</b></p><ol><li>打开 <b>ctr_course_1_10.sb3</b>：1-10 有 4 个锚点，其中 3 个在原版里是<b>可以绕圆盘转</b>的（radius=45）；</li><li><b>本课缺口是 step 第 12 段：目标距离 cd2</b>（只有 1 块，但第 13、14 段都读它）；</li><li>挖掉后：OmNom 不张嘴、糖果进嘴也不过关（因为 cd2 一直是旧值）；</li><li>补上后：整关恢复可玩；</li><li>拔高：给锚点加圆周运动，让圆盘真的转起来 —— 这是本关的设计核心。</li></ol></div>
+<div class="card"><p><b>下课前 5 分钟，你的作品必须做到：</b></p><ol><li>打开 <b>ctr_course_1_10.sb3</b>：1-10 有 4 个锚点，原版里其中 3 个会绕半径 45 的圆轨道移动；</li><li><b>A（限时 5 分钟）</b>补齐 step 第 12 段的 <code class='inline'>cd2</code>：不补，OmNom 不张嘴也不过关；</li><li><b>B（+6 块）</b>在 setup_level 里建 <code class='inline'>ang / pX0 / pY0</code> 三张表并初始化；</li><li><b>C（+8 块）</b>改 step 第 1 段的锚点分支，让锚点走圆周、绳子跟着转；</li><li>全部做完：圆盘真的转起来，糖果被绳子甩着走 —— 这才是 1-10 的原版玩法。</li></ol></div>
 </section><section class="page" id="dl">
   <h2 class="sec-title">二、本课文件（点这里下载，不用去汇总页找）</h2>
 
@@ -67,7 +67,7 @@
     <p class="small mono">../build/high/levels/ctr_high_1_10.sb3</p>
   </div>
 </div>
-<div class="callout tip"><span class="ct">两个文件怎么配合</span>本课是「一块积木决定两条链路」的典型：cd2 是共享变量，改它等于同时控制张嘴和胜负。</div>
+<div class="callout tip"><span class="ct">两个文件怎么配合</span>本课保底 15 块，但 A 只值 5 分钟，主体是 B/C 的圆盘旋转 —— 相当于把「拔高」升级成了「必做」。</div>
 <div class="card"><ol>
   <li>装 <b>TurboWarp 桌面版</b>（离线可用），或直接用浏览器打开 turbowarp.org；</li>
   <li>把 sb3 文件拖进窗口（或「文件 → 从电脑中载入」）；</li>
@@ -85,7 +85,7 @@
 <table class="tb "><thead><tr><th>物件</th><th>设计坐标</th><th>在哪张列表的第几项</th><th>说明</th></tr></thead><tbody><tr><td>糖果（尾点）</td><td>(39.0, 110.0)</td><td>initPX/initPY 第 19 项</td><td>整条链的最后一个点，所有物理都作用在它身上</td></tr><tr><td>锚点 1（挂钩）</td><td>(88.0, 189.0)</td><td>initPX/initPY 第 1 项</td><td>inv=0 钉死；这根绳 5 个节点、5 段约束，末端静止长 31.5</td></tr><tr><td>锚点 2（挂钩）</td><td>(216.0, 352.0)</td><td>initPX/initPY 第 6 项</td><td>inv=0 钉死；这根绳 5 个节点、5 段约束，末端静止长 31.5</td></tr><tr><td>锚点 3（挂钩）</td><td>(152.0, 270.0)</td><td>initPX/initPY 第 11 项</td><td>inv=0 钉死；这根绳 5 个节点、5 段约束，末端静止长 31.5</td></tr><tr><td>锚点 4（挂钩）</td><td>(42.0, 43.0)</td><td>initPX/initPY 第 16 项</td><td>inv=0 钉死；这根绳 3 个节点、3 段约束，末端静止长 31.5</td></tr><tr><td>星星 1</td><td>(84, 270)</td><td>starX/starY 第 1 项</td><td>吃到得 ★；上下浮动 ±3 设计px</td></tr><tr><td>星星 2</td><td>(204, 432)</td><td>starX/starY 第 2 项</td><td>吃到得 ★；上下浮动 ±3 设计px</td></tr><tr><td>星星 3</td><td>(148, 354)</td><td>starX/starY 第 3 项</td><td>吃到得 ★；上下浮动 ±3 设计px</td></tr><tr><td>Om Nom</td><td>(264.0, 430.0)</td><td>targetX/targetY 第 1 项</td><td>进嘴判定 30、张嘴 100（设计px）</td></tr><tr><td>绳结构</td><td>—</td><td>rStart/rN/rC0/rConLast 第 1~4 项</td><td>点 1~19，约束 1~18，共 19 个点 / 18 条约束</td></tr></tbody></table>
 <div class="callout orig"><span class="ct">舞台 480×852 与设计坐标 320×480 的关系</span>工程里的所有坐标都是 <b>320×480 设计坐标</b>（与原版 iPhone 5 一致）；cr2d 扩展绘制时整体乘 <b>1.5</b>，所以舞台是 480×852。<b>你改的是列表里的设计坐标，不用自己乘 1.5</b>——乘 1.5 是渲染层的事。</div>
 <div class="callout tip"><span class="ct">这几张列表在哪看</span>点 <b>Stage</b> 角色 → 变量分类里勾选 <code class='inline'>initPX</code>、<code class='inline'>initPY</code>、<code class='inline'>cRest</code>、<code class='inline'>starX/starY</code> 等列表，编辑器上就会出现列表监视器，可以直接看到每一关的数据切片。单关工程里只有 1 关的数据，所以项号从 1 开始。</div>
-<div class="callout orig"><span class="ct">关于 radius=45：工程目前没实现</span>原版 1-10 的三个锚点带 <code class='inline'>radius=45</code>，会绕半径 45 的圆轨道移动；本工程在构建时把锚点当固定点（<code class='inline'>initInv=0</code>），所以<b>现在这一关是不转的</b>。<b>这不是 bug，是本课的拔高任务</b>：由学生来实现它。已知差异在这里如实标出，不假装已经还原。</div>
+
 </section><section class="page" id="where">
   <h2 class="sec-title">四、缺口在哪（这段代码写到哪里）</h2>
 
@@ -100,52 +100,74 @@
   <p>被挖掉的是：<b>第 12 段 · 目标距离 cd2（+ 圆盘锚点）</b>。它在 <code class="inline">step</code> 里的位置：</p>
   <table class="tb "><thead><tr><th>段</th><th>积木形态</th><th>块数</th><th>这一段在做什么</th><th></th></tr></thead><tbody><tr><td>1</td><td>repeat 2</td><td>39</td><td>Verlet 积分 + 30 轮松弛</td><td></td></tr><tr><td>2</td><td>if</td><td>14</td><td>径向约束（锚点→第 j 点 ≤ j×31.5）</td><td></td></tr><tr><td>3</td><td>if</td><td>7</td><td>泡泡吸附</td><td></td></tr><tr><td>4</td><td>if</td><td>3</td><td>泡泡跟随糖果（bubX/bubY 贴住糖果）</td><td></td></tr><tr><td>5</td><td>if</td><td>16</td><td>戳破泡泡</td><td></td></tr><tr><td>6</td><td>if</td><td>34</td><td>切绳判定 + 断绳处理</td><td></td></tr><tr><td>7</td><td>if/else</td><td>5</td><td>鼠标按下状态</td><td></td></tr><tr><td>8</td><td>set</td><td>1</td><td>记录 prevMX</td><td></td></tr><tr><td>9</td><td>set</td><td>1</td><td>记录 prevMY</td><td></td></tr><tr><td>10</td><td>set</td><td>1</td><td>星星计数复位</td><td></td></tr><tr><td>11</td><td>repeat 3</td><td>22</td><td>星星收集</td><td></td></tr><tr><td>12</td><td>set</td><td>1</td><td>目标距离 cd2</td><td><b style="color:#c0392b">← 本课缺口</b></td></tr><tr><td>13</td><td>if/else</td><td>19</td><td>OmNom 张嘴</td><td></td></tr><tr><td>14</td><td>if/else</td><td>24</td><td>胜负判定</td><td></td></tr></tbody></table>
 </div>
-<div class="callout tip"><span class="ct">1 块的段落怎么找</span>step 第 12 段只有一块 <code class='inline'>将 cd2 设为 …</code>，夹在「星星收集（第 11 段）」和「OmNom 张嘴（第 13 段）」之间。挖掉后这两段都不对了 —— 这也是为什么它值得单独一课。</div>
+<div class="callout warn"><span class="ct">这一课要动两个地方</span>① <b>step 第 12 段</b>（缺口，放 A 的 cd2）；② <b>setup_level</b>（放 B 的初始化）与 <b>step 第 1 段</b>的锚点分支（放 C 的圆周运动）。第 1 段是最长的一段（Verlet 积分 + 30 轮松弛），你只需要改其中「inv = 0 就跳过」那一个小分支，<b>不要动积分和松弛本身</b>。</div>
 
 </section><section class="page" id="code">
-  <h2 class="sec-title">五、保底代码（照这个写就能过）</h2>
-<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>将 [cd2 v] 设为 ((((pX 的第 (tailIdx) 项) - (targetX 的第 (level) 项))
-                 * ((pX 的第 (tailIdx) 项) - (targetX 的第 (level) 项)))
-               + (((pY 的第 (tailIdx) 项) - (targetY 的第 (level) 项))
-                 * ((pY 的第 (tailIdx) 项) - (targetY 的第 (level) 项))))
-</code></pre></div><div class="callout warn"><span class="ct">为什么必须用「第 level 项」</span>targetX/targetY 是整包共用的大列表（每关一项）。单关工程里 level=1，看起来写死也行；但一旦你把代码搬回整包 ctr_high.sb3，写死就会让所有关都用 1-1 的目标点。<b>养成用 level 索引的习惯</b>，这是本课真正的收获。</div><div class="goplus"><h4>拔高（本关重点）：让圆盘真的转起来</h4><div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>在 step 第 1 段的点循环里，处理锚点（inv=0）之前加：
+  <h2 class="sec-title">五、保底代码（A 限时 5 分钟，主任务在 C）</h2>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>── A：cd2（第 12 段，1 块，限时 5 分钟）──────
+将 [cd2 v] 设为 ((((pX 的第 (tailIdx) 项) - (targetX 的第 (level) 项)) * ((pX 的第 (tailIdx) 项) - (targetX 的第 (level) 项)))
+               + (((pY 的第 (tailIdx) 项) - (targetY 的第 (level) 项)) * ((pY 的第 (tailIdx) 项) - (targetY 的第 (level) 项))))
 
+── B：三张表 + 初始化（6 块，写在 setup_level 末尾）──
+在 Stage 新建三张列表：ang、pX0、pY0（都留空）。
+  将 [ang v] 设为 (空)
+  将 [pX0 v] 设为 (空)
+  将 [pY0 v] 设为 (空)
+  将 [gi v] 设为 (p0)
+  重复执行 (pointCount) 次
+    将 [ang v] 增加 (0)
+    将 [pX0 v] 增加 (initPX 的第 (gi) 项)
+    将 [pY0 v] 增加 (initPY 的第 (gi) 项)
+    将 [gi v] 增加 (1)
+
+── C：锚点走圆周（8 块，改 step 第 1 段的锚点分支）──
+原来：
   如果 &lt;(inv 的第 (gi) 项) = (0)&gt; 那么
-    如果 &lt;(hookR 的第 (hookI 的第 (gi) 项) 项) &gt; (0)&gt; 那么      ← 这个锚点带半径
-      将 [ang v] 设为 ((ang 的第 (gi) 项) + (1.5))              ← 每子步 1.5°
-      将 [ang v] 的第 (gi) 项替换为 (ang 的第 (gi) 项)
-      将 [pX v] 的第 (gi) 项替换为 ((pX0 的第 (gi) 项) + ((hookR) * (cos (ang))))
-      将 [pY v] 的第 (gi) 项替换为 ((pY0 的第 (gi) 项) + ((hookR) * (sin (ang))))
+    将 [qX v] 的第 (gi) 项替换为 (pX 的第 (gi) 项)
+    将 [qY v] 的第 (gi) 项替换为 (pY 的第 (gi) 项)
+改成：
+  如果 &lt;(inv 的第 (gi) 项) = (0)&gt; 那么
+    如果 &lt;((gi) - (p0)) &lt; (4)&gt; 那么                ← 本关前 4 个点是锚点
+      将 [ang v] 的第 ((gi) - (p0) + (1)) 项 增加 (1.5)     ← 每子步 1.5°
+      将 [pX v] 的第 (gi) 项替换为 ((pX0 的第 (gi) 项) + (45 × (cos (ang 的第 ((gi) - (p0) + (1))))))
+      将 [pY v] 的第 (gi) 项替换为 ((pY0 的第 (gi) 项) + (45 × (sin (ang 的第 ((gi) - (p0) + (1))))))
+    将 [qX v] 的第 (gi) 项替换为 (pX 的第 (gi) 项)
+    将 [qY v] 的第 (gi) 项替换为 (pY 的第 (gi) 项)
+</code></pre></div><div class="callout tip"><span class="ct">为什么只改锚点就够</span>绳子本身没有任何「跟着锚点走」的代码。锚点位置一变，第 2 段的径向约束（离锚点不能超过 j×31.5）和第 1 段的 30 轮松弛会自动把整条绳拉过去。<b>这就是用求解器代替手写动画</b> —— 学生第一次体会「改输入，物理自己算出结果」。</div><div class="goplus"><h4>拔高：三个锚点不同转速 + 切绳停转</h4><div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>① 不同转速：给每个锚点一个转速表 rotS（0.8 / 1.5 / 2.4），
+   ang 的第 i 项 增加 (rotS 的第 i 项)
+② 切绳停转：每子步先检查「这根绳还活着吗」——
+   如果 ropeActive 的第 (ri) 项 = 0 → 该锚点 ang 停止累加
 
-注意：需要两个新列表 ang / pX0 / pY0（锚点的圆心与初始角），在 setup_level 里初始化。
-锚点一动，径向约束（第 2 段）和松弛（第 1 段）会自动把整条绳跟着带转。</code></pre></div><p class="why">这是「用已有物理引擎实现新机关」的标准做法：只改锚点位置，不动绳子逻辑。</p></div>
+记录：三个锚点同速和不同速，哪种更像原版？</code></pre></div><p class="why">原版三个圆盘的转速并不相同，同速看起来像机械齿轮；不同速才有层次。</p></div>
 </section><section class="page" id="time">
   <h2 class="sec-title">六、90 分钟怎么排</h2>
 
 <div class="grid2">
-  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–6 分钟 · 先玩</span><br>完成版 1-10：4 根绳、糖果在左下；让学生先玩通，再问「圆盘应该在转吗」。</div><div class="seg"><span class="time">6–14 分钟 · 读数据</span><br>关卡 JSON 里三个锚点 radius=45；工程里是固定点 —— 这个差异要讲清楚。</div><div class="seg"><span class="time">14–20 分钟 · 找缺口</span><br>step 第 12 段（1 块）：观察「OmNom 不张嘴」这个现象。</div><div class="seg"><span class="time">20–30 分钟 ★ 补 cd2</span><br>一行赋值，跑通：张嘴恢复、过关恢复。</div><div class="seg"><span class="time">30–40 分钟 · 起拔高</span><br>讲清「锚点会动 → 绳子跟着转」的原理，画出圆周公式。</div></div></div>
-  <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 复习</span><br>提问：cd2 被哪两段读？为什么用第 level 项？</div><div class="seg"><span class="time">55–78 分钟 ★ 拔高实现</span><br>加 ang/pX0/pY0 列表，在 setup_level 初始化，在积分段改锚点。</div><div class="seg"><span class="time">78–85 分钟 · 观察</span><br>转速从 1.5 改到 3，看绳子会不会「甩断」或被拉出画面。</div><div class="seg"><span class="time">85–88 分钟 · 自测</span><br>逐项打勾。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>预告：第 11 课自由改造，可以把今天加的旋转用到自己的关卡。</div></div></div>
+  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–6 分钟 · 先玩</span><br>完成版 1-10：先玩通，再问「圆盘应该在转吗」。</div><div class="seg"><span class="time">6–12 分钟 · 读数据</span><br>关卡 JSON 里三个锚点 radius=45；工程默认把锚点当固定点。这个差异要讲清楚。</div><div class="seg"><span class="time">12–17 分钟 · 找缺口</span><br>step 第 12 段（1 块）：现象是 OmNom 不张嘴、进嘴不过关。</div><div class="seg"><span class="time">17–22 分钟 ★ A：cd2</span><br>限时 5 分钟。写完立刻验收：张嘴恢复、过关恢复。</div><div class="seg"><span class="time">22–40 分钟 ★ B：建表初始化</span><br>三张新列表 + setup_level 循环，让 ang/pX0/pY0 长度等于 pointCount。</div></div></div>
+  <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 复习</span><br>提问：为什么只改锚点，绳子就会跟着转？</div><div class="seg"><span class="time">55–78 分钟 ★ C：圆周运动</span><br>改锚点分支：ang 累加、cos/sin 算位置、同时更新 qX/qY。</div><div class="seg"><span class="time">78–85 分钟 · 调参</span><br>1.5 → 3.0，观察绳子会不会被甩出画面；再试 0.5 看「慢转」。</div><div class="seg"><span class="time">85–88 分钟 · 自测</span><br>逐项打勾；记录 cos/sin 用度数这个坑。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>预告：第 11 课自由创作，可以把今天做的旋转用到别的关卡。</div></div></div>
 </div>
 <div class="break-note">40–50 分钟：课间 10 分钟。提醒学生先保存；老师用这 10 分钟处理扩展加载失败的机器。</div>
 
 </section><section class="page" id="check">
   <h2 class="sec-title">七、自测清单与两个小测</h2>
-<ul class="taskcheck"><li><input type="checkbox" id="c0"><label for="c0">补完 cd2 后，OmNom 会张嘴、糖果进嘴能过关；</label></li><li><input type="checkbox" id="c1"><label for="c1">cd2 用的是第 level 项（不是写死第 1 项）；</label></li><li><input type="checkbox" id="c2"><label for="c2">（拔高）锚点会绕半径 45 的圆移动；</label></li><li><input type="checkbox" id="c3"><label for="c3">（拔高）绳子跟着锚点转，糖果被甩起来；</label></li><li><input type="checkbox" id="c4"><label for="c4">（拔高）转速改成 3 后仍然不会崩（只是更疯狂）；</label></li><li><input type="checkbox" id="c5"><label for="c5">我能说清「为什么只改锚点位置，绳子就跟着转」。</label></li></ul><div class="quiz" data-answer="a" data-ok="对：共享变量是效率的来源，也是耦合的来源。"><p class="q">cd2 只被改了一处，为什么两件事同时坏了？</p><button class="opt" data-opt="a">因为张嘴和胜负都读同一个 cd2，共享变量一坏两条链路都坏</button><button class="opt" data-opt="b">因为 cd2 是全局开关</button><p class="fb"></p></div><div class="quiz" data-answer="a" data-ok="对：位置约束求解器自带「跟着走」的效果，这就是引擎的好处。"><p class="q">圆盘旋转为什么不用改绳子代码？</p><button class="opt" data-opt="a">因为锚点坐标变了，径向约束和松弛会自己把绳子带过去</button><button class="opt" data-opt="b">因为绳子跟着锚点有专门代码</button><p class="fb"></p></div>
+<ul class="taskcheck"><li><input type="checkbox" id="c0"><label for="c0">补完 cd2 后 OmNom 会张嘴、糖果进嘴能过关；</label></li><li><input type="checkbox" id="c1"><label for="c1">cd2 用的是第 level 项（不是写死第 1 项）；</label></li><li><input type="checkbox" id="c2"><label for="c2">点绿旗，前 4 个锚点开始绕半径 45 的圆移动；</label></li><li><input type="checkbox" id="c3"><label for="c3">绳子跟着锚点转，糖果被甩起来；</label></li><li><input type="checkbox" id="c4"><label for="c4">转速改成 3.0 后不会崩（只是更疯）；</label></li><li><input type="checkbox" id="c5"><label for="c5">我能说清「为什么不用改绳子代码」。</label></li></ul><div class="quiz" data-answer="a" data-ok="对：共享变量是效率来源，也是耦合来源。"><p class="q">cd2 只改了一处，为什么两件事同时坏了？</p><button class="opt" data-opt="a">张嘴和胜负都读同一个 cd2，共享变量一坏两条链路都坏</button><button class="opt" data-opt="b">因为 cd2 是全局开关</button><p class="fb"></p></div><div class="quiz" data-answer="a" data-ok="对：位置约束求解器自带「跟着走」的效果。"><p class="q">圆盘旋转为什么不用改绳子代码？</p><button class="opt" data-opt="a">锚点坐标变了，径向约束和松弛会自己把绳子带过去</button><button class="opt" data-opt="b">因为绳子有专门跟随代码</button><p class="fb"></p></div>
 </section><section class="page" id="bug">
   <h2 class="sec-title">八、常见 bug 与救场</h2>
-<table class="tb "><thead><tr><th>现象</th><th>原因</th><th>怎么修</th></tr></thead><tbody><tr><td>补了 cd2 还是不过关</td><td>忘记 targetX 是整包列表，第 1 项不是本关的值</td><td>用 <code class='inline'>第 level 项</code></td></tr><tr><td>锚点转了但绳子不动</td><td>只改了绘制坐标，没改 pX/pY（物理用的列表）</td><td>改 pX/pY，不要改渲染</td></tr><tr><td>绳子被拉断一样乱甩</td><td>转速太快，或每帧累加多次（放进了错误的循环层）</td><td>每子步只加一次 1.5°</td></tr><tr><td>糖果飞出去</td><td>锚点圆心写错 / 角度用了度数转弧度</td><td>cos/sin 用度数；圆心取初始坐标</td></tr><tr><td>新增列表报错</td><td>setup_level 里没初始化新列表</td><td>在 setup_level 里按 pointCount 补长度</td></tr></tbody></table><div class="callout warn"><span class="ct">修 bug 的顺序</span>先看<b>变量监视器</b>（数值对不对）→ 再看<b>积木是否真的在跑</b>（临时加一个「说」）→ 最后才怀疑物理公式。90% 的「没反应」是条件没进去，不是公式写错。</div>
+<table class="tb "><thead><tr><th>现象</th><th>原因</th><th>怎么修</th></tr></thead><tbody><tr><td>补了 cd2 还是不过关</td><td>targetX 是整包列表，第 1 项不是本关的值</td><td>用 <code class='inline'>第 level 项</code></td></tr><tr><td>锚点转了但绳子不动</td><td>只改了绘制坐标，没改 pX/pY（物理用的列表）</td><td>改 pX/pY，不要改渲染</td></tr><tr><td>运行报「列表项不存在」</td><td>ang/pX0/pY0 长度没补到 pointCount</td><td>B 段循环必须跑满 pointCount 次</td></tr><tr><td>绳子乱甩到崩</td><td>转速太快，或每帧累加了多次（放错循环层）</td><td>每子步只加一次 1.5°</td></tr><tr><td>锚点跳到屏幕左上角</td><td>pX0/pY0 没初始化（还是 0）</td><td>B 段要从 initPX/initPY 复制</td></tr><tr><td>角度算出来是错的</td><td>cos/sin 用了弧度</td><td>Scratch 的 cos/sin 用度数，ang 直接累加角度</td></tr></tbody></table><div class="callout warn"><span class="ct">修 bug 的顺序</span>先看<b>变量监视器</b>（数值对不对）→ 再看<b>积木是否真的在跑</b>（临时加一个「说」）→ 最后才怀疑物理公式。90% 的「没反应」是条件没进去，不是公式写错。</div>
 </section><section class="page" id="task">
   <h2 class="sec-title">九、任务单（可打印，做完打勾）</h2>
-<ul class="taskcheck"><li><input type="checkbox" id="t0"><label for="t0">我能说出 cd2 被哪两段使用；</label></li><li><input type="checkbox" id="t1"><label for="t1">补完后 OmNom 会张嘴、能过关；</label></li><li><input type="checkbox" id="t2"><label for="t2">我知道 targetX 为什么必须按 level 索引；</label></li><li><input type="checkbox" id="t3"><label for="t3">（拔高）我的圆盘会转；</label></li><li><input type="checkbox" id="t4"><label for="t4">（拔高）我能解释「为什么不用改绳子代码」；</label></li><li><input type="checkbox" id="t5"><label for="t5">我记录了今天的坑。</label></li></ul><div class="callout tip"><span class="ct">交作业前自查三件事</span>① 文件名改成 <code class='inline'>割绳子_本关号_姓名.sb3</code>；② 点绿旗能通关；③ 能一句话说清「我改的是哪一段、改完发生了什么」。</div>
+<ul class="taskcheck"><li><input type="checkbox" id="t0"><label for="t0">我在 5 分钟内补完了 cd2；</label></li><li><input type="checkbox" id="t1"><label for="t1">我能说出 cd2 被哪两段使用；</label></li><li><input type="checkbox" id="t2"><label for="t2">我建好了 ang/pX0/pY0 并初始化到 pointCount 长度；</label></li><li><input type="checkbox" id="t3"><label for="t3">我的圆盘会转，绳子跟着转；</label></li><li><input type="checkbox" id="t4"><label for="t4">我能解释「为什么不用改绳子代码」；</label></li><li><input type="checkbox" id="t5"><label for="t5">我记录了今天的坑。</label></li></ul><div class="callout tip"><span class="ct">交作业前自查三件事</span>① 文件名改成 <code class='inline'>割绳子_本关号_姓名.sb3</code>；② 点绿旗能通关；③ 能一句话说清「我改的是哪一段、改完发生了什么」。</div>
 </section><section class="page" id="memo">
   <h2 class="sec-title">十、教师备忘</h2>
 
 <div class="card">
   <h4 style="margin-top:0">这一课要坦诚说明的差异</h4>
-  <p>工程里 1-10 的圆盘<b>默认不转</b>（原版会转）。这不是隐藏，而是本课的拔高任务。
-  如果有学生发现「原版会转、我们的不转」，请当场表扬他，并把这件事讲给全班 —— 这正是「读原版、再复刻」的能力。</p>
+  <p>工程里 1-10 的圆盘<b>默认不转</b>（原版会转），这是已知差异，本课就是把它补回来。
+  如果有学生发现「原版会转、我们的不转」，请当场表扬，并让他把发现过程讲给全班 ——
+  这正是「读原版、再复刻」的能力。</p>
+  <p><b>分层</b>：A 是保底底线（5 分钟，人人必须做）；B 是中等（18 分钟）；C 是主体（23 分钟）。
+  只做完 A 的学生，本课记为「未达标」——因为本课的核心目标就是旋转。</p>
 </div>
-<div class="callout tip"><span class="ct">分层</span>保底只补 1 块（cd2）；拔高才做旋转。不要因为「1 块太少」而让全班硬写旋转。</div>
 
 </section>
 <footer>
