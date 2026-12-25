@@ -49,7 +49,7 @@
   <div class="pills"><span class="pill">关卡 1-1 · 1 根绳 · 3 颗星</span><span class="pill">缺口：step 第 11 段（22 块）</span><span class="pill">保底 = 吃到三颗星</span></div>
 </section><section class="page" id="goal">
   <h2 class="sec-title">一、本课保底目标（人人必达）</h2>
-<div class="card"><p><b>下课前 5 分钟，你的作品必须做到：</b></p><ol><li>打开 <b>ctr_course_1_1.sb3</b>：勾选 <b>Run without sandbox</b> → <b>Allow</b>，舞台出现竖屏的 1-1；</li><li>点绿旗，糖果吊在绳子下方轻轻晃，左上角三个星槽是空的；</li><li>鼠标<b>按住划</b>过绳子：绳子淡出，糖果下落，进 OmNom 的嘴，弹出「太棒了！」；</li><li><b>糖果穿过三颗星时，星槽逐个点亮、星星消失、有音效</b>（本课要补的就是这一段）；</li><li>按 <code class="inline">R</code> 或点右上重玩按钮能重开本关。</li></ol></div><div class="card">
+<div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li style="list-style:none;margin:14px 0 5px -22px"><b>① 环境自检（今天不用写代码，只确认扩展和引擎是好的）</b></li><li>打开 <b>ctr_course_1_1.sb3</b>：勾选 <b>Run without sandbox</b> → <b>Allow</b>，舞台出现竖屏的 1-1；</li><li>点绿旗，糖果吊在绳子下方轻轻晃，左上角三个星槽是空的（说明物理在跑）；</li><li>鼠标<b>按住划</b>过绳子：绳子淡出，糖果下落，进 OmNom 的嘴，弹出「太棒了！」——<b>这段切绳代码第 2 课才教你写</b>，今天它本来就是好的，你只要确认「划得断」；</li><li>按 <code class="inline">R</code> 或点右上重玩按钮能重开本关。</li><li style="list-style:none;margin:14px 0 5px -22px"><b>② 本课任务（你要补的只有这一件事：星星收集）</b></li><li><b>糖果穿过三颗星时，星槽逐个点亮、星星消失、有音效</b>；</li><li>三颗都吃到后，左上角显示 3/3。这两条做不到，就是还没达标。</li></ol></div><div class="card">
 <h4 style="margin-top:0">三分钟认识这台引擎（后面 9 课都在这上面改）</h4>
 <ul>
   <li><b>角色只有 3 个</b>：Stage（存全部数据）、Game（全部逻辑与绘制）、Hint（提示层）。</li>
@@ -61,7 +61,7 @@
       每个子步 30 轮松弛。<b>你的代码全部写在 step 里</b>。</li>
   <li><b>画面全部由 <code class="inline">render</code> 用扩展 cr2d 画</b>（不是角色贴图），所以舞台上只看得到一个空 Stage —— 这是正常的。</li>
 </ul>
-</div>
+</div><div class="callout tip"><span class="ct">为什么第 1 课不教切绳</span>切绳是 34 块（叉积 + 线段相交），全系列最难的一段，第 2 课专门留 90 分钟。第 1 课的目标是先把<b>「读数据 → 找缺口 → 补一段 → 验证」</b>这套流程走通；第一课就上最难的几何判定，会把人劝退。<b>今天切绳是「演示品」，不是「作业」</b>。</div>
 </section><section class="page" id="dl">
   <h2 class="sec-title">二、本课文件（点这里下载，不用去汇总页找）</h2>
 
