@@ -258,6 +258,23 @@ class Server(socketserver.ThreadingTCPServer):
     daemon_threads = True
 
 
+def lan_ip():
+    """本机在局域网里的地址（学生机要访问的那个 IP）。"""
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        try:
+            s.connect(("8.8.8.8", 80))          # 只用来挑出口网卡，不真的发包
+            return s.getsockname()[0]
+        finally:
+            s.close()
+    except Exception:
+        pass
+    try:
+        return socket.gethostbyname(socket.gethostname())
+    except Exception:
+        return "127.0.0.1"
+
+
 def free_port(start, host="127.0.0.1"):
     for port in range(start, start + 40):
         s = socket.socket()
@@ -318,17 +335,29 @@ def main():
     port = DEFAULT_PORT
     if len(sys.argv) > 1 and sys.argv[1].isdigit():
         port = int(sys.argv[1])
-    host = sys.argv[2] if len(sys.argv) > 2 else "127.0.0.1"
+    host = sys.argv[2] if len(sys.argv) > 2 else "0.0.0.0"
     port = free_port(port, host)
     url = "http://127.0.0.1:%d%s" % (port, ENTRY)
     print("=" * 58)
     print("  割绳子 · 课件与素材站  正在启动…")
     print("  素材：%d 个 / %s" % (man["count"], man["sizeText"]))
-    print("  地址：%s" % url)
+    print("  本机打开：%s" % url)
     print("  课程 / 素材 / 游戏 三个标签页都在这个地址里。")
-    print("  浏览器没自动打开的话，手动复制上面地址。Ctrl+C 停止。")
+    print("=" * 58)
     if host != "127.0.0.1":
-        print("  局域网：学生机访问 http://<本机IP>:%d%s" % (port, ENTRY))
+        ip = lan_ip()
+        print("")
+        print("  ★ 学生访问的地址（建议抄在黑板上）：")
+        print("")
+        print("        http://%s:%d" % (ip, port))
+        print("")
+        print("    （学生机和这台电脑要在同一个局域网；打不开见下方排查）")
+        print("")
+    else:
+        print("  只绑定了本机：学生机访问不到。要让机房都能用，")
+        print("  改成：python server.py %d 0.0.0.0" % port)
+        print("")
+    print("  浏览器没自动打开的话，手动复制上面的地址。Ctrl+C 停止。")
     print("=" * 58)
     print("  扫描耗时 %.2fs" % (time.time() - t0))
 
