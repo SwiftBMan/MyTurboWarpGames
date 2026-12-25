@@ -17,6 +17,7 @@ if not exist "%PY%" (
   echo   [!] 找不到内置环境：%PY%
   if /I "%ARCH%"=="win32" echo       Toolbox 只带 64 位运行时（Python 3.12 已不支持 32 位系统 / Win7）。
   echo       请确认 Toolbox\env\%ARCH% 目录完整（不要单独挪动 env）。
+  echo       新克隆的仓库先跑一次：py -3 Toolbox\bootstrap.py
   exit /b 1
 )
 

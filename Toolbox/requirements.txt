@@ -1,0 +1,6 @@
+# Toolbox 内置环境的固定依赖版本
+# 换电脑 / 新克隆后用 Toolbox/bootstrap.py 自动装齐（不要手工 pip install 浮动版本，
+# 否则两台机器的 Pillow 小版本一差，重建出来的 PNG 字节就会不同）
+numpy==1.26.4
+pillow==11.3.0
+playwright==1.66.1
