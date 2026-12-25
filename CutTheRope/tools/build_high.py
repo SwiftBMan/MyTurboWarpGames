@@ -585,8 +585,11 @@ def build(levels=None, out=None, img_dir=None):
         ]
 
     integrate = [
-        # 泡泡托举时绳索弹性伸长 30%，让糖果可随泡泡升到顶部星星处（原版弹性绳）
-        ifelse(eq(var("bubState"), 2), [setv("ropeExt", 1.3)], [setv("ropeExt", 1)]),
+        # 绳索长度恒为原版值（不因泡泡托举而伸长）：1-5 里右侧绳长 140、锚点 (219,252)，
+        # 绳长+末端余量后糖果最远只能升到 y≈82，正好停在 tutorial05 光圈 (218,78) 与
+        # 第三颗星 (217,74) 上。之前为了「够到顶部星星」把绳伸长 30%，反而让糖果冲到 y≈19，
+        # 既吃不到星星，也和原版提示位置错开。
+        setv("ropeExt", 1),
         setv("gi", var("p0")),
         repeat(var("pointCount"), [
             if_(gt(item("inv", var("gi")), 0), [
@@ -1106,14 +1109,12 @@ def build(levels=None, out=None, img_dir=None):
                  lt(var("tutTick"), add(45, item("TutHold", var("level"))))), [
             draw(item("SgK", var("level")), 0, 160, 284, alpha=var("ta")),
         ]),
-        # 第二阶段图形（special=1，如 1_5 的 tutorial05 戳泡泡光圈）：随 ta2 出现，
-        # 并按「泡泡相对 XML 锚点的位移」整体平移，让光圈始终套在当前泡泡上
+        # 第二阶段图形（special=1，如 1_5 的 tutorial05 戳泡泡光圈）：随 ta2 出现
+        # 位置固定为 XML 坐标（覆盖层整幅居中画在 160,284），因为糖果被绳长卡住后
+        # 正好停在光圈里 —— 提示不该跟着泡泡跑，它标的是原版规定的「戳破位置」。
         if_(gt(var("ta2"), 0), [
             if_(not_(eq(item("Sg2K", var("level")), "")), [
-                draw(item("Sg2K", var("level")), 0,
-                     add(160, sub(var("bubX"), item("Sg2X", var("level")))),
-                     add(284, sub(var("bubY"), item("Sg2Y", var("level")))),
-                     alpha=var("ta2")),
+                draw(item("Sg2K", var("level")), 0, 160, 284, alpha=var("ta2")),
             ]),
         ]),
         # 原版 gameWon 后延迟 2.0s 才进入过关结算（期间播放咀嚼/进食动画）
