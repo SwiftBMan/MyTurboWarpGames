@@ -37,9 +37,61 @@ SEG = {
     14: "胜负判定",
 }
 
+WOFF = 44  # 设计坐标 → 画面坐标的固定偏移（render 里每处 Y 都 +44）
+
+# render 的直接子块固定 36 个（10 关实测一致）。按「一个图层」切成一只工具箱积木：
+#   (积木名, 直接子块序号[1 起], 参数来源)
+#   参数来源 = (取 X 的列表, X 的下标变量, 取 Y 的列表)；None 表示无参
+RENDER_UNITS = [
+    ("画背景",     [3], None),
+    ("画OmNom",    [4, 5, 6], ("targetX", "level", "targetY")),
+    ("画提示",     [7, 8, 9, 10, 11], None),
+    ("画绳子",     [12, 13, 14, 15, 16, 17], None),
+    ("画星星",     [18, 19], None),
+    ("画糖果",     [20], ("pX", "tailIdx", "pY")),
+    ("画泡泡",     [21, 22, 23], None),
+    ("画引导",     [24, 25, 26], None),
+    ("画星星特效", [27, 28], None),
+    ("画HUD",      [29, 30, 31, 32, 33, 34, 35, 36], None),
+]
+
+RENDER_TASK = """★★★ 课堂初始工程 · 第 1 课任务 A：把画面搭起来 ★★★
+
+render 是「每帧把整个画面重画一遍」的过程。现在它只剩三块：
+  如果 <paused = 0> 那么 → tick 加 1        （动画计时，别删）
+  cr2d_begin                                （清屏，别删）
+
+所以点绿旗后舞台是空的：物理在跑、糖果在掉，但你什么都看不见。
+工具箱已经给你 10 只画面积木（左侧「自制积木」分类，名字都以「画」开头），
+按下面的顺序接在 cr2d_begin 后面 —— 顺序就是图层顺序，先画的在最底下：
+
+   1  画背景                 米色底图，铺满整屏
+   2  画OmNom (x) (y)        先画底托再画 OmNom，会眨眼
+         x = targetX 的第 level 项
+         y = (targetY 的第 level 项) + %d     ← 设计坐标 → 画面坐标必须 +44
+   3  画提示                 教程文字 + 手指
+   4  画绳子                 钩子 + 绳链（要压在 OmNom 上面）
+   5  画星星                 三颗星 + 上下浮动 + 旋转帧
+   6  画糖果 (x) (y)         x = pX 的第 tailIdx 项
+                             y = (pY 的第 tailIdx 项) + %d
+   7  画泡泡                 待吸 / 装着糖果 / 破裂 三种状态
+   8  画引导                 本关的虚线、箭头提示图
+   9  画星星特效             吃星时的小爆炸
+  10  画HUD                  左上角星槽 + 两个按钮 + 三个道具图标
+
+验收：点绿旗 → 米色背景、OmNom 站在下方、糖果挂在绳子上晃、三颗星在飘、
+      左上角有星槽 —— 画面对了。
+常见错：① 顺序接反（糖果跑到绳子底下、HUD 被背景盖住）；
+       ② 忘了 +44（整个角色整体偏上 44 像素）。
+
+做完 A 再做 B（就在 step 过程里，另一条注释）：星星收集。
+（本注释可以删，删了不影响运行。完成版对照：ctr_course_1_1_done.sb3）""" % (WOFF, WOFF)
+
 # 每课：level=第几关, holes=挖掉哪几段, task=注释里写给学生的任务
 LESSONS = [
-    dict(n=1, level=1, holes=[11], task="""★ 第 1 课任务：把「星星收集」写回来
+    dict(n=1, level=1, holes=[11], render=True, task="""★ 第 1 课任务 B：把「星星收集」写回来
+
+（任务 A 是搭画面，见 render 里那条注释。画面搭好之后再写这一段。）
 
 这一课要补的是 step 里第 11 段（原来是一个「重复执行 3 次」）。
 现在它被挖掉了：糖果会正常下落、能吃进 OmNom 的嘴，但吃到星星没有反应。
@@ -371,6 +423,192 @@ HEADER = """★★★ 课堂初始工程（初始版）· 第 %d 课 %s ★★�
 （本注释可以删，删了不影响运行。完成版对照：ctr_high_1_%d.sb3）"""
 
 
+def find_proc(B, name):
+    for k, v in B.items():
+        if isinstance(v, dict) and v.get("opcode") == "procedures_definition":
+            proto = B.get(v["inputs"]["custom_block"][1])
+            if isinstance(proto, dict) and proto.get("mutation", {}).get("proccode") == name:
+                return k
+    raise SystemExit("找不到 %s 定义" % name)
+
+
+_UID = [0]
+
+
+def nid(tag):
+    _UID[0] += 1
+    return "tB_%s_%d" % (tag, _UID[0])
+
+
+def mk(B, opcode, parent, inputs=None, fields=None, shadow=False, top=False, x=0, y=0):
+    bid = nid(opcode)
+    v = {"opcode": opcode, "next": None, "parent": parent, "inputs": inputs or {},
+         "fields": fields or {}, "shadow": shadow, "topLevel": top}
+    if top:
+        v["x"] = x
+        v["y"] = y
+    B[bid] = v
+    return bid
+
+
+def _list_item(B, parent, lst, idxvar):
+    """取「列表 lst 的第 (变量 idxvar) 项」。"""
+    bid = nid("item")
+    vid = nid("var")
+    B[bid] = {"opcode": "data_itemoflist", "next": None, "parent": parent,
+              "inputs": {"INDEX": [3, vid, [4, "0"]]},
+              "fields": {"LIST": [lst, lst]}, "shadow": False, "topLevel": False}
+    B[vid] = {"opcode": "data_variable", "next": None, "parent": bid, "inputs": {},
+              "fields": {"VARIABLE": [idxvar, idxvar]}, "shadow": False, "topLevel": False}
+    return bid
+
+
+def _add_woff(B, parent, lst, idxvar):
+    """(列表 lst 的第 idxvar 项) + 44。"""
+    aid = nid("add")
+    B[aid] = {"opcode": "operator_add", "next": None, "parent": parent, "fields": {},
+              "inputs": {}, "shadow": False, "topLevel": False}
+    B[aid]["inputs"] = {"NUM1": [3, _list_item(B, aid, lst, idxvar), [4, "0"]],
+                        "NUM2": [1, [4, str(WOFF)]]}
+    return aid
+
+
+def _is_item(B, bid, lst):
+    v = B.get(bid)
+    return (isinstance(v, dict) and v.get("opcode") == "data_itemoflist"
+            and v.get("fields", {}).get("LIST", [None])[0] == lst)
+
+
+def _match_xy(B, draw, pat):
+    lx, _, ly = pat
+    x = draw["inputs"].get("X")
+    y = draw["inputs"].get("Y")
+    if not (isinstance(x, list) and len(x) > 1 and isinstance(x[1], str) and _is_item(B, x[1], lx)):
+        return False
+    if not (isinstance(y, list) and len(y) > 1 and isinstance(y[1], str)):
+        return False
+    yb = B.get(y[1])
+    if not (isinstance(yb, dict) and yb.get("opcode") == "operator_add"):
+        return False
+    n1 = yb["inputs"].get("NUM1")
+    return isinstance(n1, list) and len(n1) > 1 and _is_item(B, n1[1], ly)
+
+
+def iter_group(B, first, last):
+    """一组连续积木（含内部的 SUBSTACK）。"""
+    out = []
+    k = first
+    while k:
+        v = B.get(k)
+        if not isinstance(v, dict):
+            break
+        out.append(k)
+        for key in ("SUBSTACK", "SUBSTACK2"):
+            arr = v.get("inputs", {}).get(key)
+            if isinstance(arr, list) and len(arr) > 1 and isinstance(arr[1], str):
+                out.extend(iter_group(B, arr[1], None))
+        if k == last:
+            break
+        k = v.get("next")
+    return out
+
+
+def refactor_render(B):
+    """把 render 绘制链切成 10 只自制积木（工具箱），render 只剩「清屏 + 计时」。
+
+    逐块搬移（不是重写），所以绘制顺序、坐标、帧号与原版逐字节一致；
+    只有 OmNom / 糖果 两处把 X/Y 换成参数，学生调用时自己填表取值 + 44。
+    """
+    render = find_proc(B, "render")
+    ch = children(B, render)
+    if len(ch) != 36:
+        raise SystemExit("render 直接子块 %d != 36，结构变了，停止" % len(ch))
+    # 保留「tick 计时」和「cr2d_begin 清屏」两块，其余整条链搬进工具箱
+    B[ch[1]]["next"] = None
+    calls = []
+    for ui, (name, idxs, pat) in enumerate(RENDER_UNITS):
+        first, last = ch[idxs[0] - 1], ch[idxs[-1] - 1]
+        B[last]["next"] = None
+        argnames, argids = [], []
+        if pat:
+            argnames = ["x", "y"]
+            argids = ["tB_ax", "tB_ay"]
+            hit = 0
+            for bid in iter_group(B, first, last):
+                v = B[bid]
+                if v.get("opcode") != "cr2d_draw" or not _match_xy(B, v, pat):
+                    continue
+                ax = mk(B, "argument_reporter_string_number", bid, fields={"VALUE": ["x", None]})
+                ay = mk(B, "argument_reporter_string_number", bid, fields={"VALUE": ["y", None]})
+                v["inputs"]["X"] = [3, ax, [4, "0"]]
+                v["inputs"]["Y"] = [3, ay, [4, "0"]]
+                hit += 1
+            if hit == 0:
+                raise SystemExit("参数化 %s 失败：组内没有匹配 %s 的绘制" % (name, pat))
+        proccode = name + (" %s" * len(argnames))
+        did = nid("def")
+        pid = nid("proto")
+        B[did] = {"opcode": "procedures_definition", "next": first, "parent": None,
+                  "inputs": {"custom_block": [1, pid]}, "fields": {},
+                  "shadow": False, "topLevel": True, "x": 1240, "y": 40 + ui * 300}
+        B[pid] = {"opcode": "procedures_prototype", "next": None, "parent": did,
+                  "inputs": {}, "fields": {}, "shadow": True, "topLevel": False,
+                  "mutation": {"tagName": "mutation", "children": [], "proccode": proccode,
+                               "argumentids": json.dumps(argids),
+                               "argumentnames": json.dumps(argnames),
+                               "argumentdefaults": json.dumps([""] * len(argnames)),
+                               "warp": "false"}}
+        for an, aid in zip(argnames, argids):
+            sh = mk(B, "argument_reporter_string_number", pid, fields={"VALUE": [an, None]}, shadow=True)
+            B[pid]["inputs"][aid] = [1, sh]
+        B[first]["parent"] = did
+        calls.append((proccode, argnames, argids, pat))
+    return calls
+
+
+def fill_render(B, calls):
+    """在 render 清屏之后按顺序接上 10 只画面积木。"""
+    render = find_proc(B, "render")
+    tail = B[render]["next"]
+    while B[tail].get("next"):
+        tail = B[tail]["next"]
+    for proccode, argnames, argids, pat in calls:
+        cid = nid("call")
+        B[cid] = {"opcode": "procedures_call", "next": None, "parent": tail,
+                  "inputs": {}, "fields": {}, "shadow": False, "topLevel": False,
+                  "mutation": {"tagName": "mutation", "children": [], "proccode": proccode,
+                               "argumentids": json.dumps(argids), "warp": "false"}}
+        if pat:
+            lx, iv, ly = pat
+            B[cid]["inputs"][argids[0]] = [3, _list_item(B, cid, lx, iv), [4, "0"]]
+            B[cid]["inputs"][argids[1]] = [3, _add_woff(B, cid, ly, iv), [4, "0"]]
+        B[tail]["next"] = cid
+        tail = cid
+
+
+def gc(B):
+    """删掉搬移后没人引用的孤儿块（旧 X/Y 表达式）。"""
+    keep = set()
+    stack = [k for k, v in B.items() if isinstance(v, dict) and v.get("topLevel")]
+    while stack:
+        k = stack.pop()
+        if k in keep or not isinstance(B.get(k), dict):
+            continue
+        keep.add(k)
+        v = B[k]
+        if v.get("next"):
+            stack.append(v["next"])
+        for arr in v.get("inputs", {}).values():
+            if isinstance(arr, list):
+                for it in arr[1:]:
+                    if isinstance(it, str):
+                        stack.append(it)
+                    elif isinstance(it, list) and len(it) > 1 and isinstance(it[1], str):
+                        stack.append(it[1])
+    for k in [k for k in B if k not in keep]:
+        del B[k]
+
+
 def find_step(B):
     for k, v in B.items():
         if isinstance(v, dict) and v.get("opcode") == "procedures_definition":
@@ -405,7 +643,7 @@ def collect(B, bid, acc, stop=None):
             k = v.get("next")
 
 
-def build_one(cfg, proj_bytes, check_only=False):
+def build_one(cfg, done=False, check_only=False):
     n = cfg["n"]
     src = os.path.join(LEV, "ctr_high_1_%d.sb3" % cfg["level"])
     with zipfile.ZipFile(src) as z:
@@ -418,30 +656,40 @@ def build_one(cfg, proj_bytes, check_only=False):
         if t["name"] == "Game":
             g = t
     B = g["blocks"]
+
+    # 第 1 课要把 render 拆成工具箱（本期唯一动画面的课）
+    calls = refactor_render(B) if cfg.get("render") else None
+    if calls and done:
+        fill_render(B, calls)
+
     step = find_step(B)
     ch = children(B, step)
     if len(ch) != 14:
         raise SystemExit("第 %d 课：step 子块数 %d != 14，结构变了，停止" % (n, len(ch)))
 
     removed = set()
-    for idx in cfg["holes"]:
-        bid = ch[idx - 1]
-        prev = None
-        for c in ch:
-            if c == bid:
-                break
-            prev = c
-        nxt = B[bid].get("next")
-        if prev is None:
-            B[step]["next"] = nxt
-        else:
-            B[prev]["next"] = nxt
-        collect(B, bid, removed, stop=nxt)
-        # 记下注释锚点
-        cfg.setdefault("_anchor", prev or step)
+    anchor = step
+    if not done:
+        for idx in cfg["holes"]:
+            bid = ch[idx - 1]
+            prev = None
+            for c in ch:
+                if c == bid:
+                    break
+                prev = c
+            nxt = B[bid].get("next")
+            if prev is None:
+                B[step]["next"] = nxt
+            else:
+                B[prev]["next"] = nxt
+            collect(B, bid, removed, stop=nxt)
+            # 记下注释锚点
+            anchor = prev or step
 
     for bid in removed:
         B.pop(bid, None)
+
+    gc(B)
 
     # 校验没有悬空引用
     dangling = []
@@ -458,24 +706,37 @@ def build_one(cfg, proj_bytes, check_only=False):
     if dangling:
         raise SystemExit("第 %d 课：悬空引用 %s" % (n, dangling[:5]))
 
-    # 挂注释
-    cid = "ctr_course_%d_task" % n
-    anchor = cfg.get("_anchor") or step
-    g.setdefault("comments", {})
-    g["comments"][cid] = {
-        "blockId": anchor,
-        "x": 40, "y": 40, "width": 560, "height": 640,
-        "minimized": False,
-        "text": HEADER % (n, cfg["title"] if "title" in cfg else "", cfg["task"], cfg["level"]),
-    }
-    B[anchor]["comment"] = cid
+    if not done:
+        g.setdefault("comments", {})
+        # 任务 B：step 里的缺口
+        cid = "ctr_course_%d_task" % n
+        g["comments"][cid] = {
+            "blockId": anchor, "x": 40, "y": 40, "width": 560, "height": 640,
+            "minimized": False,
+            "text": HEADER % (n, cfg.get("title", ""), cfg["task"], cfg["level"]),
+        }
+        B[anchor]["comment"] = cid
+        # 任务 A：render 里的缺口
+        if calls:
+            render = find_proc(B, "render")
+            tail = render
+            while B[tail].get("next"):
+                tail = B[tail]["next"]
+            g["comments"]["ctr_course_%d_ui" % n] = {
+                "blockId": tail, "x": 40, "y": 800, "width": 620, "height": 720,
+                "minimized": False, "text": RENDER_TASK,
+            }
+            B[tail]["comment"] = "ctr_course_%d_ui" % n
 
-    print("  第 %2d 课 1_%-2d 挖掉 %s → 剩 %d 块 (减 %d)"
-          % (n, cfg["level"], cfg["holes"], len(B), len(removed)))
+    tag = "完成版" if done else "初始版"
+    print("  第 %2d 课 1_%-2d %s 挖掉 %s → %d 块 (减 %d)"
+          % (n, cfg["level"], tag, cfg["holes"] if not done else "-",
+             len(B), len(removed)))
     if check_only:
         return None
 
-    out = os.path.join(OUTD, "ctr_course_1_%d.sb3" % cfg["level"])
+    fn = "ctr_course_1_%d%s.sb3" % (cfg["level"], "_done" if done else "")
+    out = os.path.join(OUTD, fn)
     tmp = out + ".tmp"
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("project.json", json.dumps(pj, ensure_ascii=False))
@@ -490,9 +751,13 @@ def main():
     if not check:
         os.makedirs(OUTD, exist_ok=True)
     for cfg in LESSONS:
-        out = build_one(cfg, None, check)
+        out = build_one(cfg, False, check)
         if out:
             print("    →", os.path.relpath(out, ROOT))
+        if cfg.get("render"):
+            out = build_one(cfg, True, check)
+            if out:
+                print("    →", os.path.relpath(out, ROOT))
 
 
 if __name__ == "__main__":
