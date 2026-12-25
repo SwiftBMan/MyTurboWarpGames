@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>割绳子 · 素材库</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%239cc93f'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">CUT<span>the</span>ROPE</span>
+    <div class="brand-txt">
+      <h1>素材库</h1>
+      <p id="stat">正在扫描素材…</p>
+    </div>
+  </div>
+  <div class="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+    <input id="q" type="search" placeholder="搜文件名，比如 candy / bubble / 1_1（按 / 聚焦）">
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="side">
+    <nav id="groups"></nav>
+    <div class="side-note">
+      素材按原版路径读取<br>点卡片看大图 / 帧 / 原文件
+    </div>
+  </aside>
+
+  <main id="main">
+    <div class="group-head">
+      <h2 id="g-title">角色与机关</h2>
+      <p id="g-desc"></p>
+    </div>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" hidden>没有匹配的素材，换个关键词试试。</div>
+  </main>
+</div>
+
+<aside id="drawer" class="drawer" hidden>
+  <div class="drawer-head">
+    <div>
+      <h3 id="d-name">—</h3>
+      <p id="d-path" class="mono">—</p>
+    </div>
+    <button id="d-close" title="关闭 (Esc)">×</button>
+  </div>
+  <div id="d-body" class="drawer-body"></div>
+  <div class="drawer-foot">
+    <a id="d-download" class="btn" download>下载原文件</a>
+    <a id="d-open" class="btn ghost" target="_blank" rel="noopener">新窗口打开</a>
+    <button id="d-copy" class="btn ghost">复制路径</button>
+  </div>
+</aside>
+<div id="mask" class="mask" hidden></div>
+
+<footer class="foot">
+  <span>本地素材站 · Python 3.8+ 标准库 · 无需联网</span>
+  <span id="foot-stat"></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

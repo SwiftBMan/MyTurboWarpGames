@@ -23,5 +23,12 @@ Monument Valley/backups/
 Thumbs.db
 .screenshots/
 
+# 素材站内置运行时（体积大，按需本地保留）与自动生成的清单
+CutTheRope/assets_site/runtime/
+CutTheRope/assets_site/data/
+
+# 分发包（体积大，按需本地生成）
+CutTheRope/dist/
+
 # Toolbox 内置运行时与浏览器（体积大，按需本地保留）
 Toolbox/env/
