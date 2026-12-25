@@ -7,10 +7,13 @@
 - 修改 `Monument Valley/tools/` 或重新生成 `build/prelude/` 之前，先执行：
 
   ```
-  Monument Valley/.venv/Scripts/python.exe tools/snapshot.py
+  Toolbox/py.bat "Monument Valley/tools/snapshot.py"
   ```
 
   快照写入 `build/prelude/backup/<时间戳>/`（脚本 + 当前 obj/mtl/json/png/sb3）。
+
+- 全仓库统一用 `Toolbox/` 内置 Python 3.12 环境：Windows `Toolbox\py.bat <脚本>`，
+  macOS `./Toolbox/py.command <脚本>`；下文 `python xxx.py` 一律用它们替代。
 
 - 不改写、不删除已有快照。要回滚时整目录替换，禁止在坏结果上继续叠补丁。
 - 一次只改一个主题（几何 / 光照 / 贴图 / 交互），每改完立即验证并留快照。

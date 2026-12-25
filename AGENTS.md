@@ -7,11 +7,15 @@
 1. **改前备份**：修改 `Monument Valley/tools/` 或重建 `build/prelude/` 之前，先运行
 
    ```
-   Monument Valley/.venv/Scripts/python.exe tools/snapshot.py
+   Toolbox/py.bat "Monument Valley/tools/snapshot.py"
    ```
 
    快照写入 `Monument Valley/build/prelude/backup/<时间戳>/`。快照只增不改；
    跑偏时整目录回滚，禁止在坏结果上叠补丁。
+
+   > 全仓库统一用 `Toolbox/` 里内置的 Python 3.12 环境跑脚本，不再依赖全局 python 或项目内 .venv：
+   > Windows 用 `Toolbox\py.bat <脚本>`，macOS 用 `./Toolbox/py.command <脚本>`，
+   > 自检用 `Toolbox/env_check.py`。详见 `Toolbox/使用说明.txt`。
 
 2. **事实来源**：只用原版资产（场景 GLB、Texture2D、.mat、.anim、IL2CPP 导出）。
    禁止从截图取像素生成贴图，禁止按截图拟合颜色/位置参数。

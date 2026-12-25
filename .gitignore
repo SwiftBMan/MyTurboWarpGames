@@ -22,3 +22,6 @@ Monument Valley/backups/
 .DS_Store
 Thumbs.db
 .screenshots/
+
+# Toolbox 内置运行时与浏览器（体积大，按需本地保留）
+Toolbox/env/

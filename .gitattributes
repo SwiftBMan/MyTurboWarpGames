@@ -1,0 +1,6 @@
+# 换行固定规则：仓库里统一存 LF，检出时按平台还原
+# （Windows 批处理用 LF 在部分机器上会失败，Win7 记事本读 LF 的说明会变成一行）
+*.bat     text eol=crlf
+*.cmd     text eol=crlf
+*.command text eol=lf
+Toolbox/使用说明.txt text eol=crlf
