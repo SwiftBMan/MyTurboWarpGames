@@ -31,6 +31,13 @@ TUTORIAL_FONT = os.path.join(ROOT, "assets", "fonts", "segoeprb.ttf")
 # Windows 上用同为黑体设计的 SimHei 近似（不再使用圆润的微软雅黑粗体）。
 CJK_FONT = r"C:\Windows\Fonts\simhei.ttf"
 CJK_FALLBACK = r"C:\Windows\Fonts\dengb.ttf"
+# macOS 侧同类黑体回退：Windows 路径都取不到时依次尝试（字体缺失会渲染成方块）
+CJK_OTHER = [
+    "/System/Library/Fonts/PingFang.ttc",
+    "/System/Library/Fonts/Hiragino Sans GB.ttc",
+    "/System/Library/Fonts/STHeiti Medium.ttc",
+    "/Library/Fonts/Arial Unicode.ttf",
+]
 
 
 def to_stage(x, y):
@@ -438,7 +445,7 @@ def _font_for(ch, px):
                 return ImageFont.truetype(path, int(round(px * k)))
             except Exception:
                 continue
-    for path in (CJK_FONT, CJK_FALLBACK):
+    for path in (CJK_FONT, CJK_FALLBACK) + tuple(CJK_OTHER):
         try:
             return ImageFont.truetype(path, int(round(px * 0.95)))
         except Exception:

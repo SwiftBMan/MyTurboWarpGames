@@ -3,10 +3,11 @@
 - iPhone 5 世界坐标 320x568（y 向下，顶对齐）设计坐标，HD 2x 图集（0xfb/0xef/0xf5/0xf9/0x142）
 - 原版 Image::drawQuad 规则（precut 中心锚点 + 帧偏移 + 旋转 + 加色混合）
 - 原版 Verlet 绳物理（重力 784、Bungee relax 30 轮、锚点径向约束、切点任意分段），多绳共享糖果尾点
-- 关卡：第一章 1_1 / 1_2 / 1_3 / 1_4 / 1_7 / 1_24
+- 关卡：第一章 1_1 ~ 1_10（整包 10 关；--split 追加逐关独立 sb3）
 - 教程/标题使用原版中文层（Zh）文本预渲染 PNG（拉丁用原版 segoeprb.ttf，中文用 iOS 6 黑体近似），图集只打包用到的帧
 - 图集与扩展代码内嵌进 ext bundle（data URL），积木里不再放超大文本输入
 输出：build/high/ctr_high.sb3 + build/high/{atlas.json,images/} + build/ext/cr2d.js
+      单关版：build/high/levels/ctr_high_1_1.sb3 … ctr_high_1_10.sb3
 """
 import base64
 import json
@@ -32,7 +33,10 @@ ROOT = A.ROOT
 HIGH = os.path.join(ROOT, "build", "high")
 EXTD = os.path.join(ROOT, "build", "ext")
 OUT = os.path.join(HIGH, "ctr_high.sb3")
-LEVELS = ["1_1", "1_2", "1_3", "1_4", "1_5"]
+SPLIT_DIR = os.path.join(HIGH, "levels")
+# 第一章 1_1 ~ 1_10：一关一节课，整包 10 关连打；单关版按需拆分
+LEVELS = ["1_1", "1_2", "1_3", "1_4", "1_5",
+          "1_6", "1_7", "1_8", "1_9", "1_10"]
 # 原版物理帧率约 60Hz（每帧 dt≈0.016s）；Scratch 30fps 下每帧跑 2 个物理子步，
 # 每个子步 30 轮松弛，保持每秒约束求解次数与原版一致，开场回弹幅度才不会丢失。
 SUBSTEPS = 2
@@ -250,7 +254,17 @@ def finalize_atlas(entries, images):
     return ext_url, len(bundle)
 
 
-def build():
+def build(levels=None, out=None, img_dir=None):
+    """levels/out 省略时打整包 10 关；传入单关列表即生成该关的独立工程。"""
+    global LEVELS, OUT, HIGH
+    if levels is not None:
+        LEVELS = list(levels)
+    if out is not None:
+        OUT = out
+    if img_dir is not None:
+        HIGH = img_dir
+    elif out is not None:
+        HIGH = os.path.dirname(os.path.abspath(out))
     entries, images = export_hd_entries()
     # ---------------------------------------------- 关卡数据（设计坐标）
     initPX, initPY, initInv = [], [], []
@@ -1366,5 +1380,25 @@ def build():
     return OUT
 
 
+def build_split(levels=None):
+    """整包之外，再逐关导出独立 sb3：build/high/levels/ctr_high_1_1.sb3 …
+    中间图片写到 levels/_stage/<关>/ 下，导出完即删，避免污染整包产物目录。"""
+    levels = levels or LEVELS
+    os.makedirs(SPLIT_DIR, exist_ok=True)
+    stage = os.path.join(SPLIT_DIR, "_stage")
+    outs = []
+    for name in levels:
+        out = os.path.join(SPLIT_DIR, "ctr_high_%s.sb3" % name)
+        outs.append(build(levels=[name], out=out,
+                          img_dir=os.path.join(stage, name)))
+    shutil.rmtree(stage, ignore_errors=True)
+    return outs
+
+
 if __name__ == "__main__":
-    build()
+    if "--split" in sys.argv:
+        build()
+        for p in build_split():
+            print("split ->", p)
+    else:
+        build()

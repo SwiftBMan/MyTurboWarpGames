@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""无头验证高档 sb3：cr2d 扩展加载、1_1 过关、1_2 切绳、1_1..1_5,1_7,1_24 稳定，并完成 1_5 泡泡关。"""
+"""无头验证高档 sb3：cr2d 扩展加载、1_1 过关、1_2 切绳、1_1..1_10 逐关稳定，并完成 1_5 泡泡关。"""
 import json
 import os
 import sys
@@ -196,7 +196,7 @@ def main():
             s2["pX"][s2["tailIdx"] - 1], s2["pY"][s2["tailIdx"] - 1]), flush=True)
         snap("5_l2_cut")
 
-        for lv in range(1, 6):
+        for lv in range(1, 11):
             set_level(lv)
             s = state()
             t = s["tailIdx"]
@@ -224,7 +224,7 @@ def main():
         print("1_5 pop/win: state=%s bubState=%s tail=(%.1f,%.1f) flags=%s" % (
             s["state"], s["bubState"], tl[0], tl[1], s["starFlags"][12:15]))
         snap("8_1_5_win")
-        s = wait_until(lambda z: z["level"] == 1 and z["state"] == 0, 30.0)
+        s = wait_until(lambda z: z["level"] == 6 and z["state"] == 0, 30.0)
         print("after 1_5 advance: level=%s" % s["level"])
 
         for l in logs:
