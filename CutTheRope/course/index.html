@@ -6,12 +6,12 @@
 <title>《割绳子》第一关 · 第二关 TurboWarp 编程课（附 Python 本地服务器指南）</title>
 <style>
 :root{
-  --teal:#5aa02c; --teal-d:#3d6f1e; --teal-l:#eef8e0;
-  --orange:#e0524a; --orange-l:#fdecea;
-  --yellow:#ffd54a; --brown:#8a5528;
-  --ink:#3b2415; --muted:#7f6a52; --line:#e8dcc4;
-  --bg:#fff6e6; --paper:#fffdf7;
-  --red:#d8413a; --green:#4f9427;
+  --teal:#a3b511; --teal-d:#7d8c0c; --teal-l:#eef3c9;
+  --orange:#e0294a; --orange-l:#fde8ec;
+  --yellow:#fef585; --brown:#a87450;
+  --ink:#3a2510; --muted:#7a6242; --line:#e3cfa6;
+  --bg:#fbf1dc; --paper:#fffaf0;
+  --red:#e0294a; --green:#7d8c0c;
   --sidebar-w:262px;
 }
 *{box-sizing:border-box;}
@@ -24,18 +24,20 @@ body{
 h1,h2,h3,h4{line-height:1.35;color:var(--ink);}
 a{color:var(--teal-d); overflow-wrap:anywhere; word-break:break-word;}
 code,pre,.mono{font-family:Consolas,"Cascadia Mono","Courier New",monospace;}
+.ico{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.22em;background:center/contain no-repeat;margin-right:.4em}
+.ico-candy{background-image:url(../build/high/images/candy_01_hd.png)}
 
 /* ---------- 侧边导航 ---------- */
 #sidebar{
   position:fixed; left:0; top:0; bottom:0; width:var(--sidebar-w);
-  background:linear-gradient(180deg,#6b3a1f 0%,#4a2413 100%);
-  color:#ffeed6; overflow-y:auto; padding:20px 14px 28px; z-index:50;
+  background:linear-gradient(180deg,#372010 0%,#241407 100%);
+  color:#f8e9cf; overflow-y:auto; padding:20px 14px 28px; z-index:50;
 }
 #sidebar .brand{font-size:18px; font-weight:700; padding:6px 10px 2px; color:#fff;}
-#sidebar .brand small{display:block; font-size:12px; font-weight:400; color:#e2c39c; margin-top:4px;}
+#sidebar .brand small{display:block; font-size:12px; font-weight:400; color:#e8cfa8; margin-top:4px;}
 #sidebar nav{margin-top:14px;}
 #sidebar nav a{
-  display:block; color:#f2ddbb; text-decoration:none; padding:9px 12px;
+  display:block; color:#efd9b4; text-decoration:none; padding:9px 12px;
   border-radius:9px; margin:3px 0; font-size:15px; transition:background .15s;
 }
 #sidebar nav a:hover{background:rgba(255,255,255,.12); color:#fff;}
@@ -46,24 +48,24 @@ code,pre,.mono{font-family:Consolas,"Cascadia Mono","Courier New",monospace;}
   border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.08); color:#fff; font-size:14px;
 }
 #sidebar .side-tools button:hover{background:rgba(255,255,255,.2);}
-#progressWrap{margin-top:14px; padding:0 10px; font-size:12.5px; color:#e2c39c;}
+#progressWrap{margin-top:14px; padding:0 10px; font-size:12.5px; color:#e8cfa8;}
 #progressTrack{height:8px; background:rgba(255,255,255,.18); border-radius:6px; overflow:hidden; margin-top:5px;}
-#progressBar{height:100%; width:0; background:linear-gradient(90deg,#ffd24a,#7ec242); border-radius:6px; transition:width .3s;}
+#progressBar{height:100%; width:0; background:linear-gradient(90deg,#fef585,#7ec242); border-radius:6px; transition:width .3s;}
 
 /* ---------- 主体 ---------- */
 main{margin-left:var(--sidebar-w); padding:26px 34px 80px; max-width:1080px;}
 section.page{display:block; margin-bottom:46px; scroll-margin-top:18px;}
 .hero{
-  background:linear-gradient(120deg,#3f7a1e 0%,#5aa02c 55%,#74b93c 100%);
+  background:linear-gradient(120deg,#efbb72 0%,#e2aa64 55%,#d79d5f 100%);
   color:#fff; border-radius:18px; padding:34px 36px; margin-bottom:24px;
-  box-shadow:0 10px 26px rgba(63,122,30,.28);
+  box-shadow:0 10px 26px rgba(120,62,22,.22);
 }
-.hero h1{color:#fff; font-size:30px; margin:0 0 10px;}
-.hero p{margin:6px 0; font-size:16.5px; color:#f3ffe6; text-shadow:0 1px 2px rgba(0,0,0,.18);}
+.hero h1{color:#3a2510; font-size:30px; margin:0 0 10px;}
+.hero p{margin:6px 0; font-size:16.5px; color:#463019;}
 .hero .pills{margin-top:16px;}
 .pill{
-  display:inline-block; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35);
-  border-radius:999px; padding:4px 14px; font-size:13.5px; margin:4px 8px 4px 0; color:#fff;
+  display:inline-block; background:rgba(255,250,240,.55); border:1px solid rgba(74,42,16,.3);
+  border-radius:999px; padding:4px 14px; font-size:13.5px; margin:4px 8px 4px 0; color:#3a2510;
 }
 h2.sec-title{
   font-size:25px; margin:8px 0 18px; padding-left:14px; border-left:7px solid var(--orange);
@@ -85,42 +87,42 @@ li{margin:5px 0;}
 .grid2>*,.grid3>*{min-width:0;}
 @media (max-width:980px){.grid2,.grid3{grid-template-columns:1fr;}}
 
-table.tb{border-collapse:collapse; width:100%; margin:14px 0; font-size:14.8px; background:#fffdf7;}
+table.tb{border-collapse:collapse; width:100%; margin:14px 0; font-size:14.8px; background:#fffaf0;}
 table.tb th,table.tb td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top;}
 table.tb th{background:var(--teal-l); color:var(--teal-d); font-weight:700;}
-table.tb tr:nth-child(even) td{background:#fdf7ea;}
+table.tb tr:nth-child(even) td{background:#fbf1df;}
 table.tb td.c,table.tb th.c{text-align:center;}
 
 .callout{border-radius:12px; padding:14px 18px; margin:16px 0; font-size:15px; border:1px solid;}
 .callout .ct{font-weight:700; display:block; margin-bottom:4px;}
-.tip{background:var(--teal-l); border-color:#bfe08f;}
+.tip{background:var(--teal-l); border-color:#d6df9a;}
 .tip .ct{color:var(--teal-d);}
-.warn{background:var(--orange-l); border-color:#f2b8b2;}
-.warn .ct{color:#b23a33;}
-.orig{background:#fbf3e3; border-color:#e0c79b;}
+.warn{background:var(--orange-l); border-color:#f0b9bc;}
+.warn .ct{color:#c01e3f;}
+.orig{background:#f7e9cd; border-color:#e0c79b;}
 .orig .ct{color:#8a5528;}
-.danger{background:#fdecea; border-color:#f3b6b1;}
+.danger{background:#fde8ec; border-color:#f3b6b1;}
 .danger .ct{color:#b5352b;}
 
 .tag{display:inline-block; font-size:12.5px; border-radius:6px; padding:1px 9px; margin-right:6px; font-weight:700;}
 .tag.t1{background:var(--teal-l); color:var(--teal-d);}
-.tag.t2{background:var(--orange-l); color:#b23a33;}
-.tag.t3{background:#fbf3e3; color:#8a5528;}
+.tag.t2{background:var(--orange-l); color:#c01e3f;}
+.tag.t3{background:#f7e9cd; color:#8a5528;}
 
 /* ---------- 代码块 ---------- */
 .codewrap{position:relative; margin:14px 0;}
 pre{
-  background:#fdf6e7; border:1px solid var(--line); border-left:5px solid var(--teal);
+  background:#fdf6e8; border:1px solid var(--line); border-left:5px solid var(--teal);
   border-radius:10px; padding:14px 16px; overflow-x:auto; font-size:14px; line-height:1.65;
-  color:#3b2415; margin:0; white-space:pre; max-width:100%;
+  color:#3a2510; margin:0; white-space:pre; max-width:100%;
 }
-pre.blocks{background:#f3f9e9; border-left-color:var(--orange);}
-pre.out{background:#2f1d0c; color:#ffe9c2; border-left-color:var(--yellow);}
-code.inline{background:#f4e8d2; border-radius:5px; padding:1px 6px; font-size:.92em; color:#6b3a1f; overflow-wrap:anywhere; word-break:break-word;}
+pre.blocks{background:#f6f9e6; border-left-color:var(--orange);}
+pre.out{background:#241407; color:#fdf0d5; border-left-color:var(--yellow);}
+code.inline{background:#f3e5c6; border-radius:5px; padding:1px 6px; font-size:.92em; color:#6b3a1f; overflow-wrap:anywhere; word-break:break-word;}
 table.tb td,table.tb th{overflow-wrap:break-word; word-break:break-word;}
 .card{min-width:0;}
 .copy-btn{
-  position:absolute; top:8px; right:8px; border:1px solid var(--line); background:#fffdf7;
+  position:absolute; top:8px; right:8px; border:1px solid var(--line); background:#fffaf0;
   color:var(--teal-d); font-size:12.5px; border-radius:7px; padding:3px 12px; cursor:pointer; opacity:.85;
 }
 .copy-btn:hover{opacity:1; background:var(--teal-l);}
@@ -128,28 +130,28 @@ table.tb td,table.tb th{overflow-wrap:break-word; word-break:break-word;}
 
 /* ---------- 答案折叠 ---------- */
 details.answer{
-  border:1px dashed #bfe08f; background:#f7fcee; border-radius:10px; padding:8px 16px; margin:10px 0;
+  border:1px dashed #d6df9a; background:#f8fbea; border-radius:10px; padding:8px 16px; margin:10px 0;
 }
 details.answer summary{cursor:pointer; font-weight:700; color:var(--teal-d); outline:none;}
 details.answer[open]{padding-bottom:12px;}
 
 /* ---------- 测验 ---------- */
-.quiz{background:#fffdf7; border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:16px 0;}
+.quiz{background:#fffaf0; border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:16px 0;}
 .quiz .q{font-weight:700; margin:0 0 10px;}
 .quiz .q .qtag{background:var(--orange); color:#fff; font-size:12px; border-radius:6px; padding:1px 8px; margin-right:8px;}
 .quiz .opt{
   display:block; width:100%; text-align:left; margin:7px 0; padding:9px 14px; border-radius:9px;
-  border:1.5px solid var(--line); background:#fdf7ea; cursor:pointer; font-size:15px; font-family:inherit;
+  border:1.5px solid var(--line); background:#fbf1df; cursor:pointer; font-size:15px; font-family:inherit;
 }
 .quiz .opt:hover{border-color:var(--teal); background:var(--teal-l);}
-.quiz .opt.correct{border-color:var(--green); background:#eef8e0; font-weight:700;}
-.quiz .opt.wrong{border-color:var(--red); background:#fdecea;}
+.quiz .opt.correct{border-color:var(--green); background:#eef3c9; font-weight:700;}
+.quiz .opt.wrong{border-color:var(--red); background:#fde8ec;}
 .quiz .opt:disabled{cursor:default;}
 .quiz .fb{margin:8px 0 0; font-size:14.5px; min-height:20px; font-weight:700;}
 .quiz .fb.ok{color:var(--green);} .quiz .fb.no{color:var(--red);}
 
 /* ---------- SVG 关卡图 ---------- */
-.figure{background:#fffdf7; border:1px solid var(--line); border-radius:14px; padding:16px; margin:16px 0;}
+.figure{background:#fffaf0; border:1px solid var(--line); border-radius:14px; padding:16px; margin:16px 0;}
 .figure svg{width:100%; height:auto; display:block; border-radius:10px;}
 .figure figcaption{font-size:13.5px; color:var(--muted); margin-top:8px; text-align:center;}
 .svg-wrap{max-width:430px; margin:0 auto;}
@@ -161,9 +163,9 @@ details.answer[open]{padding-bottom:12px;}
 .taskcheck li{margin:8px 0;}
 .taskcheck input{width:18px; height:18px; vertical-align:-3px; margin-right:10px; accent-color:var(--teal);}
 .writebox{border:1.5px solid var(--line); border-radius:10px; min-height:74px; background:
-  repeating-linear-gradient(transparent,transparent 31px,#ece0c8 32px); margin:8px 0;}
-.progress-global{height:14px; background:#f0e4cc; border-radius:9px; overflow:hidden; margin:10px 0;}
-#sheetProgressBar{height:100%; width:0; background:linear-gradient(90deg,#5aa02c,#9bd45c); transition:width .3s;}
+  repeating-linear-gradient(transparent,transparent 31px,#f0e2c4 32px); margin:8px 0;}
+.progress-global{height:14px; background:#f0e2c4; border-radius:9px; overflow:hidden; margin:10px 0;}
+#sheetProgressBar{height:100%; width:0; background:linear-gradient(90deg,#a3b511,#b8cc24); transition:width .3s;}
 
 /* ---------- 课时时间线 ---------- */
 .timeline{border-left:4px solid var(--teal); margin:14px 0 14px 8px; padding-left:20px;}
@@ -185,12 +187,12 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
 @media print{
   #sidebar,#progressWrap,.copy-btn,.no-print{display:none !important;}
   main{margin-left:0; padding:0; max-width:none;}
-  body{background:#fffdf7; font-size:12.5px;}
+  body{background:#fffaf0; font-size:12.5px;}
   .card,.quiz,.figure,details.answer{box-shadow:none; break-inside:avoid;}
   details.answer > *:not(summary){display:block !important;}
   details.answer:not([open]) > .ans-body{display:block;}
-  .hero{background:#fff !important; color:#000; box-shadow:none; border:2px solid #3f7a1e;}
-  .hero h1,.hero p{color:#24400f;}
+  .hero{background:#fff !important; color:#000; box-shadow:none; border:2px solid #783e16;}
+  .hero h1,.hero p{color:#3a2510;}
   section.page{margin-bottom:18px;}
   pre{white-space:pre-wrap; word-break:break-word;}
   a{color:#000; text-decoration:none;}
@@ -210,11 +212,11 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
   <defs>
     <symbol id="i-star" viewBox="-14 -14 28 28">
       <path d="M0,-12.5 L3.7,-4.2 L12.6,-4 L5.6,1.6 L8,10.6 L0,5.7 L-8,10.6 L-5.6,1.6 L-12.6,-4 L-3.7,-4.2 Z"
-            fill="#ffd54a" stroke="#c98a00" stroke-width="1.4" stroke-linejoin="round"/>
+            fill="#fef585" stroke="#c98a00" stroke-width="1.4" stroke-linejoin="round"/>
     </symbol>
     <symbol id="i-candy" viewBox="-16 -14 32 28">
-      <path d="M-11,-6 L-16,-10 L-14,0 L-16,10 L-11,6 Z" fill="#e0564b" stroke="#a53a31" stroke-width="1"/>
-      <path d="M11,-6 L16,-10 L14,0 L16,10 L11,6 Z" fill="#e0564b" stroke="#a53a31" stroke-width="1"/>
+      <path d="M-11,-6 L-16,-10 L-14,0 L-16,10 L-11,6 Z" fill="#e0294a" stroke="#a53a31" stroke-width="1"/>
+      <path d="M11,-6 L16,-10 L14,0 L16,10 L11,6 Z" fill="#e0294a" stroke="#a53a31" stroke-width="1"/>
       <circle cx="0" cy="0" r="11.5" fill="#ef6a5e" stroke="#a53a31" stroke-width="1.4"/>
       <path d="M-6,-7 Q-2,-10 3,-8" fill="none" stroke="#ffd2cd" stroke-width="2.4" stroke-linecap="round"/>
     </symbol>
@@ -235,7 +237,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
 
 <!-- ============ 侧边导航 ============ -->
 <aside id="sidebar">
-  <div class="brand">🍬 割绳子编程课
+  <div class="brand"><i class="ico ico-candy"></i>割绳子编程课
     <small>课程 · 素材 · 游戏 一站整合<br>TurboWarp · 第一关 &amp; 第二关</small>
   </div>
   <nav id="nav">
@@ -247,7 +249,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
     <a href="#teacher" data-target="teacher">⑥ 教师答案与调试手册</a>
   </nav>
   <div class="side-tools no-print">
-    <button type="button" id="printBtn">🖨️ 打印 / 另存 PDF</button>
+    <button type="button" id="printBtn"> 打印 / 另存 PDF</button>
     <button type="button" id="resetProgressBtn">↺ 清空我的勾选记录</button>
   </div>
   <div id="progressWrap" class="no-print">
@@ -260,15 +262,15 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
 <!-- ================= ① 课程总览 ================= -->
 <section class="page" id="overview">
   <div class="hero">
-    <h1>🍬《割绳子》第一关 &amp; 第二关 · TurboWarp 编程课</h1>
+    <h1>《割绳子》第一关 &amp; 第二关 · TurboWarp 编程课</h1>
     <p>给小学生的图形化编程项目课：读坐标、做角色、切绳子、收集星星、喂 Om Nom，在两关真实关卡数据里学变量、条件、循环、列表与克隆。</p>
     <p>难度定位：<b>听得懂、做得出、有挑战</b>——零基础学生能完成基础版，学过一学期 Scratch 的学生有列表、克隆与简化物理可以研究。</p>
     <div class="pills">
-      <span class="pill">👦 适合小学 3–6 年级</span>
-      <span class="pill">⏱ 2 次课 × 90 分钟（每次一个半小时，含 10 分钟课间）</span>
-      <span class="pill">🧩 TurboWarp / Scratch 积木</span>
-      <span class="pill">🐍 一键启动整站（内置 Python 3.8.10）</span>
-      <span class="pill">📴 单文件 · 离线可用 · 可打印任务单</span>
+      <span class="pill"> 适合小学 3–6 年级</span>
+      <span class="pill"> 2 次课 × 90 分钟（每次一个半小时，含 10 分钟课间）</span>
+      <span class="pill"> TurboWarp / Scratch 积木</span>
+      <span class="pill"> 一键启动整站（内置 Python 3.8.10）</span>
+      <span class="pill"> 单文件 · 离线可用 · 可打印任务单</span>
     </div>
   </div>
 
@@ -276,23 +278,23 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
 
   <div class="grid3">
     <div class="card">
-      <h4 style="margin-top:0">🎯 第一关 1-1</h4>
+      <h4 style="margin-top:0"> 第一关 1-1</h4>
       <p class="small" style="margin-top:0">一颗糖果、<b>1 根绳子</b>、<b>3 颗星星</b>，垂直送到 Om Nom 嘴里。</p>
       <p class="small">重点：坐标、变量、画笔绳子、条件判断、重力、碰撞、重置。</p>
     </div>
     <div class="card">
-      <h4 style="margin-top:0">🧗 第二关 1-2</h4>
+      <h4 style="margin-top:0"> 第二关 1-2</h4>
       <p class="small" style="margin-top:0">一颗糖果、<b>3 根绳子</b>（长度各不相同）、<b>3 颗星星</b>，糖果在左、Om Nom 在右下。</p>
       <p class="small">重点：列表、克隆（多对象）、编号、切绳顺序、路线规划、简化约束。</p>
     </div>
     <div class="card">
-      <h4 style="margin-top:0">📦 课件 · 素材 · 游戏一站整合</h4>
+      <h4 style="margin-top:0"> 课件 · 素材 · 游戏一站整合</h4>
       <p class="small" style="margin-top:0">课程、原版素材库、10 关游戏工程放在<b>同一个网站</b>里，双击一键脚本即可打开，顶部三个标签页切换。</p>
       <p class="small">也支持机房局域网：学生机通过教师机 IP 访问，无需每台机器拷贝。</p>
     </div>
   </div>
 
-  <h3>🗓 课程安排：2 次课，每次 90 分钟（一个半小时）</h3>
+  <h3> 课程安排：2 次课，每次 90 分钟（一个半小时）</h3>
   <p>每次课统一节奏：<b>前 40 分钟新授与跟做 → 课间休息 10 分钟 → 后 40 分钟续做、调试与小结</b>。两次课分别完成两个关卡，作品当场保存。</p>
   <table class="tb">
     <thead><tr><th class="c" style="width:110px">课次（90 分钟）</th><th style="width:180px">主题</th><th>前 40 分钟 / 课间 / 后 40 分钟安排</th><th style="width:170px">对应课件</th></tr></thead>
@@ -302,7 +304,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
         <td>一绳三星：<br>从坐标到完整小游戏</td>
         <td>
           <b>前 40′：</b>试玩导入 → 读坐标图与转换卡 → 建角色 → 建变量与绿旗初始化（步骤 1–3）。<br>
-          <b>☕ 课间 10′：</b>保存 <code class="inline">割绳子1-1_姓名.sb3</code>，休息。<br>
+          <b> 课间 10′：</b>保存 <code class="inline">割绳子1-1_姓名.sb3</code>，休息。<br>
           <b>后 40′：</b>画笔绳子跟随 → 滑动切绳（基础方案全员完成，进阶线段判定教师演示）→ 重力、吃星、通关、R 键重置（步骤 4–9）→ 任务单打卡与展示。
         </td>
         <td><a href="#l1">第一关教案</a><br>+ <a href="#sheet">任务单</a></td>
@@ -312,16 +314,16 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
         <td>三绳规划：<br>列表、克隆与切绳顺序</td>
         <td>
           <b>前 40′：</b>对比两关、回顾常见 bug → 在任务单上预测切绳顺序 → 建四个列表 → 克隆三根绳并用「绳号」读写数据 → 按编号切绳。<br>
-          <b>☕ 课间 10′：</b>保存作品，休息。<br>
+          <b> 课间 10′：</b>保存作品，休息。<br>
           <b>后 40′：</b>加入简化运动模型（最后切绳决定水平推力 + 重力）→ 三轮顺序实验记录 → 星星/通关/完整重置 → 小组展示、评价量规打星。
         </td>
         <td><a href="#l2">第二关教案</a><br>+ <a href="#sheet">任务单</a></td>
       </tr>
     </tbody>
   </table>
-  <p class="small">💡 若学生基础较弱，可把每次课的进阶内容（方案 B 精确线段判定、简化推力模型、三星全收集挑战）移入社团/后续课；服务器搭建与课件投影由教师在课前按 <a href="#py">第 ⑤ 板块</a> 完成，不占用学生上课时间。</p>
+  <p class="small"> 若学生基础较弱，可把每次课的进阶内容（方案 B 精确线段判定、简化推力模型、三星全收集挑战）移入社团/后续课；服务器搭建与课件投影由教师在课前按 <a href="#py">第 ⑤ 板块</a> 完成，不占用学生上课时间。</p>
 
-  <h3>🧑‍🏫 老师怎么使用这个课件</h3>
+  <h3> 老师怎么使用这个课件</h3>
   <div class="grid2">
     <div class="card">
       <h4 style="margin-top:0">投影上课</h4>
@@ -334,7 +336,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
     <div class="card">
       <h4 style="margin-top:0">发任务单 / 打印</h4>
       <ul>
-        <li>点左侧「🖨️ 打印 / 另存 PDF」，可只打印 <a href="#sheet">学生任务单</a> 所在页（在打印对话框中选择对应页码，或先滚动到任务单再打印当前页）。</li>
+        <li>点左侧「 打印 / 另存 PDF」，可只打印 <a href="#sheet">学生任务单</a> 所在页（在打印对话框中选择对应页码，或先滚动到任务单再打印当前页）。</li>
         <li>任务单的勾选记录会自动保存在本机浏览器，下次打开仍在；「清空记录」可恢复空白。</li>
         <li>答案默认折叠，打印时会展开，方便教师打印答案版。</li>
       </ul>
@@ -342,7 +344,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
   </div>
 
   <div class="callout orig">
-    <span class="ct">📐 数据从哪里来（教师须知）</span>
+    <span class="ct"> 数据从哪里来（教师须知）</span>
     课件中所有关卡坐标、绳长、星星位置均取自项目内原版关卡数据
     <code class="inline">CutTheRope/assets/levels/json/p00/1_1.json</code> 与 <code class="inline">1_2.json</code>（原版设计分辨率 320×480，原点在左上角、y 向下）。
     原版坐标到本项目 TurboWarp 舞台（480×852 自定义舞台，缩放 1.5、世界下移 44 设计像素居中）的转换公式来自
@@ -352,7 +354,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
     给小学生的课堂简化版默认使用 Scratch/TurboWarp 标准 480×360 舞台，课件另外提供了一张 <b>0.75 缩放坐标转换卡</b>，两张卡不要混用。
   </div>
 
-  <h3>✅ 单元学习目标</h3>
+  <h3> 单元学习目标</h3>
   <table class="tb">
     <thead><tr><th style="width:130px">维度</th><th>学完后学生能够……</th></tr></thead>
     <tbody>
@@ -369,7 +371,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
 
   <div class="grid2">
     <div class="card">
-      <h4 style="margin-top:0">📌 关卡档案（原版数据）</h4>
+      <h4 style="margin-top:0"> 关卡档案（原版数据）</h4>
       <ul>
         <li>糖果：<b>(156, 139)</b></li>
         <li>挂钩：<b>(159, 51)</b>，绳长 <b>90</b>（原版设计像素）</li>
@@ -379,7 +381,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
       </ul>
     </div>
     <div class="card">
-      <h4 style="margin-top:0">🎓 本课教学目标</h4>
+      <h4 style="margin-top:0"> 本课教学目标</h4>
       <ul>
         <li>能在坐标图上读出并标出 6 个关键位置；</li>
         <li>会建立并初始化变量：糖果X、糖果Y、Y速度、绳子存在?、星星数、游戏状态；</li>
@@ -390,11 +392,11 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
     </div>
   </div>
 
-  <h3>🗺 关卡坐标示意图（按原版 320×480 坐标精确绘制）</h3>
+  <h3> 关卡坐标示意图（按原版 320×480 坐标精确绘制）</h3>
   <div class="figure">
     <div class="svg-wrap">
       <svg viewBox="0 0 320 480" role="img" aria-label="第一关 1-1 坐标示意图">
-        <rect x="0" y="0" width="320" height="480" rx="14" fill="#fbf3e4" stroke="#d8c39a" stroke-width="2"/>
+        <rect x="0" y="0" width="320" height="480" rx="14" fill="#f7e9cd" stroke="#d8c39a" stroke-width="2"/>
         <g stroke="#ecdfc4" stroke-width="1">
           <line x1="32" y1="0" x2="32" y2="480"/><line x1="64" y1="0" x2="64" y2="480"/>
           <line x1="96" y1="0" x2="96" y2="480"/><line x1="128" y1="0" x2="128" y2="480"/>
@@ -412,7 +414,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
         <!-- 滑动手势提示线（原版 tutorial01 一排箭头 y=119） -->
         <line x1="48" y1="119" x2="272" y2="119" stroke="#ef8a3c" stroke-width="2.4" stroke-dasharray="9 7"/>
         <text x="50" y="112" font-size="12" fill="#b35c17" font-weight="bold"
-              style="paint-order:stroke;stroke:#fbf3e4;stroke-width:3px">✂ 滑动切绳提示线 y≈119</text>
+              style="paint-order:stroke;stroke:#f7e9cd;stroke-width:3px">✂ 滑动切绳提示线 y≈119</text>
         <!-- 绳子 -->
         <line x1="159" y1="51" x2="156" y2="139" stroke="#a9744f" stroke-width="4.5" stroke-linecap="round"/>
         <!-- 挂钩 -->
@@ -440,26 +442,26 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
     </div>
   </div>
 
-  <h3>🧮 坐标转换卡（课堂标准版 480×360 舞台）</h3>
+  <h3> 坐标转换卡（课堂标准版 480×360 舞台）</h3>
   <div class="callout tip">
-    <span class="ct">🎒 给学生用的简单公式（建议贴在课本上）</span>
+    <span class="ct"> 给学生用的简单公式（建议贴在课本上）</span>
     原版坐标原点在<b>左上角</b>，Scratch/TurboWarp 舞台原点在<b>正中心</b>。课堂简化版把 320×480 的世界等比缩小 0.75 放进 480×360 舞台：<br>
     <b>Scratch X = 原版X − 160</b>　　<b>Scratch Y = (240 − 原版Y) × 0.75</b>，得数四舍五入取整数即可（误差不超过 1 步）。
   </div>
   <table class="tb">
     <thead><tr><th>角色</th><th class="c">原版坐标 (x, y)</th><th class="c">课堂舞台坐标 (X, Y)</th><th>建议角色大小</th></tr></thead>
     <tbody>
-      <tr><td>🍬 糖果 Candy</td><td class="c">(156, 139)</td><td class="c"><b>(−4, 76)</b></td><td>约 35–45</td></tr>
-      <tr><td>🪝 挂钩 Grab</td><td class="c">(159, 51)</td><td class="c"><b>(−1, 142)</b></td><td>约 30</td></tr>
-      <tr><td>⭐ 星星 1</td><td class="c">(162, 236)</td><td class="c"><b>(2, 3)</b></td><td>约 30</td></tr>
-      <tr><td>⭐ 星星 2</td><td class="c">(161, 301)</td><td class="c"><b>(1, −46)</b></td><td>约 30</td></tr>
-      <tr><td>⭐ 星星 3</td><td class="c">(161, 367)</td><td class="c"><b>(1, −95)</b></td><td>约 30</td></tr>
-      <tr><td>👾 Om Nom</td><td class="c">(161, 433)</td><td class="c"><b>(1, −145)</b></td><td>约 55–65</td></tr>
+      <tr><td> 糖果 Candy</td><td class="c">(156, 139)</td><td class="c"><b>(−4, 76)</b></td><td>约 35–45</td></tr>
+      <tr><td> 挂钩 Grab</td><td class="c">(159, 51)</td><td class="c"><b>(−1, 142)</b></td><td>约 30</td></tr>
+      <tr><td>★ 星星 1</td><td class="c">(162, 236)</td><td class="c"><b>(2, 3)</b></td><td>约 30</td></tr>
+      <tr><td>★ 星星 2</td><td class="c">(161, 301)</td><td class="c"><b>(1, −46)</b></td><td>约 30</td></tr>
+      <tr><td>★ 星星 3</td><td class="c">(161, 367)</td><td class="c"><b>(1, −95)</b></td><td>约 30</td></tr>
+      <tr><td> Om Nom</td><td class="c">(161, 433)</td><td class="c"><b>(1, −145)</b></td><td>约 55–65</td></tr>
     </tbody>
   </table>
   <p class="small">⚠ 注意：本项目仓库里的完整复刻工程使用的是 <b>480×852 自定义舞台</b>与 1.5 倍缩放（公式见课程总览的「数据来源」框），和课堂标准版不是同一套坐标，<b>不要把两套数字填在同一个作品里</b>。</p>
 
-  <h3>⏱ 教学流程（第 1 次课 · 共 90 分钟：40′ + 课间 10′ + 40′）</h3>
+  <h3> 教学流程（第 1 次课 · 共 90 分钟：40′ + 课间 10′ + 40′）</h3>
   <div class="grid2">
     <div class="card">
       <h4 style="margin-top:0">上半场 0–40 分钟：看懂关卡，搭出舞台</h4>
@@ -482,9 +484,9 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
       </div>
     </div>
   </div>
-  <div class="break-note">☕ 40–50 分钟：课间休息 10 分钟——提醒学生先保存作品、起立活动；教师利用这 10 分钟检查进度落后学生的角色与变量。</div>
+  <div class="break-note"> 40–50 分钟：课间休息 10 分钟——提醒学生先保存作品、起立活动；教师利用这 10 分钟检查进度落后学生的角色与变量。</div>
 
-  <h3>🛠 分步搭建指南</h3>
+  <h3> 分步搭建指南</h3>
 
   <h4>步骤 1：准备舞台与角色（约 10 分钟）</h4>
   <ol>
@@ -519,7 +521,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
   </table>
 
   <h4>步骤 3：绿旗初始化（放在「糖果」角色里）</h4>
-  <pre class="blocks"><code>当 🚩 被点击
+  <pre class="blocks"><code>当 绿旗 被点击
 将 [游戏状态 v] 设为 (0)
 将 [星星数 v] 设为 (0)
 将 [绳子存在? v] 设为 (1)
@@ -533,7 +535,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
 
   <h4>步骤 4：让绳子跟着糖果（画笔扩展）</h4>
   <p>先在左下角「扩展」里添加 <b>画笔 / Pen</b>。在新建的 <code class="inline">绳子画笔</code> 角色中编写：</p>
-  <pre class="blocks"><code>当 🚩 被点击
+  <pre class="blocks"><code>当 绿旗 被点击
 隐藏
 全部擦除
 将笔的颜色设为 (#A9744F)
@@ -554,7 +556,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
   等待 (0) 秒                     ← 让出一帧，画面才会刷新
 结束</code></pre>
   <div class="callout warn">
-    <span class="ct">🐛 常见坑：绳子不出现 / 不跟随</span>
+    <span class="ct"> 常见坑：绳子不出现 / 不跟随</span>
     ① 确认添加了「画笔」扩展；② 每帧要先「全部擦除」再画，否则会涂成一团；③ 画笔角色可以隐藏，画笔轨迹仍然会显示在舞台上；④ 循环末尾的「等待 0 秒」不能省，它让 TurboWarp 有机会刷新画面。
   </div>
   <h4>步骤 5：切断绳子（本课最核心的交互）</h4>
@@ -564,7 +566,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
     <div class="card">
       <h4 style="margin-top:0"><span class="tag t1">方案 A · 基础</span>隐形判定绳角色</h4>
       <p>复制一个细长方形角色命名为 <code class="inline">绳判定</code>，放在挂钩与糖果之间（约 X −2、Y 109，大小拉成宽 8、高 70），造型可以画成棕色绳子，也可以把填充设为半透明。它代表「可以被切到的那一段绳子」。</p>
-      <pre class="blocks"><code>当 🚩 被点击
+      <pre class="blocks"><code>当 绿旗 被点击
 显示
 移到 x:(-2) y:(109)
 
@@ -587,7 +589,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
     <div class="card">
       <h4 style="margin-top:0"><span class="tag t3">方案 B · 进阶</span>滑动线段精确判定（贴近原版）</h4>
       <p>记录上一帧鼠标位置，把「旧鼠标点 → 新鼠标点」看成一条小线段，检测它是否与绳段（挂钩 → 糖果）相交。原版工程（High/Medium/Low 三档）采用的就是<b>滑动线段与绳段的精确线段相交</b>判定，而不是简单的中点半径。</p>
-      <pre class="blocks"><code>当 🚩 被点击
+      <pre class="blocks"><code>当 绿旗 被点击
 将 [旧鼠标X v] 设为 (鼠标的 x 坐标)
 将 [旧鼠标Y v] 设为 (鼠标的 y 坐标)
 
@@ -612,12 +614,12 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
   </div>
 
   <div class="callout orig">
-    <span class="ct">🔍 原版是怎么做的（教师知识背景，不要求学生掌握）</span>
+    <span class="ct"> 原版是怎么做的（教师知识背景，不要求学生掌握）</span>
     原版一根绳子在物理上由多个绳节点组成：节点数 <code class="inline">interior = ceil(绳长 / 30)</code>，每 30 个设计像素一段；切绳判定检测的是玩家滑动线段与<b>每一段绳段</b>是否相交。本仓库的复刻工程在提交 <code class="inline">59888b09</code> 中把三档实现统一修正为精确线段相交。课堂版用单条线段表示整根绳，是为了教学做的<b>简化模型</b>，不要对学生说「我们写的和原版完全一样」。
   </div>
 
   <h4>步骤 6：让糖果下落（重力循环，放在「糖果」角色）</h4>
-  <pre class="blocks"><code>当 🚩 被点击
+  <pre class="blocks"><code>当 绿旗 被点击
 // （接步骤 3 的初始化之后，同一段脚本继续）
 重复执行
   如果 &lt;&lt;(绳子存在?) = (0)&gt; 与 &lt;(游戏状态) = (0)&gt;&gt; 那么
@@ -638,7 +640,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
 
   <h4>步骤 7：收集三颗星星（每颗星角色各写一份）</h4>
   <pre class="blocks"><code>// 以「星星1」为例，星星2、星星3 复制后只需改声音/编号
-当 🚩 被点击
+当 绿旗 被点击
 显示
 
 重复执行
@@ -676,7 +678,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
 
   <h4>步骤 9：一键重置（R 键 / 按钮）</h4>
   <pre class="blocks"><code>// 舞台：统一重置所有数据
-当 🚩 被点击
+当 绿旗 被点击
 广播 [重置 v]
 
 当按下 [r v] 键
@@ -694,7 +696,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
 将 [Y速度 v] 设为 (0)</code></pre>
   <p class="small">各角色的「当接收到重置」分工：糖果回到起点并显示；三颗星分别显示；绳判定显示；绳子画笔的循环会因 <code class="inline">绳子存在? = 1</code> 自动重新画绳；结算横幅隐藏。</p>
 
-  <h3>🧪 第一关随堂测（点一点，立即反馈）</h3>
+  <h3> 第一关随堂测（点一点，立即反馈）</h3>
   <div class="quiz" data-answer="a" data-ok="第一关正是「一绳三星」的入门关。">
     <p class="q"><span class="qtag">第 1 题</span>原版第一关 1-1 里有几根绳子（挂钩）？</p>
     <button class="opt" data-opt="a">A. 1 根</button>
@@ -723,7 +725,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
 
   <div class="grid2">
     <div class="card">
-      <h4 style="margin-top:0">📌 关卡档案（原版数据）</h4>
+      <h4 style="margin-top:0"> 关卡档案（原版数据）</h4>
       <ul>
         <li>糖果：<b>(69, 203)</b>（舞台左侧）</li>
         <li>三个挂钩（从左到右）：<b>(52, 70) 绳长 90</b>、<b>(162, 69) 绳长 170</b>、<b>(275, 69) 绳长 320</b></li>
@@ -733,7 +735,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
       </ul>
     </div>
     <div class="card">
-      <h4 style="margin-top:0">🎓 与第一关的能力跃迁</h4>
+      <h4 style="margin-top:0"> 与第一关的能力跃迁</h4>
       <ul>
         <li>绳子从 <b>1 根 → 3 根</b>，且长度不同（90 / 170 / 320）；</li>
         <li>新工具：<b>列表</b>存数据、<b>克隆</b>造多个同类对象、<b>编号</b>区分「这是第几根绳」；</li>
@@ -743,7 +745,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
     </div>
   </div>
 
-  <h3>🗺 第二关坐标与切绳路线规划图</h3>
+  <h3> 第二关坐标与切绳路线规划图</h3>
   <div class="figure">
     <div class="svg-wrap">
       <svg viewBox="0 0 320 480" role="img" aria-label="第二关 1-2 坐标示意图">
@@ -791,22 +793,22 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
     </div>
   </div>
 
-  <h3>🧮 第二关课堂坐标表（标准 480×360 舞台，0.75 转换卡）</h3>
+  <h3> 第二关课堂坐标表（标准 480×360 舞台，0.75 转换卡）</h3>
   <table class="tb">
     <thead><tr><th>对象</th><th class="c">原版 (x, y)</th><th class="c">课堂 (X, Y)</th><th class="c">绳长（原版设计像素）</th></tr></thead>
     <tbody>
-      <tr><td>🍬 糖果</td><td class="c">(69, 203)</td><td class="c"><b>(−91, 28)</b></td><td class="c">—</td></tr>
-      <tr><td>🪝 挂钩 ①（左）</td><td class="c">(52, 70)</td><td class="c"><b>(−108, 128)</b></td><td class="c">90</td></tr>
-      <tr><td>🪝 挂钩 ②（中）</td><td class="c">(162, 69)</td><td class="c"><b>(2, 128)</b></td><td class="c">170</td></tr>
-      <tr><td>🪝 挂钩 ③（右）</td><td class="c">(275, 69)</td><td class="c"><b>(115, 128)</b></td><td class="c">320</td></tr>
-      <tr><td>⭐ 星 A（左）</td><td class="c">(54, 250)</td><td class="c"><b>(−106, −8)</b></td><td class="c">—</td></tr>
-      <tr><td>⭐ 星 B（左下）</td><td class="c">(53, 369)</td><td class="c"><b>(−107, −97)</b></td><td class="c">—</td></tr>
-      <tr><td>⭐ 星 C（右）</td><td class="c">(280, 250)</td><td class="c"><b>(120, −8)</b></td><td class="c">—</td></tr>
-      <tr><td>👾 Om Nom</td><td class="c">(264, 419)</td><td class="c"><b>(104, −134)</b></td><td class="c">—</td></tr>
+      <tr><td> 糖果</td><td class="c">(69, 203)</td><td class="c"><b>(−91, 28)</b></td><td class="c">—</td></tr>
+      <tr><td> 挂钩 ①（左）</td><td class="c">(52, 70)</td><td class="c"><b>(−108, 128)</b></td><td class="c">90</td></tr>
+      <tr><td> 挂钩 ②（中）</td><td class="c">(162, 69)</td><td class="c"><b>(2, 128)</b></td><td class="c">170</td></tr>
+      <tr><td> 挂钩 ③（右）</td><td class="c">(275, 69)</td><td class="c"><b>(115, 128)</b></td><td class="c">320</td></tr>
+      <tr><td>★ 星 A（左）</td><td class="c">(54, 250)</td><td class="c"><b>(−106, −8)</b></td><td class="c">—</td></tr>
+      <tr><td>★ 星 B（左下）</td><td class="c">(53, 369)</td><td class="c"><b>(−107, −97)</b></td><td class="c">—</td></tr>
+      <tr><td>★ 星 C（右）</td><td class="c">(280, 250)</td><td class="c"><b>(120, −8)</b></td><td class="c">—</td></tr>
+      <tr><td> Om Nom</td><td class="c">(264, 419)</td><td class="c"><b>(104, −134)</b></td><td class="c">—</td></tr>
     </tbody>
   </table>
 
-  <h3>⏱ 教学流程（第 2 次课 · 共 90 分钟：40′ + 课间 10′ + 40′）</h3>
+  <h3> 教学流程（第 2 次课 · 共 90 分钟：40′ + 课间 10′ + 40′）</h3>
   <div class="grid2">
     <div class="card">
       <h4 style="margin-top:0">上半场 0–40 分钟：把三根绳「装进列表」</h4>
@@ -828,9 +830,9 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
       </div>
     </div>
   </div>
-  <div class="break-note">☕ 40–50 分钟：课间休息 10 分钟——提醒学生保存第二关作品；教师利用课间确认列表与克隆脚本，准备下半场的调参演示。</div>
+  <div class="break-note"> 40–50 分钟：课间休息 10 分钟——提醒学生保存第二关作品；教师利用课间确认列表与克隆脚本，准备下半场的调参演示。</div>
 
-  <h3>🛠 分步搭建指南</h3>
+  <h3> 分步搭建指南</h3>
 
   <h4>步骤 1：建立四个列表（注意 Scratch 列表编号从 <u>1</u> 开始）</h4>
   <p>在变量面板点「建立一个列表」，适用于所有角色，依次建立并填入（也可以用脚本在绿旗时清空并加入，避免手工填错）：</p>
@@ -845,7 +847,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
     </tbody>
   </table>
   <pre class="blocks"><code>// 舞台或「绳子管理」角色：绿旗初始化列表（推荐，保证重置数据一致）
-当 🚩 被点击
+当 绿旗 被点击
 删除 [挂钩X v] 的全部项目
 将 [-108] 加入 [挂钩X v]
 将 [2]    加入 [挂钩X v]
@@ -871,7 +873,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
   <h4>步骤 2：用克隆做出三根绳（一个绳角色 + 本地变量「绳号」）</h4>
   <p>新建角色 <code class="inline">绳克隆</code>，画一个 <b>100×6</b> 像素的棕色横条造型（造型中心在正中）。为该角色建立<b>仅适用于当前角色</b>的变量 <code class="inline">绳号</code>，这样每个克隆拥有自己的编号副本。</p>
   <pre class="blocks"><code>// 绳克隆 · 主体（只负责克隆，自己隐藏）
-当 🚩 被点击
+当 绿旗 被点击
 隐藏
 删除此角色的全部克隆
 等待 (0.1) 秒
@@ -903,13 +905,13 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
   等待 (0.02) 秒
 结束</code></pre>
   <div class="callout tip">
-    <span class="ct">🧩 为什么用克隆和编号？</span>
+    <span class="ct"> 为什么用克隆和编号？</span>
     三根绳的行为几乎完全一样（跟随、判定、被切），只有「我对应列表第几行」不同。克隆让我们只写一遍脚本；<code class="inline">绳号</code> 让 3 个克隆分别读写 <code class="inline">绳存在</code> 的第 1/2/3 项。以后要加第 4 根绳，只要改列表和克隆次数。
   </div>
 
   <h4>步骤 3：用画笔统一画出三根绳（数据与显示分离）</h4>
   <pre class="blocks"><code>// 「绳子画笔」角色
-当 🚩 被点击
+当 绿旗 被点击
 隐藏
 全部擦除
 重复执行
@@ -938,7 +940,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
     <li>于是<b>最后切哪根绳，决定糖果的水平方向</b>——切绳顺序由此变得重要。</li>
   </ul>
   <pre class="blocks"><code>// 「糖果」角色
-当 🚩 被点击
+当 绿旗 被点击
 将 [糖果X v] 设为 (-91)
 将 [糖果Y v] 设为 (28)
 将 [水平速度 v] 设为 (0)
@@ -980,7 +982,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
   等待 (0.03) 秒
 结束</code></pre>
   <div class="callout warn">
-    <span class="ct">🎛 调参就是在做「工程实验」</span>
+    <span class="ct"> 调参就是在做「工程实验」</span>
     推力表 <code class="inline">[4, 0, −4]</code>、重力 <code class="inline">−0.4</code>、地面摩擦 <code class="inline">0.85</code> 都不是标准答案。让学生每次只改一个数，记录糖果落点与星星收集情况——这正是「假设 → 实验 → 观察变量 → 调整」的工程思维。若班级基础较好，可把模型升级为<b>绳长约束</b>（糖果离挂钩超过绳长时拉回）或简单单摆；教师手册附有思路。
   </div>
 
@@ -1001,17 +1003,17 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
   建立 [我自己 v] 的克隆
 结束</code></pre>
 
-  <h3>🏆 分层挑战任务</h3>
+  <h3> 分层挑战任务</h3>
   <table class="tb">
     <thead><tr><th class="c" style="width:90px">级别</th><th>挑战</th><th>涉及知识</th></tr></thead>
     <tbody>
-      <tr><td class="c">⭐ 基础</td><td>三根绳都能被逐一切断并消失；按 R 能完整重置；糖果最终能到 Om Nom。</td><td>列表、克隆、事件、重置</td></tr>
-      <tr><td class="c">⭐⭐ 进阶</td><td>通过调整切绳顺序与推力参数，让糖果至少收集 1–2 颗星再过关；屏幕显示星级。</td><td>变量调参、路线规划、碰撞</td></tr>
-      <tr><td class="c">⭐⭐⭐ 挑战</td><td>尝试收集全部 3 颗星；加入切绳轨迹特效与音效；用「列表数据驱动」增加一个关卡切换按钮（1-1 ↔ 1-2）。</td><td>数据抽象、克隆池、广播、多关卡</td></tr>
+      <tr><td class="c">★ 基础</td><td>三根绳都能被逐一切断并消失；按 R 能完整重置；糖果最终能到 Om Nom。</td><td>列表、克隆、事件、重置</td></tr>
+      <tr><td class="c">★★ 进阶</td><td>通过调整切绳顺序与推力参数，让糖果至少收集 1–2 颗星再过关；屏幕显示星级。</td><td>变量调参、路线规划、碰撞</td></tr>
+      <tr><td class="c">★★★ 挑战</td><td>尝试收集全部 3 颗星；加入切绳轨迹特效与音效；用「列表数据驱动」增加一个关卡切换按钮（1-1 ↔ 1-2）。</td><td>数据抽象、克隆池、广播、多关卡</td></tr>
     </tbody>
   </table>
 
-  <h3>🧪 第二关随堂测</h3>
+  <h3> 第二关随堂测</h3>
   <div class="quiz" data-answer="b" data-ok="Scratch/TurboWarp 列表的第一项编号是 1，不是 0；这是最容易出 bug 的地方。">
     <p class="q"><span class="qtag">第 1 题</span>Scratch/TurboWarp 列表里的第一项，编号是多少？</p>
     <button class="opt" data-opt="a">A. 0</button>
@@ -1037,8 +1039,8 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
 <!-- ================= ④ 学生任务单 ================= -->
 <section class="page" id="sheet">
   <h2 class="sec-title">④ 学生任务单（可打印）</h2>
-  <div class="card no-print" style="background:var(--teal-l); border-color:#bfe08f;">
-    填写说明：可以直接在电脑上勾选任务（会自动保存在这台电脑的浏览器里），也可以点左侧「🖨️ 打印 / 另存 PDF」打印成纸质任务单，用笔填写。
+  <div class="card no-print" style="background:var(--teal-l); border-color:#d6df9a;">
+    填写说明：可以直接在电脑上勾选任务（会自动保存在这台电脑的浏览器里），也可以点左侧「 打印 / 另存 PDF」打印成纸质任务单，用笔填写。
   </div>
 
   <div class="card">
@@ -1141,7 +1143,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
   <h2 class="sec-title">⑤ 一键启动课件网站（Python 3.8.10）</h2>
 
   <div class="callout tip">
-    <span class="ct">📌 先看这里：课件、素材、游戏已经合成一个网站</span>
+    <span class="ct"> 先看这里：课件、素材、游戏已经合成一个网站</span>
     这份资料现在只有<b>一个入口</b>：双击 <code class="inline">assets_site</code> 里的一键启动脚本，浏览器打开
     <code class="inline">http://127.0.0.1:8790/</code>，顶部三个标签页分别是
     <b>课程</b>（就是本页）、<b>素材</b>（原版素材浏览与下载）、<b>游戏</b>（10 关 <code class="inline">.sb3</code> 工程下载）。
@@ -1149,7 +1151,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
     <b>本课不讲授 Python 编程，Python 在这里只是一个「开服务器的小工具」。</b>
   </div>
 
-  <h3>🧰 第一步：确认电脑上有 Python 3.8.10</h3>
+  <h3> 第一步：确认电脑上有 Python 3.8.10</h3>
   <ol>
     <li>按 <code class="inline">Win + R</code>，输入 <code class="inline">cmd</code>，回车，打开黑色命令行窗口。</li>
     <li>输入下面的命令后回车：
@@ -1168,8 +1170,8 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
   </div>
 
   <h3>▶ 第二步：双击一键启动脚本</h3>
-  <p>Windows：📁 <code class="inline">CutTheRope\assets_site\一键启动-Windows.bat</code><br>
-     macOS：📁 <code class="inline">CutTheRope/assets_site/一键启动-macOS.command</code></p>
+  <p>Windows： <code class="inline">CutTheRope\assets_site\一键启动-Windows.bat</code><br>
+     macOS： <code class="inline">CutTheRope/assets_site/一键启动-macOS.command</code></p>
   <p><b>双击它</b>，脚本会先扫描素材、挑一个空闲端口（默认 <code class="inline">8790</code>），再优先用 Chrome 打开整站首页；黑窗口里出现 <code class="inline">地址：http://127.0.0.1:8790/...</code> 表示成功。<b>上课期间不要关闭这个黑色窗口</b>；关闭它即停止服务器。</p>
   <table class="tb">
     <thead><tr><th style="width:170px">操作 / 现象</th><th>说明</th></tr></thead>
@@ -1182,7 +1184,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
     </tbody>
   </table>
 
-  <h3>⌨ 备用方法：手敲命令（教师演示用）</h3>
+  <h3> 备用方法：手敲命令（教师演示用）</h3>
   <p>如果一键脚本被机房策略拦截，可以手动启动（每行回车）：</p>
   <pre class="codewrap"><code>C:
 cd C:\Users\kifary\Desktop\MyTurboWarpGames\CutTheRope\assets_site
@@ -1190,7 +1192,7 @@ python server.py 8790</code></pre>
   <p>站点根目录是 <code class="inline">CutTheRope\</code>，所以 <code class="inline">/course/</code>、<code class="inline">/assets/</code>、<code class="inline">/build/high/</code> 都在同一个地址下，不需要再开第二个服务器。</p>
   <p class="small">course 目录里还留着一个 <code class="inline">启动课件服务器.bat</code>，它只把课件单页挂在 8000 端口，是整合前的备用脚本；上课统一用上面的一键启动。</p>
 
-  <h3>🏫 学生机访问教师机整站（机房局域网，可选）</h3>
+  <h3> 学生机访问教师机整站（机房局域网，可选）</h3>
   <ol>
     <li>教师机启动时用第二个参数绑定所有网卡：
       <pre class="codewrap"><code>cd C:\Users\kifary\Desktop\MyTurboWarpGames\CutTheRope\assets_site
@@ -1201,7 +1203,7 @@ python server.py 8790 0.0.0.0</code></pre>
     <li>若学生机打不开：检查教师机 Windows 防火墙是否允许 Python 在专用网络通信（首次启动时弹窗请勾选「专用网络」并允许）；确认所有机器在同一局域网/同一机房网段。</li>
   </ol>
 
-  <h3>🧩 和其他本地服务器的关系（教师参考）</h3>
+  <h3> 和其他本地服务器的关系（教师参考）</h3>
   <p>上课用整站服务器就够了；下面两条是项目开发/单页备课时的备选，互不冲突。</p>
   <table class="tb">
     <thead><tr><th>用途</th><th>服务目录</th><th>启动方式</th><th>访问地址</th></tr></thead>
@@ -1212,7 +1214,7 @@ python server.py 8790 0.0.0.0</code></pre>
     </tbody>
   </table>
   <div class="callout orig">
-    <span class="ct">✅ 课前 3 分钟检查清单</span>
+    <span class="ct"> 课前 3 分钟检查清单</span>
     ① 双击一键启动能看到 <b>课程 / 素材 / 游戏</b> 三个标签页；② 课程页左侧六个导航都能跳转；③ 素材页点卡片能看大图与图集逐帧；④ 游戏页能下载整包与单关 sb3；⑤ 任务单勾选后刷新页面仍在；⑥ 用浏览器「打印 → 另存 PDF」预览任务单为一页或两页、答案折叠区在打印时展开。
   </div>
 </section>
@@ -1220,7 +1222,7 @@ python server.py 8790 0.0.0.0</code></pre>
 <section class="page" id="teacher">
   <h2 class="sec-title">⑥ 教师答案与调试手册</h2>
 
-  <h3>📝 任务一坐标读数答案</h3>
+  <h3> 任务一坐标读数答案</h3>
   <details class="answer">
     <summary>展开 / 收起：第一关 1-1 答案</summary>
     <div class="ans-body">
@@ -1252,7 +1254,7 @@ python server.py 8790 0.0.0.0</code></pre>
     </div>
   </details>
 
-  <h3>✅ 随堂测答案</h3>
+  <h3> 随堂测答案</h3>
   <table class="tb">
     <thead><tr><th>位置</th><th class="c">题号</th><th class="c">答案</th><th>讲解要点</th></tr></thead>
     <tbody>
@@ -1265,7 +1267,7 @@ python server.py 8790 0.0.0.0</code></pre>
     </tbody>
   </table>
 
-  <h3>🐛 高频问题调试手册（按现象查）</h3>
+  <h3> 高频问题调试手册（按现象查）</h3>
   <table class="tb">
     <thead><tr><th style="width:200px">现象</th><th>优先检查</th><th>常见原因与修法</th></tr></thead>
     <tbody>
@@ -1283,7 +1285,7 @@ python server.py 8790 0.0.0.0</code></pre>
     </tbody>
   </table>
 
-  <h3>🔬 教师进阶参考：滑动线段与绳段相交（Python 3.8 代码）</h3>
+  <h3> 教师进阶参考：滑动线段与绳段相交（Python 3.8 代码）</h3>
   <p>这是第一关方案 B 背后的标准算法，供教师自己理解或给信息学兴趣小组展示，<b>不要求小学生编写</b>。以下代码兼容 Python 3.8.10（仅用标准库）：</p>
   <pre><code>def cross(ax, ay, bx, by):
     """二维向量叉积：判断 b 在 a 的左侧(正)还是右侧(负)。"""
@@ -1309,7 +1311,7 @@ cut = segments_intersect((-30, 120), (30, 118), (-1, 142), (-4, 76))
 print("是否切中绳子：", cut)   # 输出：是否切中绳子： True</code></pre>
   <p class="small">本仓库的完整复刻实现（<code class="inline">CutTheRope/tools/build_high.py</code> 等生成的三档工程）把该判定应用到每一段绳节点段上，并配合 Verlet 距离约束模拟多节绳物理；课堂版用单线段 + 简化重力/推力模型，是教学近似，二者不要混为一谈。</p>
 
-  <h3>📊 评价量规建议（两次 90 分钟课堂可直接打星）</h3>
+  <h3> 评价量规建议（两次 90 分钟课堂可直接打星）</h3>
   <table class="tb">
     <thead><tr><th style="width:120px">维度</th><th>1 ★ 入门</th><th>2 ★ 达标</th><th>3 ★ 优秀</th></tr></thead>
     <tbody>
@@ -1321,7 +1323,7 @@ print("是否切中绳子：", cut)   # 输出：是否切中绳子： True</cod
     </tbody>
   </table>
 
-  <h3>🎒 课前准备清单（教师）</h3>
+  <h3> 课前准备清单（教师）</h3>
   <ol>
     <li>分发包 <code class="inline">assets_site\runtime\</code> 里已带 Python 3.8.10，机房没装 Python 也能跑；若该目录缺失，按 ⑤ 装 3.8.10 并勾选 PATH；</li>
     <li>把整个 <code class="inline">CutTheRope</code> 文件夹复制到教师机（U盘/共享盘均可），确认其中有 <code class="inline">course</code>、<code class="inline">assets_site</code>、<code class="inline">assets</code>、<code class="inline">build</code>；</li>
@@ -1331,7 +1333,7 @@ print("是否切中绳子：", cut)   # 输出：是否切中绳子： True</cod
     <li>准备简笔画素材即可，<b>不需要</b>原版游戏图片；要演示完整复刻工程，直接在「游戏」标签页下载 sb3 拖进 TurboWarp。</li>
   </ol>
 
-  <h3>📐 课件中的简化与近似（如实告知学生与听课老师）</h3>
+  <h3> 课件中的简化与近似（如实告知学生与听课老师）</h3>
   <table class="tb">
     <thead><tr><th>方面</th><th>原版 / 本项目复刻工程</th><th>本课件课堂版</th></tr></thead>
     <tbody>

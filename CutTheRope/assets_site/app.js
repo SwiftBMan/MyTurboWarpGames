@@ -70,6 +70,10 @@
 
     if (main) {
       var hero = el('div', 'game-main');
+      var candy = el('img', 'gm-candy');
+      candy.src = '/build/high/images/candy_01_hd.png';
+      candy.alt = '糖果';
+      hero.appendChild(candy);
       var txt = el('div', 'gm-txt');
       txt.appendChild(el('h3', null, 'ctr_high.sb3 · 10 关整包'));
       txt.appendChild(el('p', null, '完整复刻工程，10 关数据驱动，切绳 / 星星 / 泡泡 / 通关判定齐全。文件 ' +
@@ -90,6 +94,13 @@
       levels.forEach(function (it) {
         var m = /_1_(\d+)$/.exec(it.name);
         var card = el('div', 'game-card');
+        if (m) {
+          var th = el('img', 'gc-thumb');
+          th.loading = 'lazy';
+          th.alt = '第 ' + m[1] + ' 关';
+          th.src = '/build/high/images/lab_' + (parseInt(m[1], 10) - 1) + '.png';
+          card.appendChild(th);
+        }
         card.appendChild(el('div', 'gc-lv', m ? 'Lv ' + m[1] : it.name));
         card.appendChild(el('div', 'gc-file', it.file + ' · ' + it.sizeText));
         var a2 = el('a', 'btn', '下载单关');
