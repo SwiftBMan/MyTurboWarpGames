@@ -277,6 +277,9 @@ def build(levels=None, out=None, img_dir=None):
     L_p0, L_pc, L_c0, L_cc, L_r0, L_rc, L_tail = [], [], [], [], [], [], []
     TxtK1, TxtCx1, TxtCy1 = [], [], []
     TxtK2, TxtCx2, TxtCy2 = [], [], []
+    # special=1 的教程元素是「第二阶段提示」：原版 1_5 里只有泡泡把糖果托到位时才该出现
+    TxtSp1, TxtSp2 = [], []
+    Sg2K, Sg2X, Sg2Y = [], [], []
     SgK, HandOn, HandX, HandY, TutHold = [], [], [], [], []
     LabK, LabCx, LabCy = [], [], []
     for li, name in enumerate(LEVELS):
@@ -360,12 +363,18 @@ def build(levels=None, out=None, img_dir=None):
                 cx = float(a["x"]) - pad / 2.0 + (w / 2.0) / 2.0
                 cy = float(a["y"]) - pad / 2.0 + (h / 2.0) / 2.0
             keys.append(key); cxs.append(round(cx, 2)); cys.append(round(cy, 2))
+            (TxtSp1 if slot == 0 else TxtSp2).append(
+                1 if (slot < len(texts) and int(texts[slot].get("special", 0)) == 1) else 0)
         # 教程图形（虚线/箭头）整幅覆盖层 + 手指初始坐标（special=2 横向滑动）
         signs = lv["signs"]
-        sgkey = ""
-        if any(t != "tutorial10" for t, _ in signs):
-            ov = A.tutorial_overlay_png(signs)
-            sgkey = "signs_%d" % li
+        signs = [(t, a) for t, a in signs if t != "tutorial10"]
+        signs1 = [(t, a) for t, a in signs if int(a.get("special", 0)) != 1]
+        signs2 = [(t, a) for t, a in signs if int(a.get("special", 0)) == 1]
+
+        def _overlay(sg, sgkey):
+            if not sg:
+                return ""
+            ov = A.tutorial_overlay_png(sg)
             pp = os.path.join(HIGH, "images", sgkey + ".png")
             ov.save(pp, "PNG", optimize=True)
             entries[sgkey] = {
@@ -373,8 +382,15 @@ def build(levels=None, out=None, img_dir=None):
                 "frames": [{"x": 0, "y": 0, "w": ov.width, "h": ov.height, "ox": 0, "oy": 0}],
             }
             images[sgkey] = (pp, "image/png")
+            return sgkey
+
+        sgkey = _overlay(signs1, "signs_%d" % li)
+        sg2key = _overlay(signs2, "signs2_%d" % li)
         SgK.append(sgkey)
-        hand = next((a for t, a in signs if t == "tutorial10"), None)
+        Sg2K.append(sg2key)
+        Sg2X.append(round(float(signs2[0][1]["x"]), 3) if signs2 else 0)
+        Sg2Y.append(round(float(signs2[0][1]["y"]), 3) if signs2 else 0)
+        hand = next((a for t, a in lv["signs"] if t == "tutorial10"), None)
         HandOn.append(1 if hand else 0)
         HandX.append(round(float(hand["x"]), 3) if hand else 0)
         HandY.append(round(float(hand["y"]), 3) if hand else 0)
@@ -421,6 +437,8 @@ def build(levels=None, out=None, img_dir=None):
         ("pointCount", 0), ("p0", 1), ("conCount", 0), ("c0", 1),
         ("ropeCount", 0), ("r0", 1), ("tailIdx", 1),
         ("tFrame", 0), ("tick", 0), ("tutTick", 0), ("ht", 0), ("hpos", 0), ("cbTick", 0),
+        # 第二阶段提示（special=1）：h2On=已满足出现条件，h2Tick=淡入计时，ta2=其透明度
+        ("h2On", 0), ("h2Tick", 0), ("h2dx", 0), ("h2dy", 0), ("h2d", 0), ("ta2", 0),
         ("sbPh", 0), ("sbU", 0), ("sbOff", 0),
         ("ta", 1), ("ha", 1), ("hu", 0),
         ("winShown", 0), ("winK", 0), ("winX0", 0), ("winY0", 0),
@@ -468,6 +486,8 @@ def build(levels=None, out=None, img_dir=None):
     P.glist("TxtK1", TxtK1); P.glist("TxtCx1", TxtCx1); P.glist("TxtCy1", TxtCy1)
     P.glist("TxtK2", TxtK2); P.glist("TxtCx2", TxtCx2); P.glist("TxtCy2", TxtCy2)
     P.glist("SgK", SgK); P.glist("HandOn", HandOn)
+    P.glist("Sg2K", Sg2K); P.glist("Sg2X", Sg2X); P.glist("Sg2Y", Sg2Y)
+    P.glist("TxtSp1", TxtSp1); P.glist("TxtSp2", TxtSp2)
     P.glist("HandX", HandX); P.glist("HandY", HandY); P.glist("TutHold", TutHold)
     P.glist("LabK", LabK); P.glist("LabCx", LabCx); P.glist("LabCy", LabCy)
 
@@ -524,6 +544,7 @@ def build(levels=None, out=None, img_dir=None):
         setv("bubPop", 0), setv("popHit", 0),
         setv("state", 0), setv("starGot", 0), setv("starSnd", "star_1"),
         setv("tutTick", 0), setv("ht", 0), setv("hpos", 0), setv("cbTick", 0),
+        setv("h2On", 0), setv("h2Tick", 0), setv("ta2", 0),
         setv("winShown", 0), setv("winK", 0), setv("winX0", 0), setv("winY0", 0),
         setv("tFrame", 0),
         setv("anim", 0), setv("aIdx", 0), setv("aTick", 0),
@@ -874,6 +895,22 @@ def build(levels=None, out=None, img_dir=None):
         # 原版 tutorials 数组（TutorialText 教程文本）紧跟 target 之后绘制，
         # 位于 bungees(绳索/挂钩)/stars/candy 之下；所有教程元素共用同一显隐：
         # 0→1(1.0s) 淡入，保持到 5.7s，最后 0.5s 与第二次循环的手指一起淡出(共 6.2s)。
+        # 例外：XML 里 special="1" 的教程元素属于「第二阶段提示」（1_5 的「用手指戳破泡泡」
+        # 文本 + tutorial05 光圈）。这组元素不能在开局就淡入淡出：它们表示「现在可以戳这个泡泡了」，
+        # 所以随「糖果被泡泡接管」(bubState=2) 出现，并在扎破后立刻消失；光圈还要跟随泡泡，
+        # 否则泡泡一路升到 y≈19 时光圈仍钉在 XML 写的 (218,78)，会明显错位。
+        setv("ta2", 0),
+        if_(and_(not_(eq(item("Sg2K", var("level")), "")), eq(var("winShown"), 0)), [
+            if_(eq(var("bubState"), 2), [setv("h2On", 1)]),
+            if_(not_(eq(var("bubState"), 2)), [setv("h2On", 0)]),
+            ifelse(eq(var("h2On"), 1), [
+                chgv("h2Tick", 1),
+                if_(gt(var("h2Tick"), 12), [setv("h2Tick", 12)]),
+                setv("ta2", div(var("h2Tick"), 12)),
+            ], [
+                setv("h2Tick", 0),
+            ]),
+        ]),
         if_(and_(eq(var("winShown"), 0),
                  lt(var("tutTick"), add(45, item("TutHold", var("level"))))), [
             ifelse(lt(var("tutTick"), 30), [
@@ -886,15 +923,32 @@ def build(levels=None, out=None, img_dir=None):
                     setv("ta", 1),
                 ]),
             ]),
-            if_(not_(eq(item("TxtK1", var("level")), "")), [
+            if_(and_(not_(eq(item("TxtK1", var("level")), "")),
+                     eq(item("TxtSp1", var("level")), 0)), [
                 draw(item("TxtK1", var("level")), 0,
                      item("TxtCx1", var("level")), add(item("TxtCy1", var("level")), WOFF),
                      alpha=var("ta")),
             ]),
-            if_(not_(eq(item("TxtK2", var("level")), "")), [
+            if_(and_(not_(eq(item("TxtK2", var("level")), "")),
+                     eq(item("TxtSp2", var("level")), 0)), [
                 draw(item("TxtK2", var("level")), 0,
                      item("TxtCx2", var("level")), add(item("TxtCy2", var("level")), WOFF),
                      alpha=var("ta")),
+            ]),
+        ]),
+        # 第二阶段提示文本（special=1）：随光圈一起出现，透明度 ta2 由泡泡位置驱动
+        if_(gt(var("ta2"), 0), [
+            if_(and_(not_(eq(item("TxtK1", var("level")), "")),
+                     eq(item("TxtSp1", var("level")), 1)), [
+                draw(item("TxtK1", var("level")), 0,
+                     item("TxtCx1", var("level")), add(item("TxtCy1", var("level")), WOFF),
+                     alpha=var("ta2")),
+            ]),
+            if_(and_(not_(eq(item("TxtK2", var("level")), "")),
+                     eq(item("TxtSp2", var("level")), 1)), [
+                draw(item("TxtK2", var("level")), 0,
+                     item("TxtCx2", var("level")), add(item("TxtCy2", var("level")), WOFF),
+                     alpha=var("ta2")),
             ]),
         ]),
         # 教程手指（tutorial10 special=2）：按用户确认的层级位于糖果/绳索下方
@@ -1051,6 +1105,16 @@ def build(levels=None, out=None, img_dir=None):
         if_(and_(and_(not_(eq(item("SgK", var("level")), "")), eq(var("winShown"), 0)),
                  lt(var("tutTick"), add(45, item("TutHold", var("level"))))), [
             draw(item("SgK", var("level")), 0, 160, 284, alpha=var("ta")),
+        ]),
+        # 第二阶段图形（special=1，如 1_5 的 tutorial05 戳泡泡光圈）：随 ta2 出现，
+        # 并按「泡泡相对 XML 锚点的位移」整体平移，让光圈始终套在当前泡泡上
+        if_(gt(var("ta2"), 0), [
+            if_(not_(eq(item("Sg2K", var("level")), "")), [
+                draw(item("Sg2K", var("level")), 0,
+                     add(160, sub(var("bubX"), item("Sg2X", var("level")))),
+                     add(284, sub(var("bubY"), item("Sg2Y", var("level")))),
+                     alpha=var("ta2")),
+            ]),
         ]),
         # 原版 gameWon 后延迟 2.0s 才进入过关结算（期间播放咀嚼/进食动画）
         if_(and_(eq(var("state"), 1), eq(var("winShown"), 1)), [
