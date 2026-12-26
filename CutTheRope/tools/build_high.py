@@ -926,19 +926,35 @@ def build(levels=None, out=None, img_dir=None):
         # 位于 bungees(绳索/挂钩)/stars/candy 之下；所有教程元素共用同一显隐：
         # 0→1(1.0s) 淡入，保持到 5.7s，最后 0.5s 与第二次循环的手指一起淡出(共 6.2s)。
         # 例外：XML 里 special="1" 的教程元素属于「第二阶段提示」（1_5 的「用手指戳破泡泡」
-        # 文本 + tutorial05 光圈）。这组元素不能在开局就淡入淡出：它们表示「现在可以戳这个泡泡了」，
-        # 所以随「糖果被泡泡接管」(bubState=2) 出现，并在扎破后立刻消失；光圈还要跟随泡泡，
-        # 否则泡泡一路升到 y≈19 时光圈仍钉在 XML 写的 (218,78)，会明显错位。
+        # 文本 + tutorial05 光圈）。原版触发条件在 GameScene::simulationUpdate：
+        #   special == 1 && <标志位> == 0 && candyBubble != nil && candy.y < 100 && candy.x > 200
+        # （100/200 为 320×480 基准常量，高分辨率设备按 2×/4× 放大），成立那一刻把 special
+        # 清零并对 special==1 的教程调用 playTimeline:0，因此只播一次。
+        # 注意不是一进泡泡就提示：要等泡泡托着糖果升到接近最高点（本关绳长决定停点 y≈74.5，
+        # 所以在 y 刚跌破 100 时触发）；光圈位置就是 XML 写的 (218,78)，不跟随泡泡。
+        # 时间线（原版 timeline 0 的 4 个关键帧）：淡入 1.0s → 保持 10.0s → 淡出 0.5s。
         setv("ta2", 0),
         if_(and_(not_(eq(item("Sg2K", var("level")), "")), eq(var("winShown"), 0)), [
-            if_(eq(var("bubState"), 2), [setv("h2On", 1)]),
-            if_(not_(eq(var("bubState"), 2)), [setv("h2On", 0)]),
-            ifelse(eq(var("h2On"), 1), [
+            if_(and_(eq(var("bubState"), 2),
+                     and_(lt(item("pY", var("tailIdx")), 100),
+                          gt(item("pX", var("tailIdx")), 200))), [
+                setv("h2On", 1),
+            ]),
+            if_(eq(var("h2On"), 1), [
                 chgv("h2Tick", 1),
-                if_(gt(var("h2Tick"), 12), [setv("h2Tick", 12)]),
-                setv("ta2", div(var("h2Tick"), 12)),
-            ], [
-                setv("h2Tick", 0),
+                ifelse(lt(var("h2Tick"), 30), [
+                    setv("ta2", div(var("h2Tick"), 30)),
+                ], [
+                    ifelse(lt(var("h2Tick"), 330), [
+                        setv("ta2", 1),
+                    ], [
+                        ifelse(lt(var("h2Tick"), 345), [
+                            setv("ta2", div(sub(345, var("h2Tick")), 15)),
+                        ], [
+                            setv("h2On", 2),
+                        ]),
+                    ]),
+                ]),
             ]),
         ]),
         if_(and_(eq(var("winShown"), 0),
