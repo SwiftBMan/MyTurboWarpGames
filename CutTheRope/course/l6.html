@@ -45,11 +45,11 @@
 <section class="hero">
   <div class="kicker">第 6 课 · 90 分钟 · 时机</div>
   <h1>什么时候扎破泡泡</h1>
-  <p>泡泡会一直把糖果往上送，你得在对的高度点破它。难点不在代码（16 块），在「早一点吃不到星、晚一点飞出画面」。</p>
-  <div class="pills"><span class="pill">关卡 1-6 · 1 绳 + 1 泡</span><span class="pill">缺口：step 第 5 段（16 块）</span><span class="pill">保底 = 能点破且吃满三颗星</span></div>
+  <p>泡泡会一直把糖果往上送，你得在对的高度点破它。难点不在代码（7 块），在「早一点吃不到星、晚一点飞出画面」。</p>
+  <div class="pills"><span class="pill">关卡 1-6 · 1 绳 + 1 泡</span><span class="pill">缺口：step 第 5 段（7 块）</span><span class="pill">保底 = 能点破且吃满三颗星</span></div>
 </section><section class="page" id="goal">
   <h2 class="sec-title">一、本课保底目标（人人必达）</h2>
-<div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li>打开 <b>ctr_course_1_6.sb3</b>：1-6 是 1 根短绳 + 1 个泡泡，三颗星从下到上排成一条竖线；</li><li><b>本课缺口是 step 第 5 段：戳破泡泡</b>（16 块）；</li><li>挖掉后：泡泡会带着糖果一直往上飞，永远出不了泡，也吃不到最上面那颗星；</li><li>补上后：在合适高度点一下泡泡就破，糖果脱出下落；</li><li>本关难点是<b>扎破的时机</b>：早了吃不到上面的星，晚了糖果顶出画面。</li></ol></div>
+<div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li>打开 <b>ctr_course_1_6.sb3</b>：1-6 是 1 根短绳 + 1 个泡泡，三颗星从下到上排成一条竖线；</li><li><b>本课缺口是 step 第 5 段：戳破泡泡</b>（7 块）；</li><li>挖掉后：泡泡会带着糖果一直往上飞，永远出不了泡，也吃不到最上面那颗星；</li><li>补上后：在合适高度点一下泡泡就破，糖果脱出下落；</li><li>本关难点是<b>扎破的时机</b>：早了吃不到上面的星，晚了糖果顶出画面。</li></ol></div>
 </section><section class="page" id="dl">
   <h2 class="sec-title">二、本课文件（点这里下载，不用去汇总页找）</h2>
 
@@ -100,7 +100,7 @@
         <b>「★★★ 课堂初始工程 · 第 6 课任务」</b>，点开就是逐条要求。</li>
   </ol>
   <p>被挖掉的是：<b>第 4 段 · 泡泡上升</b>。它在 <code class="inline">step</code> 里的位置：</p>
-  <table class="tb "><thead><tr><th>段</th><th>积木形态</th><th>块数</th><th>这一段在做什么</th><th></th></tr></thead><tbody><tr><td>1</td><td>repeat 2</td><td>39</td><td>Verlet 积分 + 30 轮松弛</td><td></td></tr><tr><td>2</td><td>if</td><td>14</td><td>径向约束（锚点→第 j 点 ≤ j×31.5）</td><td></td></tr><tr><td>3</td><td>if</td><td>7</td><td>泡泡吸附</td><td></td></tr><tr><td>4</td><td>if</td><td>3</td><td>泡泡跟随糖果（bubX/bubY 贴住糖果）</td><td><b style="color:#c0392b">← 本课缺口</b></td></tr><tr><td>5</td><td>if</td><td>16</td><td>戳破泡泡</td><td></td></tr><tr><td>6</td><td>if</td><td>34</td><td>切绳判定 + 断绳处理</td><td></td></tr><tr><td>7</td><td>if/else</td><td>5</td><td>鼠标按下状态</td><td></td></tr><tr><td>8</td><td>set</td><td>1</td><td>记录 prevMX</td><td></td></tr><tr><td>9</td><td>set</td><td>1</td><td>记录 prevMY</td><td></td></tr><tr><td>10</td><td>set</td><td>1</td><td>星星计数复位</td><td></td></tr><tr><td>11</td><td>repeat 3</td><td>22</td><td>星星收集</td><td></td></tr><tr><td>12</td><td>set</td><td>1</td><td>目标距离 cd2</td><td></td></tr><tr><td>13</td><td>if/else</td><td>19</td><td>OmNom 张嘴</td><td></td></tr><tr><td>14</td><td>if/else</td><td>24</td><td>胜负判定</td><td></td></tr></tbody></table>
+  <table class="tb "><thead><tr><th>段</th><th>积木形态</th><th>块数</th><th>这一段在做什么</th><th></th></tr></thead><tbody><tr><td>1</td><td>repeat 2</td><td>39</td><td>Verlet 积分 + 30 轮松弛</td><td></td></tr><tr><td>2</td><td>if</td><td>14</td><td>径向约束（锚点→第 j 点 ≤ j×31.5）</td><td></td></tr><tr><td>3</td><td>if</td><td>7</td><td>泡泡吸附</td><td></td></tr><tr><td>4</td><td>if</td><td>3</td><td>泡泡跟随糖果（bubX/bubY 贴住糖果）</td><td><b style="color:#c0392b">← 本课缺口</b></td></tr><tr><td>5</td><td>if</td><td>7</td><td>戳破泡泡</td><td></td></tr><tr><td>6</td><td>if</td><td>34</td><td>切绳判定 + 断绳处理</td><td></td></tr><tr><td>7</td><td>if/else</td><td>5</td><td>鼠标按下状态</td><td></td></tr><tr><td>8</td><td>set</td><td>1</td><td>记录 prevMX</td><td></td></tr><tr><td>9</td><td>set</td><td>1</td><td>记录 prevMY</td><td></td></tr><tr><td>10</td><td>set</td><td>1</td><td>星星计数复位</td><td></td></tr><tr><td>11</td><td>repeat 3</td><td>22</td><td>星星收集</td><td></td></tr><tr><td>12</td><td>set</td><td>1</td><td>目标距离 cd2</td><td></td></tr><tr><td>13</td><td>if/else</td><td>19</td><td>OmNom 张嘴</td><td></td></tr><tr><td>14</td><td>if/else</td><td>24</td><td>胜负判定</td><td></td></tr></tbody></table>
 </div>
 <div class="callout tip"><span class="ct">为什么是「点一下」而不是「按住划」</span>原版戳泡泡是<b>点击</b>（mouseDown 且上一帧没按），切绳是<b>滑动</b>。两者在同一个 step 里，靠 <code class='inline'>mouseWasDown</code> 和 <code class='inline'>popHit</code> 区分：戳破那一下会置 <code class='inline'>popHit = 1</code>，切绳那一段看到 popHit=1 就跳过，避免「戳泡泡顺手把绳切了」。</div>
 
@@ -115,21 +115,13 @@
         将 [bubPop v] 设为 (0)                        ← 破裂动画从第 0 帧开始
         将 [popHit v] 设为 (1)                        ← 告诉切绳段：这一下不算切绳
         播放声音 (bubble_break)
-</code></pre></div><div class="callout warn"><span class="ct">少写 popHit 会出现的怪现象</span>学生补完这一段后经常发现「扎破泡泡的同时绳子也断了」。因为鼠标按下这一帧，切绳段也满足条件。把 <code class='inline'>popHit = 1</code> 写进去，切绳段的条件 <code class='inline'>popHit = 0</code> 就会把它挡掉。</div><div class="goplus"><h4>拔高：扎破时把绳子一起解掉（对齐原版 destroyRopesForCandy）</h4><div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>在「bubState 设为 3」前面追加：
-  将 [ri v] 设为 (r0)
-  重复执行 (ropeCount) 次
-    将 [ropeActive v] 的第 (ri) 项替换为 (0)
-    将 [ri v] 增加 (1)
-  将 [ci v] 设为 (c0)
-  重复执行 (conCount) 次
-    将 [cOn v] 的第 (ci) 项替换为 (0)
-    将 [ci v] 增加 (1)</code></pre></div><p class="why">原版 destroyRopesForCandy 就是干这个：糖果离开泡泡后是「自由落体」，不该再拖着绳头。</p></div>
+</code></pre></div><div class="callout warn"><span class="ct">少写 popHit 会出现的怪现象</span>学生补完这一段后经常发现「扎破泡泡的同时绳子也断了」。因为鼠标按下这一帧，切绳段也满足条件。把 <code class='inline'>popHit = 1</code> 写进去，切绳段的条件 <code class='inline'>popHit = 0</code> 就会把它挡掉。</div><div class="goplus"><h4>拔高：别把绳子一起解掉（对齐原版 popBubble）</h4><p class="small">原版 <code class="inline">popBubble:</code> 只做两件事：把糖果的 <code class="inline">bubble</code> 置 nil（解除绑定）+ 播破裂动画，<b>完全不碰绳子</b>。绳仍连着糖果，由物理把它摆回去——1-5 就是靠右绳把戳破后的糖果摆到 OmNom 嘴边（落点 (219,422)，离目标 (219,431) 仅 9 px，直接进嘴）；真正解绳发生在过关时 <code class="inline">gameWon → releaseAllRopes: → setCut</code>（见 collide 段的 rCut / rCutF）。</p><p class="why">所以「戳破时把 ropeActive / cOn 置 0」是错的写法：那会让 1-5 糖果直直掉下、看不见摆荡，也让学生看到绳子凭空消失。写完戳破后去 1-5 实测：戳破后右绳还在，糖果沿弧线摆进 OmNom，过关那一帧绳才被切开淡出。</p></div>
 </section><section class="page" id="time">
   <h2 class="sec-title">六、90 分钟怎么排</h2>
 
 <div class="grid2">
   <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–5 分钟 · 先玩</span><br>完成版 1-6：切绳 → 进泡 → 升到最高那颗星的高度 → 扎破 → 一路吃星进嘴。</div><div class="seg"><span class="time">5–13 分钟 · 读数据</span><br>三颗星 y = 371 / 293 / 91，泡泡在 (161,293)。看出「扎破点」应该在哪。</div><div class="seg"><span class="time">13–20 分钟 · 找缺口</span><br>初始版：糖果一直往上飞，飞出画面 → lose。这就是缺扎破的现象。</div><div class="seg"><span class="time">20–36 分钟 ★ 写戳破</span><br>点击判定（mouseWasDown=0）+ 距离 48² + 三件事（bubState/popHit/音效）。</div><div class="seg"><span class="time">36–40 分钟 · 验收</span><br>能在指定高度扎破，糖果脱出。</div></div></div>
-  <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 复习</span><br>提问：为什么戳破要判「上一帧没按」？popHit 是给谁看的？</div><div class="seg"><span class="time">55–70 分钟 ★ 调时机</span><br>在三个高度各扎一次，记录吃到几颗星；找出「三颗全吃」的扎破窗口有多宽。</div><div class="seg"><span class="time">70–82 分钟 · 拔高</span><br>补 destroyRopes 那两段循环，对比「拖着绳头飞」的画面差异。</div><div class="seg"><span class="time">82–88 分钟 · 自测</span><br>逐项打勾；把「扎破同时切绳」的坑写进病历本。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>预告：第 7 课讲「胜负判定」——糖果什么时候算进嘴、什么时候算掉出去。</div></div></div>
+  <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 复习</span><br>提问：为什么戳破要判「上一帧没按」？popHit 是给谁看的？</div><div class="seg"><span class="time">55–70 分钟 ★ 调时机</span><br>在三个高度各扎一次，记录吃到几颗星；找出「三颗全吃」的扎破窗口有多宽。</div><div class="seg"><span class="time">70–82 分钟 · 拔高</span><br>去 1-5 验证「戳破不消绳」：右绳留着，糖果摆回 OmNom 嘴边；过关时绳才 setCut 淡出。</div><div class="seg"><span class="time">82–88 分钟 · 自测</span><br>逐项打勾；把「扎破同时切绳」的坑写进病历本。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>预告：第 7 课讲「胜负判定」——糖果什么时候算进嘴、什么时候算掉出去。</div></div></div>
 </div>
 <div class="break-note">40–50 分钟：课间 10 分钟。提醒学生先保存；老师用这 10 分钟处理扩展加载失败的机器。</div>
 

@@ -740,19 +740,9 @@ def build(levels=None, out=None, img_dir=None):
                  or_(eq(var("bubState"), 1), eq(var("bubState"), 2))), [
             setv("cd2", dist2(var("mxD"), var("myD"), var("bubX"), var("bubY"))),
             if_(lt(var("cd2"), BUB_POP_R * BUB_POP_R), [
-                # 原版 destroyRopesForCandy：戳破泡泡后解除绳索，糖果自由下落
-                if_(eq(var("bubState"), 2), [
-                    setv("ri", var("r0")),
-                    repeat(var("ropeCount"), [
-                        replace_list("ropeActive", var("ri"), 0),
-                        chgv("ri", 1),
-                    ]),
-                    setv("ci", var("c0")),
-                    repeat(var("conCount"), [
-                        replace_list("cOn", var("ci"), 0),
-                        chgv("ci", 1),
-                    ]),
-                ]),
+                # 原版 popBubble: 只解绑糖果与泡泡并播破裂动画，不碰绳子：
+                # 绳仍连着糖果（1-5 里正是靠右绳摆回 OmNom 嘴边），
+                # 过关时 gameWon -> releaseAllRopes: -> setCut 才解绳（见 collide 段）。
                 setv("bubState", 3), setv("bubPop", 0), setv("popHit", 1),
                 play_sound("bubble_break"),
             ]),
