@@ -51,7 +51,12 @@ STAR_R = 32.0
 # 原版 GameScene 泡泡判定：以泡泡中心为心的方形 AABB，半边长 30 设计px
 # （反编译常量 0x41f00000=30.0；吸附与点击戳破共用同一尺寸）
 BUB_HALF = 30.0
-BUB_LIFT = 1.5      # 原版泡泡上升约 90 设计px/s -> 每 60Hz 子步 1.5px
+# 原版 GameScene 泡泡冲量（GameScene.c 4971-5005，每 60Hz 物理步对糖果 matPoint 调
+# applyImpulse:Delta:）：impulse = (-vx/20, -18 - vy/20)（HD 内部坐标 = 2×设计）。
+# 换算到设计坐标：Δv = (-vx/20, -9 - vy/20)，即每步速度阻尼 5% 并叠加 -9 设计px/s 向上，
+# 与重力 392 平衡后终端上升约 49 设计px/s；刚入泡时保留下落动量，先减速缓冲再缓慢上浮。
+BUB_DRAG = 0.05     # 每 60Hz 子步速度衰减 1/20
+BUB_UP = 9.0        # 每 60Hz 子步向上速度增量（设计px/s）
 # 原版自动绳（Grab radius != -1）：糖果进入 radius + 15 设计px 内生成绳，
 # 绳长参数 = radius + 15（0x402e000000000000=15.0）
 AUTO_DELTA = 15.0
@@ -468,6 +473,7 @@ def build(levels=None, out=None, img_dir=None):
         ("gi", 1), ("ci", 1), ("ri", 1), ("si", 0), ("ai", 1), ("bi", 1),
         ("ia", 0), ("ib", 0), ("dx", 0), ("dy", 0), ("dd", 0), ("ff", 0),
         ("kk", 0), ("cn", 0), ("cdx", 0), ("cdy", 0), ("ct", 0), ("cd2", 0),
+        ("px2", 0), ("py2", 0),
         ("rj", 1), ("jm", 0), ("an", 1),
         ("bubState", 0), ("bubX", 0), ("bubY", 0), ("bubPop", 0), ("popHit", 0), ("ropeExt", 1),
         ("GDT2", GDT2),
@@ -627,11 +633,21 @@ def build(levels=None, out=None, img_dir=None):
         repeat(var("pointCount"), [
             if_(gt(item("inv", var("gi")), 0), [
                 ifelse(and_(eq(var("gi"), var("tailIdx")), eq(var("bubState"), 2)), [
-                    # 泡泡托举：取消下坠、按恒定速度上升，绳索约束仍生效
+                    # 原版泡泡冲量：先做正常 Verlet 积分（保留入泡时的下落动量与重力），
+                    # 再按原版 applyImpulse 施加速度阻尼 -v/20 与向上 -9 设计px/s
                     setv("dx", item("pX", var("gi"))),
+                    setv("dy", item("pY", var("gi"))),
+                    setv("px2", sub(mul(var("dx"), 2), item("qX", var("gi")))),
+                    setv("py2", add(sub(mul(var("dy"), 2), item("qY", var("gi"))), var("GDT2"))),
+                    replace_list("pX", var("gi"),
+                                 sub(var("px2"),
+                                     mul(sub(var("px2"), var("dx")), BUB_DRAG))),
+                    replace_list("pY", var("gi"),
+                                 sub(sub(var("py2"),
+                                         mul(sub(var("py2"), var("dy")), BUB_DRAG)),
+                                     BUB_UP * DT)),
                     replace_list("qX", var("gi"), var("dx")),
-                    replace_list("qY", var("gi"), item("pY", var("gi"))),
-                    replace_list("pY", var("gi"), sub(item("pY", var("gi")), BUB_LIFT)),
+                    replace_list("qY", var("gi"), var("dy")),
                 ], [
                     setv("dx", item("pX", var("gi"))),
                     setv("dy", item("pY", var("gi"))),
@@ -722,10 +738,10 @@ def build(levels=None, out=None, img_dir=None):
     ]
     # 原版每帧约 60Hz：每帧执行 2 个物理子步，每子步各 30 轮等长链约束松弛
     physics = [repeat(SUBSTEPS, integrate + relax)]
-    # 泡泡托举时，糖果被恒定速度硬推着上升，绳索只能靠有限的松弛轮数追回来，
-    # 稳定状态会多出约 4px（一帧的推举量），表现为「停在光圈中心偏上」。
-    # 原版 Bungee 的径向约束（锚点 → 第 j 个节点 = rj × 31.5）本就给出这条硬上限，
-    # 这里只在托举期按同一公式把糖果尾巴夹回绳长内，让它停在原版的停点上。
+    # 泡泡托举时糖果受持续向上冲量，绳索只能靠有限的松弛轮数追回来，稳定状态会
+    # 略微越过绳长上限。原版 Bungee 的径向约束（锚点 → 第 j 个节点 = rj × 31.5）
+    # 本就给出这条硬上限，这里只在托举期按同一公式把糖果尾巴夹回绳长内，
+    # 让它停在原版的停点上。
     carry_clamp = [
         if_(eq(var("bubState"), 2), [
             setv("ri", var("r0")),
