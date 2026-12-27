@@ -1567,8 +1567,12 @@ def build(levels=None, out=None, img_dir=None):
             setv("winShown", 1),
             play_sound("win"),
         ])], 420, 300),
-        ([when_broadcast("win"), wait(3.0), if_(eq(var("state"), 1), [
-            setv("level", add(mod(var("level"), len(LEVELS)), 1)),
+        # 原版过关由 delegate 停在结算界面，不会循环跳回第一关；整包 1-1~1-9
+        # 继续自动进下一关，最后一关（整包的 1-10 / 单关版自身）通关后停在过关画面，
+        # 不再 wrap 回 1-1 或重开本关（重玩仍可用 HUD 重玩按钮 / R 键）。
+        ([when_broadcast("win"), wait(3.0), if_(and_(eq(var("state"), 1),
+                                                      lt(var("level"), len(LEVELS))), [
+            chgv("level", 1),
             broadcast("reset"),
         ])], 420, 560),
         ([when_broadcast("lose"), wait(1.0), if_(eq(var("state"), 2), [
