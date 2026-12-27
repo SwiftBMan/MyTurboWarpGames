@@ -94,6 +94,18 @@
             },
           },
           {
+            opcode: "ring",
+            blockType: "command",
+            text: "虚线圆 位置 [X] [Y] 半径 [R] 粗细 [W] 透明度 [ALPHA]",
+            arguments: {
+              X: { type: "number", defaultValue: 160 },
+              Y: { type: "number", defaultValue: 200 },
+              R: { type: "number", defaultValue: 45 },
+              W: { type: "number", defaultValue: 2.5 },
+              ALPHA: { type: "number", defaultValue: 0.4 },
+            },
+          },
+          {
             opcode: "rope",
             blockType: "command",
             text: "平滑绳索 坐标表 [LX] [LY] 起点 [START] 点数 [COUNT] 尾点 [TAILIDX] Y偏移 [OFFSET] 延长 [EXTEND] 粗细 [WIDTH] 透明度 [ALPHA]",
@@ -319,6 +331,27 @@
       ctx.beginPath();
       ctx.moveTo(Number(args.X1) || 0, Number(args.Y1) || 0);
       ctx.lineTo(Number(args.X2) || 0, Number(args.Y2) || 0);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    ring(args) {
+      if (!this.isLoaded || !this.ctx) return;
+      const ctx = this.ctx;
+      const r = Number(args.R) || 0;
+      if (r <= 0) return;
+      const alpha = Number(args.ALPHA);
+      if (!(alpha > 0)) return;
+      ctx.save();
+      ctx.globalCompositeOperation = "source-over";
+      // 原版 Grab::drawBack 自动绳光圈：橙黄色 (0.9,0.5,0.2)，透明度 = radiusAlpha
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      ctx.strokeStyle = "rgb(230,128,51)";
+      ctx.lineWidth = Number(args.W) || 2.5;
+      ctx.lineCap = "round";
+      ctx.setLineDash([5, 6]);
+      ctx.beginPath();
+      ctx.arc(Number(args.X) || 0, Number(args.Y) || 0, r, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
     }

@@ -947,9 +947,9 @@ L_star0[2]=4              → 星星 = starX/starY 第 4、5、6 项</pre>
     <thead><tr><th class="c" style="width:90px">bubState</th><th style="width:170px">含义</th><th>工程里的真实行为（build_high.py 与 project.json 一致）</th></tr></thead>
     <tbody>
       <tr><td class="c"><b>0</b></td><td>本关无泡泡</td><td>第 1–4 关 <code class="inline">bubX0=9999</code>，setup_level 把 bubState/bubX/bubY 全部置 0。</td></tr>
-      <tr><td class="c"><b>1</b></td><td>空泡等待吸附</td><td>第 5 关 setup 后置 1，泡泡停在 <code class="inline">(bubX0,bubY0)=(99,391)</code>，播放 <code class="inline">bub_idle</code> 帧动画。每物理子步计算糖果到泡泡中心的距离²，小于 <b>52²</b>（<code class="inline">BUB_CAP=52</code> 设计像素）时吸附：进入 state 2、泡泡坐标锁定到糖果尾节点、播放 bubble 音效。</td></tr>
+      <tr><td class="c"><b>1</b></td><td>空泡等待吸附</td><td>第 5 关 setup 后置 1，泡泡停在 <code class="inline">(bubX0,bubY0)=(99,391)</code>，播放 <code class="inline">bub_idle</code> 帧动画。每物理子步判断糖果是否进入以泡泡为心的方形判定区 <b>|dx|&lt;30 且 |dy|&lt;30</b>（原版常量 30 设计像素）时吸附：进入 state 2、泡泡坐标锁定到糖果尾节点、播放 bubble 音效。</td></tr>
       <tr><td class="c"><b>2</b></td><td>泡泡托举糖果飞行</td><td>糖果取消 Verlet 下坠，每个 60 Hz 子步恒定上升 <b>1.5 px</b>（每帧 2 子步 = 3 px/帧 ≈ <b>90 px/秒</b>）；绳索径向约束（第 j 个绳结 ≤ j×31.5，右绳总长约 177）限制它能升到多高，糖果可随泡泡升到顶部 S15 处；泡泡动画切换为 <code class="inline">bub_fly</code>。</td></tr>
-      <tr><td class="c"><b>3</b></td><td>被戳破的播放态</td><td>在泡泡上<b>新按下</b>鼠标/手指（<code class="inline">mouseWasDown=0</code> 且当前按下），且指针到泡泡中心距离² &lt; <b>48²</b>（<code class="inline">BUB_POP_R=48</code>）时触发：进入 state 3、播放 12 帧 <code class="inline">bub_pop</code> 与 bubble_break 音效。<b>不碰绳子</b>——原版 <code class="inline">popBubble:</code> 只解除糖果与泡泡的绑定，绳仍连着糖果（1-5 正是靠右绳把糖果摆回 OmNom 嘴边）。</td></tr>
+      <tr><td class="c"><b>3</b></td><td>被戳破的播放态</td><td>在泡泡上<b>新按下</b>鼠标/手指（<code class="inline">mouseWasDown=0</code> 且当前按下），且指针落在泡泡中心 <b>±30 方形判定区</b>（原版常量 30 设计像素）时触发：进入 state 3、播放 12 帧 <code class="inline">bub_pop</code> 与 bubble_break 音效。<b>不碰绳子</b>——原版 <code class="inline">popBubble:</code> 只解除糖果与泡泡的绑定，绳仍连着糖果（1-5 正是靠右绳把糖果摆回 OmNom 嘴边）。</td></tr>
       <tr><td class="c"><b>4</b></td><td>破裂动画结束</td><td><code class="inline">bubPop</code> 计数超过 11 后进入 state 4；此时糖果按普通 Verlet 重力下落，仍受相连绳索约束（1-5 沿右绳摆到 (219,422) 进 OmNom 的嘴）；过关时 <code class="inline">releaseAllRopes</code> 才把绳 <code class="inline">setCut</code> 淡出。</td></tr>
     </tbody>
   </table>
@@ -1604,7 +1604,7 @@ L_star0[2]=4              → 星星 = starX/starY 第 4、5、6 项</pre>
         <li>g1 = <b>65</b>（44+21）；g2 = <b>75</b>（65+11−1，即 L_tail 第 5 项）。</li>
         <li>g3 = <b>61</b>；g4 = <b>10</b>；g5 = <b>70</b>（61+10−1）。</li>
         <li>g6 = <b>12</b>（L_r0 第 5 项，8+4）；g7 = <b>13</b>（星槽起点，每次 +3）。</li>
-        <li>g8 = <b>9999</b>（前四关无泡泡标记）；g9 = <b>99</b>；g10 = <b>391</b>；g11 = <b>52</b>（BUB_CAP，吸附距离² &lt; 52²）；g12 = <b>90</b>（1.5 px/子步 × 2 子步/帧 × 30 帧/秒 ≈ 90 px/秒）。</li>
+        <li>g8 = <b>9999</b>（前四关无泡泡标记）；g9 = <b>99</b>；g10 = <b>391</b>；g11 = <b>30</b>（泡泡吸附/戳破方形判定半边长）；g12 = <b>90</b>（1.5 px/子步 × 2 子步/帧 × 30 帧/秒 ≈ 90 px/秒）。</li>
       </ul>
     </div>
     <div class="card">
@@ -1694,7 +1694,7 @@ L_star0[2]=4              → 星星 = starX/starY 第 4、5、6 项</pre>
     <ul style="margin:6px 0">
       <li><b>关卡坐标与教程原文</b>：<code class="inline">CutTheRope/assets/levels/json/p00/1_1.json</code> 至 <code class="inline">1_5.json</code> 共 5 个关卡 JSON（原版 320×480 设计坐标，对应工程内置的全部五关）。其中第 1 关教程英文原句对应内嵌中文文字图 <code class="inline">txt_0_0/txt_0_1/txt_1_0</code>，第 5 关对应 <code class="inline">txt_4_0/txt_4_1</code> 与标牌 <code class="inline">signs_4</code>；第 3、4 关原版 JSON 无 tutorial 字段，工程中 <code class="inline">TxtK1/TxtK2/SgK</code> 第 3、4 项为空、<code class="inline">HandOn=0</code>。</li>
       <li><b>工程数据</b>：对 <code class="inline">build/high/ctr_high.sb3</code> 解压后的 <code class="inline">project.json</code> 实测统计：3 个 target、Stage 82 变量 / 58 列表、Game 1444 块 / 13 顶层帽子 / 5 个自制积木、Hint 6 块、16 声音、1 个内嵌 cr2d 扩展、monitors 为空；本课件所有列表初值（L_*、initPX/initPY、cA/cB/cRest、r*、hook*、star*、target*、TutHold 等）均由脚本从 project.json 直接读出。</li>
-      <li><b>机制与行号</b>：<code class="inline">tools/build_high.py</code>——物理常量 L36–49（SUBSTEPS=2、DT=1/60、G=392、RELAX=30、STAR_R=32、WOFF=44；泡泡 BUB_CAP=52、BUB_POP_R=48、BUB_LIFT=1.5 见 L47–49）；绳节点生成 L280–309；setup_level L464–524（泡泡初始化 L504–508）；托举时 ropeExt=1.3 见 L554；泡泡吸附 / 戳破判定 L660–691；切绳判定 L697–745；吃星/张嘴/通关/失败 L776–829；泡泡帧动画与 bubState 3→4 见 L1024–1034；脚本编排（绿旗/reset/win/lose/R/音乐）L1296–1326；Hint 兜底 L1360。舞台 480×852、fps=30 见 <code class="inline">tools/scratch_builder.py</code> L552 与 L646–647；鼠标坐标换算见 <code class="inline">ext/cr2d.js</code> L522–529。</li>
+      <li><b>机制与行号</b>：<code class="inline">tools/build_high.py</code>——物理常量（SUBSTEPS=2、DT=1/60、G=392、RELAX=30、STAR_R=32、WOFF=44；泡泡 BUB_HALF=30、BUB_LIFT=1.5、自动绳 AUTO_DELTA=15）；绳节点生成 L280–309；setup_level L464–524（泡泡初始化 L504–508）；托举时 ropeExt=1.3 见 L554；泡泡吸附 / 戳破判定 L660–691；切绳判定 L697–745；吃星/张嘴/通关/失败 L776–829；泡泡帧动画与 bubState 3→4 见 L1024–1034；脚本编排（绿旗/reset/win/lose/R/音乐）L1296–1326；Hint 兜底 L1360。舞台 480×852、fps=30 见 <code class="inline">tools/scratch_builder.py</code> L552 与 L646–647；鼠标坐标换算见 <code class="inline">ext/cr2d.js</code> L522–529。</li>
       <li><b>截图（共 8 张）</b>：第 1–2 关 <code class="inline">build/shots/ctr_high_4_level1.png</code>、<code class="inline">ctr_high_1_cut.png</code>、<code class="inline">ctr_high_4_level2.png</code>、<code class="inline">ctr_high_5_l2_cut.png</code>；第 3–5 关 <code class="inline">ctr_high_4_level3.png</code>、<code class="inline">ctr_high_4_level4.png</code>、<code class="inline">ctr_high_4_level5.png</code> 与泡泡运载瞬间 <code class="inline">ctr_high_6_1_5_carry.png</code>。均由 <code class="inline">tools/test_high.py</code> 自动化实跑产出，与当前 ctr_high.sb3 同一次构建；课件以 base64 内嵌，未做像素修改。</li>
       <li><b>近似与不确定性</b>：① 截图是自动测试在特定帧截取的物理瞬间，切绳后的糖果位置随切绳段、滑动方向与当前摆动状态变化，课件只把截图作为「一次观察样例」，不宣称唯一解法；② 引导手 HandY=187 与原版 tutorial 坐标 (61,179) 存在绘制口径（WOFF/锚点）差异，课件已注明「以画面为准」，未反推拟合；③ 课堂用「质点 / 绳节 / 约束」描述的就是 high 工程真实运行的 Verlet 模型（每帧 2 子步、每子步 30 轮松弛），不是教科书里的「单段绳」示意；12 节课与本源工程共用这一套真实模型。</li>
     </ul>

@@ -48,9 +48,15 @@ SPACING = 33.0
 ANCHOR_SPACING = 33.0
 RELAX = 30
 STAR_R = 32.0
-BUB_CAP = 52.0      # 泡泡吸附半径（设计px；原版为方形判定，取同量级圆判定）
-BUB_POP_R = 48.0    # 点击戳破半径
+# 原版 GameScene 泡泡判定：以泡泡中心为心的方形 AABB，半边长 30 设计px
+# （反编译常量 0x41f00000=30.0；吸附与点击戳破共用同一尺寸）
+BUB_HALF = 30.0
 BUB_LIFT = 1.5      # 原版泡泡上升约 90 设计px/s -> 每 60Hz 子步 1.5px
+# 原版自动绳（Grab radius != -1）：糖果进入 radius + 15 设计px 内生成绳，
+# 绳长参数 = radius + 15（0x402e000000000000=15.0）
+AUTO_DELTA = 15.0
+AUTO_ALPHA = 0.4    # Grab::setRadius 初始 radiusAlpha (0x3ecccccd)
+AUTO_FADE = 0.05    # 原版 radiusAlpha -= 1.5*dt；30fps 每帧两个 1/60 子步 ≈ 0.05/帧
 WOFF = A.WORLD_OFF_Y  # iPhone 5：320x480 关卡世界在 568 高屏幕中垂直居中(+44)
 # key: (原版图集 id, 需要的帧序号, 打包格式)
 HD_SPECS = {
@@ -60,6 +66,8 @@ HD_SPECS = {
     # 原版固定锚点：随机 obj_hook_01/02（0xf5/0xf6），底 frame0 + 高光内芯 frame1
     "hook": (0xF5, [0, 1], "png"),
     "hook2": (0xF6, [0, 1], "png"),
+    # 原版自动绳挂钩 obj_hook_auto_hd 0xF7（Grab radius != -1，底 frame0 + 高光内芯 frame1）
+    "hookA": (0xF7, [0, 1], "png"),
     "star": (0xF9, list(range(0, 19)), "png"),
     # 原版吃星特效 obj_star_disappear_hd 0xf8 帧 0..12，0.05s/帧（20fps）
     "star_fx": (0xF8, list(range(0, 13)), "png"),
@@ -271,6 +279,7 @@ def build(levels=None, out=None, img_dir=None):
     cA, cB, cRest = [], [], []
     rStart, rN, rC0, rConLast, rCut, rRest = [], [], [], [], [], []
     hookX, hookY = [], []
+    autoRad, autoAlpha, rDiv = [], [], []
     starX, starY, starPhase = [], [], []
     targetX, targetY = [], []
     bubX, bubY = [], []
@@ -292,7 +301,11 @@ def build(levels=None, out=None, img_dir=None):
         chains = []
         for grab in lv["grabs"]:
             hx, hy = float(grab["x"]), float(grab["y"])
-            ld = float(grab["length"])
+            # 原版 Grab radius != -1 是「自动绳」锚点：开局不挂绳，糖果进入
+            # radius+15 设计px 内才新建 Bungee，andLength = radius+15（忽略 XML length）
+            gr = float(grab.get("radius", -1))
+            is_auto = gr > 0
+            ld = (gr + AUTO_DELTA) if is_auto else float(grab["length"])
             # 原版 Bungee::initWithHead + roll:placingWithOffset:
             # count=int(length/30+2)，按 step=(tail-head)/count 从锚点插入中间节点；
             # 每满 30px 插入一个中间点，余数作为末端链段 restLength（整除时末端仍为30）。
@@ -315,6 +328,9 @@ def build(levels=None, out=None, img_dir=None):
                 chain.append(idx)
             chains.append((chain, n, rem if rem > 1e-6 else 30.0))
             hookX.append(round(hx, 3)); hookY.append(round(hy, 3))
+            autoRad.append(round(gr, 3) if is_auto else 0.0)
+            autoAlpha.append(AUTO_ALPHA if is_auto else 0.0)
+            rDiv.append(float(count))
         tail = len(initPX) + 1
         initPX.append(round(cx0, 3)); initPY.append(round(cy0, 3)); initInv.append(1)
         for chain, n, last_rest in chains:
@@ -474,6 +490,10 @@ def build(levels=None, out=None, img_dir=None):
     P.glist("rHide", [0] * NR)
     P.glist("hookX", hookX); P.glist("hookY", hookY)
     P.glist("hookVar", [1] * NR)
+    # 原版自动绳（radius != -1）：autoRad=触发半径(0=普通固定锚点)、
+    # autoAlpha=光圈透明度(初始0.4，挂绳后按 -1.5·dt 淡出)、rDiv=链节点均分分母 count
+    P.glist("autoRad", autoRad); P.glist("autoAlpha", autoAlpha)
+    P.glist("rDiv", rDiv)
     P.glist("targetX", targetX); P.glist("targetY", targetY)
     P.glist("bubX0", bubX); P.glist("bubY0", bubY)
     P.glist("starX", starX); P.glist("starY", starY); P.glist("starPhase", starPhase)
@@ -517,12 +537,25 @@ def build(levels=None, out=None, img_dir=None):
         repeat(var("conCount"), [replace_list("cOn", var("ci"), 1), chgv("ci", 1)]),
         setv("ri", var("r0")),
         repeat(var("ropeCount"), [
-            replace_list("ropeActive", var("ri"), 1),
             replace_list("rCut", var("ri"), 0),
             replace_list("rCutF", var("ri"), 0),
             replace_list("rHide", var("ri"), 0),
-            # 原版 arc4random()&1 随机 obj_hook_01/02
-            replace_list("hookVar", var("ri"), rand(1, 2)),
+            ifelse(gt(item("autoRad", var("ri")), 0), [
+                # 原版自动绳开局不挂绳：关掉该绳全部约束，只画 obj_hook_auto + 半径光圈
+                replace_list("ropeActive", var("ri"), 0),
+                replace_list("hookVar", var("ri"), 3),
+                replace_list("autoAlpha", var("ri"), AUTO_ALPHA),
+                setv("ci", item("rC0", var("ri"))),
+                repeat(item("rN", var("ri")), [
+                    replace_list("cOn", var("ci"), 0),
+                    chgv("ci", 1),
+                ]),
+            ], [
+                replace_list("ropeActive", var("ri"), 1),
+                # 原版 arc4random()&1 随机 obj_hook_01/02
+                replace_list("hookVar", var("ri"), rand(1, 2)),
+                replace_list("autoAlpha", var("ri"), 0),
+            ]),
             chgv("ri", 1),
         ]),
         setv("si", item("L_star0", var("level"))),
@@ -721,11 +754,76 @@ def build(levels=None, out=None, img_dir=None):
         setv("myD", ex("cr2d_mouseY")),
         setv("popHit", 0),
     ]
+    # 原版自动绳（1-10 的 radius=45 锚点）：开局不挂绳；糖果进入 radius+15 设计px 内时
+    # 新建 Bungee（andLength = radius+15），并让光圈 radiusAlpha 以 1.5*dt 淡出，
+    # 淡尽即 radius=-1（转为普通固定锚点，断后不再重生）。原版每 60Hz 物理步执行一次，
+    # 这里在每帧 step 之前检查（等价且不改变 step 的 14 段结构）。
+    auto_grab = [
+        if_(and_(eq(var("paused"), 0), eq(var("state"), 0)), [
+            setv("ri", var("r0")),
+            repeat(var("ropeCount"), [
+                if_(gt(item("autoRad", var("ri")), 0), [
+                    ifelse(eq(item("ropeActive", var("ri")), 1), [
+                        # 已挂绳：光圈淡出
+                        if_(gt(item("autoAlpha", var("ri")), 0), [
+                            replace_list("autoAlpha", var("ri"),
+                                         sub(item("autoAlpha", var("ri")), AUTO_FADE)),
+                            if_(not_(gt(item("autoAlpha", var("ri")), 0)), [
+                                replace_list("autoAlpha", var("ri"), 0),
+                                replace_list("autoRad", var("ri"), 0),
+                            ]),
+                        ]),
+                    ], [
+                        # 未挂绳：检测糖果是否进入触发圆
+                        setv("dx", sub(item("pX", var("tailIdx")), item("hookX", var("ri")))),
+                        setv("dy", sub(item("pY", var("tailIdx")), item("hookY", var("ri")))),
+                        setv("dd", add(item("autoRad", var("ri")), AUTO_DELTA)),
+                        if_(lt(add(mul(var("dx"), var("dx")), mul(var("dy"), var("dy"))),
+                              mul(var("dd"), var("dd"))), [
+                            replace_list("rCut", var("ri"), 0),
+                            replace_list("rCutF", var("ri"), 0),
+                            replace_list("rHide", var("ri"), 0),
+                            # 启用该绳全部约束
+                            setv("ci", item("rC0", var("ri"))),
+                            repeat(item("rN", var("ri")), [
+                                replace_list("cOn", var("ci"), 1),
+                                chgv("ci", 1),
+                            ]),
+                            # 锚点归位
+                            replace_list("pX", item("rStart", var("ri")), item("hookX", var("ri"))),
+                            replace_list("pY", item("rStart", var("ri")), item("hookY", var("ri"))),
+                            replace_list("qX", item("rStart", var("ri")), item("hookX", var("ri"))),
+                            replace_list("qY", item("rStart", var("ri")), item("hookY", var("ri"))),
+                            replace_list("inv", item("rStart", var("ri")), 0),
+                            # 中间节点按原版 roll 沿锚点→糖果均分（j/count），速度清零
+                            setv("gi", add(item("rStart", var("ri")), 1)),
+                            setv("cn", sub(item("rN", var("ri")), 1)),
+                            setv("rj", 1),
+                            repeat(var("cn"), [
+                                setv("an", div(var("rj"), item("rDiv", var("ri")))),
+                                replace_list("pX", var("gi"),
+                                             add(item("hookX", var("ri")), mul(var("dx"), var("an")))),
+                                replace_list("pY", var("gi"),
+                                             add(item("hookY", var("ri")), mul(var("dy"), var("an")))),
+                                replace_list("qX", var("gi"), item("pX", var("gi"))),
+                                replace_list("qY", var("gi"), item("pY", var("gi"))),
+                                replace_list("inv", var("gi"), 50),
+                                chgv("gi", 1), chgv("rj", 1),
+                            ]),
+                            replace_list("ropeActive", var("ri"), 1),
+                            play_sound("rope_get"),
+                        ]),
+                    ]),
+                ]),
+                chgv("ri", 1),
+            ]),
+        ]),
+    ]
     bubble_capture = [
         if_(eq(var("bubState"), 1), [
-            setv("cd2", dist2(item("pX", var("tailIdx")), item("pY", var("tailIdx")),
-                              var("bubX"), var("bubY"))),
-            if_(lt(var("cd2"), BUB_CAP * BUB_CAP), [
+            # 原版吸附判定：以泡泡为心的方形 AABB（半边长 30 设计px）
+            if_(and_(lt(absv(sub(item("pX", var("tailIdx")), var("bubX"))), BUB_HALF),
+                     lt(absv(sub(item("pY", var("tailIdx")), var("bubY"))), BUB_HALF)), [
                 setv("bubState", 2),
                 setv("bubX", item("pX", var("tailIdx"))),
                 setv("bubY", item("pY", var("tailIdx"))),
@@ -738,8 +836,9 @@ def build(levels=None, out=None, img_dir=None):
         ]),
         if_(and_(and_(mdown(), eq(var("mouseWasDown"), 0)),
                  or_(eq(var("bubState"), 1), eq(var("bubState"), 2))), [
-            setv("cd2", dist2(var("mxD"), var("myD"), var("bubX"), var("bubY"))),
-            if_(lt(var("cd2"), BUB_POP_R * BUB_POP_R), [
+            # 原版 handleBubbleTouch：点击点落在泡泡方形 AABB（±30 设计px）内即戳破
+            if_(and_(lt(absv(sub(var("mxD"), var("bubX"))), BUB_HALF),
+                     lt(absv(sub(var("myD"), var("bubY"))), BUB_HALF)), [
                 # 原版 popBubble: 只解绑糖果与泡泡并播破裂动画，不碰绳子：
                 # 绳仍连着糖果（1-5 里正是靠右绳摆回 OmNom 嘴边），
                 # 过关时 gameWon -> releaseAllRopes: -> setCut 才解绳（见 collide 段）。
@@ -853,7 +952,8 @@ def build(levels=None, out=None, img_dir=None):
             # 未切绳 setCut(parts.count-2)（靠糖端断一节），统一 2s 淡出。
             setv("ri", var("r0")),
             repeat(var("ropeCount"), [
-                ifelse(eq(item("rCut", var("ri")), 0), [
+                ifelse(and_(eq(item("rCut", var("ri")), 0),
+                            eq(item("ropeActive", var("ri")), 1)), [
                     replace_list("ropeActive", var("ri"), 0),
                     replace_list("rCut", var("ri"), sub(item("rN", var("ri")), 1)),
                     replace_list("rCutF", var("ri"), 60),
@@ -1025,10 +1125,23 @@ def build(levels=None, out=None, img_dir=None):
         # 原版 GameScene draw：先遍历 Grab::drawBack 绘制钉子底图（在绳索下面）
         setv("ri", var("r0")),
         repeat(var("ropeCount"), [
-            ifelse(eq(item("hookVar", var("ri")), 1), [
-                draw("hook", 0, item("hookX", var("ri")), add(item("hookY", var("ri")), WOFF)),
+            ifelse(eq(item("hookVar", var("ri")), 3), [
+                # 原版 Grab::drawBack：自动绳底图 obj_hook_auto + 半径光圈（淡出前）
+                draw("hookA", 0, item("hookX", var("ri")), add(item("hookY", var("ri")), WOFF)),
+                if_(gt(item("autoAlpha", var("ri")), 0), [
+                    ext_cmd("cr2d_ring", {
+                        "X": item("hookX", var("ri")),
+                        "Y": add(item("hookY", var("ri")), WOFF),
+                        "R": item("autoRad", var("ri")),
+                        "W": 2.5, "ALPHA": item("autoAlpha", var("ri")),
+                    }),
+                ]),
             ], [
-                draw("hook2", 0, item("hookX", var("ri")), add(item("hookY", var("ri")), WOFF)),
+                ifelse(eq(item("hookVar", var("ri")), 1), [
+                    draw("hook", 0, item("hookX", var("ri")), add(item("hookY", var("ri")), WOFF)),
+                ], [
+                    draw("hook2", 0, item("hookX", var("ri")), add(item("hookY", var("ri")), WOFF)),
+                ]),
             ]),
             chgv("ri", 1),
         ]),
@@ -1074,10 +1187,14 @@ def build(levels=None, out=None, img_dir=None):
         # 原版 Grab::draw：绳索之后绘制钉子前景高光（压在绳头之上）
         setv("ri", var("r0")),
         repeat(var("ropeCount"), [
-            ifelse(eq(item("hookVar", var("ri")), 1), [
-                draw("hook", 1, item("hookX", var("ri")), add(item("hookY", var("ri")), WOFF)),
+            ifelse(eq(item("hookVar", var("ri")), 3), [
+                draw("hookA", 1, item("hookX", var("ri")), add(item("hookY", var("ri")), WOFF)),
             ], [
-                draw("hook2", 1, item("hookX", var("ri")), add(item("hookY", var("ri")), WOFF)),
+                ifelse(eq(item("hookVar", var("ri")), 1), [
+                    draw("hook", 1, item("hookX", var("ri")), add(item("hookY", var("ri")), WOFF)),
+                ], [
+                    draw("hook2", 1, item("hookX", var("ri")), add(item("hookY", var("ri")), WOFF)),
+                ]),
             ]),
             chgv("ri", 1),
         ]),
@@ -1411,7 +1528,7 @@ def build(levels=None, out=None, img_dir=None):
           wait(0.05), broadcast("reset")], 60, 60),
         ([when_broadcast("reset"), proc_call("setup_level")], 60, 280),
         ([when_flag(), forever([
-            if_(eq(var("ready"), 1), mouse_read + hud_click + [
+            if_(eq(var("ready"), 1), mouse_read + auto_grab + hud_click + [
                 if_(eq(var("paused"), 0), [
                     chgv("tutTick", 1), chgv("cbTick", 1),
                     if_(eq(var("state"), 0), [proc_call("step")]),
@@ -1453,7 +1570,8 @@ def build(levels=None, out=None, img_dir=None):
                        ("win", "assets/audio/sfx/win.wav"),
                        ("monster_sad", "assets/audio/sfx/monster_sad.wav"),
                        ("bubble", "assets/audio/sfx/bubble.wav"),
-                       ("bubble_break", "assets/audio/sfx/bubble_break.wav")]:
+                       ("bubble_break", "assets/audio/sfx/bubble_break.wav"),
+                       ("rope_get", "assets/audio/sfx/rope_get.wav")]:
         data, rate, n = A.load_wav(rel)
         game_sounds.append(P.sound_wav(sname, data, rate, n))
     P.add_sprite("Game",

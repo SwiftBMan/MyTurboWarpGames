@@ -45,11 +45,11 @@
 <section class="hero">
   <div class="kicker">第 10 课 · 90 分钟 · 耦合与机关</div>
   <h1>一块积木决定两条链路</h1>
-  <p>cd2 只有一行赋值，却被「张嘴」和「胜负」同时读取。补完它整关才活。拔高才是真正的 1-10：让圆盘上的锚点转起来。</p>
-  <div class="pills"><span class="pill">关卡 1-10 · 4 根绳 · radius=45</span><span class="pill">缺口：step 第 12 段（1 块）</span><span class="pill">拔高 = 圆盘会转</span></div>
+  <p>cd2 只有一行赋值，却被「张嘴」和「胜负」同时读取。补完它整关才活。本关真正的机关是原版的「自动绳」：3 个 radius=45 的挂钩，糖果进入范围（radius+15=60）才自动挂绳。</p>
+  <div class="pills"><span class="pill">关卡 1-10 · 4 个挂钩（3 自动）· radius=45</span><span class="pill">缺口：step 第 12 段（1 块）</span><span class="pill">机关 = 自动绳触发圈</span></div>
 </section><section class="page" id="goal">
   <h2 class="sec-title">一、本课保底目标（人人必达）</h2>
-<div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li>打开 <b>ctr_course_1_10.sb3</b>：1-10 有 4 个锚点，原版里其中 3 个会绕半径 45 的圆轨道移动；</li><li><b>A（限时 5 分钟）</b>补齐 step 第 12 段的 <code class='inline'>cd2</code>：不补，OmNom 不张嘴也不过关；</li><li><b>B（+6 块）</b>在 setup_level 里建 <code class='inline'>ang / pX0 / pY0</code> 三张表并初始化；</li><li><b>C（+8 块）</b>改 step 第 1 段的锚点分支，让锚点走圆周、绳子跟着转；</li><li>全部做完：圆盘真的转起来，糖果被绳子甩着走 —— 这才是 1-10 的原版玩法。</li></ol></div>
+<div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li>打开 <b>ctr_course_1_10.sb3</b>：1-10 有 3 个 radius=45 的<b>自动绳</b>挂钩 + 1 个普通固定挂钩；</li><li><b>A（限时 5 分钟）</b>补齐 step 第 12 段的 <code class='inline'>cd2</code>：不补，cd2 读到的是星星循环/切绳检测留下的旧值，OmNom 不按距离张嘴、进嘴也可能不过关；</li><li><b>B（读懂）</b>读 Game 绿旗脚本里的「原版自动绳」段：触发条件 radius+15=60、光圈淡出、rope_get 音效；</li><li><b>C（改参数对照）</b>每次只改一处：触发余量 15→30、淡出速度 0.05→0.01、光圈 autoRad 45→20/70；</li><li>全部做完：3 个自动挂钩带虚线圈，切掉固定绳后糖果下落会被自动绳接住，再依次切绳甩进 OmNom。</li></ol></div>
 </section><section class="page" id="dl">
   <h2 class="sec-title">二、本课文件（点这里下载，不用去汇总页找）</h2>
 
@@ -69,7 +69,7 @@
 </div>
 <p class="small">机房里更省事：浏览器打开课件站首页 →「<a href="download.html" target="_blank" rel="noopener">课堂文件下载</a>」，
 按课号点一下就下来，老师不用挨个传文件。</p>
-<div class="callout tip"><span class="ct">两个文件怎么配合</span>本课保底 15 块，但 A 只值 5 分钟，主体是 B/C 的圆盘旋转 —— 相当于把「拔高」升级成了「必做」。</div>
+<div class="callout tip"><span class="ct">两个文件怎么配合</span>A 只有 1 块（5 分钟），主体是 B/C 的「读懂自动绳 + 改参数对照」；完成版 1-10 就是原版自动绳玩法的对照。</div>
 <div class="card"><ol>
   <li>装 <b>TurboWarp 桌面版</b>（离线可用），或直接用浏览器打开 turbowarp.org；</li>
   <li>把 sb3 文件拖进窗口（或「文件 → 从电脑中载入」）；</li>
@@ -82,9 +82,8 @@
   <h2 class="sec-title">三、本关数据（工程里的真值，不是估算）</h2>
 
 <figure class="figure"><div class="svg-wrap"><svg viewBox="0 0 320 480" role="img" aria-label="第 10 关真实绳链几何"><rect x="0" y="0" width="320" height="480" rx="12" fill="#f7e9cd" stroke="#d8c39a" stroke-width="2"/><line x1="32" y1="0" x2="32" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="64" y1="0" x2="64" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="96" y1="0" x2="96" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="128" y1="0" x2="128" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="160" y1="0" x2="160" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="192" y1="0" x2="192" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="224" y1="0" x2="224" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="256" y1="0" x2="256" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="288" y1="0" x2="288" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="32" x2="320" y2="32" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="64" x2="320" y2="64" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="96" x2="320" y2="96" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="128" x2="320" y2="128" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="160" x2="320" y2="160" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="192" x2="320" y2="192" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="224" x2="320" y2="224" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="256" x2="320" y2="256" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="288" x2="320" y2="288" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="320" x2="320" y2="320" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="352" x2="320" y2="352" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="384" x2="320" y2="384" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="416" x2="320" y2="416" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="448" x2="320" y2="448" stroke="#e7d6b3" stroke-width="1"/><polyline points="88.0,189.0 78.2,173.2 68.4,157.4 58.6,141.6 48.8,125.8 216.0,352.0" fill="none" stroke="#a9744f" stroke-width="2.4"/><circle cx="78.2" cy="173.2" r="2.2" fill="#c08a62"/><circle cx="68.4" cy="157.4" r="2.2" fill="#c08a62"/><circle cx="58.6" cy="141.6" r="2.2" fill="#c08a62"/><circle cx="48.8" cy="125.8" r="2.2" fill="#c08a62"/><polyline points="216.0,352.0 180.6,303.6 145.2,255.2 109.8,206.8 74.4,158.4 152.0,270.0" fill="none" stroke="#a9744f" stroke-width="2.4"/><circle cx="180.6" cy="303.6" r="2.2" fill="#c08a62"/><circle cx="145.2" cy="255.2" r="2.2" fill="#c08a62"/><circle cx="109.8" cy="206.8" r="2.2" fill="#c08a62"/><circle cx="74.4" cy="158.4" r="2.2" fill="#c08a62"/><polyline points="152.0,270.0 129.4,238.0 106.8,206.0 84.2,174.0 61.6,142.0 42.0,43.0" fill="none" stroke="#a9744f" stroke-width="2.4"/><circle cx="129.4" cy="238.0" r="2.2" fill="#c08a62"/><circle cx="106.8" cy="206.0" r="2.2" fill="#c08a62"/><circle cx="84.2" cy="174.0" r="2.2" fill="#c08a62"/><circle cx="61.6" cy="142.0" r="2.2" fill="#c08a62"/><polyline points="42.0,43.0 41.0,65.3 40.0,87.7 39.0,110.0" fill="none" stroke="#a9744f" stroke-width="2.4"/><circle cx="41.0" cy="65.3" r="2.2" fill="#c08a62"/><circle cx="40.0" cy="87.7" r="2.2" fill="#c08a62"/><polygon points="84.0,259.0 86.8,266.1 94.5,266.6 88.6,271.5 90.5,278.9 84.0,274.8 77.5,278.9 79.4,271.5 73.5,266.6 81.2,266.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><polygon points="204.0,421.0 206.8,428.1 214.5,428.6 208.6,433.5 210.5,440.9 204.0,436.8 197.5,440.9 199.4,433.5 193.5,428.6 201.2,428.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><polygon points="148.0,343.0 150.8,350.1 158.5,350.6 152.6,355.5 154.5,362.9 148.0,358.8 141.5,362.9 143.4,355.5 137.5,350.6 145.2,350.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><ellipse cx="264" cy="430" rx="19" ry="14" fill="#a3b511" stroke="#6d7d08" stroke-width="2"/><circle cx="258" cy="425" r="3.2" fill="#fffdf5"/><circle cx="258" cy="425" r="1.5" fill="#3a2510"/><circle cx="270" cy="425" r="3.2" fill="#fffdf5"/><circle cx="270" cy="425" r="1.5" fill="#3a2510"/><circle cx="88" cy="189" r="7" fill="#fffdf5" stroke="#8a5528" stroke-width="2.2"/><circle cx="88" cy="189" r="1.8" fill="#8a5528"/><text x="88" y="178" font-size="9" fill="#8a5528" text-anchor="middle">1</text><circle cx="216" cy="352" r="7" fill="#fffdf5" stroke="#8a5528" stroke-width="2.2"/><circle cx="216" cy="352" r="1.8" fill="#8a5528"/><text x="216" y="341" font-size="9" fill="#8a5528" text-anchor="middle">2</text><circle cx="152" cy="270" r="7" fill="#fffdf5" stroke="#8a5528" stroke-width="2.2"/><circle cx="152" cy="270" r="1.8" fill="#8a5528"/><text x="152" y="259" font-size="9" fill="#8a5528" text-anchor="middle">3</text><circle cx="42" cy="43" r="7" fill="#fffdf5" stroke="#8a5528" stroke-width="2.2"/><circle cx="42" cy="43" r="1.8" fill="#8a5528"/><text x="42" y="32" font-size="9" fill="#8a5528" text-anchor="middle">4</text><circle cx="39" cy="110" r="9.5" fill="#e0294a" stroke="#a81b34" stroke-width="2"/><circle cx="36" cy="107" r="3" fill="rgba(255,255,255,.6)"/></svg></div>
-<figcaption>第 10 关（1-10）的<b>真实绳链几何</b>——不是示意图：折线就是 <code class="inline">initPX/initPY</code> 里每个绳结的位置，
-圆点=锚点（编号 1~4），红球=糖果尾点，黄星=星星。设计坐标 320×480，y 向下。</figcaption></figure>
-<table class="tb "><thead><tr><th>物件</th><th>设计坐标</th><th>在哪张列表的第几项</th><th>说明</th></tr></thead><tbody><tr><td>糖果（尾点）</td><td>(39.0, 110.0)</td><td>initPX/initPY 第 19 项</td><td>整条链的最后一个点，所有物理都作用在它身上</td></tr><tr><td>锚点 1（挂钩）</td><td>(88.0, 189.0)</td><td>initPX/initPY 第 1 项</td><td>inv=0 钉死；这根绳 5 个节点、5 段约束，末端静止长 31.5</td></tr><tr><td>锚点 2（挂钩）</td><td>(216.0, 352.0)</td><td>initPX/initPY 第 6 项</td><td>inv=0 钉死；这根绳 5 个节点、5 段约束，末端静止长 31.5</td></tr><tr><td>锚点 3（挂钩）</td><td>(152.0, 270.0)</td><td>initPX/initPY 第 11 项</td><td>inv=0 钉死；这根绳 5 个节点、5 段约束，末端静止长 31.5</td></tr><tr><td>锚点 4（挂钩）</td><td>(42.0, 43.0)</td><td>initPX/initPY 第 16 项</td><td>inv=0 钉死；这根绳 3 个节点、3 段约束，末端静止长 31.5</td></tr><tr><td>星星 1</td><td>(84, 270)</td><td>starX/starY 第 1 项</td><td>吃到得 ★；上下浮动 ±3 设计px</td></tr><tr><td>星星 2</td><td>(204, 432)</td><td>starX/starY 第 2 项</td><td>吃到得 ★；上下浮动 ±3 设计px</td></tr><tr><td>星星 3</td><td>(148, 354)</td><td>starX/starY 第 3 项</td><td>吃到得 ★；上下浮动 ±3 设计px</td></tr><tr><td>Om Nom</td><td>(264.0, 430.0)</td><td>targetX/targetY 第 1 项</td><td>进嘴判定 30、张嘴 100（设计px）</td></tr><tr><td>绳结构</td><td>—</td><td>rStart/rN/rC0/rConLast 第 1~4 项</td><td>点 1~19，约束 1~18，共 19 个点 / 18 条约束</td></tr></tbody></table>
+<figcaption>第 10 关（1-10）的<b>锚点与关卡分布</b>：圆点=挂钩（编号 1~4，其中 1~3 是 radius=45 的自动绳挂钩、4 是固定挂钩），红球=糖果，黄星=星星。自动绳开局不挂出，糖果进入半径 60 设计px 内才动态生成绳。设计坐标 320×480，y 向下。</figcaption></figure>
+<table class="tb "><thead><tr><th>物件</th><th>设计坐标</th><th>在哪张列表的第几项</th><th>说明</th></tr></thead><tbody><tr><td>糖果（尾点）</td><td>(39.0, 110.0)</td><td>initPX/initPY 第 13 项</td><td>整条链的最后一个点，所有物理都作用在它身上</td></tr><tr><td>挂钩 1（自动绳）</td><td>(88.0, 189.0)</td><td>initPX/initPY 第 1 项</td><td>autoRad=45；开局 ropeActive=0 不挂绳，糖果进入 60px 内生成绳（3 节点 3 段约束，rest 30×3）</td></tr><tr><td>挂钩 2（自动绳）</td><td>(216.0, 352.0)</td><td>initPX/initPY 第 4 项</td><td>autoRad=45；同上，动态挂绳</td></tr><tr><td>挂钩 3（自动绳）</td><td>(152.0, 270.0)</td><td>initPX/initPY 第 7 项</td><td>autoRad=45；同上，动态挂绳</td></tr><tr><td>挂钩 4（固定）</td><td>(42.0, 43.0)</td><td>initPX/initPY 第 10 项</td><td>autoRad=0；普通固定挂钩，开局已挂绳（3 节点 3 段约束，rest 30/30/20）</td></tr><tr><td>星星 1</td><td>(84, 270)</td><td>starX/starY 第 1 项</td><td>吃到得 ★；上下浮动 ±3 设计px</td></tr><tr><td>星星 2</td><td>(204, 432)</td><td>starX/starY 第 2 项</td><td>吃到得 ★；上下浮动 ±3 设计px</td></tr><tr><td>星星 3</td><td>(148, 354)</td><td>starX/starY 第 3 项</td><td>吃到得 ★；上下浮动 ±3 设计px</td></tr><tr><td>Om Nom</td><td>(264.0, 430.0)</td><td>targetX/targetY 第 1 项</td><td>进嘴判定 30、张嘴 100（设计px）</td></tr><tr><td>绳结构</td><td>—</td><td>rStart/rN/rC0/rConLast 第 1~4 项</td><td>点 1~13，约束 1~12，共 13 个点 / 12 条约束（自动绳的链节点在挂绳时按当前糖果位置重排）</td></tr></tbody></table>
 <div class="callout orig"><span class="ct">舞台 480×852 与设计坐标 320×480 的关系</span>工程里的所有坐标都是 <b>320×480 设计坐标</b>（与原版 iPhone 5 一致）；cr2d 扩展绘制时整体乘 <b>1.5</b>，所以舞台是 480×852。<b>你改的是列表里的设计坐标，不用自己乘 1.5</b>——乘 1.5 是渲染层的事。</div>
 <div class="callout tip"><span class="ct">这几张列表在哪看</span>点 <b>Stage</b> 角色 → 变量分类里勾选 <code class='inline'>initPX</code>、<code class='inline'>initPY</code>、<code class='inline'>cRest</code>、<code class='inline'>starX/starY</code> 等列表，编辑器上就会出现列表监视器，可以直接看到每一关的数据切片。单关工程里只有 1 关的数据，所以项号从 1 开始。</div>
 
@@ -99,76 +98,74 @@
     <li>从上往下数到<b>第 12 段</b>（就是被挖空的位置），那里挂着一条注释：
         <b>「★★★ 课堂初始工程 · 第 10 课任务」</b>，点开就是逐条要求。</li>
   </ol>
-  <p>被挖掉的是：<b>第 12 段 · 目标距离 cd2（+ 圆盘锚点）</b>。它在 <code class="inline">step</code> 里的位置：</p>
-  <table class="tb "><thead><tr><th>段</th><th>积木形态</th><th>块数</th><th>这一段在做什么</th><th></th></tr></thead><tbody><tr><td>1</td><td>repeat 2</td><td>39</td><td>Verlet 积分 + 30 轮松弛</td><td></td></tr><tr><td>2</td><td>if</td><td>14</td><td>径向约束（锚点→第 j 点 ≤ j×31.5）</td><td></td></tr><tr><td>3</td><td>if</td><td>7</td><td>泡泡吸附</td><td></td></tr><tr><td>4</td><td>if</td><td>3</td><td>泡泡跟随糖果（bubX/bubY 贴住糖果）</td><td></td></tr><tr><td>5</td><td>if</td><td>16</td><td>戳破泡泡</td><td></td></tr><tr><td>6</td><td>if</td><td>34</td><td>切绳判定 + 断绳处理</td><td></td></tr><tr><td>7</td><td>if/else</td><td>5</td><td>鼠标按下状态</td><td></td></tr><tr><td>8</td><td>set</td><td>1</td><td>记录 prevMX</td><td></td></tr><tr><td>9</td><td>set</td><td>1</td><td>记录 prevMY</td><td></td></tr><tr><td>10</td><td>set</td><td>1</td><td>星星计数复位</td><td></td></tr><tr><td>11</td><td>repeat 3</td><td>22</td><td>星星收集</td><td></td></tr><tr><td>12</td><td>set</td><td>1</td><td>目标距离 cd2</td><td><b style="color:#c0392b">← 本课缺口</b></td></tr><tr><td>13</td><td>if/else</td><td>19</td><td>OmNom 张嘴</td><td></td></tr><tr><td>14</td><td>if/else</td><td>24</td><td>胜负判定</td><td></td></tr></tbody></table>
+  <p>被挖掉的是：<b>第 12 段 · 目标距离 cd2</b>。它在 <code class="inline">step</code> 里的位置：</p>
+  <table class="tb "><thead><tr><th>段</th><th>积木形态</th><th>块数</th><th>这一段在做什么</th><th></th></tr></thead><tbody><tr><td>1</td><td>repeat 2</td><td>39</td><td>Verlet 积分 + 30 轮松弛</td><td></td></tr><tr><td>2</td><td>if</td><td>14</td><td>径向约束（锚点→第 j 点 ≤ j×31.5）</td><td></td></tr><tr><td>3</td><td>if</td><td>6</td><td>泡泡吸附</td><td></td></tr><tr><td>4</td><td>if</td><td>3</td><td>泡泡跟随糖果（bubX/bubY 贴住糖果）</td><td></td></tr><tr><td>5</td><td>if</td><td>6</td><td>戳破泡泡</td><td></td></tr><tr><td>6</td><td>if</td><td>34</td><td>切绳判定 + 断绳处理</td><td></td></tr><tr><td>7</td><td>if/else</td><td>5</td><td>鼠标按下状态</td><td></td></tr><tr><td>8</td><td>set</td><td>1</td><td>记录 prevMX</td><td></td></tr><tr><td>9</td><td>set</td><td>1</td><td>记录 prevMY</td><td></td></tr><tr><td>10</td><td>set</td><td>1</td><td>星星计数复位</td><td></td></tr><tr><td>11</td><td>repeat 3</td><td>22</td><td>星星收集</td><td></td></tr><tr><td>12</td><td>set</td><td>1</td><td>目标距离 cd2</td><td><b style="color:#c0392b">← 本课缺口</b></td></tr><tr><td>13</td><td>if/else</td><td>19</td><td>OmNom 张嘴</td><td></td></tr><tr><td>14</td><td>if/else</td><td>24</td><td>胜负判定</td><td></td></tr></tbody></table>
 </div>
-<div class="callout warn"><span class="ct">这一课要动两个地方</span>① <b>step 第 12 段</b>（缺口，放 A 的 cd2）；② <b>setup_level</b>（放 B 的初始化）与 <b>step 第 1 段</b>的锚点分支（放 C 的圆周运动）。第 1 段是最长的一段（Verlet 积分 + 30 轮松弛），你只需要改其中「inv = 0 就跳过」那一个小分支，<b>不要动积分和松弛本身</b>。</div>
+<div class="callout warn"><span class="ct">这一课要动两个地方</span>① <b>step 第 12 段</b>（缺口，放 A 的 cd2）；② <b>绿旗脚本里注释「原版自动绳」那一段</b>（放 C 的参数实验，它在 step 之前运行，<b>不属于 step 的 14 段</b>）。step 里的物理、泡泡、星星、胜负都不用动 —— 切绳与物理照旧工作。</div>
 
 </section><section class="page" id="code">
-  <h2 class="sec-title">五、保底代码（A 限时 5 分钟，主任务在 C）</h2>
+  <h2 class="sec-title">五、保底代码（A 限时 5 分钟，主任务在读改自动绳）</h2>
 <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>── A：cd2（第 12 段，1 块，限时 5 分钟）──────
 将 [cd2 v] 设为 ((((pX 的第 (tailIdx) 项) - (targetX 的第 (level) 项)) * ((pX 的第 (tailIdx) 项) - (targetX 的第 (level) 项)))
                + (((pY 的第 (tailIdx) 项) - (targetY 的第 (level) 项)) * ((pY 的第 (tailIdx) 项) - (targetY 的第 (level) 项))))
 
-── B：三张表 + 初始化（6 块，写在 setup_level 末尾）──
-在 Stage 新建三张列表：ang、pX0、pY0（都留空）。
-  将 [ang v] 设为 (空)
-  将 [pX0 v] 设为 (空)
-  将 [pY0 v] 设为 (空)
-  将 [gi v] 设为 (p0)
-  重复执行 (pointCount) 次
-    将 [ang v] 增加 (0)
-    将 [pX0 v] 增加 (initPX 的第 (gi) 项)
-    将 [pY0 v] 增加 (initPY 的第 (gi) 项)
-    将 [gi v] 增加 (1)
+── B：读懂自动绳（已在 Game 绿旗脚本里，不在 step 中）──
+找到注释「原版自动绳」那一段：
+  如果 &lt;&lt;(paused) = (0)&gt; 且 &lt;(state) = (0)&gt;&gt; 那么
+    重复执行 (ropeCount) 次（ri 从 r0 开始）：
+      如果 &lt;(autoRad 的第 (ri) 项) &gt; (0)&gt; 那么
+        如果 &lt;(ropeActive 的第 (ri) 项) = (1)&gt; 那么
+          将 [autoAlpha 的第 (ri) 项] 减去 (0.05)        ← 挂上后光圈淡出
+          如果 &lt;(autoAlpha 的第 (ri) 项) &lt;= (0)&gt; 那么
+            将 [autoAlpha 的第 (ri) 项] 设为 (0)
+            将 [autoRad 的第 (ri) 项] 设为 (0)          ← 原版 radius=-1：断后不再重生
+        否则
+          算糖果尾点到挂钩的距离²
+          如果 &lt;距离² &lt; ((autoRad 的第 (ri) 项) + (15))²&gt; 那么    ← radius+15 = 60
+            把该绳节点沿 锚点→糖果 按 j / rDiv 重排（横纵坐标与 qX/qY 一起写）
+            把该绳全部约束 cOn 置 1
+            将 [ropeActive 的第 (ri) 项] 设为 (1)
+            播放声音 (rope_get)
 
-── C：锚点走圆周（8 块，改 step 第 1 段的锚点分支）──
-原来：
-  如果 &lt;(inv 的第 (gi) 项) = (0)&gt; 那么
-    将 [qX v] 的第 (gi) 项替换为 (pX 的第 (gi) 项)
-    将 [qY v] 的第 (gi) 项替换为 (pY 的第 (gi) 项)
-改成：
-  如果 &lt;(inv 的第 (gi) 项) = (0)&gt; 那么
-    如果 &lt;((gi) - (p0)) &lt; (4)&gt; 那么                ← 本关前 4 个点是锚点
-      将 [ang v] 的第 ((gi) - (p0) + (1)) 项 增加 (1.5)     ← 每子步 1.5°
-      将 [pX v] 的第 (gi) 项替换为 ((pX0 的第 (gi) 项) + (45 × (cos (ang 的第 ((gi) - (p0) + (1))))))
-      将 [pY v] 的第 (gi) 项替换为 ((pY0 的第 (gi) 项) + (45 × (sin (ang 的第 ((gi) - (p0) + (1))))))
-    将 [qX v] 的第 (gi) 项替换为 (pX 的第 (gi) 项)
-    将 [qY v] 的第 (gi) 项替换为 (pY 的第 (gi) 项)
-</code></pre></div><div class="callout tip"><span class="ct">为什么只改锚点就够</span>绳子本身没有任何「跟着锚点走」的代码。锚点位置一变，第 2 段的径向约束（离锚点不能超过 j×31.5）和第 1 段的 30 轮松弛会自动把整条绳拉过去。<b>这就是用求解器代替手写动画</b> —— 学生第一次体会「改输入，物理自己算出结果」。</div><div class="goplus"><h4>拔高：三个锚点不同转速 + 切绳停转</h4><div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>① 不同转速：给每个锚点一个转速表 rotS（0.8 / 1.5 / 2.4），
-   ang 的第 i 项 增加 (rotS 的第 i 项)
-② 切绳停转：每子步先检查「这根绳还活着吗」——
-   如果 ropeActive 的第 (ri) 项 = 0 → 该锚点 ang 停止累加
-
-记录：三个锚点同速和不同速，哪种更像原版？</code></pre></div><p class="why">原版三个圆盘的转速并不相同，同速看起来像机械齿轮；不同速才有层次。</p></div>
+── C：改参数做对照实验（每次只改一处，改完玩 3 次）──
+① 触发余量：把自动绳段里的 (autoRad 的第 ri 项) + 15 改成 + 30 → 触发圈 60 → 75，更早挂上
+② 淡出速度：把 0.05 改成 0.01 → 光圈要更久才消失
+③ 光圈大小：Stage 列表 autoRad 第 1~3 项 45 → 20 或 70（光圈与触发范围一起变；绳长按构建时 45+15 固定）
+</code></pre></div><div class="callout tip"><span class="ct">为什么自动绳开局不挂出来</span>原版 <code class="inline">Grab</code> 的 <code class="inline">radius != -1</code> 表示「自动绳」：加载时只调用 <code class="inline">setRadius:</code>（画 <code class="inline">obj_hook_auto</code> 底图和半径 45 的虚线光圈），不建 <code class="inline">Bungee</code>；每帧检查糖果与挂钩距离 ≤ radius+15 时才 <code class="inline">initWithHead:...andLength: radius+15</code>，并置 <code class="inline">hideRadius=1</code> 让光圈以 -1.5·dt 淡出，淡尽后 <code class="inline">radius=-1</code> 变成普通固定挂钩。</div><div class="goplus"><h4>拔高：让自动绳断后还能重生</h4><div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>完成版在光圈淡尽时把 autoRad 置 0，所以自动绳挂上一次、被切断后就变成普通挂钩。
+把这一行注释掉（保留 autoAlpha=0），再玩 1-10：
+  ① 切掉自动绳后，糖果再次进入 60px 内 → 会不会重新挂上？
+  ② 对比原版：原版淡尽即 radius=-1，断后不再重生 —— 哪种更难/更简单？
+  ③ 想只允许重生一次？加一个 autoUsed 列表计数即可。</code></pre></div><p class="why">原版把「触发圈半径」和「是否是一次性」绑在两个状态里（radius / radiusAlpha）；改一个变量就能改变整关难度，这是读原版数值的意义。</p></div>
 </section><section class="page" id="time">
   <h2 class="sec-title">六、90 分钟怎么排</h2>
 
 <div class="grid2">
-  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–6 分钟 · 先玩</span><br>完成版 1-10：先玩通，再问「圆盘应该在转吗」。</div><div class="seg"><span class="time">6–12 分钟 · 读数据</span><br>关卡 JSON 里三个锚点 radius=45；工程默认把锚点当固定点。这个差异要讲清楚。</div><div class="seg"><span class="time">12–17 分钟 · 找缺口</span><br>step 第 12 段（1 块）：现象是 OmNom 不张嘴、进嘴不过关。</div><div class="seg"><span class="time">17–22 分钟 ★ A：cd2</span><br>限时 5 分钟。写完立刻验收：张嘴恢复、过关恢复。</div><div class="seg"><span class="time">22–40 分钟 ★ B：建表初始化</span><br>三张新列表 + setup_level 循环，让 ang/pX0/pY0 长度等于 pointCount。</div></div></div>
-  <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 复习</span><br>提问：为什么只改锚点，绳子就会跟着转？</div><div class="seg"><span class="time">55–78 分钟 ★ C：圆周运动</span><br>改锚点分支：ang 累加、cos/sin 算位置、同时更新 qX/qY。</div><div class="seg"><span class="time">78–85 分钟 · 调参</span><br>1.5 → 3.0，观察绳子会不会被甩出画面；再试 0.5 看「慢转」。</div><div class="seg"><span class="time">85–88 分钟 · 自测</span><br>逐项打勾；记录 cos/sin 用度数这个坑。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>预告：第 11 课自由创作，可以把今天做的旋转用到别的关卡。</div></div></div>
+  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–6 分钟 · 先玩</span><br>完成版 1-10：切固定绳 → 糖果被自动绳接住 → 依次切绳甩到下一个自动挂钩 → 甩进 OmNom。</div><div class="seg"><span class="time">6–12 分钟 · 读数据</span><br>3 个 radius=45 挂钩是自动绳（radius 不是转盘半径，触发距离 45+15=60），第 4 个是固定挂钩。</div><div class="seg"><span class="time">12–17 分钟 · 找缺口</span><br>step 第 12 段（1 块）被挖：cd2 读到旧值，OmNom 不按距离张嘴、进嘴判定也乱。</div><div class="seg"><span class="time">17–22 分钟 ★ A：cd2</span><br>限时 5 分钟。写完立刻验收：靠近 100px 张嘴、进嘴（30px）正常过关。</div><div class="seg"><span class="time">22–40 分钟 ★ B：读自动绳</span><br>对照绿旗脚本读「原版自动绳」段：autoRad / autoAlpha / rDiv / hookVar=3，setup_level 开局 ropeActive=0、约束关闭。</div></div></div>
+  <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 复习</span><br>提问：为什么自动绳开局不挂绳？为什么挂上后光圈会淡出、断后不再重生？</div><div class="seg"><span class="time">55–78 分钟 ★ C：改参数对照</span><br>余量 15→30、淡出 0.05→0.01、autoRad 45→20/70；每组改完玩 3 次记录手感。</div><div class="seg"><span class="time">78–85 分钟 · 调参讨论</span><br>对比原版 1-10：触发圈 60 更容易还是更难？自动绳如果无限重生会怎样？</div><div class="seg"><span class="time">85–88 分钟 · 自测</span><br>逐项打勾；把「radius=45 是触发半径」写进笔记。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>预告：第 11 课自由创作，可以把自动绳机关装到别的关卡。</div></div></div>
 </div>
 <div class="break-note">40–50 分钟：课间 10 分钟。提醒学生先保存；老师用这 10 分钟处理扩展加载失败的机器。</div>
 
 </section><section class="page" id="check">
   <h2 class="sec-title">七、自测清单与两个小测</h2>
-<ul class="taskcheck"><li><input type="checkbox" id="c0"><label for="c0">补完 cd2 后 OmNom 会张嘴、糖果进嘴能过关；</label></li><li><input type="checkbox" id="c1"><label for="c1">cd2 用的是第 level 项（不是写死第 1 项）；</label></li><li><input type="checkbox" id="c2"><label for="c2">点绿旗，前 4 个锚点开始绕半径 45 的圆移动；</label></li><li><input type="checkbox" id="c3"><label for="c3">绳子跟着锚点转，糖果被甩起来；</label></li><li><input type="checkbox" id="c4"><label for="c4">转速改成 3.0 后不会崩（只是更疯）；</label></li><li><input type="checkbox" id="c5"><label for="c5">我能说清「为什么不用改绳子代码」。</label></li></ul><div class="quiz" data-answer="a" data-ok="对：共享变量是效率来源，也是耦合来源。"><p class="q">cd2 只改了一处，为什么两件事同时坏了？</p><button class="opt" data-opt="a">张嘴和胜负都读同一个 cd2，共享变量一坏两条链路都坏</button><button class="opt" data-opt="b">因为 cd2 是全局开关</button><p class="fb"></p></div><div class="quiz" data-answer="a" data-ok="对：位置约束求解器自带「跟着走」的效果。"><p class="q">圆盘旋转为什么不用改绳子代码？</p><button class="opt" data-opt="a">锚点坐标变了，径向约束和松弛会自己把绳子带过去</button><button class="opt" data-opt="b">因为绳子有专门跟随代码</button><p class="fb"></p></div>
+<ul class="taskcheck"><li><input type="checkbox" id="c0"><label for="c0">补完 cd2 后 OmNom 靠近 100px 张嘴、进嘴能正常过关；</label></li><li><input type="checkbox" id="c1"><label for="c1">cd2 用的是第 level 项（不是写死第 1 项）；</label></li><li><input type="checkbox" id="c2"><label for="c2">点绿旗，3 个自动挂钩显示橙黄虚线光圈（半径 45），第 4 个固定挂钩没有光圈；</label></li><li><input type="checkbox" id="c3"><label for="c3">切掉固定绳后，糖果下落到自动挂钩 60px 内自动挂上绳；切掉后能甩到下一个自动挂钩；</label></li><li><input type="checkbox" id="c4"><label for="c4">把触发余量 15 改成 30 后，糖果更早被自动挂住（对照 autoRad / autoAlpha）；</label></li><li><input type="checkbox" id="c5"><label for="c5">我能说清「radius=45 不是转盘半径，而是自动绳的触发半径」。</label></li></ul><div class="quiz" data-answer="a" data-ok="对：共享变量是效率来源，也是耦合来源。"><p class="q">cd2 只改了一处，为什么两条链路同时坏了？</p><button class="opt" data-opt="a">张嘴和胜负都读同一个 cd2，共享变量一坏两条链路都坏</button><button class="opt" data-opt="b">因为 cd2 是全局开关</button><p class="fb"></p></div><div class="quiz" data-answer="a" data-ok="对：原版挂绳时 hideRadius=1 让 radiusAlpha 衰减，淡尽后 radius=-1，变成普通挂钩不再重生。"><p class="q">自动绳挂上后，光圈为什么会慢慢消失？</p><button class="opt" data-opt="a">原版置 hideRadius=1，radiusAlpha 按 1.5·dt 衰减到 0 后把 radius 设为 -1（普通挂钩，断后不重生）</button><button class="opt" data-opt="b">因为糖果挡住了光圈</button><p class="fb"></p></div>
 </section><section class="page" id="bug">
   <h2 class="sec-title">八、常见 bug 与救场</h2>
-<table class="tb "><thead><tr><th>现象</th><th>原因</th><th>怎么修</th></tr></thead><tbody><tr><td>补了 cd2 还是不过关</td><td>targetX 是整包列表，第 1 项不是本关的值</td><td>用 <code class='inline'>第 level 项</code></td></tr><tr><td>锚点转了但绳子不动</td><td>只改了绘制坐标，没改 pX/pY（物理用的列表）</td><td>改 pX/pY，不要改渲染</td></tr><tr><td>运行报「列表项不存在」</td><td>ang/pX0/pY0 长度没补到 pointCount</td><td>B 段循环必须跑满 pointCount 次</td></tr><tr><td>绳子乱甩到崩</td><td>转速太快，或每帧累加了多次（放错循环层）</td><td>每子步只加一次 1.5°</td></tr><tr><td>锚点跳到屏幕左上角</td><td>pX0/pY0 没初始化（还是 0）</td><td>B 段要从 initPX/initPY 复制</td></tr><tr><td>角度算出来是错的</td><td>cos/sin 用了弧度</td><td>Scratch 的 cos/sin 用度数，ang 直接累加角度</td></tr></tbody></table><div class="callout warn"><span class="ct">修 bug 的顺序</span>先看<b>变量监视器</b>（数值对不对）→ 再看<b>积木是否真的在跑</b>（临时加一个「说」）→ 最后才怀疑物理公式。90% 的「没反应」是条件没进去，不是公式写错。</div>
+<table class="tb "><thead><tr><th>现象</th><th>原因</th><th>怎么修</th></tr></thead><tbody><tr><td>补了 cd2 还是不过关</td><td>targetX 是整包列表，第 1 项不是本关的值</td><td>用 <code class='inline'>第 level 项</code></td></tr><tr><td>OmNom 行为乱/进嘴不过关</td><td>cd2 读到星星循环或切绳检测留下的旧值</td><td>补上 A 段 cd2</td></tr><tr><td>自动绳一直不挂上</td><td>糖果离挂钩超过 radius+15=60，或 autoRad 被提前置 0</td><td>看 autoRad / autoAlpha 监视器；对照触发条件</td></tr><tr><td>挂上后绳子看不见</td><td>只改了 ropeActive，没启用约束 cOn 或没重排节点</td><td>挂绳时同时把该绳 cOn 全置 1、节点沿锚点→糖果重排</td></tr><tr><td>自动绳无限重生</td><td>光圈淡尽时没把 autoRad 置 0</td><td>原版淡尽即 radius=-1，断后不再重生；补上 autoRad 置 0</td></tr><tr><td>光圈一直不消失</td><td>淡出段没跑（paused/state 条件）或 0.05 改成 0</td><td>确认 autoAlpha 每帧减 0.05，≤0 时归零并清 autoRad</td></tr></tbody></table><div class="callout warn"><span class="ct">修 bug 的顺序</span>先看<b>变量监视器</b>（数值对不对）→ 再看<b>积木是否真的在跑</b>（临时加一个「说」）→ 最后才怀疑物理公式。90% 的「没反应」是条件没进去，不是公式写错。</div>
 </section><section class="page" id="task">
   <h2 class="sec-title">九、任务单（可打印，做完打勾）</h2>
-<ul class="taskcheck"><li><input type="checkbox" id="t0"><label for="t0">我在 5 分钟内补完了 cd2；</label></li><li><input type="checkbox" id="t1"><label for="t1">我能说出 cd2 被哪两段使用；</label></li><li><input type="checkbox" id="t2"><label for="t2">我建好了 ang/pX0/pY0 并初始化到 pointCount 长度；</label></li><li><input type="checkbox" id="t3"><label for="t3">我的圆盘会转，绳子跟着转；</label></li><li><input type="checkbox" id="t4"><label for="t4">我能解释「为什么不用改绳子代码」；</label></li><li><input type="checkbox" id="t5"><label for="t5">我记录了今天的坑。</label></li></ul><div class="callout tip"><span class="ct">交作业前自查三件事</span>① 文件名改成 <code class='inline'>割绳子_本关号_姓名.sb3</code>；② 点绿旗能通关；③ 能一句话说清「我改的是哪一段、改完发生了什么」。</div>
+<ul class="taskcheck"><li><input type="checkbox" id="t0"><label for="t0">我在 5 分钟内补完了 cd2；</label></li><li><input type="checkbox" id="t1"><label for="t1">我能说出 cd2 被哪两段使用；</label></li><li><input type="checkbox" id="t2"><label for="t2">我能说出 1-10 哪 3 个挂钩是自动绳、触发距离怎么算（45+15=60）；</label></li><li><input type="checkbox" id="t3"><label for="t3">我读了绿旗脚本的自动绳段，并改了至少一组参数做对照；</label></li><li><input type="checkbox" id="t4"><label for="t4">我能解释为什么自动绳挂上后光圈淡出且不再重生；</label></li><li><input type="checkbox" id="t5"><label for="t5">我记录了今天的坑。</label></li></ul><div class="callout tip"><span class="ct">交作业前自查三件事</span>① 文件名改成 <code class='inline'>割绳子_本关号_姓名.sb3</code>；② 点绿旗能通关；③ 能一句话说清「我改的是哪一段、改完发生了什么」。</div>
 </section><section class="page" id="memo">
   <h2 class="sec-title">十、教师备忘</h2>
 
 <div class="card">
-  <h4 style="margin-top:0">这一课要坦诚说明的差异</h4>
-  <p>工程里 1-10 的圆盘<b>默认不转</b>（原版会转），这是已知差异，本课就是把它补回来。
-  如果有学生发现「原版会转、我们的不转」，请当场表扬，并让他把发现过程讲给全班 ——
-  这正是「读原版、再复刻」的能力。</p>
-  <p><b>分层</b>：A 是保底底线（5 分钟，人人必须做）；B 是中等（18 分钟）；C 是主体（23 分钟）。
-  只做完 A 的学生，本课记为「未达标」——因为本课的核心目标就是旋转。</p>
+  <h4 style="margin-top:0">1-10 的原版机关是「自动绳」，不是转盘</h4>
+  <p>关卡 JSON 里 3 个挂钩写了 <code class="inline">radius=45</code>，早期误读成「绕半径 45 的圆盘旋转」；
+  对照原版反编译 <code class="inline">GameScene</code>/<code class="inline">Grab</code> 可确认：<code class="inline">radius != -1</code> 是自动绳挂钩
+  （贴图 <code class="inline">obj_hook_auto</code>，画半径 45 虚线光圈），糖果进入 radius+15 设计px 内才
+  <code class="inline">initWithHead:...andLength: radius+15</code>；挂上后 <code class="inline">radiusAlpha</code> 按 1.5·dt 淡出到 0，
+  <code class="inline">radius</code> 变 -1（断后不再重生）。完成版已按原版实现，工程里 <code class="inline">autoRad / autoAlpha</code> 列表可直接查看。</p>
+  <p><b>分层</b>：A 是保底底线（5 分钟，人人必须做）；B 是读懂脚本（约 15 分钟）；C 是改参数做对照实验（约 25 分钟）。
+  学生问「为什么以前说会转」时，可以直接承认修正：读原版实现后确认是自动绳机关。</p>
 </div>
 
 </section>
