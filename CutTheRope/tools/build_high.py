@@ -989,6 +989,13 @@ def build(levels=None, out=None, img_dir=None):
                 ]),
                 chgv("ri", 1),
             ]),
+            # 原版 gameWon：若 candyBubble != nil 立即 popBubble_(candyBubble) ——
+            # 解绑糖果并播放破裂动画/音效（GameScene.c 5970-5972），
+            # 不能让泡泡在吃掉糖果后继续挂着或继续托举（1-9 升到 target 时）。
+            if_(eq(var("bubState"), 2), [
+                setv("bubState", 3), setv("bubPop", 0), setv("popHit", 1),
+                play_sound("bubble_break"),
+            ]),
             setv("winX0", item("pX", var("tailIdx"))),
             setv("winY0", item("pY", var("tailIdx"))),
             setv("winK", 0),
