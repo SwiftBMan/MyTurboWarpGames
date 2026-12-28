@@ -117,29 +117,45 @@ LESSONS = [
 
 （任务 A 是搭画面，见 render 里那条注释。画面搭好之后再写这一段。）
 
-这一课要补的是 step 里第 11 段（原来是一个「重复执行 3 次」）。
+这一课要补的是 step 里第 11 段（原来 39 块，是「重复执行 3 次」整段）。
 现在它被挖掉了：糖果会正常下落、能吃进 OmNom 的嘴，但吃到星星没有反应。
 
-保底（人人必做）：
-  重复执行 3 次（si 从 1 到 3）：
-    如果 <starFlags 第 si 项 = 0> 那么        ← 还没吃过
-      如果 <糖果到第 si 颗星的距离² < 32×32> 那么
-        把 starFlags 第 si 项 设为 1
-        把 starGot 加 1
-        把 hudSlot 设为 starGot
-        把 hudAnim 设为 12
-        播放 starSnd
-      （距离²用 dx*dx+dy*dy，比开根号快，也别用「碰到」——星星是画出来的，没有碰撞体）
+对照完成版（ctr_course_1_1_done.sb3）逐块写：
 
-拔高：
-  吃到时同时点亮吃星特效：fxSlot 取一个没在播的槽位，把 fxOn/fxX/fxY/fxT 写上（原版那段照抄即可）。
+重复执行 3 次（si 从 1 到 3）：
+  如果 <starFlags 的第 si 项 = 0> 那么            ← 还没吃过这颗
+    sbPh = (tick + starPhase[si]) mod 60            ← 这颗星的相位（0..59）
+    如果 <sbPh < 30> 那么
+      sbU = sbPh / 30                              ← 前半周期（0→1）
+      sbOff = -3 × sbU × (2 - sbU)                  ← 半波：0 → -3 → 0
+    否则
+      sbU = (sbPh - 30) / 30                        ← 后半周期（0→1）
+      sbOff = 3 × sbU × (2 - sbU)                   ← 半波：0 → +3 → 0
+    dx = pX[tailIdx] - starX[si]                   ← 糖果尾点到这颗星的 dx
+    dy = pY[tailIdx] - (starY[si] + sbOff)         ← dy 含星星上下浮动偏移
+    cd2 = dx*dx + dy*dy                            ← 距离²，不开根号
+    如果 <cd2 < 1024> 那么                          ← 32×32，原版 STAR_R=32
+      starFlags[si] = 1
+      fxSlot = (si - L_star0[level]) + 1            ← 本关第几颗星（1..3）
+      fxOn[fxSlot] = 1                              ← 吃星特效开
+      fxX[fxSlot] = starX[si]
+      fxY[fxSlot] = starY[si] + sbOff              ← 特效位置和星当前位置对齐
+      fxT[fxSlot] = tick                            ← 记录起始帧，render 按它推进
+      starGot += 1
+      hudSlot = starGot - 1                         ← 左上角星槽（0=第1颗）
+      hudAnim = 12                                  ← 星槽点亮动画 12 帧
+      starSnd = join("star_", ((starGot - 1) mod 3) + 1)
+                                                    ← star_1 / star_2 / star_3 循环
+      播放 starSnd
+  si += 1
 
 验收：
   糖果穿过三颗星 → 左上角星槽逐个点亮、星星消失、有音效；三颗都吃到 = 3/3。
   漏吃了也不会过关失败（原版允许），但星星数会少。
 
-变量速查：pX/pY = 糖果尾点；starX/starY/starFlag（Stage 列表，按关卡偏移）；
-         starGot / hudSlot / hudAnim / fxOn / fxX / fxY / fxT / tick"""),
+变量速查：pX/pY = 糖果尾点；starX/starY/starFlags/starPhase（Stage 列表，按关卡偏移）；
+         L_star0[level] = 本关第一颗星在 starX/starY 表里的下标；
+         tick = 全局帧计数；starGot / hudSlot / hudAnim / fxOn / fxX / fxY / fxT"""),
 
     dict(n=2, level=2, holes=[6], task="""★ 第 2 课任务：把「切绳」写回来
 
