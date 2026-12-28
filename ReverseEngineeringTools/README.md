@@ -17,6 +17,7 @@
 | `vgmstream-r2168-win64.zip` | Windows x64 | r2168 | 游戏音频提取（OGG/WAV 解码） |
 | `vgmstream-r2168-mac.zip` | macOS | r2168 | 同上 |
 | `ghidra-12.2-public.zip` | 跨平台 (JDK) | 12.2 PUBLIC | 原生反编译（IL2CPP.so 分析），体积 ~1GB |
+| `jdk-25-macos-x64.tar.gz` | macOS Intel x64 | Temurin 25.0.5.1+2 | Ghidra 12.2 运行所需的 JDK 25（内置，免另装） |
 
 ## 使用方式
 
@@ -31,11 +32,19 @@ git lfs pull
 unzip ReverseEngineeringTools/AssetRipper-2.1.0-mac-arm64.zip -d ReverseEngineeringTools/
 # 或 Windows:
 # Expand-Archive ReverseEngineeringTools\AssetRipper-2.1.0-win-x64.zip -DestinationPath ReverseEngineeringTools\
+
+# 4. Ghidra 运行环境（macOS Intel x64）：解压内置 JDK 25 并让 Ghidra 使用它
+tar xzf ReverseEngineeringTools/jdk-25-macos-x64.tar.gz -d ReverseEngineeringTools/ghidra/
+# 方式 A：设置环境变量
+export JAVA_HOME="$PWD/ReverseEngineeringTools/ghidra/jdk-25.0.5.1+2/Contents/Home"
+# 方式 B：写入 ghidra_12.2_PUBLIC/support/launch.properties 的 JAVA_HOME_OVERRIDE=<Home 绝对路径>
+# 解压后若脚本无执行位：chmod +x ReverseEngineeringTools/ghidra/ghidra_12.2_PUBLIC/ghidraRun \
+#                                ReverseEngineeringTools/ghidra/ghidra_12.2_PUBLIC/support/*
 ```
 
 ## 注意事项
 
 - **macOS Gatekeeper**：首次运行从网络下载的二进制会被拦截，需在「系统设置 → 隐私与安全性」中手动允许，或执行 `xattr -dr com.apple.quarantine <解压目录>`。
-- **Ghidra** 需要本机预装 JDK 21+，`ghidra_12.2_PUBLIC/support/ghidraRun` 启动。
+- **Ghidra** 需要 JDK 25（12.2 起最低要求），macOS Intel x64 直接解压本目录的 `jdk-25-macos-x64.tar.gz` 使用；`ghidra_12.2_PUBLIC/support/ghidraRun` 启动。
 - **解压目录**已被 `.gitignore` 排除，不会误提交；若需新增工具，把 zip 放入本目录即可，`.gitattributes` 已配置自动走 LFS。
 - **dnSpy** 仅 Windows 可用（WPF），macOS 下用 AssetRipper + Cpp2IL 替代其功能。

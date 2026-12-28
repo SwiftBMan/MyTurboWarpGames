@@ -28,6 +28,7 @@ Monument Valley/backups/
 ReverseEngineeringTools/**/
 !ReverseEngineeringTools/*.zip
 !ReverseEngineeringTools/*.tar.xz
+!ReverseEngineeringTools/*.tar.gz
 !ReverseEngineeringTools/README.md
 !ReverseEngineeringTools/*.ps1
 # 运行时日志不入库
