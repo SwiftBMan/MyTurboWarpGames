@@ -20,6 +20,8 @@
 
 详见 [Toolbox/使用说明.txt](Toolbox/使用说明.txt) 与 [ReverseEngineeringTools/README.md](ReverseEngineeringTools/README.md)。
 
+> **分发包架构**：给学员的免安装站点包用 `SiteRuntime/`（全局共享的免安装 Python，走 LFS）+ 各项目自己的 `tools/pack_*.py` 打包，产物落 `dist/` 不入库、手动传 GitHub Release。详见 [AGENTS.md](AGENTS.md) 第 6 条。
+
 ## 项目一览
 
 | 项目 | 类型 | 说明 | 入口文件 |

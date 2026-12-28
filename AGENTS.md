@@ -35,4 +35,14 @@
    确保出问题时可以快速回滚到上一个可用提交。提交前确认不包含被 `.gitignore`
    排除的大体积目录或临时产物。
 
+6. **分发包架构（站点包）**：给学员/老师的免安装站点包按以下分工，不要混：
+   - **运行时二进制全局共享**：`SiteRuntime/`（win64/win32/mac-x64 免安装 Python，
+     二进制走 Git LFS，标准库 .py 仍为文本）。所有子项目的站点启动脚本统一引用
+     `../SiteRuntime/<平台>/python(.exe|3.12)`，不要在项目内再内嵌一份 runtime。
+   - **打包脚本随项目走**：每个子项目在自己的 `tools/pack_*.py` 里定义"打哪些目录、
+     zip 叫什么"。不抽成全局通用打包器——各项目要打包的内容差异大，抽全局会变成
+     堆满条件分支的过度设计。当前只有 `CutTheRope/tools/pack_course_release.py`。
+   - **产物不入库**：打包输出到各项目的 `dist/`（已在 .gitignore），zip 本身不进
+     Git；要分发时手动传到 GitHub Release（免费、不计 LFS 配额）。
+
 详细规则见 `.trae/rules/project_rules.md`。
