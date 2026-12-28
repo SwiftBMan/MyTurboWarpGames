@@ -4,14 +4,10 @@
 
 ## 硬性约束
 
-1. **改前备份**：修改 `Monument Valley/tools/` 或重建 `build/prelude/` 之前，先运行
-
-   ```
-   Toolbox/py.bat "Monument Valley/tools/snapshot.py"
-   ```
-
-   快照写入 `Monument Valley/build/prelude/backup/<时间戳>/`。快照只增不改；
-   跑偏时整目录回滚，禁止在坏结果上叠补丁。
+1. **改前先提交（Git 即快照）**：版本管理完全由 Git 接管，不再使用文件级整目录快照
+   （`Monument Valley/backups/` 与 `tools/snapshot.py` 已退役）。修改 `Monument Valley/tools/`
+   或重建 `build/prelude/` 之前，先把当前可用状态提交一次（`git commit`）；跑偏时用
+   `git checkout <commit> -- <path>` 回滚，禁止在坏结果上叠补丁。
 
    > 全仓库统一用 `Toolbox/` 里内置的 Python 3.12 环境跑脚本，不再依赖全局 python 或项目内 .venv：
    > Windows 用 `Toolbox\py.bat <脚本>`，macOS 用 `./Toolbox/py.command <脚本>`，
@@ -21,7 +17,7 @@
    禁止从截图取像素生成贴图，禁止按截图拟合颜色/位置参数。
    无法避免的近似必须单独计量（误差数值、影响区域）并在交付说明中列出。
 
-3. **验证闭环**：每次改动渲染或几何后依次执行，整幅误差不得高于快照版本，变差即回滚：
+3. **验证闭环**：每次改动渲染或几何后依次执行，整幅误差不得高于上一个已提交版本，变差即回滚：
 
    ```
    python tools/export_obj.py

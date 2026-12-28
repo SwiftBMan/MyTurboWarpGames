@@ -1,41 +1,30 @@
-"""修改前的整目录快照。
+"""[已退役] 修改前的整目录快照。
 
-用途：在改动 tools/ 或重新构建之前，把「当前可用状态」原样存一份，
-以便跑偏时整目录回滚，而不是在坏结果上继续叠补丁。
+⚠️ 本脚本自 2026-12 起停用。
+原因：版本管理已完全交给 Git（每完成一个主题即提交，跑偏用 git 回滚），
+     不再需要文件级整目录快照（Monument Valley/backups/ 已删除）。
 
-内容：
-  * tools/*.py                  —— 导出、构建、验证脚本
-  * build/prelude/*.obj/.mtl    —— 当前几何
-  * build/prelude/*.json        —— 路径、动态光照、提示布局等数据
-  * build/prelude/*.png         —— 图集与背景
-  * build/prelude/prelude.sb3   —— 当前工程
+保留此文件仅为：
+  1. 让历史命令（文档/记忆里残留的 `snapshot.py`）不再报"文件不存在"；
+  2. 明确打印退役原因，引导改用 Git 工作流。
 
-用法（工程根 = Monument Valley/）：
-  .venv\\Scripts\\python.exe tools\\snapshot.py
-输出：
-  build/backup/<YYYYmmdd_HHMMSS>/
+如需回滚到旧状态，改用：
+  git log --oneline            # 找到目标提交
+  git checkout <hash> -- <path>   # 或整分支回滚
 """
-import shutil
-import time
-from pathlib import Path
+import sys
 
-import mvpaths
 
-SRC = mvpaths.ROOT
-DST = mvpaths.BUILD / "backup" / time.strftime("%Y%m%d_%H%M%S")
-SUFFIXES = {".obj", ".mtl", ".json", ".png", ".sb3"}
+def main():
+    print(
+        "[snapshot] 本脚本已退役。版本管理由 Git 接管，无需文件级快照。\n"
+        "  回滚请用 git：\n"
+        "    git log --oneline\n"
+        "    git checkout <commit> -- Monument Valley/\n"
+        "  详见 AGENTS.md「及时提交」。"
+    )
+    return 0
 
-DST.mkdir(parents=True, exist_ok=False)
 
-count = 0
-for path in sorted((SRC / "tools").glob("*.py")):
-    shutil.copy2(path, DST / path.name)
-    count += 1
-
-for path in sorted(mvpaths.BUILD.iterdir()):
-    if path.is_file() and path.suffix in SUFFIXES:
-        shutil.copy2(path, DST / path.name)
-        count += 1
-
-size = sum(p.stat().st_size for p in DST.iterdir()) / 1024.0 / 1024.0
-print("snapshot: %s  (%d files, %.1f MB)" % (DST, count, size))
+if __name__ == "__main__":
+    sys.exit(main())
