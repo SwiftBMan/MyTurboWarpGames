@@ -47,3 +47,6 @@ CutTheRope/dist/
 
 # Toolbox 内置运行时与浏览器（体积大，按需本地保留）
 Toolbox/env/
+
+# PNG 修复脚本的本地备份（不入库）
+CutTheRope/assets/images/_png_backup/
