@@ -6,6 +6,13 @@ build/prelude/*.obj
 build/prelude/*.json
 build/shots/_old/
 
+# CutTheRope 构建中间产物：测试截图与导出图集不入库，最终 sb3 保留
+CutTheRope/build/shots/
+CutTheRope/build/**/images/
+# 解包原始贴图（可从 IPA 重新生成）不入库
+CutTheRope/iOS/extracted/
+CutTheRope/**/*.raw
+
 # 依赖 / 缓存
 **/__pycache__/
 *.pyc
