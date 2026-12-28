@@ -24,11 +24,12 @@ LEVEL_NAMES = {
     7: "6 根绳", 8: "2 绳 + 1 泡泡", 9: "3 根长绳", 10: "4 根绳（圆盘）",
 }
 
-# 随包提供的 TurboWarp 桌面版（Windows 7 专用 Legacy 构建，官方 v1.17.1 release）
-# 大小取自官方发布页，文件放在 CutTheRope/TurboWarp/ 下
+# 随包提供的 TurboWarp 桌面版（官方 v1.17.1 release：Windows 7 Legacy + macOS 通用）
+# 大小取自实际文件，文件放在 CutTheRope/TurboWarp/ 下
 TW_FILES = [
     ("TurboWarp-Legacy-Setup-1.17.1-ia32.exe", "Windows 7 / 8 · 32 位", "118.2 MB"),
     ("TurboWarp-Legacy-Setup-1.17.1-x64.exe", "Windows 7 / 8 · 64 位", "122.0 MB"),
+    ("TurboWarp-Setup-1.17.1.dmg", "macOS（Intel / Apple 芯片通用）", "266.6 MB"),
 ]
 
 
@@ -146,15 +147,16 @@ def main():
     <tbody>%s</tbody>
   </table>
 
-  <h2>还没装 TurboWarp？（Windows 7 机房装这两个）</h2>
+  <h2>还没装 TurboWarp？（Windows 7 机房 / macOS 装这些）</h2>
   <table>
     <thead><tr><th>适用系统</th><th>安装包</th><th>大小</th><th>下载</th></tr></thead>
     <tbody>%s</tbody>
   </table>
   <div class="note">
-    <b>装哪个</b>　在「我的电脑 / 此电脑」上右键 →「属性」，看「系统类型」：
-    写 <b>64 位</b> 就点 x64，写 <b>32 位</b> 就点 ia32。装一次就行，以后不用再装。
-    <br><b>为什么是 Legacy 版</b>　TurboWarp 从 1.18 起不再支持 Windows 7，Legacy 1.17.1 是官方为老系统保留的最后一个可安装版本；
+    <b>装哪个</b>　Windows 在「我的电脑 / 此电脑」上右键 →「属性」，看「系统类型」：
+    写 <b>64 位</b> 就点 x64，写 <b>32 位</b> 就点 ia32。macOS 不分 Intel / Apple 芯片，都装 <code>TurboWarp-Setup-1.17.1.dmg</code>。
+    装一次就行，以后不用再装。
+    <br><b>为什么 Windows 是 Legacy 版</b>　TurboWarp 从 1.18 起不再支持 Windows 7，Legacy 1.17.1 是官方为老系统保留的最后一个可安装版本；
     Windows 10 / 11 装它也能正常用。
     <br><b>装完第一次打开工程</b>　双击本课下载的 <code>.sb3</code>，若弹出 <b>Extension Security</b>，
     勾选 <b>Run without sandbox</b> → <b>Allow</b>，再点绿旗。

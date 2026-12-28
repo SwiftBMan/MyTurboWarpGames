@@ -54,6 +54,7 @@ DIRS = [
     "build/high",
     "build/medium",
     "build/low",
+    "TurboWarp",     # 随包的 TurboWarp 桌面版安装包（download.html 链接 ../TurboWarp/）
 ]
 
 # 各平台要包含的 SiteRuntime 子目录（全局 SiteRuntime 下）
