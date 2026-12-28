@@ -4,6 +4,22 @@
 
 仓库里的项目多基于原版游戏资源进行还原：尽量使用原始图集、音频、关卡数据和反编译逻辑作为事实来源，再用 Python 工具链批量生成 `.sb3`（TurboWarp 可直接打开）工程。
 
+## ⚙️ 开发前第一步（新机器 / 新克隆必看）
+
+拿到仓库后，**先在仓库根目录跑一次一键安装脚本**，再开始开发。它会自动装齐两件套（幂等，装过的会跳过）：
+
+1. **Toolbox 内置 Python 3.12 环境**（numpy / Pillow / playwright / chromium，约 1.6GB，不进 Git）；
+2. **逆向工具集 zip**（AssetRipper / Cpp2IL / Ghidra 等，走 Git LFS，约 1.5GB）。
+
+| 平台 | 命令（在仓库根目录） |
+| --- | --- |
+| **Windows 10/11** | `install_dev_env.bat`（或直接双击） |
+| **macOS**（Apple Silicon / Intel） | `./install_dev_env.command` |
+
+前置：需要本机已有系统 Python 3.8+（仅作引导用）与 `git` + `git-lfs`。脚本缺这些会给出明确提示。之后所有脚本统一用 `Toolbox\py.bat`（Win）或 `./Toolbox/py.command`（Mac）运行，不用再管系统 Python。
+
+详见 [Toolbox/使用说明.txt](Toolbox/使用说明.txt) 与 [ReverseEngineeringTools/README.md](ReverseEngineeringTools/README.md)。
+
 ## 项目一览
 
 | 项目 | 类型 | 说明 | 入口文件 |
@@ -35,7 +51,9 @@ MyTurboWarpGames/
 ├── ZombiegalKawaii/
 │   ├── resource/        # 游戏资源
 │   └── ZombiegalKawaii.sb3
-├── ReverseEngineeringTools/  # 本地逆向工具（Ghidra、AssetRipper 等，不提交）
+├── ReverseEngineeringTools/  # 逆向工具集（zip 走 Git LFS，解压产物不入库）
+├── install_dev_env.bat        # Windows 一键装齐开发环境
+├── install_dev_env.command    # macOS 一键装齐开发环境
 ├── AGENTS.md            # 开发约束与工作流
 └── LICENSE              # MIT License
 ```
