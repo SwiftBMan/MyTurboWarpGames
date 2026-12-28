@@ -55,17 +55,12 @@ RENDER_UNITS = [
     ("画HUD",      [29, 30, 31, 32, 33, 34, 35, 36], None),
 ]
 
-RENDER_TASK = """★★★ 课堂初始工程 · 第 1 课任务 A：把画面搭起来 ★★★
-
-render 是「每帧把整个画面重画一遍」的过程。现在它只剩三块：
-  如果 <paused = 0> 那么 → tick 加 1        （动画计时，别删）
-  cr2d_begin                                （清屏，别删）
-
-所以点绿旗后舞台是空的：物理在跑、糖果在掉，但你什么都看不见。
-工具箱已经给你 10 只画面积木（左侧「自制积木」分类，名字都以「画」开头），
-按下面的顺序接在 cr2d_begin 后面 —— 顺序就是图层顺序，先画的在最底下：
-
-   1  画背景                 米色底图，铺满整屏
+def render_task_text(has_bubble):
+    """生成任务 A 注释文本。has_bubble=False 时去掉「画泡泡」行（第 1 课 1_1 无泡泡）。"""
+    bubble_line = "   7  画泡泡                 待吸 / 装着糖果 / 破裂 三种状态\n" if has_bubble else ""
+    # 后续行号按是否有泡泡调整
+    if has_bubble:
+        lines = """   1  画背景                 米色底图，铺满整屏
    2  画OmNom (x) (y)        先画底托再画 OmNom，会眨眼
          x = targetX 的第 level 项
          y = (targetY 的第 level 项) + %d     ← 设计坐标 → 画面坐标必须 +44
@@ -77,7 +72,32 @@ render 是「每帧把整个画面重画一遍」的过程。现在它只剩三�
    7  画泡泡                 待吸 / 装着糖果 / 破裂 三种状态
    8  画引导                 本关的虚线、箭头提示图
    9  画星星特效             吃星时的小爆炸
-  10  画HUD                  左上角星槽 + 两个按钮 + 三个道具图标
+  10  画HUD                  左上角星槽 + 两个按钮 + 三个道具图标"""
+    else:
+        lines = """   1  画背景                 米色底图，铺满整屏
+   2  画OmNom (x) (y)        先画底托再画 OmNom，会眨眼
+         x = targetX 的第 level 项
+         y = (targetY 的第 level 项) + %d     ← 设计坐标 → 画面坐标必须 +44
+   3  画提示                 教程文字 + 手指
+   4  画绳子                 钩子 + 绳链（要压在 OmNom 上面）
+   5  画星星                 三颗星 + 上下浮动 + 旋转帧
+   6  画糖果 (x) (y)         x = pX 的第 tailIdx 项
+                             y = (pY 的第 tailIdx 项) + %d
+   7  画引导                 本关的虚线、箭头提示图
+   8  画星星特效             吃星时的小爆炸
+   9  画HUD                  左上角星槽 + 两个按钮 + 三个道具图标"""
+    cnt = 10 if has_bubble else 9
+    return """★★★ 课堂初始工程 · 第 1 课任务 A：把画面搭起来 ★★★
+
+render 是「每帧把整个画面重画一遍」的过程。现在它只剩三块：
+  如果 <paused = 0> 那么 → tick 加 1        （动画计时，别删）
+  cr2d_begin                                （清屏，别删）
+
+所以点绿旗后舞台是空的：物理在跑、糖果在掉，但你什么都看不见。
+工具箱已经给你 %d 只画面积木（左侧「自制积木」分类，名字都以「画」开头），
+按下面的顺序接在 cr2d_begin 后面 —— 顺序就是图层顺序，先画的在最底下：
+
+%s
 
 验收：点绿旗 → 米色背景、OmNom 站在下方、糖果挂在绳子上晃、三颗星在飘、
       左上角有星槽 —— 画面对了。
@@ -85,7 +105,11 @@ render 是「每帧把整个画面重画一遍」的过程。现在它只剩三�
        ② 忘了 +44（整个角色整体偏上 44 像素）。
 
 做完 A 再做 B（就在 step 过程里，另一条注释）：星星收集。
-（本注释可以删，删了不影响运行。完成版对照：ctr_course_1_1_done.sb3）""" % (WOFF, WOFF)
+（本注释可以删，删了不影响运行。完成版对照：ctr_course_1_1_done.sb3）""" % (cnt, lines % (WOFF, WOFF))
+
+
+# 第 1 课（level=1）无泡泡，过滤掉「画泡泡」组
+BUBBLE_GROUP = "画泡泡"
 
 # 每课：level=第几关, holes=挖掉哪几段, task=注释里写给学生的任务
 LESSONS = [
@@ -504,12 +528,16 @@ def iter_group(B, first, last):
     return out
 
 
-def refactor_render(B):
+def refactor_render(B, skip_names=None):
     """把 render 绘制链切成 10 只自制积木（工具箱），render 只剩「清屏 + 计时」。
 
     逐块搬移（不是重写），所以绘制顺序、坐标、帧号与原版逐字节一致；
     只有 OmNom / 糖果 两处把 X/Y 换成参数，学生调用时自己填表取值 + 44。
+
+    skip_names: 要跳过的积木名集合（不创建工具箱定义，原组积木被 gc 清理）。
+                第 1 课 level=1 无泡泡，跳过「画泡泡」。
     """
+    skip_names = skip_names or set()
     render = find_proc(B, "render")
     ch = children(B, render)
     if len(ch) != 36:
@@ -520,6 +548,8 @@ def refactor_render(B):
     for ui, (name, idxs, pat) in enumerate(RENDER_UNITS):
         first, last = ch[idxs[0] - 1], ch[idxs[-1] - 1]
         B[last]["next"] = None
+        if name in skip_names:
+            continue  # 不创建工具箱定义，原组积木由 gc() 清理
         argnames, argids = [], []
         if pat:
             argnames = ["x", "y"]
@@ -649,7 +679,9 @@ def build_one(cfg, done=False, check_only=False):
     B = g["blocks"]
 
     # 第 1 课要把 render 拆成工具箱（本期唯一动画面的课）
-    calls = refactor_render(B) if cfg.get("render") else None
+    # level=1（1_1）无泡泡：跳过「画泡泡」组，不生成该工具箱积木
+    skip = {BUBBLE_GROUP} if cfg.get("level") == 1 else set()
+    calls = refactor_render(B, skip) if cfg.get("render") else None
     if calls and done:
         fill_render(B, calls)
 
@@ -713,9 +745,11 @@ def build_one(cfg, done=False, check_only=False):
             tail = render
             while B[tail].get("next"):
                 tail = B[tail]["next"]
+            # level=1 无泡泡：注释文本去掉「画泡泡」行
+            task_text = render_task_text(has_bubble=(cfg.get("level") != 1))
             g["comments"]["ctr_course_%d_ui" % n] = {
                 "blockId": tail, "x": 40, "y": 800, "width": 620, "height": 720,
-                "minimized": False, "text": RENDER_TASK,
+                "minimized": False, "text": task_text,
             }
             B[tail]["comment"] = "ctr_course_%d_ui" % n
 
