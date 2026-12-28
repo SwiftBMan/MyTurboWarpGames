@@ -383,7 +383,7 @@ def build(levels=None, out=None, img_dir=None):
         # 半宽 16.5，文字左缘 x=89 落入灯泡 x 范围 77.5..110.5）。
         # 原版 En/Fr 等语言 x=133+ 不重叠，仅中文层需要右移避让。
         TEXT_X_OVERRIDE = {
-            (1, 0): 50.0,  # 1_2 slot0「尽可能多地收集星星」右移 50px 到灯泡右侧
+            "1_2": 50.0,  # 1_2「尽可能多地收集星星」右移 50px 到灯泡右侧
         }
         for slot, (keys, cxs, cys) in enumerate(
                 ((TxtK1, TxtCx1, TxtCy1), (TxtK2, TxtCx2, TxtCy2))):
@@ -400,7 +400,9 @@ def build(levels=None, out=None, img_dir=None):
                 # 原版 XML x/y 是文字左上锚点（tutorialText 在原版中由
                 # CCTextField 的 position 锚定左上方），cr2d draw() 的 X/Y
                 # 是图片中心。换算：中心 = 左上 + 图片宽/高（除以 px=2 得设计像素）
-                x_adj = float(a["x"]) + TEXT_X_OVERRIDE.get((li, slot), 0.0)
+                # 偏移表按关卡名（不是枚举索引 li），否则 build_split 单关导出时
+                # li=0 永远匹配不到 1_2 的偏移
+                x_adj = float(a["x"]) + TEXT_X_OVERRIDE.get(name, 0.0)
                 cx = x_adj + (w / 2.0) / 2.0
                 cy = float(a["y"]) + (h / 2.0) / 2.0
             keys.append(key); cxs.append(round(cx, 2)); cys.append(round(cy, 2))
