@@ -3,8 +3,8 @@
 cd "$(dirname "$0")" || exit 1
 HERE="$(pwd)"
 
-ARCH="$(uname -m)"
-if [ "$ARCH" = "arm64" ]; then RT="mac-arm64"; else RT="mac-x64"; fi
+# 内置只有 x64 免安装版（Intel 原生；arm Mac 经 Rosetta 转译运行）
+RT="mac-x64"
 # 直接调实体可执行 python3.12（避免依赖 tar 解压丢失的 python3 软链）
 BUNDLED="$HERE/runtime/$RT/python/bin/python3.12"
 

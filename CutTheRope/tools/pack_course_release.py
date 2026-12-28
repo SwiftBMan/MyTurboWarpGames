@@ -32,7 +32,6 @@ DIRS = [
 
 # 排除的中间产物/大目录（不进站点包）
 EXCLUDE_DIR_NAMES = {"__pycache__", "shots", "images"}
-EXCLUDE_DIR_PARTS = {"assets_site/runtime/mac-x64"}  # 体积考虑可裁剪，这里默认保留
 
 
 def add_dir(z, src_rel, zip_prefix):
