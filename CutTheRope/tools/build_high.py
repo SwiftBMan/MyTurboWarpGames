@@ -383,7 +383,7 @@ def build(levels=None, out=None, img_dir=None):
         # 半宽 16.5，文字左缘 x=89 落入灯泡 x 范围 77.5..110.5）。
         # 原版 En/Fr 等语言 x=133+ 不重叠，仅中文层需要右移避让。
         TEXT_X_OVERRIDE = {
-            (1, 0): 30.0,  # 1_2 slot0「尽可能多地收集星星」右移 30px 到灯泡右侧
+            (1, 0): 50.0,  # 1_2 slot0「尽可能多地收集星星」右移 50px 到灯泡右侧
         }
         for slot, (keys, cxs, cys) in enumerate(
                 ((TxtK1, TxtCx1, TxtCy1), (TxtK2, TxtCx2, TxtCy2))):
