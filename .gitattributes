@@ -4,3 +4,5 @@
 *.cmd     text eol=crlf
 *.command text eol=lf
 Toolbox/使用说明.txt text eol=crlf
+ReverseEngineeringTools/*.zip filter=lfs diff=lfs merge=lfs -text
+ReverseEngineeringTools/*.tar.xz filter=lfs diff=lfs merge=lfs -text

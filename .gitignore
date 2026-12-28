@@ -14,9 +14,14 @@ Monument Valley/Library/
 
 # 反编译与解包产物（可从原始包重新生成，体积大）
 Monument Valley/iOS/
-ReverseEngineeringTools/
 Monument Valley/build/
 Monument Valley/backups/
+
+# 逆向工具：目录内二进制走 Git LFS（见 .gitattributes），本地解压产物不入库
+ReverseEngineeringTools/**/
+!ReverseEngineeringTools/*.zip
+!ReverseEngineeringTools/*.tar.xz
+!ReverseEngineeringTools/README.md
 
 # 系统与编辑器
 .DS_Store
