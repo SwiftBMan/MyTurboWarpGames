@@ -26,7 +26,7 @@
 
 | 项目 | 类型 | 说明 | 入口文件 |
 | --- | --- | --- | --- |
-| [CutTheRope](CutTheRope/) | 复刻 | 《割绳子》1-1 至 1-5 关，高 / 中 / 低三档画质 | `CutTheRope/build/high/ctr_high.sb3`<br>`CutTheRope/build/medium/ctr_medium.sb3`<br>`CutTheRope/build/low/ctr_low.sb3` |
+| [CutTheRope](CutTheRope/) | 复刻 | 《割绳子》1-1 至 1-10 关，高 / 中 / 低三档画质 | `CutTheRope/build/high/ctr_high.sb3`<br>`CutTheRope/build/medium/ctr_medium.sb3`<br>`CutTheRope/build/low/ctr_low.sb3` |
 | [Monument Valley](Monument%20Valley/) | 复刻 | 《纪念碑谷》Prelude 章节复刻与渲染 / 几何验证 | `Monument Valley/build/prelude/prelude.sb3` |
 | [Flappy](Flappy/) | 复刻 | Flappy Bird 风格小游戏，含原版 SWF 拆包素材 | `Flappy/Flappy.sb3` |
 | [ZombiegalKawaii](ZombiegalKawaii/) | 复刻 | 《崩坏学园 1》（原版英文名 **Zombiegal Kawaii**）复刻与资源 | `ZombiegalKawaii/ZombiegalKawaii.sb3` |
@@ -70,44 +70,44 @@ MyTurboWarpGames/
 ## CutTheRope 复刻说明
 
 - 目标设备：iPhone 5（设计分辨率 320×568，关卡世界 320×480，垂直居中偏移 44）。
-- 可玩关卡：1-1、1-2、1-3、1-4、1-5。
+- 可玩关卡：1-1 至 1-10（high 档已覆盖全部 10 关；medium / low 档暂覆盖 1-1 至 1-5）。
 - 三档实现：
   - **high**：Canvas2D 扩展 `cr2d.js` 渲染高清图集，支持原版混合、图集帧、绳索分段着色等效果；
   - **medium / low**：纯 Scratch 精灵版本，使用相同的关卡数据、物理与布局。
-- 已还原内容包括：星星光晕与浮动动画、吃星消失特效、吃星/切绳音效、分段渐变绳索、随机钉子样式与双层高光、泡泡关、Om Nom 动画与 HUD 等。
+- 已还原内容包括：星星光晕与浮动动画、吃星消失特效、吃星/切绳音效、分段渐变绳索、随机钉子样式与双层高光、泡泡关（第 5/6/8/9 关）、Om Nom 动画与 HUD 等。
 
 ### 环境准备
 
-项目使用 Python 工具链生成 sb3，依赖见 [Monument Valley/requirements.txt](Monument%20Valley/requirements.txt)：
+项目统一使用仓库根目录的 `Toolbox/` 内置 Python 3.12 环境（已含 numpy / Pillow / playwright / chromium），不再依赖各项目内的 `.venv`：
 
 ```powershell
-# 仓库中已有共享虚拟环境
-& "Monument Valley\.venv\Scripts\python.exe" -m pip install -r "Monument Valley\requirements.txt"
+# 所有脚本统一用 Toolbox\py.bat（Windows）或 ./Toolbox/py.command（macOS）
+# 不再使用 Monument Valley\.venv\Scripts\python.exe
 ```
 
-主要依赖：`pillow`、`numpy`、`playwright`。运行无头测试前需安装 Playwright Chromium：
-
-```powershell
-& "Monument Valley\.venv\Scripts\python.exe" -m playwright install chromium
-```
+主要依赖：`pillow`、`numpy`、`playwright`（chromium 已由 Toolbox 自动装齐）。
 
 ### 构建
 
-在 `CutTheRope` 目录下执行：
+在仓库根目录执行：
 
 ```powershell
-cd CutTheRope
+# 构建高档工程（整包 + 单关 split + 课程初始版）
+Toolbox\py.bat CutTheRope\tools\build_high.py
+Toolbox\py.bat CutTheRope\tools\build_high.py --split
+Toolbox\py.bat CutTheRope\tools\build_course.py
 
-# 构建三档工程
-..\"Monument Valley\.venv\Scripts\python.exe" tools\build_high.py
-..\"Monument Valley\.venv\Scripts\python.exe" tools\build_medium.py
-..\"Monument Valley\.venv\Scripts\python.exe" tools\build_low.py
+# 构建中 / 低档工程
+Toolbox\py.bat CutTheRope\tools\build_medium.py
+Toolbox\py.bat CutTheRope\tools\build_low.py
 ```
 
 构建产物：
 
 ```text
-CutTheRope/build/high/ctr_high.sb3
+CutTheRope/build/high/ctr_high.sb3            # 整包 10 关
+CutTheRope/build/high/levels/ctr_high_1_*.sb3  # 10 个单关独立工程
+CutTheRope/build/high/course/ctr_course_1_*.sb3 # 10 个课堂初始版（挖掉物理段）
 CutTheRope/build/medium/ctr_medium.sb3
 CutTheRope/build/low/ctr_low.sb3
 ```
@@ -128,49 +128,43 @@ CutTheRope/build/low/ctr_low.sb3
 测试脚本需要本地静态服务把 `CutTheRope/build` 挂到 `http://127.0.0.1:8770`：
 
 ```powershell
-cd CutTheRope
-..\"Monument Valley\.venv\Scripts\python.exe" tools\serve_build.py
+Toolbox\py.bat CutTheRope\tools\serve_build.py
 ```
 
 另开终端运行测试：
 
 ```powershell
-cd CutTheRope
-..\"Monument Valley\.venv\Scripts\python.exe" tools\test_high.py
-..\"Monument Valley\.venv\Scripts\python.exe" tools\test_medium.py
-..\"Monument Valley\.venv\Scripts\python.exe" tools\test_low.py
+Toolbox\py.bat CutTheRope\tools\test_high.py
+Toolbox\py.bat CutTheRope\tools\test_medium.py
+Toolbox\py.bat CutTheRope\tools\test_low.py
 ```
 
-测试覆盖 1-1 切绳过关、1-2 多绳、1-1 至 1-5 关卡切换、1-5 泡泡关完整流程等，通过标准为输出 `errors 0`。
+测试覆盖 1-1 切绳过关、1-2 多绳、1-1 至 1-10 关卡切换、1-5 泡泡关完整流程等，通过标准为输出 `errors 0`。
 
 ## Monument Valley 复刻说明
 
 当前主要还原 **Prelude** 章节，使用原版 GLB / Texture2D / `.mat` / `.anim` / IL2CPP 导出作为依据，工具链包含：
 
-- `snapshot.py`：修改工具或重建前生成快照（`build/prelude/backup/<时间戳>/`），快照只增不改；
 - `build_prelude.py`：生成 `build/prelude/prelude.sb3`；
 - `shot.py` / `cmp_stage.py` / `validate_all.py`：渲染截图、阶段误差对比与综合校验；
 - `export_obj.py`、`mvgeo.py`、`mvbg.py`、`bake_*` 等：模型、几何、光照、贴图与烘焙工具。
 
+> 文件级快照机制（`backups/` 目录与 `snapshot.py`）已退役，版本管理统一由 Git 接管。
+
 ### 验证闭环
 
-修改 `Monument Valley/tools/` 或重建 `build/prelude/` 之前，先在 `Monument Valley` 目录执行：
+修改 `Monument Valley/tools/` 或重建 `build/prelude/` 之前，先把当前可用状态 `git commit` 一次（改前先提交），再依次执行：
 
 ```powershell
-cd "Monument Valley"
-
-# 1. 先备份
-.venv\Scripts\python.exe tools\snapshot.py
-
-# 2. 改动后依次验证（shot.py 依赖 8766 端口的 serve.py）
-.venv\Scripts\python.exe tools\export_obj.py
-.venv\Scripts\python.exe tools\build_prelude.py
-.venv\Scripts\python.exe tools\shot.py
-.venv\Scripts\python.exe tools\cmp_stage.py
-.venv\Scripts\python.exe tools\validate_all.py
+# 1. 改动后依次验证（shot.py 依赖 8766 端口的 serve.py）
+Toolbox\py.bat "Monument Valley\tools\export_obj.py"
+Toolbox\py.bat "Monument Valley\tools\build_prelude.py"
+Toolbox\py.bat "Monument Valley\tools\shot.py"
+Toolbox\py.bat "Monument Valley\tools\cmp_stage.py"
+Toolbox\py.bat "Monument Valley\tools\validate_all.py"
 ```
 
-规则：整幅误差不得高于快照版本；变差即回滚，不做叠加式修补。详细约束见 [AGENTS.md](AGENTS.md) 和 [.trae/rules/project_rules.md](.trae/rules/project_rules.md)。
+规则：整幅误差不得高于上一个已提交版本；变差即回滚（`git checkout <commit> -- <path>`），不做叠加式修补。详细约束见 [AGENTS.md](AGENTS.md) 和 [.trae/rules/project_rules.md](.trae/rules/project_rules.md)。
 
 ## 其他项目
 
@@ -180,9 +174,9 @@ cd "Monument Valley"
 ## 开发约定
 
 - 只使用原版资产与反编译结果作为事实来源，不按截图采样贴图或拟合参数；无法避免的近似需单独说明误差与影响范围。
-- 修改 `Monument Valley/tools/` 或重建 `build/prelude/` 前必须先执行 `snapshot.py`。
+- 改前先提交：修改 `Monument Valley/tools/` 或重建 `build/prelude/` 前先 `git commit` 当前可用状态，跑偏用 `git checkout <commit> -- <path>` 回滚。
 - 每次改动渲染或几何后执行完整验证闭环，误差变差立即回滚。
-- 大体积逆向工具、构建缓存与临时截图不纳入 Git（见 [.gitignore](.gitignore)）。
+- 大体积逆向工具、构建缓存、临时截图、Trae 分享包与 Toolbox/bin 不纳入 Git（见 [.gitignore](.gitignore)）。
 
 ## License
 
