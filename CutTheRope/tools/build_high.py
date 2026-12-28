@@ -378,6 +378,13 @@ def build(levels=None, out=None, img_dir=None):
         L_tail.append(tail)
         # 教程文本：原版中文层（Zh）文本，拉丁用原版 segoeprb.ttf，中文用 iOS 6 黑体近似
         texts = lv["texts"]
+        # 中文层文字与灯泡图标重叠时的人工避让偏移（设计像素，右移为正）。
+        # 原版 1_2 中文 x=89 导致「尽」字压在 tutorial09 灯泡上（灯泡中心 x=94，
+        # 半宽 16.5，文字左缘 x=89 落入灯泡 x 范围 77.5..110.5）。
+        # 原版 En/Fr 等语言 x=133+ 不重叠，仅中文层需要右移避让。
+        TEXT_X_OVERRIDE = {
+            (1, 0): 30.0,  # 1_2 slot0「尽可能多地收集星星」右移 30px 到灯泡右侧
+        }
         for slot, (keys, cxs, cys) in enumerate(
                 ((TxtK1, TxtCx1, TxtCy1), (TxtK2, TxtCx2, TxtCy2))):
             key, cx, cy = "", 0.0, 0.0
@@ -393,7 +400,8 @@ def build(levels=None, out=None, img_dir=None):
                 # 原版 XML x/y 是文字左上锚点（tutorialText 在原版中由
                 # CCTextField 的 position 锚定左上方），cr2d draw() 的 X/Y
                 # 是图片中心。换算：中心 = 左上 + 图片宽/高（除以 px=2 得设计像素）
-                cx = float(a["x"]) + (w / 2.0) / 2.0
+                x_adj = float(a["x"]) + TEXT_X_OVERRIDE.get((li, slot), 0.0)
+                cx = x_adj + (w / 2.0) / 2.0
                 cy = float(a["y"]) + (h / 2.0) / 2.0
             keys.append(key); cxs.append(round(cx, 2)); cys.append(round(cy, 2))
             (TxtSp1 if slot == 0 else TxtSp2).append(
