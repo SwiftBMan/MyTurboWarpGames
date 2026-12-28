@@ -84,4 +84,7 @@ echo "============================================================"
 echo "  全部就绪。常用命令："
 echo "    ./Toolbox/py.command CutTheRope/tools/build_high.py"
 echo "    ./Toolbox/py.command Toolbox/env_check.py"
+echo
+echo "  课程站点运行时：SiteRuntime/ 已随仓库分发（免安装 Python 3.8.10），"
+echo "  无需初始化，课程站点启动脚本会自动调用。"
 echo "============================================================"
