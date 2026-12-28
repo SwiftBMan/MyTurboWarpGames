@@ -253,6 +253,15 @@ def finalize_atlas(entries, images):
         fn = os.path.basename(path)
         atlas_ref["entries"][key] = dict(entry, image="images/" + fn)
         atlas_emb["entries"][key] = dict(entry, image=_b64file(path, mime))
+    # 原版 IPA 包内字体：GoodDog.TTF（标题/英文）与 segoeprb.ttf（教程拉丁手写体）。
+    # 复制到 build/high/fonts/，并在 atlas.json 声明 font 字段，cr2d.js 会用 FontFace 加载。
+    font_dir = os.path.join(HIGH, "fonts")
+    os.makedirs(font_dir, exist_ok=True)
+    for src_font in (A.GOODDOG, A.TUTORIAL_FONT):
+        if os.path.exists(src_font):
+            shutil.copyfile(src_font, os.path.join(font_dir, os.path.basename(src_font)))
+    atlas_ref["font"] = "fonts/GoodDog.TTF"
+    atlas_emb["font"] = "fonts/GoodDog.TTF"
     with open(os.path.join(HIGH, "atlas.json"), "w", encoding="utf-8") as f:
         json.dump(atlas_ref, f, ensure_ascii=False)
     src = open(os.path.join(ROOT, "ext", "cr2d.js"), encoding="utf-8").read()
