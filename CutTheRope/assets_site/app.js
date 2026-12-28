@@ -96,7 +96,6 @@
         var card = el('div', 'game-card');
         if (m) {
           var th = el('img', 'gc-thumb');
-          th.loading = 'lazy';
           th.alt = '第 ' + m[1] + ' 关';
           th.src = '/build/high/images/lab_' + (parseInt(m[1], 10) - 1) + '.png';
           card.appendChild(th);
