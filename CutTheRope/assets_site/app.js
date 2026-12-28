@@ -329,7 +329,7 @@
       }
     }
     if (FRAMES) { load(); return; }
-    fetchJSON('data/frames.json').then(function (d) { FRAMES = d; load(); })
+    fetchJSON('data/frames.json?v=20261228').then(function (d) { FRAMES = d; load(); })
       .catch(function () { head.textContent = '帧数据读取失败'; });
   }
 
@@ -395,7 +395,7 @@
   function boot() {
     bindTabs();
     switchView((location.hash || '').replace('#', '') || 'course');
-    fetchJSON('data/manifest.json').then(function (m) {
+    fetchJSON('data/manifest.json?v=20261228').then(function (m) {
       MAN = m;
       $('man-stat').textContent = m.count + ' 个素材 · ' + m.sizeText;
       $('foot-stat').textContent = m.count + ' 个素材 · 扫描于 ' + m.generated;
