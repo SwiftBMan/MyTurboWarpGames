@@ -50,6 +50,7 @@ RAR_URL = {
 DIRS = [
     "assets_site",   # 站点本体（server.py、启动脚本、index.html）
     "course",
+    "assets",        # 原版素材（images/audio/levels/fonts）——server.py SECTIONS 要扫描
     "build/high",
     "build/medium",
     "build/low",
@@ -62,7 +63,8 @@ PLATFORM_RUNTIME = {
 }
 
 # 排除的中间产物/大目录（不进站点包）
-EXCLUDE_DIR_NAMES = {"__pycache__", "shots", "images", "data", "runtime"}
+# 注意：images 是站点素材（build/high/images、assets/images），绝不能排除！
+EXCLUDE_DIR_NAMES = {"__pycache__", "shots", "data", "runtime"}
 
 # Rar 候选路径（本机已有安装）
 RAR_CANDIDATES = [
