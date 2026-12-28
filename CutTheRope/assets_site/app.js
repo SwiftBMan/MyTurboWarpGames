@@ -173,7 +173,6 @@
       var th = el('div', 'thumb');
       if (it.kind === 'img') {
         var img = el('img');
-        img.loading = 'lazy';
         img.src = url(it.path);
         img.alt = it.name;
         th.appendChild(img);
