@@ -5,11 +5,12 @@ HERE="$(pwd)"
 
 ARCH="$(uname -m)"
 if [ "$ARCH" = "arm64" ]; then RT="mac-arm64"; else RT="mac-x64"; fi
-BUNDLED="$HERE/runtime/$RT/python/bin/python3"
+# 直接调实体可执行 python3.12（避免依赖 tar 解压丢失的 python3 软链）
+BUNDLED="$HERE/runtime/$RT/python/bin/python3.12"
 
 if [ -x "$BUNDLED" ]; then
   xattr -dr com.apple.quarantine "$HERE/runtime/$RT" 2>/dev/null
-  echo "  使用内置 Python 3.8 启动 - $RT"
+  echo "  使用内置 Python 3.12 启动 - $RT"
   exec "$BUNDLED" server.py "$@"
 fi
 
