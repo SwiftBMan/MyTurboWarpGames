@@ -156,6 +156,20 @@ def build_stage(platform, stage_root):
         total += n
         print(f"  + {d}  ({n} 个文件)")
 
+    # 按平台只保留对应的傻瓜启动脚本（win 留 .bat，mac 留 .command）
+    asite = os.path.join(site, "assets_site")
+    if platform == "win":
+        drop = "一键启动-macOS.command"
+        keep = "一键启动-Windows.bat"
+    else:
+        drop = "一键启动-Windows.bat"
+        keep = "一键启动-macOS.command"
+    drop_path = os.path.join(asite, drop)
+    if os.path.isfile(drop_path):
+        os.remove(drop_path)
+        total -= 1
+        print(f"  - 按平台移除 {drop}（本包只留 {keep}）")
+
     # SiteRuntime：按平台挑子目录
     rt_dst = os.path.join(site, "SiteRuntime")
     os.makedirs(rt_dst, exist_ok=True)
