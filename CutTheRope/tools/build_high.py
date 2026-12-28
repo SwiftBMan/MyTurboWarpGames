@@ -390,8 +390,11 @@ def build(levels=None, out=None, img_dir=None):
                 img.save(path, "PNG", optimize=True)
                 entries[key] = _text_entry(img)
                 images[key] = (path, "image/png")
-                cx = float(a["x"]) - pad / 2.0 + (w / 2.0) / 2.0
-                cy = float(a["y"]) - pad / 2.0 + (h / 2.0) / 2.0
+                # 原版 XML x/y 是文字左上锚点（tutorialText 在原版中由
+                # CCTextField 的 position 锚定左上方），cr2d draw() 的 X/Y
+                # 是图片中心。换算：中心 = 左上 + 图片宽/高（除以 px=2 得设计像素）
+                cx = float(a["x"]) + (w / 2.0) / 2.0
+                cy = float(a["y"]) + (h / 2.0) / 2.0
             keys.append(key); cxs.append(round(cx, 2)); cys.append(round(cy, 2))
             (TxtSp1 if slot == 0 else TxtSp2).append(
                 1 if (slot < len(texts) and int(texts[slot].get("special", 0)) == 1) else 0)
