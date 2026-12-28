@@ -6,3 +6,11 @@
 Toolbox/使用说明.txt text eol=crlf
 ReverseEngineeringTools/*.zip filter=lfs diff=lfs merge=lfs -text
 ReverseEngineeringTools/*.tar.xz filter=lfs diff=lfs merge=lfs -text
+
+# 全局分发运行时（SiteRuntime/）：免安装 Python 的二进制走 LFS，
+# 标准库 .py 仍是普通文本。供所有复刻子项目的站点共用。
+SiteRuntime/**/*.exe    filter=lfs diff=lfs merge=lfs -text
+SiteRuntime/**/*.dll    filter=lfs diff=lfs merge=lfs -text
+SiteRuntime/**/*.pyd    filter=lfs diff=lfs merge=lfs -text
+SiteRuntime/**/*.dylib  filter=lfs diff=lfs merge=lfs -text
+SiteRuntime/**/*.zip    filter=lfs diff=lfs merge=lfs -text

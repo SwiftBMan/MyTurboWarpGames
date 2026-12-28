@@ -18,32 +18,40 @@ import os
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # CutTheRope/
+REPO = os.path.dirname(ROOT)                                          # 仓库根
 DIST = os.path.join(ROOT, "dist")
 SITE = "CutTheRope-Site"
 
-# 需要整目录打进去的部分（相对 CutTheRope/）
+# 站点包内的目录布局（解压后）：
+#   CutTheRope-Site/
+#     assets_site/  course/  build/   （来自 CutTheRope/）
+#     SiteRuntime/                     （来自仓库根，全局共用）
+# 启动脚本在 assets_site/ 内，引用 ../SiteRuntime/
 DIRS = [
-    "assets_site",   # 含 runtime/（win64/win32/mac-arm64/mac-x64 免安装 Python）
+    "assets_site",   # 站点本体（server.py、启动脚本、index.html）
     "course",
     "build/high",
     "build/medium",
     "build/low",
+]
+# 来自仓库根的目录（全局共用运行时）
+ROOT_DIRS = [
+    ("SiteRuntime", "SiteRuntime"),
 ]
 
 # 排除的中间产物/大目录（不进站点包）
 EXCLUDE_DIR_NAMES = {"__pycache__", "shots", "images"}
 
 
-def add_dir(z, src_rel, zip_prefix):
-    src = os.path.join(ROOT, src_rel.replace("/", os.sep))
+def add_dir(z, src, arc_prefix):
+    """把 src 目录下所有文件打进 zip，arc_prefix 为 zip 内顶层目录名。"""
     n = 0
     for base, dirs, files in os.walk(src):
-        # 原地裁剪排除目录
         dirs[:] = [d for d in dirs if d not in EXCLUDE_DIR_NAMES]
         for f in files:
             full = os.path.join(base, f)
             rel_in_dir = os.path.relpath(full, src).replace(os.sep, "/")
-            arc = f"{zip_prefix}/{src_rel}/{rel_in_dir}"
+            arc = f"{arc_prefix}/{rel_in_dir}"
             z.write(full, arc)
             n += 1
     return n
@@ -64,9 +72,19 @@ def main():
             if not os.path.isdir(src):
                 print(f"[!] 缺目录，跳过: {d}")
                 continue
-            n = add_dir(z, d, SITE)
+            # zip 内：CutTheRope-Site/assets_site、CutTheRope-Site/course ...
+            n = add_dir(z, src, f"{SITE}/{d}")
             total += n
             print(f"  + {d}  ({n} 个文件)")
+        for root_rel, arc_name in ROOT_DIRS:
+            src = os.path.join(REPO, root_rel.replace("/", os.sep))
+            if not os.path.isdir(src):
+                print(f"[!] 缺全局目录，跳过: {root_rel}")
+                continue
+            # zip 内：CutTheRope-Site/SiteRuntime/...
+            n = add_dir(z, src, f"{SITE}/{arc_name}")
+            total += n
+            print(f"  + {root_rel}（全局）  ({n} 个文件)")
 
     size_mb = os.path.getsize(out) / 1024 / 1024
     print(f"\n[OK] 站点包完成: {out}")

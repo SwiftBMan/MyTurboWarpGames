@@ -3,11 +3,11 @@ chcp 65001 >nul
 title 割绳子素材站
 cd /d "%~dp0"
 
-rem ---- 优先用随包内置的 Python 3.8.10 ----
+rem ---- 优先用全局内置的免安装 Python（Win7: 3.8.10 embeddable）----
 set "ARCH=win32"
 if /I "%PROCESSOR_ARCHITECTURE%"=="AMD64" set "ARCH=win64"
 if /I "%PROCESSOR_ARCHITEW6432%"=="AMD64" set "ARCH=win64"
-set "BUNDLED=%~dp0runtime\%ARCH%\python.exe"
+set "BUNDLED=%~dp0..\SiteRuntime\%ARCH%\python.exe"
 
 if exist "%BUNDLED%" (
   echo   使用内置 Python 3.8.10 启动（%ARCH%）…
