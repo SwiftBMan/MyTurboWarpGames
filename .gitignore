@@ -52,3 +52,9 @@ Toolbox/env/
 CutTheRope/assets/images/_png_backup/
 
 CutTheRope/assets/images/_cgbi_backup/
+
+# Trae HTML 分享包（本地临时产物，非项目源码）
+.trae-html-share-packages/
+
+# Toolbox 运行时 bin 临时产物
+Toolbox/bin/
