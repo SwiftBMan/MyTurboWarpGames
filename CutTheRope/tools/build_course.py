@@ -117,23 +117,26 @@ LESSONS = [
 
 （任务 A 是搭画面，见 render 里那条注释。画面搭好之后再写这一段。）
 
-这一课要补的是 step 里第 11 段（原来 39 块，是「重复执行 3 次」整段）。
+这一课要补的是 step 里第 11 段（「重复执行 3 次」整段，22 个语句积木；
+连同嵌套的运算/列表取值在内，整个子树在 project.json 里共 66 个积木）。
 现在它被挖掉了：糖果会正常下落、能吃进 OmNom 的嘴，但吃到星星没有反应。
+注意：它前面的第 10 段「将 si 设为 L_star0 的第 level 项」工程已保留
+（单关 1_1 里 L_star0 第 1 项 = 1，即 si 从 1 开始），不用重写。
 
-对照完成版（ctr_course_1_1_done.sb3）逐块写：
+对照完成版（ctr_course_1_1_done.sb3）逐块写，变量名、顺序、数字必须一致：
 
-重复执行 3 次（si 从 1 到 3）：
-  如果 <starFlags 的第 si 项 = 0> 那么            ← 还没吃过这颗
+重复执行 3 次：
+  如果 <starFlags 的第 si 项 = 0> 那么            ← 0=还没吃过，1=已收集
     sbPh = (tick + starPhase[si]) mod 60            ← 这颗星的相位（0..59）
     如果 <sbPh < 30> 那么
-      sbU = sbPh / 30                              ← 前半周期（0→1）
-      sbOff = -3 × sbU × (2 - sbU)                  ← 半波：0 → -3 → 0
+      sbU = sbPh / 15                              ← 注意除数是 15（不是 30）
+      sbOff = -3 × sbU × (2 - sbU)                  ← 半波：0 → -3 → 0（向上浮）
     否则
-      sbU = (sbPh - 30) / 30                        ← 后半周期（0→1）
-      sbOff = 3 × sbU × (2 - sbU)                   ← 半波：0 → +3 → 0
-    dx = pX[tailIdx] - starX[si]                   ← 糖果尾点到这颗星的 dx
-    dy = pY[tailIdx] - (starY[si] + sbOff)         ← dy 含星星上下浮动偏移
-    cd2 = dx*dx + dy*dy                            ← 距离²，不开根号
+      sbU = (sbPh - 30) / 15                        ← 后半周期（0→1）
+      sbOff = 3 × sbU × (2 - sbU)                   ← 半波：0 → +3 → 0（向下沉）
+    cd2 = (pX[tailIdx] - starX[si]) × (pX[tailIdx] - starX[si])
+        + (pY[tailIdx] - (starY[si] + sbOff))
+          × (pY[tailIdx] - (starY[si] + sbOff))     ← 距离²整块嵌套，不要新建 dx/dy
     如果 <cd2 < 1024> 那么                          ← 32×32，原版 STAR_R=32
       starFlags[si] = 1
       fxSlot = (si - L_star0[level]) + 1            ← 本关第几颗星（1..3）
@@ -145,17 +148,24 @@ LESSONS = [
       hudSlot = starGot - 1                         ← 左上角星槽（0=第1颗）
       hudAnim = 12                                  ← 星槽点亮动画 12 帧
       starSnd = join("star_", ((starGot - 1) mod 3) + 1)
-                                                    ← star_1 / star_2 / star_3 循环
-      播放 starSnd
-  si += 1
+                                                    ← star_1 / star_2 / star_3 顺序
+      播放声音 (starSnd)                             ← 声音名槽放变量 starSnd，别写死
+  si += 1                                           ← 在外层如果之外、重复之内
+
+三个最容易错的点：
+  ① 完成版里没有 dx/dy 变量，cd2 直接把两个平方相加（整块嵌套表达式）；
+  ② sbU 的除数是 15；前半 sbOff 系数 -3、后半 +3，写反星星会倒着浮；
+  ③ 「将 si 增加 1」必须放在「如果 starFlags=0」外面，否则吃过的星会让循环卡住。
 
 验收：
-  糖果穿过三颗星 → 左上角星槽逐个点亮、星星消失、有音效；三颗都吃到 = 3/3。
+  糖果穿过三颗星 → 左上角星槽逐个点亮、星星消失、爆出吃星特效、依次播放
+  star_1/star_2/star_3 音效；三颗都吃到 = 3/3。
   漏吃了也不会过关失败（原版允许），但星星数会少。
 
-变量速查：pX/pY = 糖果尾点；starX/starY/starFlags/starPhase（Stage 列表，按关卡偏移）；
-         L_star0[level] = 本关第一颗星在 starX/starY 表里的下标；
-         tick = 全局帧计数；starGot / hudSlot / hudAnim / fxOn / fxX / fxY / fxT"""),
+变量速查：pX/pY = 糖果尾点（tailIdx=5）；starX/starY/starFlags/starPhase（Stage 列表）；
+         L_star0[level] = 本关第一颗星在 starX/starY 表里的下标（本课=1）；
+         tick = 全局帧计数；sbPh/sbU/sbOff/cd2 = 本过程临时变量；
+         starGot / hudSlot / hudAnim / starSnd / fxSlot / fxOn / fxX / fxY / fxT"""),
 
     dict(n=2, level=2, holes=[6], task="""★ 第 2 课任务：把「切绳」写回来
 
