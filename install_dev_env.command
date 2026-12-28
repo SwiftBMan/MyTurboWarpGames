@@ -46,14 +46,8 @@ else
     echo "     $TB_PY"
     "$TB_PY" "$HERE/Toolbox/env_check.py"
   else
-    echo "[1/2] 首次安装 Toolbox 环境，用系统 python3 跑 bootstrap.py ..."
-    if ! command -v python3 >/dev/null 2>&1; then
-      echo "     [!] 没找到系统 python3。请先装 Python 3.8+："
-      echo "     [!]   brew install python  或  https://www.python.org/downloads/"
-      echo "     [!] 只需要系统 Python 当引导，之后一律用 Toolbox 内置解释器。"
-      exit 1
-    fi
-    python3 "$HERE/Toolbox/bootstrap.py"
+    echo "[1/2] 首次安装 Toolbox 环境（系统自带 curl/tar 引导，无需预装 Python）..."
+    sh "$HERE/Toolbox/bootstrap_mac.sh"
     if [ $? -ne 0 ]; then
       echo "     [!] Toolbox bootstrap 失败，看上面日志定位。"
       exit 1

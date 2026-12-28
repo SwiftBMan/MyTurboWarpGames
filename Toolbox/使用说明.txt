@@ -14,15 +14,17 @@ env/win64        内置 Python 3.12.16（Windows 10/11 64 位）
 
 【换电脑 / 新克隆：一条命令装回环境】
 env/ 是 1.5GB 二进制（三份解释器 + chromium），不进 Git（已在 .gitignore），
-所以 git clone / git pull 之后要先重建一次（用**系统** Python 跑，3.8+ 都行）：
+所以 git clone / git pull 之后要先重建一次。**无需预装 Python**，用系统自带工具引导：
 
-    Windows 11 / 10（cmd 里）：
-        py -3 Toolbox\bootstrap.py
+    Windows 11 / 10（在仓库根目录，PowerShell）：
+        Toolbox\bootstrap_win.ps1
     macOS（终端里）：
-        python3 Toolbox/bootstrap.py
+        ./Toolbox/bootstrap_mac.sh
+    （或直接跑一键脚本 install_dev_env.bat / install_dev_env.command，它会连同
+      逆向工具集 LFS 一起装好）
 
-脚本按固定版本执行四步：下载 python-build-standalone 3.12.16（用 release 里的
-SHA256SUMS 校验）→ 解压到 env/<平台>/python → 按 Toolbox/requirements.txt 装
+引导脚本按固定版本执行四步：用系统自带 PowerShell/curl 下载 python-build-standalone
+3.12.16 → tar 解压到 env/<平台>/python → 用新 Python 按 Toolbox/requirements.txt 装
 numpy / Pillow / playwright → playwright 下载 chromium → 跑 env_check 自检。
 
 为什么要用脚本而不是手装：三处版本一飘，两台机器产物就不一致。

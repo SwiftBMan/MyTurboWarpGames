@@ -46,16 +46,8 @@ if exist "%TB_PY%" (
   goto lfs_step
 )
 
-echo [1/2] 首次安装 Toolbox 环境，用系统 Python 跑 bootstrap.py ...
-where py >nul 2>nul
-if errorlevel 1 (
-  echo      [!] 没找到系统 Python 脚本启动器 py。
-  echo      [!] 请先装 Python 3.8+（https://www.python.org/downloads/），
-  echo      [!] 安装时勾选 "Add python.exe to PATH"，再重跑本脚本。
-  echo      [!] 只需系统 Python 当引导，之后一律用 Toolbox 内置解释器。
-  goto fail
-)
-py -3 "%ROOT%\Toolbox\bootstrap.py"
+echo [1/2] 首次安装 Toolbox 环境（PowerShell 引导，无需预装 Python）...
+powershell -ExecutionPolicy Bypass -File "%ROOT%\Toolbox\bootstrap_win.ps1"
 if errorlevel 1 (
   echo      [!] Toolbox bootstrap 失败，看上面日志定位。
   goto fail
