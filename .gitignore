@@ -22,6 +22,9 @@ ReverseEngineeringTools/**/
 !ReverseEngineeringTools/*.zip
 !ReverseEngineeringTools/*.tar.xz
 !ReverseEngineeringTools/README.md
+!ReverseEngineeringTools/*.ps1
+# 运行时日志不入库
+ReverseEngineeringTools/*.log
 
 # 系统与编辑器
 .DS_Store
