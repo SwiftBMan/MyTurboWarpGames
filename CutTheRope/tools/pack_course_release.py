@@ -22,12 +22,25 @@ import os
 import shutil
 import subprocess
 import sys
+import tarfile
+import tempfile
+import urllib.request
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # CutTheRope/
 REPO = os.path.dirname(ROOT)                                       # 仓库根
 DIST = os.path.join(ROOT, "dist")
 SITE = "CutTheRope-Site"
+# 自动下载的 Rar.exe 放这里（本地缓存，不进 git）
+RAR_HOME = os.path.join(REPO, "Toolbox", "bin", "winrar")
+
+# RARLAB 官方下载地址（命令行版）
+RAR_VERSION = "730"
+RAR_URL = {
+    "win": f"https://www.rarlab.com/rar/winrar-x64-{RAR_VERSION}sc.exe",
+    "mac_arm": f"https://www.rarlab.com/rar/rarmacos-arm64-{RAR_VERSION}.tar.gz",
+    "mac_x64": f"https://www.rarlab.com/rar/rarmacos-x64-{RAR_VERSION}.tar.gz",
+}
 
 # 站点包内的目录布局（解压后）：
 #   CutTheRope-Site/
@@ -51,19 +64,65 @@ PLATFORM_RUNTIME = {
 # 排除的中间产物/大目录（不进站点包）
 EXCLUDE_DIR_NAMES = {"__pycache__", "shots", "images", "data", "runtime"}
 
-# Rar.exe 候选路径（系统自带工具，不进 git；缺了提示官网下载）
+# Rar 候选路径（本机已有安装）
 RAR_CANDIDATES = [
-    os.path.join(REPO, "Toolbox", "bin", "winrar", "Rar.exe"),
+    os.path.join(RAR_HOME, "Rar.exe"),          # win
+    os.path.join(RAR_HOME, "rar"),              # mac
     r"C:\Program Files\WinRAR\Rar.exe",
     r"C:\Program Files (x86)\WinRAR\Rar.exe",
 ]
 
 
-def find_rar():
+def _dl(url, dst):
+    print(f"  下载: {url}")
+    urllib.request.urlretrieve(url, dst)
+
+
+def ensure_rar():
+    """找到 Rar 命令；没有就按当前 OS 自动下载官方命令行版到 RAR_HOME。
+    返回可执行路径。"""
     for p in RAR_CANDIDATES:
-        if os.path.isfile(p):
+        if os.path.isfile(p) and os.access(p, os.X_OK if sys.platform != "win32" else os.F_OK):
             return p
-    return shutil.which("rar")
+    found = shutil.which("rar") or shutil.which("Rar")
+    if found:
+        return found
+
+    os.makedirs(RAR_HOME, exist_ok=True)
+    print("[*] 本机没有 rar 工具，按当前系统自动下载官方命令行版...")
+    if sys.platform == "win32":
+        # WinRAR 安装包是自解压 exe，用 7z 解出 Rar.exe
+        tmp = os.path.join(tempfile.gettempdir(), "winrar_setup.exe")
+        _dl(RAR_URL["win"], tmp)
+        sevenz = shutil.which("7z") or r"C:\Program Files\7-Zip\7z.exe"
+        if not os.path.isfile(sevenz):
+            print("[!] 需要 7z 来解 WinRAR 安装包，但没找到。请装 7-Zip 或手动放 Rar.exe。")
+            sys.exit(2)
+        subprocess.run([sevenz, "e", tmp, f"-o{RAR_HOME}", "-y"], check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        rar_path = os.path.join(RAR_HOME, "Rar.exe")
+    else:
+        # macOS：arm 用 arm 包，其余按 x64
+        mach = os.uname().machine
+        key = "mac_arm" if mach in ("arm64", "aarch64") else "mac_x64"
+        tmp = os.path.join(tempfile.gettempdir(), f"rar_{key}.tar.gz")
+        _dl(RAR_URL[key], tmp)
+        with tarfile.open(tmp, "r:gz") as t:
+            t.extractall(RAR_HOME)  # 解出 RAR_HOME/rar/{rar,unrar,default.sfx,...}
+        # 包内结构：rar/rar（可执行）
+        rar_path = os.path.join(RAR_HOME, "rar", "rar")
+        if not os.path.isfile(rar_path):
+            for base, _, files in os.walk(RAR_HOME):
+                cand = os.path.join(base, "rar")
+                if "rar" in files and os.access(cand, os.X_OK):
+                    rar_path = cand
+                    break
+
+    if not os.path.isfile(rar_path):
+        print(f"[!] 自动下载失败，没找到 rar 可执行: {rar_path}")
+        sys.exit(2)
+    print(f"[+] rar 工具就绪: {rar_path}")
+    return rar_path
 
 
 def copy_tree_filtered(src, dst):
@@ -128,12 +187,14 @@ def pack_rar(rar_exe, site_dir, out_path):
     parent = os.path.dirname(site_dir)
     # 注意：不加 -ep1，保证 rar 内路径与 zip 一致（CutTheRope-Site/...）
     cmd = [rar_exe, "a", "-r", "-o+", out_path, SITE]
-    r = subprocess.run(cmd, cwd=parent, capture_output=True, text=True)
-    # Rar.exe 退出码：0=成功，>0 为警告/错误
-    if r.returncode != 0 and r.returncode > 1:
-        print(r.stdout)
-        print(r.stderr, file=sys.stderr)
-        raise RuntimeError(f"Rar.exe 失败，退出码 {r.returncode}")
+    r = subprocess.run(cmd, cwd=parent, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    # Rar.exe 退出码：0=成功，>1 为错误（1=警告/有文件被锁但包已生成）
+    if r.returncode > 1:
+        try:
+            print(r.stdout.decode("gbk", "replace"))
+        except Exception:
+            pass
+        raise RuntimeError(f"Rar 失败，退出码 {r.returncode}")
 
 
 def main():
@@ -150,13 +211,10 @@ def main():
     platforms = ["win", "mac"] if args.platform == "all" else [args.platform]
     formats = ["zip", "rar"] if args.format == "all" else [args.format]
 
-    # rar 需要 Rar.exe，提前检查一次
-    rar_exe = find_rar()
-    if "rar" in formats and not rar_exe:
-        print("[!] 找不到 Rar.exe。打 rar 需要 WinRAR 命令行版：")
-        print("    官网 https://www.rarlab.com/download.htm 下 winrar-x64-<ver>sc.exe")
-        print("    用 7z 解出 Rar.exe 放到 Toolbox/bin/winrar/ 后重试。")
-        sys.exit(2)
+    # rar 需要 Rar 工具；没有就按当前系统自动下载（win 下 WinRAR，mac 下官方 tar.gz）
+    rar_exe = None
+    if "rar" in formats:
+        rar_exe = ensure_rar()
 
     # 临时组装目录（系统 TEMP，不进仓库）
     import tempfile
