@@ -46,10 +46,10 @@
   <div class="kicker">第 10 课 · 90 分钟 · 耦合与机关</div>
   <h1>一块积木决定两条链路</h1>
   <p>cd2 只有一行赋值，却被「张嘴」和「胜负」同时读取。补完它整关才活。本关真正的机关是原版的「自动绳」：3 个 radius=45 的挂钩，糖果进入范围（radius+15=60）才自动挂绳。</p>
-  <div class="pills"><span class="pill">关卡 1-10 · 4 个挂钩（3 自动）· radius=45</span><span class="pill">缺口：step 第 12 段（1 块）</span><span class="pill">机关 = 自动绳触发圈</span></div>
+  <div class="pills"><span class="pill">关卡 1-10 · 4 个挂钩（3 自动）· radius=45</span><span class="pill">缺口：S12 目标距离cd2【学生·第10课】（1 块，空定义）</span><span class="pill">机关 = 自动绳触发圈</span></div>
 </section><section class="page" id="goal">
   <h2 class="sec-title">一、本课保底目标（人人必达）</h2>
-<div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li>打开 <b>ctr_course_1_10.sb3</b>：1-10 有 3 个 radius=45 的<b>自动绳</b>挂钩 + 1 个普通固定挂钩；</li><li><b>A（限时 5 分钟）</b>补齐 step 第 12 段的 <code class='inline'>cd2</code>：不补，cd2 读到的是星星循环/切绳检测留下的旧值，OmNom 不按距离张嘴、进嘴也可能不过关；</li><li><b>B（读懂）</b>读 Game 绿旗脚本里的「原版自动绳」段：触发条件 radius+15=60、光圈淡出、rope_get 音效；</li><li><b>C（改参数对照）</b>每次只改一处：触发余量 15→30、淡出速度 0.05→0.01、光圈 autoRad 45→20/70；</li><li>全部做完：3 个自动挂钩带虚线圈，切掉固定绳后糖果下落会被自动绳接住，再依次切绳甩进 OmNom。</li></ol></div>
+<div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li>打开 <b>ctr_course_1_10.sb3</b>：1-10 有 3 个 radius=45 的<b>自动绳</b>挂钩 + 1 个普通固定挂钩；</li><li><b>A（限时 5 分钟）</b>在 S12 空积木里补齐 <code class='inline'>cd2</code>（原 step 第 12 段）：不补，cd2 读到的是星星循环/切绳检测留下的旧值，OmNom 不按距离张嘴、进嘴也可能不过关；</li><li><b>B（读懂）</b>打开 <code class='inline'>frame02·自动绳靠近抓取【框架】</code> 读「原版自动绳」注释段：触发条件 radius+15=60、光圈淡出、rope_get 音效；</li><li><b>C（改参数对照）</b>每次只改一处：触发余量 15→30、淡出速度 0.05→0.01、光圈 autoRad 45→20/70；</li><li>全部做完：3 个自动挂钩带虚线圈，切掉固定绳后糖果下落会被自动绳接住，再依次切绳甩进 OmNom。</li></ol></div>
 </section><section class="page" id="dl">
   <h2 class="sec-title">二、本课文件（点这里下载，不用去汇总页找）</h2>
 
@@ -94,23 +94,22 @@
   <p><b>你的代码写在哪？</b>只有三个定位步骤，记住这一条路径，12 节课都一样：</p>
   <ol>
     <li>左侧角色列表，点 <b>Game</b>（整个游戏只有 3 个角色：Stage / Game / Hint）；</li>
-    <li>左侧「自制积木」分类里，找到 <b><code class="inline">step</code></b> 这个定义（物理主循环，每秒跑一次，内部再跑 2 个子步）；</li>
-    <li>从上往下数到<b>第 12 段</b>（就是被挖空的位置），那里挂着一条注释：
-        <b>「★★★ 课堂初始工程 · 第 10 课任务」</b>，点开就是逐条要求。</li>
+    <li>打开工程后，视野左上角就是本课要写的空自制积木 <b><code class="inline">S12·目标距离cd2【学生·第10课】</code></b>，黄色任务注释挂在 define 上，代码直接写在帽块下方；</li>
+    <li>如果拖动过视图找不到它：在左侧「自制积木」分类里找带 <b>【学生·第10课】</b> 标签的粉色 define（也可按 <code class="inline">Ctrl+F</code> 搜 <code class="inline">S12</code> 或「学生·第10课」）。<b>step 定义里对 S12 的调用保留着，不要删调用。</b></li>
   </ol>
-  <p>被挖掉的是：<b>第 12 段 · 目标距离 cd2</b>。它在 <code class="inline">step</code> 里的位置：</p>
+  <p>被挖空的是独立自制积木 <b><code class="inline">S12·目标距离cd2【学生·第10课】</code></b>（原 step 的第 12 段 · 目标距离 cd2，只有 1 块）。现在的 <code class="inline">step</code> 定义只按顺序保留 S01..S14 共 14 个调用；下表的「段」号就是积木名开头的 S 编号，对照如下：</p>
   <table class="tb "><thead><tr><th>段</th><th>积木形态</th><th>块数</th><th>这一段在做什么</th><th></th></tr></thead><tbody><tr><td>1</td><td>repeat 2</td><td>39</td><td>Verlet 积分 + 30 轮松弛</td><td></td></tr><tr><td>2</td><td>if</td><td>14</td><td>径向约束（锚点→第 j 点 ≤ j×31.5）</td><td></td></tr><tr><td>3</td><td>if</td><td>6</td><td>泡泡吸附</td><td></td></tr><tr><td>4</td><td>if</td><td>3</td><td>泡泡跟随糖果（bubX/bubY 贴住糖果）</td><td></td></tr><tr><td>5</td><td>if</td><td>6</td><td>戳破泡泡</td><td></td></tr><tr><td>6</td><td>if</td><td>34</td><td>切绳判定 + 断绳处理</td><td></td></tr><tr><td>7</td><td>if/else</td><td>5</td><td>鼠标按下状态</td><td></td></tr><tr><td>8</td><td>set</td><td>1</td><td>记录 prevMX</td><td></td></tr><tr><td>9</td><td>set</td><td>1</td><td>记录 prevMY</td><td></td></tr><tr><td>10</td><td>set</td><td>1</td><td>星星计数复位</td><td></td></tr><tr><td>11</td><td>repeat 3</td><td>22</td><td>星星收集</td><td></td></tr><tr><td>12</td><td>set</td><td>1</td><td>目标距离 cd2</td><td><b style="color:#c0392b">← 本课缺口</b></td></tr><tr><td>13</td><td>if/else</td><td>19</td><td>OmNom 张嘴</td><td></td></tr><tr><td>14</td><td>if/else</td><td>24</td><td>胜负判定</td><td></td></tr></tbody></table>
 </div>
-<div class="callout warn"><span class="ct">这一课要动两个地方</span>① <b>step 第 12 段</b>（缺口，放 A 的 cd2）；② <b>绿旗脚本里注释「原版自动绳」那一段</b>（放 C 的参数实验，它在 step 之前运行，<b>不属于 step 的 14 段</b>）。step 里的物理、泡泡、星星、胜负都不用动 —— 切绳与物理照旧工作。</div>
+<div class="callout warn"><span class="ct">这一课要动两个地方</span>① <b>S12 空积木</b>（缺口，放 A 的 cd2）；② <b><code class="inline">frame02·自动绳靠近抓取【框架】</code> 积木里注释「原版自动绳」那一段</b>（放 C 的参数实验；它由主绿旗循环每帧调用，<b>不属于 step 的 S01..S14</b>，在「自制积木」分类按 <code class="inline">frame02</code> 找）。step 里的物理、泡泡、星星、胜负都不用动 —— 切绳与物理照旧工作。</div>
 
 </section><section class="page" id="code">
   <h2 class="sec-title">五、保底代码（A 限时 5 分钟，主任务在读改自动绳）</h2>
-<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>── A：cd2（第 12 段，1 块，限时 5 分钟）──────
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>── A：cd2（S12 空积木，1 块，限时 5 分钟）────
 将 [cd2 v] 设为 ((((pX 的第 (tailIdx) 项) - (targetX 的第 (level) 项)) * ((pX 的第 (tailIdx) 项) - (targetX 的第 (level) 项)))
                + (((pY 的第 (tailIdx) 项) - (targetY 的第 (level) 项)) * ((pY 的第 (tailIdx) 项) - (targetY 的第 (level) 项))))
 
-── B：读懂自动绳（已在 Game 绿旗脚本里，不在 step 中）──
-找到注释「原版自动绳」那一段：
+── B：读懂自动绳（在 frame02 框架积木里，不在 step 中）──
+在「自制积木」分类打开 frame02·自动绳靠近抓取【框架】，找到注释「原版自动绳」那一段：
   如果 &lt;&lt;(paused) = (0)&gt; 且 &lt;(state) = (0)&gt;&gt; 那么
     重复执行 (ropeCount) 次（ri 从 r0 开始）：
       如果 &lt;(autoRad 的第 (ri) 项) &gt; (0)&gt; 那么
@@ -140,7 +139,7 @@
   <h2 class="sec-title">六、90 分钟怎么排</h2>
 
 <div class="grid2">
-  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–6 分钟 · 先玩</span><br>完成版 1-10：切固定绳 → 糖果被自动绳接住 → 依次切绳甩到下一个自动挂钩 → 甩进 OmNom。</div><div class="seg"><span class="time">6–12 分钟 · 读数据</span><br>3 个 radius=45 挂钩是自动绳（radius 不是转盘半径，触发距离 45+15=60），第 4 个是固定挂钩。</div><div class="seg"><span class="time">12–17 分钟 · 找缺口</span><br>step 第 12 段（1 块）被挖：cd2 读到旧值，OmNom 不按距离张嘴、进嘴判定也乱。</div><div class="seg"><span class="time">17–22 分钟 ★ A：cd2</span><br>限时 5 分钟。写完立刻验收：靠近 100px 张嘴、进嘴（30px）正常过关。</div><div class="seg"><span class="time">22–40 分钟 ★ B：读自动绳</span><br>对照绿旗脚本读「原版自动绳」段：autoRad / autoAlpha / rDiv / hookVar=3，setup_level 开局 ropeActive=0、约束关闭。</div></div></div>
+  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–6 分钟 · 先玩</span><br>完成版 1-10：切固定绳 → 糖果被自动绳接住 → 依次切绳甩到下一个自动挂钩 → 甩进 OmNom。</div><div class="seg"><span class="time">6–12 分钟 · 读数据</span><br>3 个 radius=45 挂钩是自动绳（radius 不是转盘半径，触发距离 45+15=60），第 4 个是固定挂钩。</div><div class="seg"><span class="time">12–17 分钟 · 找缺口</span><br>S12 积木（1 块）是空的：cd2 读到旧值，OmNom 不按距离张嘴、进嘴判定也乱。</div><div class="seg"><span class="time">17–22 分钟 ★ A：cd2</span><br>限时 5 分钟。写完立刻验收：靠近 100px 张嘴、进嘴（30px）正常过关。</div><div class="seg"><span class="time">22–40 分钟 ★ B：读自动绳</span><br>打开 frame02 框架积木读「原版自动绳」段：autoRad / autoAlpha / rDiv / hookVar=3，init04 初始化积木开局 ropeActive=0、约束关闭。</div></div></div>
   <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 复习</span><br>提问：为什么自动绳开局不挂绳？为什么挂上后光圈会淡出、断后不再重生？</div><div class="seg"><span class="time">55–78 分钟 ★ C：改参数对照</span><br>余量 15→30、淡出 0.05→0.01、autoRad 45→20/70；每组改完玩 3 次记录手感。</div><div class="seg"><span class="time">78–85 分钟 · 调参讨论</span><br>对比原版 1-10：触发圈 60 更容易还是更难？自动绳如果无限重生会怎样？</div><div class="seg"><span class="time">85–88 分钟 · 自测</span><br>逐项打勾；把「radius=45 是触发半径」写进笔记。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>预告：第 11 课自由创作，可以把自动绳机关装到别的关卡。</div></div></div>
 </div>
 <div class="break-note">40–50 分钟：课间 10 分钟。提醒学生先保存；老师用这 10 分钟处理扩展加载失败的机器。</div>

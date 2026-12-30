@@ -13,7 +13,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
-from build_course import LESSONS, SEG  # noqa: E402
+from build_course import LESSONS  # noqa: E402
+import refactor_high as RH  # noqa: E402
 
 OUT = os.path.join(ROOT, "course", "download.html")
 CUR = os.path.join(ROOT, "build", "high", "course")
@@ -42,10 +43,15 @@ def size_of(name, d=CUR):
 
 
 def gap_text(cfg):
-    segs = "、".join("第 %d 段（%s）" % (i, SEG[i].split("（")[0]) for i in cfg["holes"])
+    # hole 段号 → refactor_high.STEP_UNITS 里的带标签积木全名
+    blocks = "、".join(
+        '<code style="white-space:normal">%s</code>' % RH.STEP_UNITS[i - 1]
+        for i in cfg["holes"]
+    )
     if cfg.get("render"):
-        return "任务 A：render 的 10 层画面<br>任务 B：step 里" + segs
-    return "step 里" + segs
+        return ("任务 A：把 9 只「画…」图层积木接回 render<br>"
+                "任务 B：空自制积木 " + blocks)
+    return "空自制积木 " + blocks
 
 
 CSS = """
@@ -88,6 +94,7 @@ footer{margin-top:30px;text-align:center;color:var(--muted);font-size:12.5px}
 
 
 def main():
+    l1_path, l1_mb = size_of("ctr_course_1_1.sb3")
     rows = []
     for cfg in LESSONS:
         n, lv = cfg["n"], cfg["level"]
@@ -134,7 +141,7 @@ def main():
 
   <div class="steps">
     <div class="step"><b>① 下载本课初始文件</b><span>照下表找你的课号，点绿色按钮。文件名形如
-      <code>ctr_course_1_1.sb3</code>，第 1 课约 6 MB。</span></div>
+      <code>ctr_course_1_1.sb3</code>，第 1 课约 %.1f MB。</span></div>
     <div class="step"><b>② 拖进 TurboWarp</b><span>把下载到的 <code>.sb3</code> 拖进 TurboWarp 窗口
       （或「文件 → 从电脑中载入」）。</span></div>
     <div class="step"><b>③ 允许扩展，点绿旗</b><span>第一次会弹 <b>Extension Security</b>：
@@ -163,10 +170,17 @@ def main():
   </div>
 
   <div class="note">
-    <b>两个文件怎么用</b>　「初始文件」是上课用的，本课那一段被挖空、旁边挂着中文注释；
-    「完成版」只在<b>卡住超过 10 分钟</b>时打开对照，不要一开始就抄。<b>十节课都有完成版</b>：
-    第 1 课的完成版是那 10 只画面积木的版本（和你自己摆的一模一样，可逐块比），
-    第 2–10 课的完成版与初始文件同源，只有本课那一段不同，对照最准。
+    <b>打开后怎么找到要写的积木</b>　所有长脚本都已封装成带中文标签的自制积木（Game 角色 →
+    左侧「自制积木」分类）：名字带 <b>【学生·第 N 课】</b> 的是本课要写的<b>空定义</b>，
+    打开工程后默认就停在左上角，黄色任务注释挂在积木上；带 <b>【框架】</b> 的是已写好的底层逻辑，不要改；
+    「画…」开头的是画面图层积木。step 积木里对 S01..S14 的调用都保留着，<b>不要删调用</b>。
+  </div>
+
+  <div class="note">
+    <b>两个文件怎么用</b>　「初始文件」是上课用的，本课那只 <b>【学生·第 N 课】</b> 积木是空的、
+    上面挂着中文任务注释；「完成版」只在<b>卡住超过 10 分钟</b>时打开对照，不要一开始就抄。<b>十节课都有完成版</b>：
+    第 1 课的完成版是 9 只「画…」图层积木全部接回 render 的版本（和你自己摆的一模一样，可逐块比），
+    第 2–10 课的完成版与初始文件同源，只有本课那只 S 积木的定义体不同，对照最准。
   </div>
 
   <div class="note">
@@ -192,7 +206,7 @@ def main():
 </div>
 </body>
 </html>
-""" % (CSS, "\n    ".join(rows), "\n    ".join(tw_rows))
+""" % (CSS, l1_mb, "\n    ".join(rows), "\n    ".join(tw_rows))
 
     open(OUT, "w", encoding="utf-8").write(html)
     print("wrote", OUT, len(html), "bytes,", len(rows), "rows,", len(tw_rows), "tw files")

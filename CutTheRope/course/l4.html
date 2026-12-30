@@ -46,10 +46,10 @@
   <div class="kicker">第 4 课 · 90 分钟 · 物理核心</div>
   <h1>Verlet 积分与 30 轮松弛</h1>
   <p>全课最难的一段：积分给惯性，松弛把每段绳拉回静止长。挖掉它，整关一动不动——因为后面所有机关都在算一堆不动的点。</p>
-  <div class="pills"><span class="pill">关卡 1-4 · 4 根绳</span><span class="pill">缺口：step 第 1 段（39 块）</span><span class="pill">保底 = 糖果会掉、绳会拉</span></div>
+  <div class="pills"><span class="pill">关卡 1-4 · 4 根绳</span><span class="pill">缺口：S01 Verlet积分与松弛【学生·第4课】（39 块，空定义）</span><span class="pill">保底 = 糖果会掉、绳会拉</span></div>
 </section><section class="page" id="goal">
   <h2 class="sec-title">一、本课保底目标（人人必达）</h2>
-<div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li>打开 <b>ctr_course_1_4.sb3</b>：1-4 有<b>四根绳</b>从四个方向拉住糖果；</li><li><b>本课缺口是 step 第 1 段（39 块）：Verlet 积分 + 30 轮松弛</b>，全课最难；</li><li>挖掉后：点绿旗画面在，但糖果一动不动、绳子僵住（物理没跑）；</li><li>补上后：糖果会晃、绳会摆，四根绳互相牵扯；</li><li>四根都切断，糖果才会落进 OmNom 的嘴。</li></ol></div>
+<div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li>打开 <b>ctr_course_1_4.sb3</b>：1-4 有<b>四根绳</b>从四个方向拉住糖果；</li><li><b>本课缺口是 S01 空积木（39 块）：Verlet 积分 + 30 轮松弛</b>，全课最难；</li><li>挖掉后：点绿旗画面在，但糖果一动不动、绳子僵住（物理没跑）；</li><li>补上后：糖果会晃、绳会摆，四根绳互相牵扯；</li><li>四根都切断，糖果才会落进 OmNom 的嘴。</li></ol></div>
 </section><section class="page" id="dl">
   <h2 class="sec-title">二、本课文件（点这里下载，不用去汇总页找）</h2>
 
@@ -95,11 +95,10 @@
   <p><b>你的代码写在哪？</b>只有三个定位步骤，记住这一条路径，12 节课都一样：</p>
   <ol>
     <li>左侧角色列表，点 <b>Game</b>（整个游戏只有 3 个角色：Stage / Game / Hint）；</li>
-    <li>左侧「自制积木」分类里，找到 <b><code class="inline">step</code></b> 这个定义（物理主循环，每秒跑一次，内部再跑 2 个子步）；</li>
-    <li>从上往下数到<b>第 1 段</b>（就是被挖空的位置），那里挂着一条注释：
-        <b>「★★★ 课堂初始工程 · 第 4 课任务」</b>，点开就是逐条要求。</li>
+    <li>打开工程后，视野左上角就是本课要写的空自制积木 <b><code class="inline">S01·Verlet积分与30轮松弛【学生·第4课】</code></b>，黄色任务注释挂在 define 上，代码直接写在帽块下方；</li>
+    <li>如果拖动过视图找不到它：在左侧「自制积木」分类里找带 <b>【学生·第4课】</b> 标签的粉色 define（也可按 <code class="inline">Ctrl+F</code> 搜 <code class="inline">S01</code> 或「学生·第4课」）。<b>step 定义里对 S01 的调用保留着，不要删调用。</b></li>
   </ol>
-  <p>被挖掉的是：<b>第 1 段 · Verlet 积分 + 松弛</b>。它在 <code class="inline">step</code> 里的位置：</p>
+  <p>被挖空的是独立自制积木 <b><code class="inline">S01·Verlet积分与30轮松弛【学生·第4课】</code></b>（原 step 的第 1 段 · Verlet 积分 + 松弛）。现在的 <code class="inline">step</code> 定义只按顺序保留 S01..S14 共 14 个调用；下表的「段」号就是积木名开头的 S 编号，对照如下：</p>
   <table class="tb "><thead><tr><th>段</th><th>积木形态</th><th>块数</th><th>这一段在做什么</th><th></th></tr></thead><tbody><tr><td>1</td><td>repeat 2</td><td>39</td><td>Verlet 积分 + 30 轮松弛</td><td><b style="color:#c0392b">← 本课缺口</b></td></tr><tr><td>2</td><td>if</td><td>14</td><td>径向约束（锚点→第 j 点 ≤ j×31.5）</td><td></td></tr><tr><td>3</td><td>if</td><td>7</td><td>泡泡吸附</td><td></td></tr><tr><td>4</td><td>if</td><td>3</td><td>泡泡跟随糖果（bubX/bubY 贴住糖果）</td><td></td></tr><tr><td>5</td><td>if</td><td>16</td><td>戳破泡泡</td><td></td></tr><tr><td>6</td><td>if</td><td>34</td><td>切绳判定 + 断绳处理</td><td></td></tr><tr><td>7</td><td>if/else</td><td>5</td><td>鼠标按下状态</td><td></td></tr><tr><td>8</td><td>set</td><td>1</td><td>记录 prevMX</td><td></td></tr><tr><td>9</td><td>set</td><td>1</td><td>记录 prevMY</td><td></td></tr><tr><td>10</td><td>set</td><td>1</td><td>星星计数复位</td><td></td></tr><tr><td>11</td><td>repeat 3</td><td>22</td><td>星星收集</td><td></td></tr><tr><td>12</td><td>set</td><td>1</td><td>目标距离 cd2</td><td></td></tr><tr><td>13</td><td>if/else</td><td>19</td><td>OmNom 张嘴</td><td></td></tr><tr><td>14</td><td>if/else</td><td>24</td><td>胜负判定</td><td></td></tr></tbody></table>
 </div>
 <div class="callout warn"><span class="ct">为什么这一段是全课最难</span>它是整套物理的地基：<b>积分</b>（每个点靠惯性 + 重力移动）和<b>松弛</b>（30 轮把每段绳拉回静止长）。少了它，后面所有段落（泡泡、切绳、星星、胜负）都在算一堆不动的东西 —— 看起来「什么都没发生」。</div>

@@ -46,10 +46,10 @@
   <div class="kicker">第 5 课 · 90 分钟 · 机关入门</div>
   <h1>泡泡把糖果装进去</h1>
   <p>7 块积木，打开一整类「机关」玩法：bubState 从 1 变 2，糖果就被泡泡接管了。上升不是本课写的——它本来就在积分里。</p>
-  <div class="pills"><span class="pill">关卡 1-5 · 2 绳 + 1 泡</span><span class="pill">缺口：step 第 3 段（7 块）</span><span class="pill">保底 = 糖果能进泡</span></div>
+  <div class="pills"><span class="pill">关卡 1-5 · 2 绳 + 1 泡</span><span class="pill">缺口：S03 泡泡吸附【学生·第5课】（7 块，空定义）</span><span class="pill">保底 = 糖果能进泡</span></div>
 </section><section class="page" id="goal">
   <h2 class="sec-title">一、本课保底目标（人人必达）</h2>
-<div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li>打开 <b>ctr_course_1_5.sb3</b>：1-5 有 2 根绳 + 1 个泡泡，泡泡在左下 (99, 391) 等待；</li><li><b>本课缺口是 step 第 3 段「泡泡吸附」</b>（原版 7 块），但保底要做三段、共约 15 块：</li><li><b>A 吸附本体（7 块）</b>——糖果进泡，bubState 从 1 变 2；</li><li><b>B 六帧延迟（+5 块）</b>——擦边不会被吸，要真的停留 6 帧；</li><li><b>C 进泡对齐（+3 块）</b>——进泡瞬间清上一帧位置，糖果不弹跳；</li><li>全部做完：糖果干干净净地进泡、被泡泡托起来。</li></ol></div>
+<div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li>打开 <b>ctr_course_1_5.sb3</b>：1-5 有 2 根绳 + 1 个泡泡，泡泡在左下 (99, 391) 等待；</li><li><b>本课缺口是 S03 空积木「泡泡吸附」</b>（原 step 第 3 段，原版 7 块），但保底要做 A/B/C 三部分、共约 15 块：</li><li><b>A 吸附本体（7 块）</b>——糖果进泡，bubState 从 1 变 2；</li><li><b>B 六帧延迟（+5 块）</b>——擦边不会被吸，要真的停留 6 帧；</li><li><b>C 进泡对齐（+3 块）</b>——进泡瞬间清上一帧位置，糖果不弹跳；</li><li>全部做完：糖果干干净净地进泡、被泡泡托起来。</li></ol></div>
 </section><section class="page" id="dl">
   <h2 class="sec-title">二、本课文件（点这里下载，不用去汇总页找）</h2>
 
@@ -95,14 +95,13 @@
   <p><b>你的代码写在哪？</b>只有三个定位步骤，记住这一条路径，12 节课都一样：</p>
   <ol>
     <li>左侧角色列表，点 <b>Game</b>（整个游戏只有 3 个角色：Stage / Game / Hint）；</li>
-    <li>左侧「自制积木」分类里，找到 <b><code class="inline">step</code></b> 这个定义（物理主循环，每秒跑一次，内部再跑 2 个子步）；</li>
-    <li>从上往下数到<b>第 3 段</b>（就是被挖空的位置），那里挂着一条注释：
-        <b>「★★★ 课堂初始工程 · 第 5 课任务」</b>，点开就是逐条要求。</li>
+    <li>打开工程后，视野左上角就是本课要写的空自制积木 <b><code class="inline">S03·泡泡吸附糖果【学生·第5课】</code></b>，黄色任务注释挂在 define 上，代码直接写在帽块下方；</li>
+    <li>如果拖动过视图找不到它：在左侧「自制积木」分类里找带 <b>【学生·第5课】</b> 标签的粉色 define（也可按 <code class="inline">Ctrl+F</code> 搜 <code class="inline">S03</code> 或「学生·第5课」）。<b>step 定义里对 S03 的调用保留着，不要删调用。</b></li>
   </ol>
-  <p>被挖掉的是：<b>第 3 段 · 泡泡吸附</b>。它在 <code class="inline">step</code> 里的位置：</p>
+  <p>被挖空的是独立自制积木 <b><code class="inline">S03·泡泡吸附糖果【学生·第5课】</code></b>（原 step 的第 3 段 · 泡泡吸附）。现在的 <code class="inline">step</code> 定义只按顺序保留 S01..S14 共 14 个调用；下表的「段」号就是积木名开头的 S 编号，对照如下：</p>
   <table class="tb "><thead><tr><th>段</th><th>积木形态</th><th>块数</th><th>这一段在做什么</th><th></th></tr></thead><tbody><tr><td>1</td><td>repeat 2</td><td>39</td><td>Verlet 积分 + 30 轮松弛</td><td></td></tr><tr><td>2</td><td>if</td><td>14</td><td>径向约束（锚点→第 j 点 ≤ j×31.5）</td><td></td></tr><tr><td>3</td><td>if</td><td>6</td><td>泡泡吸附</td><td><b style="color:#c0392b">← 本课缺口</b></td></tr><tr><td>4</td><td>if</td><td>3</td><td>泡泡跟随糖果（bubX/bubY 贴住糖果）</td><td></td></tr><tr><td>5</td><td>if</td><td>16</td><td>戳破泡泡</td><td></td></tr><tr><td>6</td><td>if</td><td>34</td><td>切绳判定 + 断绳处理</td><td></td></tr><tr><td>7</td><td>if/else</td><td>5</td><td>鼠标按下状态</td><td></td></tr><tr><td>8</td><td>set</td><td>1</td><td>记录 prevMX</td><td></td></tr><tr><td>9</td><td>set</td><td>1</td><td>记录 prevMY</td><td></td></tr><tr><td>10</td><td>set</td><td>1</td><td>星星计数复位</td><td></td></tr><tr><td>11</td><td>repeat 3</td><td>22</td><td>星星收集</td><td></td></tr><tr><td>12</td><td>set</td><td>1</td><td>目标距离 cd2</td><td></td></tr><tr><td>13</td><td>if/else</td><td>19</td><td>OmNom 张嘴</td><td></td></tr><tr><td>14</td><td>if/else</td><td>24</td><td>胜负判定</td><td></td></tr></tbody></table>
 </div>
-<div class="callout tip"><span class="ct">三段都在同一个缺口里</span>A、B、C 全部写在第 3 段那一个 <code class='inline'>如果 bubState = 1</code> 里，只是 B 需要先建一个变量 <code class='inline'>bubHold</code>（初值 0）。学生最容易犯的错是：B 写完忘了把 <code class='inline'>bubHold</code> 在「离开范围」时归零，结果糖果擦过 5 次也凑到 6 帧被吸住。</div>
+<div class="callout tip"><span class="ct">三段都在同一个缺口里</span>A、B、C 全部写在 S03 积木里那一个 <code class='inline'>如果 bubState = 1</code> 中，只是 B 需要先建一个变量 <code class='inline'>bubHold</code>（初值 0）。学生最容易犯的错是：B 写完忘了把 <code class='inline'>bubHold</code> 在「离开范围」时归零，结果糖果擦过 5 次也凑到 6 帧被吸住。</div>
 
 </section><section class="page" id="code">
   <h2 class="sec-title">五、保底代码（照这个写就能过）</h2>
@@ -137,7 +136,7 @@
   <h2 class="sec-title">六、90 分钟怎么排</h2>
 
 <div class="grid2">
-  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–5 分钟 · 先玩</span><br>完成版 1-5 走一遍：切左绳 → 掉进泡 → 升到顶 → 扎破 → 吃星。</div><div class="seg"><span class="time">5–13 分钟 · 读数据</span><br>泡泡 (99,391)；三颗星 (102,326)、(217,209)、(217,74)。看出上升路线是设计出来的。</div><div class="seg"><span class="time">13–18 分钟 · 找缺口</span><br>step 第 3 段被挖：让糖果停在泡泡上，确认 bubState 一直是 1。</div><div class="seg"><span class="time">18–28 分钟 ★ A：吸附</span><br>算 |dx|、|dy| 与 30 比较、改 bubState、同步坐标、放音效。</div><div class="seg"><span class="time">28–36 分钟 ★ B：六帧延迟</span><br>建 bubHold，把条件拆成「先计数、再判定」，离开范围归零。</div><div class="seg"><span class="time">36–40 分钟 ★ C：对齐 + 验收</span><br>补 qX/qY 两行，进泡不再弹跳。</div></div></div>
+  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–5 分钟 · 先玩</span><br>完成版 1-5 走一遍：切左绳 → 掉进泡 → 升到顶 → 扎破 → 吃星。</div><div class="seg"><span class="time">5–13 分钟 · 读数据</span><br>泡泡 (99,391)；三颗星 (102,326)、(217,209)、(217,74)。看出上升路线是设计出来的。</div><div class="seg"><span class="time">13–18 分钟 · 找缺口</span><br>S03 空积木被挖：让糖果停在泡泡上，确认 bubState 一直是 1。</div><div class="seg"><span class="time">18–28 分钟 ★ A：吸附</span><br>算 |dx|、|dy| 与 30 比较、改 bubState、同步坐标、放音效。</div><div class="seg"><span class="time">28–36 分钟 ★ B：六帧延迟</span><br>建 bubHold，把条件拆成「先计数、再判定」，离开范围归零。</div><div class="seg"><span class="time">36–40 分钟 ★ C：对齐 + 验收</span><br>补 qX/qY 两行，进泡不再弹跳。</div></div></div>
   <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 复习</span><br>提问：bubHold 为什么必须归零？不清 qX/qY 会怎样？</div><div class="seg"><span class="time">55–68 分钟 ★ 调延迟帧数</span><br>6 → 1 / 12 / 20，各玩 3 次，记录「擦边被吸」和「贴住不吸」两种坏手感出现的临界值。</div><div class="seg"><span class="time">68–80 分钟 · 拔高</span><br>判定边长 20 / 30 / 40 对比，写出手感差异；有余力再加「吸附音效随延迟播放」。</div><div class="seg"><span class="time">80–88 分钟 · 自测</span><br>逐项打勾；把 bubHold 忘归零的坑写进病历本。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>预告：第 6 课补「扎破」，那是泡泡关的另一半。</div></div></div>
 </div>
 <div class="break-note">40–50 分钟：课间 10 分钟。提醒学生先保存；老师用这 10 分钟处理扩展加载失败的机器。</div>
@@ -147,7 +146,7 @@
 <ul class="taskcheck"><li><input type="checkbox" id="c0"><label for="c0">糖果进入泡泡中心 ±30 的方形区域并停留 → 被吸进去；</label></li><li><input type="checkbox" id="c1"><label for="c1">从边缘快速擦过（不足 6 帧）→ 不会被吸；</label></li><li><input type="checkbox" id="c2"><label for="c2">进泡瞬间糖果不弹跳（C 段生效）；</label></li><li><input type="checkbox" id="c3"><label for="c3">进泡后泡泡开始包着糖果移动，糖果自动上升；</label></li><li><input type="checkbox" id="c4"><label for="c4">把 6 帧改成 20 帧，明显感觉「要停一下才吸」；</label></li><li><input type="checkbox" id="c5"><label for="c5">bubHold 在离开范围时归零（看变量监视器）。</label></li></ul><div class="quiz" data-answer="a" data-ok="对：这是给低帧率补偿手感，不是照抄原版数值。"><p class="q">为什么要 6 帧延迟，而不是「一进范围就吸」？</p><button class="opt" data-opt="a">30fps 下一帧 33ms，擦边 1 帧就被吸会让玩家觉得「莫名其妙」</button><button class="opt" data-opt="b">因为原版就是 6 帧</button><p class="fb"></p></div><div class="quiz" data-answer="a" data-ok="对：速度是算出来的，不是存起来的。"><p class="q">C 段为什么要清 qX/qY？</p><button class="opt" data-opt="a">Verlet 的速度 = 当前 − 上一帧，不清上一帧糖果会带旧速度弹出泡</button><button class="opt" data-opt="b">为了让糖果停下来</button><p class="fb"></p></div>
 </section><section class="page" id="bug">
   <h2 class="sec-title">八、常见 bug 与救场</h2>
-<table class="tb "><thead><tr><th>现象</th><th>原因</th><th>怎么修</th></tr></thead><tbody><tr><td>糖果在泡泡上飞过去也不吸</td><td>判定写成别的形状/只比一个方向，或条件写成 bubState=2</td><td>比较 |dx|&lt;30 且 |dy|&lt;30；条件是 bubState=1</td></tr><tr><td>擦边就被吸</td><td>B 段没写，或 bubHold 没归零</td><td>加 else 分支归零；阈值 6</td></tr><tr><td>怎么停都不吸</td><td>bubHold 阈值写成 60 或 bubHold 每帧被清零</td><td>阈值 6；只在离开范围时清零</td></tr><tr><td>进泡时糖果弹一下</td><td>C 段没写（qX/qY 还是旧值）</td><td>进泡时把 qX/qY 设成当前 pX/pY</td></tr><tr><td>进泡后不上升</td><td>上升在 step 第 1 段（积分）里，检查 bubState 是否为 2</td><td>确认 bubState=2，不是 1</td></tr></tbody></table><div class="callout warn"><span class="ct">修 bug 的顺序</span>先看<b>变量监视器</b>（数值对不对）→ 再看<b>积木是否真的在跑</b>（临时加一个「说」）→ 最后才怀疑物理公式。90% 的「没反应」是条件没进去，不是公式写错。</div>
+<table class="tb "><thead><tr><th>现象</th><th>原因</th><th>怎么修</th></tr></thead><tbody><tr><td>糖果在泡泡上飞过去也不吸</td><td>判定写成别的形状/只比一个方向，或条件写成 bubState=2</td><td>比较 |dx|&lt;30 且 |dy|&lt;30；条件是 bubState=1</td></tr><tr><td>擦边就被吸</td><td>B 段没写，或 bubHold 没归零</td><td>加 else 分支归零；阈值 6</td></tr><tr><td>怎么停都不吸</td><td>bubHold 阈值写成 60 或 bubHold 每帧被清零</td><td>阈值 6；只在离开范围时清零</td></tr><tr><td>进泡时糖果弹一下</td><td>C 段没写（qX/qY 还是旧值）</td><td>进泡时把 qX/qY 设成当前 pX/pY</td></tr><tr><td>进泡后不上升</td><td>上升在 S01 积分积木里，检查 bubState 是否为 2</td><td>确认 bubState=2，不是 1</td></tr></tbody></table><div class="callout warn"><span class="ct">修 bug 的顺序</span>先看<b>变量监视器</b>（数值对不对）→ 再看<b>积木是否真的在跑</b>（临时加一个「说」）→ 最后才怀疑物理公式。90% 的「没反应」是条件没进去，不是公式写错。</div>
 </section><section class="page" id="task">
   <h2 class="sec-title">九、任务单（可打印，做完打勾）</h2>
 <ul class="taskcheck"><li><input type="checkbox" id="t0"><label for="t0">我能说出 bubHold 的作用，以及为什么必须归零；</label></li><li><input type="checkbox" id="t1"><label for="t1">我的糖果要停留才被吸，擦边不会被吸；</label></li><li><input type="checkbox" id="t2"><label for="t2">我的进泡瞬间不弹跳；</label></li><li><input type="checkbox" id="t3"><label for="t3">我试过至少三个延迟帧数并选出最顺手的；</label></li><li><input type="checkbox" id="t4"><label for="t4">我能解释 30fps 与 60fps 在手感上的差别；</label></li><li><input type="checkbox" id="t5"><label for="t5">我记录了今天的坑。</label></li></ul><div class="callout tip"><span class="ct">交作业前自查三件事</span>① 文件名改成 <code class='inline'>割绳子_本关号_姓名.sb3</code>；② 点绿旗能通关；③ 能一句话说清「我改的是哪一段、改完发生了什么」。</div>

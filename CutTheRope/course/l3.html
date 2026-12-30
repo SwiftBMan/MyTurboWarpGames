@@ -46,10 +46,10 @@
   <div class="kicker">第 3 课 · 90 分钟 · 物理</div>
   <h1>绳子为什么不会被拉长</h1>
   <p>「绳长」在工程里没有单独的变量——它靠每段 30 + 末端余数 + 径向约束共同保证。补上径向约束，长短不一的绳子才会真的不一样。</p>
-  <div class="pills"><span class="pill">关卡 1-3 · 3 根不等长</span><span class="pill">缺口：step 第 2 段（14 块）</span><span class="pill">保底 = 绳子不能再被拉长</span></div>
+  <div class="pills"><span class="pill">关卡 1-3 · 3 根不等长</span><span class="pill">缺口：S02 径向硬约束【学生·第3课】（14 块，空定义）</span><span class="pill">保底 = 绳子不能再被拉长</span></div>
 </section><section class="page" id="goal">
   <h2 class="sec-title">一、本课保底目标（人人必达）</h2>
-<div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li>打开 <b>ctr_course_1_3.sb3</b>：1-3 三根绳<b>长度不同</b>；</li><li>点绿旗，三根绳把糖果吊在空中，绳长的吊得低、绳短的吊得高；</li><li><b>本课缺口在 step 第 2 段：径向约束</b>。挖掉后绳像橡皮筋，会被越拉越长；</li><li>补上后：糖果停在与最短那根绳一致的位置，摆动时也不会「软塌塌」；</li><li>切长绳糖果掉得更多、切短绳掉得更少 —— 这就是「长短不一」的关卡设计。</li></ol></div>
+<div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li>打开 <b>ctr_course_1_3.sb3</b>：1-3 三根绳<b>长度不同</b>；</li><li>点绿旗，三根绳把糖果吊在空中，绳长的吊得低、绳短的吊得高；</li><li><b>本课缺口是 S02 空积木：径向硬约束</b>（原 step 第 2 段）。挖掉后绳像橡皮筋，会被越拉越长；</li><li>补上后：糖果停在与最短那根绳一致的位置，摆动时也不会「软塌塌」；</li><li>切长绳糖果掉得更多、切短绳掉得更少 —— 这就是「长短不一」的关卡设计。</li></ol></div>
 </section><section class="page" id="dl">
   <h2 class="sec-title">二、本课文件（点这里下载，不用去汇总页找）</h2>
 
@@ -95,11 +95,10 @@
   <p><b>你的代码写在哪？</b>只有三个定位步骤，记住这一条路径，12 节课都一样：</p>
   <ol>
     <li>左侧角色列表，点 <b>Game</b>（整个游戏只有 3 个角色：Stage / Game / Hint）；</li>
-    <li>左侧「自制积木」分类里，找到 <b><code class="inline">step</code></b> 这个定义（物理主循环，每秒跑一次，内部再跑 2 个子步）；</li>
-    <li>从上往下数到<b>第 2 段</b>（就是被挖空的位置），那里挂着一条注释：
-        <b>「★★★ 课堂初始工程 · 第 3 课任务」</b>，点开就是逐条要求。</li>
+    <li>打开工程后，视野左上角就是本课要写的空自制积木 <b><code class="inline">S02·径向硬约束【学生·第3课】</code></b>，黄色任务注释挂在 define 上，代码直接写在帽块下方；</li>
+    <li>如果拖动过视图找不到它：在左侧「自制积木」分类里找带 <b>【学生·第3课】</b> 标签的粉色 define（也可按 <code class="inline">Ctrl+F</code> 搜 <code class="inline">S02</code> 或「学生·第3课」）。<b>step 定义里对 S02 的调用保留着，不要删调用。</b></li>
   </ol>
-  <p>被挖掉的是：<b>第 2 段 · 径向约束（绳长上限）</b>。它在 <code class="inline">step</code> 里的位置：</p>
+  <p>被挖空的是独立自制积木 <b><code class="inline">S02·径向硬约束【学生·第3课】</code></b>（原 step 的第 2 段 · 径向约束/绳长上限）。现在的 <code class="inline">step</code> 定义只按顺序保留 S01..S14 共 14 个调用；下表的「段」号就是积木名开头的 S 编号，对照如下：</p>
   <table class="tb "><thead><tr><th>段</th><th>积木形态</th><th>块数</th><th>这一段在做什么</th><th></th></tr></thead><tbody><tr><td>1</td><td>repeat 2</td><td>39</td><td>Verlet 积分 + 30 轮松弛</td><td></td></tr><tr><td>2</td><td>if</td><td>14</td><td>径向约束（锚点→第 j 点 ≤ j×31.5）</td><td><b style="color:#c0392b">← 本课缺口</b></td></tr><tr><td>3</td><td>if</td><td>7</td><td>泡泡吸附</td><td></td></tr><tr><td>4</td><td>if</td><td>3</td><td>泡泡跟随糖果（bubX/bubY 贴住糖果）</td><td></td></tr><tr><td>5</td><td>if</td><td>16</td><td>戳破泡泡</td><td></td></tr><tr><td>6</td><td>if</td><td>34</td><td>切绳判定 + 断绳处理</td><td></td></tr><tr><td>7</td><td>if/else</td><td>5</td><td>鼠标按下状态</td><td></td></tr><tr><td>8</td><td>set</td><td>1</td><td>记录 prevMX</td><td></td></tr><tr><td>9</td><td>set</td><td>1</td><td>记录 prevMY</td><td></td></tr><tr><td>10</td><td>set</td><td>1</td><td>星星计数复位</td><td></td></tr><tr><td>11</td><td>repeat 3</td><td>22</td><td>星星收集</td><td></td></tr><tr><td>12</td><td>set</td><td>1</td><td>目标距离 cd2</td><td></td></tr><tr><td>13</td><td>if/else</td><td>19</td><td>OmNom 张嘴</td><td></td></tr><tr><td>14</td><td>if/else</td><td>24</td><td>胜负判定</td><td></td></tr></tbody></table>
 </div>
 <div class="callout warn"><span class="ct">这一段为什么必须存在</span>绳子的「长度」在工程里没有任何一个变量直接存着 —— 它是由<b>每段 30 设计px + 末端余数</b> 加上<b>径向约束</b>共同保证的。少了径向约束，30 轮松弛只会把相邻两点拉到 30px，整条绳却可以无限伸长（像弹簧），长短不同的绳子就失去意义。</div>
@@ -131,7 +130,7 @@
   <h2 class="sec-title">六、90 分钟怎么排</h2>
 
 <div class="grid2">
-  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–5 分钟 · 先玩</span><br>对比两段视频：完成版 1-3 的绳是绷的；初始版像橡皮筋。</div><div class="seg"><span class="time">5–14 分钟 · 读数据</span><br>看本关的约束表：每根绳的节点数、末端长度（这就是「长短不一」的来源）。</div><div class="seg"><span class="time">14–20 分钟 · 找缺口</span><br>step 第 2 段整段被挖：用「说」把那句 if 打出来，确认条件根本没进。</div><div class="seg"><span class="time">20–36 分钟 ★ 写径向约束</span><br>按第五节写：算 dd、算 kk、按比例把尾点拉回。</div><div class="seg"><span class="time">36–40 分钟 · 验收</span><br>按住鼠标拽不动糖果了（物理上再也不能把绳拉长）；三根绳高度明显不同。</div></div></div>
+  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–5 分钟 · 先玩</span><br>对比两段视频：完成版 1-3 的绳是绷的；初始版像橡皮筋。</div><div class="seg"><span class="time">5–14 分钟 · 读数据</span><br>看本关的约束表：每根绳的节点数、末端长度（这就是「长短不一」的来源）。</div><div class="seg"><span class="time">14–20 分钟 · 找缺口</span><br>S02 空积木整段被挖：用「说」把那句 if 打出来，确认条件根本没进。</div><div class="seg"><span class="time">20–36 分钟 ★ 写径向约束</span><br>按第五节写：算 dd、算 kk、按比例把尾点拉回。</div><div class="seg"><span class="time">36–40 分钟 · 验收</span><br>按住鼠标拽不动糖果了（物理上再也不能把绳拉长）；三根绳高度明显不同。</div></div></div>
   <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 复习</span><br>提问：为什么不用「弹力」而要「硬上限」？（答案：原版就是硬约束，弹力会抖）</div><div class="seg"><span class="time">55–70 分钟 ★ 调参</span><br>把 31.5 改成 30 / 33，观察绳子会不会「一卡一卡」或「松垮」；解释为什么原版取 31.5。</div><div class="seg"><span class="time">70–82 分钟 · 拔高</span><br>把约束扩展到每个中间节点；对比塔状长绳（1-9）有没有变直。</div><div class="seg"><span class="time">82–88 分钟 · 自测</span><br>逐项打勾；记录「dd/kk 写成整数除法」之类的坑。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>预告：下一课把整段物理拆开看（积分 + 30 轮松弛）。</div></div></div>
 </div>
 <div class="break-note">40–50 分钟：课间 10 分钟。提醒学生先保存；老师用这 10 分钟处理扩展加载失败的机器。</div>

@@ -46,10 +46,10 @@
   <div class="kicker">第 9 课 · 90 分钟 · 表现层</div>
   <h1>OmNom 张嘴与时间线</h1>
   <p>不逐帧画嘴，只设 anim=7 + tFrame=32，剩下的交给 anim_update。这一课讲「数据驱动动画」，也讲 30 帧防抖。</p>
-  <div class="pills"><span class="pill">关卡 1-9 · 3 根长绳</span><span class="pill">缺口：step 第 13 段（19 块）</span><span class="pill">保底 = 靠近张嘴、离开闭嘴</span></div>
+  <div class="pills"><span class="pill">关卡 1-9 · 3 根长绳</span><span class="pill">缺口：S13 OmNom张嘴判定【学生·第9课】（19 块，空定义）</span><span class="pill">保底 = 靠近张嘴、离开闭嘴</span></div>
 </section><section class="page" id="goal">
   <h2 class="sec-title">一、本课保底目标（人人必达）</h2>
-<div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li>打开 <b>ctr_course_1_9.sb3</b>：1-9 有三根长绳 + 一个泡泡，是「长绳高塔」关；</li><li><b>本课缺口是 step 第 13 段：OmNom 张嘴</b>（19 块）；</li><li>挖掉后：糖果掉到嘴边，OmNom 却不张嘴，画面像「糖果穿过脸」；</li><li>补上后：糖果靠近 100 设计px 就张嘴等着，进嘴后闭嘴咀嚼；</li><li>顺带理解：所有动画都不是逐帧写的，而是「设一个时间线编号，让 anim_update 推帧」。</li></ol></div>
+<div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li>打开 <b>ctr_course_1_9.sb3</b>：1-9 有三根长绳 + 一个泡泡，是「长绳高塔」关；</li><li><b>本课缺口是 S13 空积木：OmNom 张嘴判定</b>（原 step 第 13 段，19 块）；</li><li>挖掉后：糖果掉到嘴边，OmNom 却不张嘴，画面像「糖果穿过脸」；</li><li>补上后：糖果靠近 100 设计px 就张嘴等着，进嘴后闭嘴咀嚼；</li><li>顺带理解：所有动画都不是逐帧写的，而是「设一个时间线编号，让 anim_update 推帧」。</li></ol></div>
 </section><section class="page" id="dl">
   <h2 class="sec-title">二、本课文件（点这里下载，不用去汇总页找）</h2>
 
@@ -95,11 +95,10 @@
   <p><b>你的代码写在哪？</b>只有三个定位步骤，记住这一条路径，12 节课都一样：</p>
   <ol>
     <li>左侧角色列表，点 <b>Game</b>（整个游戏只有 3 个角色：Stage / Game / Hint）；</li>
-    <li>左侧「自制积木」分类里，找到 <b><code class="inline">step</code></b> 这个定义（物理主循环，每秒跑一次，内部再跑 2 个子步）；</li>
-    <li>从上往下数到<b>第 13 段</b>（就是被挖空的位置），那里挂着一条注释：
-        <b>「★★★ 课堂初始工程 · 第 9 课任务」</b>，点开就是逐条要求。</li>
+    <li>打开工程后，视野左上角就是本课要写的空自制积木 <b><code class="inline">S13·OmNom张嘴判定【学生·第9课】</code></b>，黄色任务注释挂在 define 上，代码直接写在帽块下方；</li>
+    <li>如果拖动过视图找不到它：在左侧「自制积木」分类里找带 <b>【学生·第9课】</b> 标签的粉色 define（也可按 <code class="inline">Ctrl+F</code> 搜 <code class="inline">S13</code> 或「学生·第9课」）。<b>step 定义里对 S13 的调用保留着，不要删调用。</b></li>
   </ol>
-  <p>被挖掉的是：<b>第 13 段 · OmNom 张嘴</b>。它在 <code class="inline">step</code> 里的位置：</p>
+  <p>被挖空的是独立自制积木 <b><code class="inline">S13·OmNom张嘴判定【学生·第9课】</code></b>（原 step 的第 13 段 · OmNom 张嘴）。现在的 <code class="inline">step</code> 定义只按顺序保留 S01..S14 共 14 个调用；下表的「段」号就是积木名开头的 S 编号，对照如下：</p>
   <table class="tb "><thead><tr><th>段</th><th>积木形态</th><th>块数</th><th>这一段在做什么</th><th></th></tr></thead><tbody><tr><td>1</td><td>repeat 2</td><td>39</td><td>Verlet 积分 + 30 轮松弛</td><td></td></tr><tr><td>2</td><td>if</td><td>14</td><td>径向约束（锚点→第 j 点 ≤ j×31.5）</td><td></td></tr><tr><td>3</td><td>if</td><td>7</td><td>泡泡吸附</td><td></td></tr><tr><td>4</td><td>if</td><td>3</td><td>泡泡跟随糖果（bubX/bubY 贴住糖果）</td><td></td></tr><tr><td>5</td><td>if</td><td>16</td><td>戳破泡泡</td><td></td></tr><tr><td>6</td><td>if</td><td>34</td><td>切绳判定 + 断绳处理</td><td></td></tr><tr><td>7</td><td>if/else</td><td>5</td><td>鼠标按下状态</td><td></td></tr><tr><td>8</td><td>set</td><td>1</td><td>记录 prevMX</td><td></td></tr><tr><td>9</td><td>set</td><td>1</td><td>记录 prevMY</td><td></td></tr><tr><td>10</td><td>set</td><td>1</td><td>星星计数复位</td><td></td></tr><tr><td>11</td><td>repeat 3</td><td>22</td><td>星星收集</td><td></td></tr><tr><td>12</td><td>set</td><td>1</td><td>目标距离 cd2</td><td></td></tr><tr><td>13</td><td>if/else</td><td>19</td><td>OmNom 张嘴</td><td><b style="color:#c0392b">← 本课缺口</b></td></tr><tr><td>14</td><td>if/else</td><td>24</td><td>胜负判定</td><td></td></tr></tbody></table>
 </div>
 <div class="callout tip"><span class="ct">张嘴不是「画一张嘴」，是切时间线</span>工程里有 13 条 OmNom 时间线（anim 0~12），每条由若干帧组成。你只要设 <code class='inline'>anim = 7</code>（张嘴），再把 <code class='inline'>tFrame</code> 设到该时间线的起点，<code class='inline'>anim_update</code> 会每帧自动推帧并处理「播完回到待机」。所以这一段没有一帧一帧的绘制代码 —— <b>这就是「数据驱动动画」</b>。</div>
@@ -127,7 +126,7 @@
       播放声音 (monster_close)
     否则
       将 [mouthCnt v] 设为 (30)                     ← 糖果还在嘴边，继续张着
-</code></pre></div><div class="callout warn"><span class="ct">cd2 必须是「这一帧刚算的」</span>第 13、14 段共用一个 <code class='inline'>cd2</code>，它在第 12 段里算（第 10 课的内容）。如果你做第 9 课的单关工程，cd2 是完整的；但如果你把它抄到别的地方，记得<b>先算再判</b>，否则读到的会是上一帧甚至别关的旧值。</div><div class="goplus"><h4>拔高：让张嘴更「贪吃」</h4><div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>把 100 改成 140：
+</code></pre></div><div class="callout warn"><span class="ct">cd2 必须是「这一帧刚算的」</span>S13、S14 两只积木共用一个 <code class='inline'>cd2</code>，它在 <code class='inline'>S12·目标距离cd2【学生·第10课】</code> 里算（第 10 课的内容）。如果你做第 9 课的单关工程，cd2 是完整的；但如果你把它抄到别的地方，记得<b>先算再判</b>，否则读到的会是上一帧甚至别关的旧值。</div><div class="goplus"><h4>拔高：让张嘴更「贪吃」</h4><div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>把 100 改成 140：
   糖果还在半空就张嘴，OmNom 看起来更馋。
 
 再对比原版：为什么原版只在 100 以内张嘴？
@@ -136,7 +135,7 @@
   <h2 class="sec-title">六、90 分钟怎么排</h2>
 
 <div class="grid2">
-  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–6 分钟 · 先玩</span><br>完成版 1-9：长绳荡到底 → 进泡 → 升到顶 → 扎破 → 落到 OmNom 嘴边张嘴。</div><div class="seg"><span class="time">6–14 分钟 · 读数据</span><br>看本关三根绳的节点数（长绳最夸张）与 OmNom 坐标；记住 100 与 30 两个阈值。</div><div class="seg"><span class="time">14–20 分钟 · 找缺口</span><br>初始版：糖果进嘴过关了，但 OmNom 全程待机 —— 因为第 14 段（胜负）没被挖，出现过关但没张嘴。</div><div class="seg"><span class="time">20–36 分钟 ★ 写张嘴</span><br>if/else 两层 + 30 帧计时 + 时间线编号 + 两个音效。</div><div class="seg"><span class="time">36–40 分钟 · 验收</span><br>糖果靠近会张嘴；离开会闭嘴；进嘴会咀嚼。</div></div></div>
+  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–6 分钟 · 先玩</span><br>完成版 1-9：长绳荡到底 → 进泡 → 升到顶 → 扎破 → 落到 OmNom 嘴边张嘴。</div><div class="seg"><span class="time">6–14 分钟 · 读数据</span><br>看本关三根绳的节点数（长绳最夸张）与 OmNom 坐标；记住 100 与 30 两个阈值。</div><div class="seg"><span class="time">14–20 分钟 · 找缺口</span><br>初始版：糖果进嘴过关了，但 OmNom 全程待机 —— 因为 S14（胜负判定）在第 9 课工程里是完整的框架积木、没有被挖空，于是出现过关但没张嘴。</div><div class="seg"><span class="time">20–36 分钟 ★ 写张嘴</span><br>if/else 两层 + 30 帧计时 + 时间线编号 + 两个音效。</div><div class="seg"><span class="time">36–40 分钟 · 验收</span><br>糖果靠近会张嘴；离开会闭嘴；进嘴会咀嚼。</div></div></div>
   <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 复习</span><br>提问：anim=7 和 tFrame=32 分别是什么？为什么要把 aTick 归 0？</div><div class="seg"><span class="time">55–70 分钟 ★ 调阈值</span><br>100 → 70 / 140，各玩一次；记录「最像原版」的值。</div><div class="seg"><span class="time">70–82 分钟 · 拔高</span><br>结算时的咀嚼循环（anim=9）怎么接？观察完成版的 anim 变化顺序并复述。</div><div class="seg"><span class="time">82–88 分钟 · 自测</span><br>逐项打勾；记录「忘了 aTick 归零导致卡帧」的坑。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>预告：第 10 课把 cd2 补完，并给圆盘加旋转。</div></div></div>
 </div>
 <div class="break-note">40–50 分钟：课间 10 分钟。提醒学生先保存；老师用这 10 分钟处理扩展加载失败的机器。</div>

@@ -66,29 +66,30 @@
 <div class="card">
   <p><b>12 节课，每课一份独立教案，每课在同一个成品工程上补一段逻辑。</b>每节课 90 分钟，结构完全一样：</p>
   <ul>
-    <li><b>先看懂</b>——工程只有 3 个角色、13 段脚本、5 个自制积木，第 1 课会带学生走一遍；</li>
+    <li><b>先看懂</b>——工程只有 3 个角色；长脚本都已封装成带中文标签的自制积木：5 个主流程 + S01..S14 段积木 + init/anim/frame 框架积木 + 10 只「画…」图层积木（完整工程共 45 个定义），第 1 课会带学生走一遍；</li>
     <li><b>本课缺口</b>——每份「初始文件」都已经把素材、关卡数据、渲染、音效装好，
-        <b>只挖掉本课要写的那一段</b>，缺口处挂一条中文注释；</li>
+        <b>只把本课要写的那只 <code class="inline">Sxx…【学生·第 N 课】</code> 积木留成空定义</b>，打开工程就在左上角，积木上挂一条中文任务注释；</li>
     <li><b>保底</b>——把缺口补上、能通关，是「人人下课时必须做到」的硬指标；</li>
     <li><b>拔高</b>——对齐原版的更精确版本（比如线段相交、逐节点约束），<b>只在剩余时间做</b>；</li>
     <li><b>任务单</b>——可打印，每课一张，勾选式打卡。</li>
   </ul>
   <p>课与课之间是<b>「一段机制一段机制」往上叠</b>：搭画面 → 星星 → 切绳 → 绳长 → 物理 → 泡泡 → 时机 → 输赢 → 同步 → 动画 → 自由创作 → 展评。</p>
-  <p><b>第 1 课是唯一的例外</b>：它有两个缺口 —— 先用 9 只画面积木把 9 层画面搭起来（任务 A，1-1 无泡泡），
-  再补星星收集（任务 B）。因为画面不出来，后面所有逻辑都没法验证。</p>
+  <p><b>第 1 课是唯一的例外</b>：它有两个缺口 —— 先在 render 定义里把 9 只画面积木调用接回去（任务 A，1-1 无泡泡），
+  再在空的 <code class="inline">S11·星星收集【学生·第1课】</code> 积木里写星星收集（任务 B）。因为画面不出来，后面所有逻辑都没法验证。</p>
 </div>
 <div class="callout warn"><span class="ct">最重要的一条</span>每节课<b>先保证保底完成</b>，再谈拔高。任何一节课如果保底都没做完，就不要开拔高 —— 带着缺口进下一课，学生会在第 2 课（切绳）卡死。</div>
 </section><section class="page" id="list">
   <h2 class="sec-title">② 12 节课一览</h2>
-<table class="tb "><thead><tr><th>课</th><th>关卡</th><th>主题</th><th>本课学什么</th><th>缺口（这一课要补的）</th><th>保底产出</th></tr></thead><tbody><tr><td>1</td><td>1-1</td><td>搭画面 + 星星</td><td>关卡 1-1 · 1 根绳 · 3 颗星</td><td>缺口 A：render 绘制链（9 层，无泡泡）</td><td>缺口 B：step 第 11 段（22 块）</td></tr><tr><td>2</td><td>1-2</td><td>切绳判定</td><td>关卡 1-2 · 3 根绳</td><td>缺口：step 第 6 段（34 块）</td><td>保底 = 划一根断一根</td></tr><tr><td>3</td><td>1-3</td><td>绳长上限</td><td>关卡 1-3 · 3 根不等长</td><td>缺口：step 第 2 段（14 块）</td><td>保底 = 绳子不能再被拉长</td></tr><tr><td>4</td><td>1-4</td><td>积分与松弛</td><td>关卡 1-4 · 4 根绳</td><td>缺口：step 第 1 段（43 块）</td><td>保底 = 糖果会掉、绳会拉</td></tr><tr><td>5</td><td>1-5</td><td>泡泡吸附</td><td>关卡 1-5 · 2 绳 + 1 泡</td><td>缺口：step 第 3 段（6 块）</td><td>保底 = 糖果能进泡</td></tr><tr><td>6</td><td>1-6</td><td>戳破时机</td><td>关卡 1-6 · 1 绳 + 1 泡</td><td>缺口：step 第 5 段（6 块）</td><td>保底 = 能点破且吃满三颗星</td></tr><tr><td>7</td><td>1-7</td><td>输赢判定</td><td>关卡 1-7 · 6 根绳</td><td>缺口：step 第 14 段（29 块）</td><td>保底 = 能过关也能重开</td></tr><tr><td>8</td><td>1-8</td><td>泡泡跟随</td><td>关卡 1-8 · 2 绳 + 1 泡</td><td>缺口：step 第 4 段（3 块）</td><td>保底 = 泡糖不分离</td></tr><tr><td>9</td><td>1-9</td><td>张嘴动画</td><td>关卡 1-9 · 3 根长绳</td><td>缺口：step 第 13 段（19 块）</td><td>保底 = 靠近张嘴、离开闭嘴</td></tr><tr><td>10</td><td>1-10</td><td>共享变量</td><td>关卡 1-10 · 3 自动绳 + 1 固定钩</td><td>缺口：step 第 12 段（1 块）</td><td>保底 = cd2 + 读懂自动绳，拔高 = 改参数对照</td></tr><tr><td>11</td><td>创作</td><td>自由改造</td><td>三个方向任选其一</td><td>只改一处，改完就验</td><td>保底 = 别人能玩通</td></tr><tr><td>12</td><td>展评</td><td>展评回顾</td><td>每人 2 分钟</td><td>只写事实与建议</td><td>收尾：你已经会改引擎了</td></tr></tbody></table><div class="series"><a class="lcard" href="l1.html"><b>搭画面 + 星星</b><span class="no">第 1 课 · 1-1</span><span>关卡 1-1 · 1 根绳 · 3 颗星</span></a><a class="lcard" href="l2.html"><b>切绳判定</b><span class="no">第 2 课 · 1-2</span><span>关卡 1-2 · 3 根绳</span></a><a class="lcard" href="l3.html"><b>绳长上限</b><span class="no">第 3 课 · 1-3</span><span>关卡 1-3 · 3 根不等长</span></a><a class="lcard" href="l4.html"><b>积分与松弛</b><span class="no">第 4 课 · 1-4</span><span>关卡 1-4 · 4 根绳</span></a><a class="lcard" href="l5.html"><b>泡泡吸附</b><span class="no">第 5 课 · 1-5</span><span>关卡 1-5 · 2 绳 + 1 泡</span></a><a class="lcard" href="l6.html"><b>戳破时机</b><span class="no">第 6 课 · 1-6</span><span>关卡 1-6 · 1 绳 + 1 泡</span></a><a class="lcard" href="l7.html"><b>输赢判定</b><span class="no">第 7 课 · 1-7</span><span>关卡 1-7 · 6 根绳</span></a><a class="lcard" href="l8.html"><b>泡泡跟随</b><span class="no">第 8 课 · 1-8</span><span>关卡 1-8 · 2 绳 + 1 泡</span></a><a class="lcard" href="l9.html"><b>张嘴动画</b><span class="no">第 9 课 · 1-9</span><span>关卡 1-9 · 3 根长绳</span></a><a class="lcard" href="l10.html"><b>共享变量</b><span class="no">第 10 课 · 1-10</span><span>关卡 1-10 · 3 自动绳 + 1 固定钩</span></a><a class="lcard" href="l11.html"><b>自由改造</b><span class="no">第 11 课 · 创作</span><span>三个方向任选其一</span></a><a class="lcard" href="l12.html"><b>展评回顾</b><span class="no">第 12 课 · 展评</span><span>每人 2 分钟</span></a></div><p class="small">点任意一张卡片进入该课教案。课内右上角有「上一课 / 下一课」，可以一路翻到底。</p>
+<table class="tb "><thead><tr><th>课</th><th>关卡</th><th>主题</th><th>本课学什么</th><th>缺口（这一课要补的）</th><th>保底产出</th></tr></thead><tbody><tr><td>1</td><td>1-1</td><td>搭画面 + 星星</td><td>关卡 1-1 · 1 根绳 · 3 颗星</td><td>缺口 A：render 绘制链（9 层，无泡泡）</td><td>缺口 B：S11 星星收集【学生·第1课】（22 块）</td></tr><tr><td>2</td><td>1-2</td><td>切绳判定</td><td>关卡 1-2 · 3 根绳</td><td>缺口：S06 滑动切绳【学生·第2课】（34 块）</td><td>保底 = 划一根断一根</td></tr><tr><td>3</td><td>1-3</td><td>绳长上限</td><td>关卡 1-3 · 3 根不等长</td><td>缺口：S02 径向硬约束【学生·第3课】（14 块）</td><td>保底 = 绳子不能再被拉长</td></tr><tr><td>4</td><td>1-4</td><td>积分与松弛</td><td>关卡 1-4 · 4 根绳</td><td>缺口：S01 Verlet积分与松弛【学生·第4课】（43 块）</td><td>保底 = 糖果会掉、绳会拉</td></tr><tr><td>5</td><td>1-5</td><td>泡泡吸附</td><td>关卡 1-5 · 2 绳 + 1 泡</td><td>缺口：S03 泡泡吸附【学生·第5课】（6 块）</td><td>保底 = 糖果能进泡</td></tr><tr><td>6</td><td>1-6</td><td>戳破时机</td><td>关卡 1-6 · 1 绳 + 1 泡</td><td>缺口：S05 点击戳破泡泡【学生·第6课】（6 块）</td><td>保底 = 能点破且吃满三颗星</td></tr><tr><td>7</td><td>1-7</td><td>输赢判定</td><td>关卡 1-7 · 6 根绳</td><td>缺口：S14 胜负判定【学生·第7课】（29 块）</td><td>保底 = 能过关也能重开</td></tr><tr><td>8</td><td>1-8</td><td>泡泡跟随</td><td>关卡 1-8 · 2 绳 + 1 泡</td><td>缺口：S04 泡泡跟随【学生·第8课】（3 块；联动改 S03/S05）</td><td>保底 = 泡糖不分离</td></tr><tr><td>9</td><td>1-9</td><td>张嘴动画</td><td>关卡 1-9 · 3 根长绳</td><td>缺口：S13 OmNom张嘴判定【学生·第9课】（19 块）</td><td>保底 = 靠近张嘴、离开闭嘴</td></tr><tr><td>10</td><td>1-10</td><td>共享变量</td><td>关卡 1-10 · 3 自动绳 + 1 固定钩</td><td>缺口：S12 目标距离cd2【学生·第10课】（1 块）</td><td>保底 = cd2 + 读懂 frame02 自动绳，拔高 = 改参数对照</td></tr><tr><td>11</td><td>创作</td><td>自由改造</td><td>三个方向任选其一</td><td>只改一处，改完就验</td><td>保底 = 别人能玩通</td></tr><tr><td>12</td><td>展评</td><td>展评回顾</td><td>每人 2 分钟</td><td>只写事实与建议</td><td>收尾：你已经会改引擎了</td></tr></tbody></table><div class="series"><a class="lcard" href="l1.html"><b>搭画面 + 星星</b><span class="no">第 1 课 · 1-1</span><span>关卡 1-1 · 1 根绳 · 3 颗星</span></a><a class="lcard" href="l2.html"><b>切绳判定</b><span class="no">第 2 课 · 1-2</span><span>关卡 1-2 · 3 根绳</span></a><a class="lcard" href="l3.html"><b>绳长上限</b><span class="no">第 3 课 · 1-3</span><span>关卡 1-3 · 3 根不等长</span></a><a class="lcard" href="l4.html"><b>积分与松弛</b><span class="no">第 4 课 · 1-4</span><span>关卡 1-4 · 4 根绳</span></a><a class="lcard" href="l5.html"><b>泡泡吸附</b><span class="no">第 5 课 · 1-5</span><span>关卡 1-5 · 2 绳 + 1 泡</span></a><a class="lcard" href="l6.html"><b>戳破时机</b><span class="no">第 6 课 · 1-6</span><span>关卡 1-6 · 1 绳 + 1 泡</span></a><a class="lcard" href="l7.html"><b>输赢判定</b><span class="no">第 7 课 · 1-7</span><span>关卡 1-7 · 6 根绳</span></a><a class="lcard" href="l8.html"><b>泡泡跟随</b><span class="no">第 8 课 · 1-8</span><span>关卡 1-8 · 2 绳 + 1 泡</span></a><a class="lcard" href="l9.html"><b>张嘴动画</b><span class="no">第 9 课 · 1-9</span><span>关卡 1-9 · 3 根长绳</span></a><a class="lcard" href="l10.html"><b>共享变量</b><span class="no">第 10 课 · 1-10</span><span>关卡 1-10 · 3 自动绳 + 1 固定钩</span></a><a class="lcard" href="l11.html"><b>自由改造</b><span class="no">第 11 课 · 创作</span><span>三个方向任选其一</span></a><a class="lcard" href="l12.html"><b>展评回顾</b><span class="no">第 12 课 · 展评</span><span>每人 2 分钟</span></a></div><p class="small">点任意一张卡片进入该课教案。课内右上角有「上一课 / 下一课」，可以一路翻到底。</p>
 </section><section class="page" id="files">
   <h2 class="sec-title">③ 每课两个文件（页面里直接下载）</h2>
 
 <div class="grid2">
   <div class="card">
     <h4 style="margin-top:0">① 初始文件 <code class="inline">ctr_course_1_N.sb3</code></h4>
-    <p class="small">素材、关卡数据、渲染、HUD、音效、其余 13 段逻辑<b>全部就位</b>；
-    只挖掉本课那一段（3~39 块），缺口处有一条中文注释，写清「写什么、用哪些变量、怎么验收」。</p>
+    <p class="small">素材、关卡数据、渲染、HUD、音效、其余逻辑积木<b>全部就位</b>；
+    只把本课那只 S 积木（3~39 块）留成<b>空定义</b>，空积木上挂一条中文任务注释，写清「写什么、用哪些变量、怎么验收」；
+    step 里对该积木的调用保留，不要删。</p>
     <p class="small mono">build/high/course/ctr_course_1_1.sb3 … 1_10.sb3</p>
   </div>
   <div class="card">
@@ -107,12 +108,12 @@
 <div class="grid2">
   <div class="card">
     <h4 style="margin-top:0">固定结构</h4>
-    <div class="timeline"><div class="seg"><span class="time">0–6 分钟</span><br>先玩：放 30 秒成品，只问 1–2 个问题</div><div class="seg"><span class="time">6–15 分钟</span><br>读数据：在 Stage 的列表里读出本关坐标与项号</div><div class="seg"><span class="time">15–22 分钟</span><br>找缺口：Game → step → 第 N 段 → 点开注释</div><div class="seg"><span class="time">22–38 分钟</span><br>动手 A：按保底代码补上（★ 步骤）</div><div class="seg"><span class="time">38–40 分钟</span><br>阶段保存 + 举手验收</div><div class="seg"><span class="time">40–50 分钟</span><br>课间</div><div class="seg"><span class="time">50–58 分钟</span><br>复习 + 复述上一节的关键句</div><div class="seg"><span class="time">58–80 分钟</span><br>动手 B：调参 / 拔高</div><div class="seg"><span class="time">80–88 分钟</span><br>自测清单逐项打勾，写病历本</div><div class="seg"><span class="time">88–90 分钟</span><br>收作业 + 预告下一课</div></div>
+    <div class="timeline"><div class="seg"><span class="time">0–6 分钟</span><br>先玩：放 30 秒成品，只问 1–2 个问题</div><div class="seg"><span class="time">6–15 分钟</span><br>读数据：在 Stage 的列表里读出本关坐标与项号</div><div class="seg"><span class="time">15–22 分钟</span><br>找缺口：左上角 Sxx…【学生·第N课】空积木 → 读上面的注释（找不到就 Ctrl+F 搜课号）</div><div class="seg"><span class="time">22–38 分钟</span><br>动手 A：按保底代码补上（★ 步骤）</div><div class="seg"><span class="time">38–40 分钟</span><br>阶段保存 + 举手验收</div><div class="seg"><span class="time">40–50 分钟</span><br>课间</div><div class="seg"><span class="time">50–58 分钟</span><br>复习 + 复述上一节的关键句</div><div class="seg"><span class="time">58–80 分钟</span><br>动手 B：调参 / 拔高</div><div class="seg"><span class="time">80–88 分钟</span><br>自测清单逐项打勾，写病历本</div><div class="seg"><span class="time">88–90 分钟</span><br>收作业 + 预告下一课</div></div>
   </div>
   <div class="card">
     <h4 style="margin-top:0">双轨原则</h4>
     <ul>
-      <li><b>先保底</b>：只补那一段，能通关就算达标。★ 的数量按「中等速度学生 70 分钟能做完」定。</li>
+      <li><b>先保底</b>：只补本课那只空积木，能通关就算达标。★ 的数量按「中等速度学生 70 分钟能做完」定。</li>
       <li><b>再看时间</b>：剩下多少时间做多少拔高，按顺序做，前一件没完不开下一件。</li>
       <li><b>拔高不算考核</b>：量规里的「优秀」看拔高，「达标」只看保底。</li>
       <li><b>允许降级</b>：切绳判定可以从线段相交降到「靠近就断」，保底优先。</li>
@@ -120,7 +121,7 @@
     </ul>
   </div>
 </div>
-<div class="callout tip"><span class="ct">老师每节课只需要盯三件事</span>① 扩展加载了没（Run without sandbox）；② 缺口找到没（搜「第 N 课任务」）；③ 下课铃响时，还有谁没通关。其余交给学生互查。</div>
+<div class="callout tip"><span class="ct">老师每节课只需要盯三件事</span>① 扩展加载了没（Run without sandbox）；② 缺口找到没（左上角空的【学生·第N课】积木，或 Ctrl+F 搜「学生·第N课」/ S 编号）；③ 下课铃响时，还有谁没通关。其余交给学生互查。</div>
 </section><section class="page" id="setup">
   <h2 class="sec-title">⑤ 一次性的环境准备（开学前做一次）</h2>
 

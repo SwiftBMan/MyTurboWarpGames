@@ -46,10 +46,10 @@
   <div class="kicker">第 7 课 · 90 分钟 · 流程</div>
   <h1>输赢由谁判定</h1>
   <p>24 块积木决定「什么时候结束」：进嘴算赢，出界算输，赢的时候还要把绳子一起放掉。补完这一课，你才真正在控制游戏流程。</p>
-  <div class="pills"><span class="pill">关卡 1-7 · 6 根绳</span><span class="pill">缺口：step 第 14 段（24 块）</span><span class="pill">保底 = 能过关也能重开</span></div>
+  <div class="pills"><span class="pill">关卡 1-7 · 6 根绳</span><span class="pill">缺口：S14 胜负判定【学生·第7课】（24 块，空定义）</span><span class="pill">保底 = 能过关也能重开</span></div>
 </section><section class="page" id="goal">
   <h2 class="sec-title">一、本课保底目标（人人必达）</h2>
-<div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li>打开 <b>ctr_course_1_7.sb3</b>：1-7 是 6 根绳的蛛网布局，最考验「批量」；</li><li><b>本课缺口是 step 第 14 段：胜负判定</b>（24 块）；</li><li>挖掉后：糖果进嘴了也不过关、掉出画面也不重开，游戏「死不掉也赢不了」；</li><li>补上后：进嘴 → 停顿 → 「太棒了！」；掉出画面 → 1 秒后重开；</li><li>顺带学会：过关时要把绳子一起释放（原版 releaseAllRopes）。</li></ol></div>
+<div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li>打开 <b>ctr_course_1_7.sb3</b>：1-7 是 6 根绳的蛛网布局，最考验「批量」；</li><li><b>本课缺口是 S14 空积木：胜负判定</b>（原 step 第 14 段，24 块）；</li><li>挖掉后：糖果进嘴了也不过关、掉出画面也不重开，游戏「死不掉也赢不了」；</li><li>补上后：进嘴 → 停顿 → 「太棒了！」；掉出画面 → 1 秒后重开；</li><li>顺带学会：过关时要把绳子一起释放（原版 releaseAllRopes）。</li></ol></div>
 </section><section class="page" id="dl">
   <h2 class="sec-title">二、本课文件（点这里下载，不用去汇总页找）</h2>
 
@@ -95,14 +95,13 @@
   <p><b>你的代码写在哪？</b>只有三个定位步骤，记住这一条路径，12 节课都一样：</p>
   <ol>
     <li>左侧角色列表，点 <b>Game</b>（整个游戏只有 3 个角色：Stage / Game / Hint）；</li>
-    <li>左侧「自制积木」分类里，找到 <b><code class="inline">step</code></b> 这个定义（物理主循环，每秒跑一次，内部再跑 2 个子步）；</li>
-    <li>从上往下数到<b>第 14 段</b>（就是被挖空的位置），那里挂着一条注释：
-        <b>「★★★ 课堂初始工程 · 第 7 课任务」</b>，点开就是逐条要求。</li>
+    <li>打开工程后，视野左上角就是本课要写的空自制积木 <b><code class="inline">S14·胜负判定【学生·第7课】</code></b>，黄色任务注释挂在 define 上，代码直接写在帽块下方；</li>
+    <li>如果拖动过视图找不到它：在左侧「自制积木」分类里找带 <b>【学生·第7课】</b> 标签的粉色 define（也可按 <code class="inline">Ctrl+F</code> 搜 <code class="inline">S14</code> 或「学生·第7课」）。<b>step 定义里对 S14 的调用保留着，不要删调用。</b></li>
   </ol>
-  <p>被挖掉的是：<b>第 14 段 · 胜负判定</b>。它在 <code class="inline">step</code> 里的位置：</p>
+  <p>被挖空的是独立自制积木 <b><code class="inline">S14·胜负判定【学生·第7课】</code></b>（原 step 的第 14 段 · 胜负判定）。现在的 <code class="inline">step</code> 定义只按顺序保留 S01..S14 共 14 个调用；下表的「段」号就是积木名开头的 S 编号，对照如下：</p>
   <table class="tb "><thead><tr><th>段</th><th>积木形态</th><th>块数</th><th>这一段在做什么</th><th></th></tr></thead><tbody><tr><td>1</td><td>repeat 2</td><td>39</td><td>Verlet 积分 + 30 轮松弛</td><td></td></tr><tr><td>2</td><td>if</td><td>14</td><td>径向约束（锚点→第 j 点 ≤ j×31.5）</td><td></td></tr><tr><td>3</td><td>if</td><td>7</td><td>泡泡吸附</td><td></td></tr><tr><td>4</td><td>if</td><td>3</td><td>泡泡跟随糖果（bubX/bubY 贴住糖果）</td><td></td></tr><tr><td>5</td><td>if</td><td>16</td><td>戳破泡泡</td><td></td></tr><tr><td>6</td><td>if</td><td>34</td><td>切绳判定 + 断绳处理</td><td></td></tr><tr><td>7</td><td>if/else</td><td>5</td><td>鼠标按下状态</td><td></td></tr><tr><td>8</td><td>set</td><td>1</td><td>记录 prevMX</td><td></td></tr><tr><td>9</td><td>set</td><td>1</td><td>记录 prevMY</td><td></td></tr><tr><td>10</td><td>set</td><td>1</td><td>星星计数复位</td><td></td></tr><tr><td>11</td><td>repeat 3</td><td>22</td><td>星星收集</td><td></td></tr><tr><td>12</td><td>set</td><td>1</td><td>目标距离 cd2</td><td></td></tr><tr><td>13</td><td>if/else</td><td>19</td><td>OmNom 张嘴</td><td></td></tr><tr><td>14</td><td>if/else</td><td>24</td><td>胜负判定</td><td><b style="color:#c0392b">← 本课缺口</b></td></tr></tbody></table>
 </div>
-<div class="callout tip"><span class="ct">两件事共用一个距离 cd2</span>第 13 段（张嘴）和第 14 段（胜负）都读 <code class='inline'>cd2</code>（糖果到 OmNom 的距离平方）。张嘴阈值 100²、进嘴阈值 30²。<b>先张嘴、后进嘴</b>的顺序就是靠这两个不同的阈值做出来的。</div>
+<div class="callout tip"><span class="ct">两件事共用一个距离 cd2</span>S13（张嘴）和 S14（胜负）两只积木都读 <code class='inline'>cd2</code>（糖果到 OmNom 的距离平方）。张嘴阈值 100²、进嘴阈值 30²。<b>先张嘴、后进嘴</b>的顺序就是靠这两个不同的阈值做出来的。</div>
 
 </section><section class="page" id="code">
   <h2 class="sec-title">五、保底代码（照这个写就能过）</h2>
@@ -137,7 +136,7 @@
   <h2 class="sec-title">六、90 分钟怎么排</h2>
 
 <div class="grid2">
-  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–5 分钟 · 先玩</span><br>初始版：糖果进嘴没反应、掉出去也没反应，课堂会立刻「咦」。</div><div class="seg"><span class="time">5–13 分钟 · 读数据</span><br>本关 6 根绳、31 个点；Om Nom 在 (target) ；出界边界四个值。</div><div class="seg"><span class="time">13–20 分钟 · 找缺口</span><br>step 第 14 段整段被挖（step 的最后一段）。</div><div class="seg"><span class="time">20–36 分钟 ★ 写胜负</span><br>先写「进嘴 → win」，跑通；再加「出界 → lose」。</div><div class="seg"><span class="time">36–40 分钟 · 验收</span><br>两种结局都能触发。</div></div></div>
+  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–5 分钟 · 先玩</span><br>初始版：糖果进嘴没反应、掉出去也没反应，课堂会立刻「咦」。</div><div class="seg"><span class="time">5–13 分钟 · 读数据</span><br>本关 6 根绳、31 个点；Om Nom 在 (target) ；出界边界四个值。</div><div class="seg"><span class="time">13–20 分钟 · 找缺口</span><br>S14 空积木整段被挖（step 调用链的最后一只）。</div><div class="seg"><span class="time">20–36 分钟 ★ 写胜负</span><br>先写「进嘴 → win」，跑通；再加「出界 → lose」。</div><div class="seg"><span class="time">36–40 分钟 · 验收</span><br>两种结局都能触发。</div></div></div>
   <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 复习</span><br>提问：为什么进嘴判定比张嘴判定小？（100 vs 30）</div><div class="seg"><span class="time">55–70 分钟 ★ 补释放绳子</span><br>过关时把 ropeActive 全设 0、cOn 全清 —— 否则过关动画里绳子还在拉。</div><div class="seg"><span class="time">70–82 分钟 · 拔高</span><br>结算星级 + HUD 动画。</div><div class="seg"><span class="time">82–88 分钟 · 自测</span><br>逐项打勾；记录「边界值写 0/480 导致误判」的坑。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>预告：第 8 课回到泡泡关，讲「泡泡要跟着糖果走」。</div></div></div>
 </div>
 <div class="break-note">40–50 分钟：课间 10 分钟。提醒学生先保存；老师用这 10 分钟处理扩展加载失败的机器。</div>

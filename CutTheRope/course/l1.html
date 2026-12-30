@@ -45,17 +45,20 @@
 <section class="hero">
   <div class="kicker">第 1 课 · 90 分钟 · 先搭画面，再写逻辑</div>
   <h1>一根绳子的甜蜜起点</h1>
-  <p>这一课先花 20 分钟看懂这台引擎：工程有 3 个角色（Stage / Game / Hint），其中 Game 上有 8 个事件脚本、14 个自制积木（5 个主流程 + 9 只「画」积木）。然后动手两件事：把 9 层画面按顺序搭起来，再补上第一段逻辑——星星收集。下课时你的 1-1 是一关完整可玩的游戏。<b>注意：1-1 这一关没有泡泡</b>，所以画面只有 9 层，不要去接「画泡泡」。</p>
-  <div class="pills"><span class="pill">关卡 1-1 · 1 根绳 · 3 颗星 · 无泡泡</span><span class="pill">缺口 A：render 绘制链（9 层）</span><span class="pill">缺口 B：step 第 11 段（22 个语句积木）</span></div>
+  <p>这一课先花 20 分钟看懂这台引擎：工程有 3 个角色（Stage / Game / Hint），Game 上的长脚本都已封装成带中文标签的自制积木——5 个主流程（setup_level / step / fall / anim_update / render）、S01..S14 段积木、init/anim/frame 等【框架】积木，以及 9 只「画…」图层积木（课程初始版共 44 个定义；完整工程 45 个，多出的一只是「画泡泡」）。然后动手两件事：把 9 层画面按顺序接回 render，再在空的 S11 积木里写星星收集。下课时你的 1-1 是一关完整可玩的游戏。<b>注意：1-1 这一关没有泡泡</b>，所以画面只有 9 层，不要去接「画泡泡」。</p>
+  <div class="pills"><span class="pill">关卡 1-1 · 1 根绳 · 3 颗星 · 无泡泡</span><span class="pill">缺口 A：render 绘制链（9 层）</span><span class="pill">缺口 B：S11 星星收集【学生·第1课】（22 块，空定义）</span></div>
 </section><section class="page" id="goal">
   <h2 class="sec-title">一、本课保底目标（人人必达）</h2>
 <div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li style="list-style:none;margin:14px 0 5px -22px"><b>① 环境自检（10 分钟内全部打勾）</b></li><li>打开 <b>ctr_course_1_1.sb3</b>：勾选 <b>Run without sandbox</b> → <b>Allow</b>，舞台是竖屏（480×852）；</li><li>点绿旗，<b>舞台是白的</b>——因为 render 还只剩清屏。这是正常的，任务 A 就是把它填满；</li><li>在 Game 里按 <code class="inline">Ctrl+F</code> 搜「第 1 课任务」，两条注释都能搜到；</li><li>左侧「自制积木」里能看到 9 只名字以「画」开头的积木。</li><li style="list-style:none;margin:14px 0 5px -22px"><b>② 本课任务 A：把画面搭起来（9 层，按顺序）</b></li><li><b>画背景 → 画OmNom → 画提示 → 画绳子 → 画星星 → 画糖果 → 画引导 → 画星星特效 → 画HUD</b>（共 9 只，<b>没有「画泡泡」</b>——1-1 无泡泡）；</li><li>画出来以后：米色背景、OmNom 站在下方、糖果挂在绳子上晃、三颗星在飘、左上角有星槽；</li><li>两个带参数的积木要填对：OmNom 用 <code class="inline">targetX/targetY</code>，糖果用 <code class="inline">pX/pY</code>，<b>y 都要 +44</b>。</li><li style="list-style:none;margin:14px 0 5px -22px"><b>③ 本课任务 B：星星收集（第一段真正的逻辑）</b></li><li><b>糖果穿过三颗星时，星槽逐个点亮、星星消失、有音效</b>；三颗都吃到显示 3/3。</li><li>任务 A 没做完就不要开始 B —— 看不见画面，你无法判断星星到底吃没吃到。</li></ol></div><div class="card">
 <h4 style="margin-top:0">三分钟认识这台引擎（后面 9 课都在这上面改）</h4>
 <ul>
   <li><b>角色只有 3 个</b>：Stage（存全部数据）、Game（全部逻辑与绘制）、Hint（提示层）。</li>
-  <li><b>Game 里有 8 个事件脚本 + 14 个自制积木</b>：5 个主流程
-      <code class="inline">setup_level / step / fall / anim_update / render</code>，
+  <li><b>Game 里的脚本全部封装成了带标签的自制积木</b>：5 个主流程
+      <code class="inline">setup_level / step / fall / anim_update / render</code>；
+      step 的 14 个逻辑段各自是一只 <code class="inline">S01..S14</code> 积木（带【学生·第 N 课】/【框架】标签）；
+      初始化、动画、主循环还有 <code class="inline">init01..09 / anim01..02 / fall01 / frame01..04</code> 等【框架】积木；
       外加 9 只以「画」开头的画面积木（任务 A 要接的就是它们）。
+      课程初始版共 44 个自制积木定义（完整工程 45 个，多一只「画泡泡」）。
       Stage 角色上有 91 个变量、66 个列表。</li>
   <li><b>数据全在 Stage 的列表里</b>：<code class="inline">initPX / initPY</code>（绳结点）、
       <code class="inline">cA / cB / cRest</code>（约束）、<code class="inline">starX / starY</code>（星星）……</li>
@@ -71,7 +74,7 @@
 <div class="grid2">
   <div class="card">
     <h4 style="margin-top:0">① 初始文件（上课用这个）</h4>
-    <p class="small">关卡数据、物理、切绳、HUD、音效全部就位；<b>render 只剩清屏</b>（缺 9 层画面），<b>step 缺第 11 段</b>（星星收集）。两处各挂着一条中文注释。</p>
+    <p class="small">关卡数据、物理、切绳、HUD、音效全部就位；<b>render 只剩 tick 计时 + 清屏</b>（9 个图层调用要由你接回），<b>S11·星星收集【学生·第1课】是空定义</b>。两处各挂着一条中文注释，打开工程后都在视野左上角。</p>
     <p><a class="dlbtn" href="../build/high/course/ctr_course_1_1.sb3" download>下载 ctr_course_1_1.sb3</a></p>
     <p class="small mono">../build/high/course/ctr_course_1_1.sb3</p>
   </div>
@@ -113,16 +116,19 @@
         它现在只剩「tick 计时」和 <code class="inline">cr2d_begin</code> 两块清屏积木，
         下面挂着注释 <b>「★★★ 课堂初始工程 · 第 1 课任务 A」</b>。
         <b>你要把 9 只画面积木按顺序接在 cr2d_begin 后面。</b></li>
-    <li><b>任务 B · 逻辑</b>：找到 <code class="inline">step</code> 定义，
-        从上往下数到<b>第 11 段</b>（一个「重复执行 3 次」整段，22 个语句积木），那里挂着
-        <b>「第 1 课任务 B」</b>注释。<b>你要把星星判定写回来。</b>
-        注意它前面的<b>第 10 段</b>「将 si 设为 L_star0 的第 level 项」工程已保留，不用重写。</li>
+    <li><b>任务 B · 逻辑</b>：打开工程后左上角就是空的
+        <code class="inline">S11·星星收集【学生·第1课】</code> 定义（一个「重复执行 3 次」整段，22 个语句积木），
+        上面挂着<b>「★★★ 课堂初始工程（初始版）· 第 1 课」</b>任务注释。<b>你要把星星判定写进这只空 define。</b>
+        如果视图被拖走：左侧「自制积木」分类找带 <b>【学生·第1课】</b> 标签的粉色 define，或 <code class="inline">Ctrl+F</code> 搜 <code class="inline">S11</code>。
+        注意它前面的 <code class="inline">S10·星星循环计数复位【框架】</code> 里「将 si 设为 L_star0 的第 level 项」工程已保留，不用重写；
+        <b>step 定义里对 S11 的调用也保留着，不要删调用。</b></li>
   </ol>
-  <p class="small">找注释的捷径：在 Game 的积木区按 <code class="inline">Ctrl+F</code> 搜「第 1 课任务」，
+  <p class="small">找注释的捷径：在 Game 的积木区按 <code class="inline">Ctrl+F</code> 搜「第 1 课任务」或 <code class="inline">S11</code>，
   两条注释都能搜到，点结果就直接跳过去。</p>
 </div>
+<p>step 的 14 个逻辑段现在各自是一只独立自制积木，名字以 <b>S01..S14</b> 开头并带课号标签（第 11 段 = <code class="inline">S11·星星收集【学生·第1课】</code>，本课为空定义；第 10 段 = <code class="inline">S10·星星循环计数复位【框架】</code>，已完整保留）。<code class="inline">step</code> 定义里只剩按顺序排列的 14 个调用，下表的「段」号就是 S 编号：</p>
 <table class="tb "><thead><tr><th>段</th><th>积木形态</th><th>块数</th><th>这一段在做什么</th><th></th></tr></thead><tbody><tr><td>1</td><td>repeat 2</td><td>43</td><td>Verlet 积分 + 30 轮松弛</td><td></td></tr><tr><td>2</td><td>if</td><td>14</td><td>径向约束（锚点→第 j 点 ≤ j×31.5）</td><td></td></tr><tr><td>3</td><td>if</td><td>6</td><td>泡泡吸附（1-1 无泡泡，条件不成立，空跑）</td><td></td></tr><tr><td>4</td><td>if</td><td>3</td><td>泡泡跟随糖果（bubX/bubY 贴住糖果；1-1 空跑）</td><td></td></tr><tr><td>5</td><td>if</td><td>6</td><td>戳破泡泡（1-1 空跑）</td><td></td></tr><tr><td>6</td><td>if</td><td>34</td><td>切绳判定 + 断绳处理</td><td></td></tr><tr><td>7</td><td>if/else</td><td>3</td><td>鼠标按下状态</td><td></td></tr><tr><td>8</td><td>set</td><td>1</td><td>记录 prevMX</td><td></td></tr><tr><td>9</td><td>set</td><td>1</td><td>记录 prevMY</td><td></td></tr><tr><td>10</td><td>set</td><td>1</td><td>星星计数复位：si = L_star0 的第 level 项（已保留）</td><td></td></tr><tr><td>11</td><td>repeat 3</td><td>22</td><td>星星收集（含浮动相位、距离判定、特效、音效）</td><td><b style="color:#c0392b">← 本课缺口</b></td></tr><tr><td>12</td><td>set</td><td>1</td><td>目标距离 cd2（进嘴判定用，阈值 10000）</td><td></td></tr><tr><td>13</td><td>if/else</td><td>19</td><td>OmNom 张嘴 / 咀嚼</td><td></td></tr><tr><td>14</td><td>if/else</td><td>29</td><td>胜负判定</td><td></td></tr></tbody></table>
-<p class="small">表中「块数」= <b>语句积木数</b>（能挂上下一根积木的那些：控制、变量赋值、列表替换、声音、广播等），不含嵌在输入槽里的运算/变量/列表取值积木。例如第 11 段语句是 22 块，但连同内部的加减乘除、列表取值在内，整个子树共 66 个 JSON 积木。数字由 <code class="inline">ctr_course_1_1_done.sb3</code> 实测统计。</p>
+<p class="small">表中「块数」= <b>语句积木数</b>（能挂上下一根积木的那些：控制、变量赋值、列表替换、声音、广播等），不含嵌在输入槽里的运算/变量/列表取值积木。例如 S11（原 step 第 11 段）语句是 22 块，但连同内部的加减乘除、列表取值在内，整个子树共 66 个 JSON 积木。数字由 <code class="inline">ctr_course_1_1_done.sb3</code> 实测统计。</p>
 
 </section><section class="page" id="ui">
   <h2 class="sec-title">五、先讲清：画面是一层一层叠出来的</h2>
@@ -162,9 +168,9 @@ cr2d_begin                                    ← 工程已写好：清屏，在
                X = ((k) * 40)    Y = ((k) * 60)    SCALE = 1    ALPHA = 0.25
 （X/Y 是画面坐标；这层夹在底图和角色之间，就是「墙上的纸」）</code></pre></div><p class="why">原版这一层是预渲染进 bg_screen 的；自己插一层能亲眼看到「后画的盖住先画的」。</p></div>
 </section><section class="page" id="codeb">
-  <h2 class="sec-title">七、保底代码 B：星星收集（step 第 11 段，22 个语句积木）</h2>
-<div class="card"><p style="margin-top:0"><b>这一段就是完成版 <code class="inline">ctr_course_1_1_done.sb3</code> 里 step 的第 11 段，下面的积木顺序、变量名、数字都和工程逐块一致。</b>
-它是一个 <b>「重复执行 3 次」</b>整段（本关 3 颗星）。它前面的第 10 段已经写好 <code class="inline">将 si 设为 L_star0 的第 level 项</code>（本课 = 1），所以你从 repeat 开始搭即可。</p>
+  <h2 class="sec-title">七、保底代码 B：星星收集（S11 空积木，22 个语句积木）</h2>
+<div class="card"><p style="margin-top:0"><b>这一段就是完成版 <code class="inline">ctr_course_1_1_done.sb3</code> 里 <code class="inline">S11·星星收集</code> 定义的内容（原 step 第 11 段），下面的积木顺序、变量名、数字都和工程逐块一致。</b>
+它是一个 <b>「重复执行 3 次」</b>整段（本关 3 颗星）。它前面的 <code class="inline">S10·星星循环计数复位【框架】</code> 已经写好 <code class="inline">将 si 设为 L_star0 的第 level 项</code>（本课 = 1），所以你在 S11 空 define 里从 repeat 开始搭即可。</p>
 <p class="small" style="margin-bottom:0"><b>重要：完成版里没有 <code class="inline">dx</code>、<code class="inline">dy</code> 这两个变量。</b>距离平方 <code class="inline">cd2</code> 是一整块嵌套运算，直接把两个平方相加，不要自己新建 dx/dy 变量（旧讲义里的 dx/dy 是简化伪代码，已废弃）。</p></div>
 <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>重复执行 (3) 次                                  ← 本关 3 颗星（语句块 1：repeat）
   如果 &lt;(starFlags 的第 (si) 项) = (0)&gt; 那么        ← 0=还没吃，1=已收集
@@ -202,11 +208,11 @@ cr2d_begin                                    ← 工程已写好：清屏，在
 <li><b>搭浮动相位（4 个赋值 + 1 个 if/else）</b>：sbPh → 按 sbPh&lt;30 分支算 sbU、sbOff。注意<b>除数是 15</b>，前半系数 −3、后半 +3。</li>
 <li><b>搭距离 cd2（1 个赋值，表达式最长）</b>：照上面原样嵌套两个「相乘」再「相加」。两个平方里的减法方向无所谓（平方后相同），但星星 y 必须是 <code class="inline">starY[si] + sbOff</code>。</li>
 <li><b>搭吃到后的 11 个语句</b>：内层 <code class="inline">如果 cd2 &lt; 1024</code> 里依次放 starFlags、fx 五连、starGot、hudSlot、hudAnim、starSnd、播放声音。</li>
-<li><b>对照完成版</b>：卡住或数字对不上时，打开 <code class="inline">ctr_course_1_1_done.sb3</code> 的 step 第 11 段逐块比。</li>
+<li><b>对照完成版</b>：卡住或数字对不上时，打开 <code class="inline">ctr_course_1_1_done.sb3</code> 的 <code class="inline">S11·星星收集</code> 定义逐块比（step 里只有调用，代码在 S11 定义内部）。</li>
 </ol>
 </div>
 <table class="tb"><thead><tr><th>名字</th><th>类型 / 位置</th><th>含义与本课取值</th></tr></thead><tbody>
-<tr><td><code class="inline">si</code></td><td>变量</td><td>当前检查的星星在 starX/starY/starFlags 列表里的<b>项号</b>。第 10 段已设 <code class="inline">si = L_star0[level]</code>，本课 = 1；循环末尾 +1，依次取 1、2、3。</td></tr>
+<tr><td><code class="inline">si</code></td><td>变量</td><td>当前检查的星星在 starX/starY/starFlags 列表里的<b>项号</b>。S10 框架积木已设 <code class="inline">si = L_star0[level]</code>，本课 = 1；S11 循环末尾 +1，依次取 1、2、3。</td></tr>
 <tr><td><code class="inline">level</code></td><td>变量</td><td>当前关卡号。单关版恒为 1，但<b>不要手写 1</b>，整包版会变。</td></tr>
 <tr><td><code class="inline">tailIdx</code></td><td>变量</td><td>糖果尾点在 pX/pY 列表里的项号，本课 = 5（绳链最后一个质点）。</td></tr>
 <tr><td><code class="inline">tick</code></td><td>变量</td><td>全局帧计数，render 每帧 +1；30fps 下 60 tick ≈ 2 秒。</td></tr>
@@ -230,8 +236,8 @@ cr2d_begin                                    ← 工程已写好：清屏，在
   <h2 class="sec-title">八、90 分钟怎么排</h2>
 
 <div class="grid2">
-  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–5 分钟 · 先玩</span><br>老师放 30 秒成品，只问两个问题：糖果为什么挂在上面？玩家做了什么动作？</div><div class="seg"><span class="time">5–13 分钟 · 认识工程</span><br>Game 角色上有 8 个事件脚本、14 个自制积木（5 个主流程 + 9 只画面），以及 91 个变量、66 个列表（只看不改）。</div><div class="seg"><span class="time">13–22 分钟 · 读数据 + 讲图层</span><br>对照表格找项号；讲清「后画的盖住先画的」和「y 要 +44」。</div><div class="seg"><span class="time">22–25 分钟 · 找缺口</span><br>Game → render → 点开「任务 A」注释（Ctrl+F 搜「第 1 课任务」）。</div><div class="seg"><span class="time">25–40 分钟 ★ 任务 A 搭 9 层</span><br>照第六节接 9 只积木；先接背景 + OmNom 就能看到人。</div></div></div>
-  <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 验收 A</span><br>同桌互查：画面齐不齐？糖果在绳子上面还是下面？HUD 盖住一切了吗？</div><div class="seg"><span class="time">55–75 分钟 ★ 任务 B 补星星</span><br>Game → step → 第 11 段，照第七节写循环 + 距离平方 + 置位/计数/HUD/音效。</div><div class="seg"><span class="time">75–82 分钟 · 对照检查与拔高</span><br>打开完成版逐块比对第 11 段；学有余力把判定半径 32 改成 20 / 40 试手感（吃完记得改回 1024）。</div><div class="seg"><span class="time">82–88 分钟 · 自测</span><br>对照自测清单逐项打勾；把今天最花时间的一个坑写进病历本。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>按命名规则交作业；预告：下一课要补「切绳」，那是全系列最难的一段。</div></div></div>
+  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–5 分钟 · 先玩</span><br>老师放 30 秒成品，只问两个问题：糖果为什么挂在上面？玩家做了什么动作？</div><div class="seg"><span class="time">5–13 分钟 · 认识工程</span><br>Game 角色上的脚本都封装成了带标签自制积木（5 个主流程 + S01..S14 + init/anim/frame 框架积木 + 9 只画面，初始版共 44 个定义），以及 91 个变量、66 个列表（只看不改）。</div><div class="seg"><span class="time">13–22 分钟 · 读数据 + 讲图层</span><br>对照表格找项号；讲清「后画的盖住先画的」和「y 要 +44」。</div><div class="seg"><span class="time">22–25 分钟 · 找缺口</span><br>Game → render → 点开「任务 A」注释（Ctrl+F 搜「第 1 课任务」）。</div><div class="seg"><span class="time">25–40 分钟 ★ 任务 A 搭 9 层</span><br>照第六节接 9 只积木；先接背景 + OmNom 就能看到人。</div></div></div>
+  <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 验收 A</span><br>同桌互查：画面齐不齐？糖果在绳子上面还是下面？HUD 盖住一切了吗？</div><div class="seg"><span class="time">55–75 分钟 ★ 任务 B 补星星</span><br>打开左上角 S11 空积木（或自制积木分类搜 S11），照第七节写循环 + 距离平方 + 置位/计数/HUD/音效。</div><div class="seg"><span class="time">75–82 分钟 · 对照检查与拔高</span><br>打开完成版的 S11 定义逐块比对；学有余力把判定半径 32 改成 20 / 40 试手感（吃完记得改回 1024）。</div><div class="seg"><span class="time">82–88 分钟 · 自测</span><br>对照自测清单逐项打勾；把今天最花时间的一个坑写进病历本。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>按命名规则交作业；预告：下一课要补「切绳」，那是全系列最难的一段。</div></div></div>
 </div>
 <div class="break-note">40–50 分钟：课间 10 分钟。提醒学生先保存；老师用这 10 分钟处理扩展加载失败的机器。</div>
 
@@ -243,7 +249,7 @@ cr2d_begin                                    ← 工程已写好：清屏，在
 <table class="tb "><thead><tr><th>现象</th><th>原因</th><th>怎么修</th></tr></thead><tbody><tr><td>舞台全白，什么都没有</td><td>任务 A 没做（render 只剩清屏）</td><td>把 9 只画面积木按第六节的顺序接在 cr2d_begin 后面</td></tr><tr><td>有画面，但糖果被绳子盖住 / HUD 被背景盖住</td><td>9 只积木顺序接反了</td><td>照第五节表从下往上接：背景→OmNom→提示→绳子→星星→糖果→引导→特效→HUD（第 1 关没有泡泡，共 9 只）</td></tr><tr><td>OmNom 或糖果整体偏上 44 像素</td><td>参数忘了 +44</td><td>y 参数写成 <code class='inline'>(列表取值) + 44</code></td></tr><tr><td>糖果不动，卡在左上角</td><td>糖果的参数填了 0 或空</td><td>x = <code class='inline'>pX 的第 tailIdx 项</code>，y = <code class='inline'>pY 的第 tailIdx 项</code> + 44</td></tr><tr><td>糖果穿过星星完全没反应</td><td>半径写小了 / 用了「碰到」/ si 从 0 开始（列表报错）</td><td>半径 32、用 cd2 比较、si 从 <code class='inline'>L_star0 的第 level 项</code> 开始</td></tr><tr><td>星槽亮了，但星星还在画面上</td><td>只改了 hudSlot，忘了把 starFlags 置 1</td><td>starFlags 是 render 判断「这颗星还画不画」的唯一开关</td></tr><tr><td>改完点绿旗没变化</td><td>改在了完成版上，或者没保存就点了绿旗</td><td>确认标题栏文件名是 ctr_course_1_1，改完先 Ctrl+S</td></tr><tr><td>cd2 表达式搭不出来 / 新建了 dx、dy 变量</td><td>旧讲义的 dx/dy 是伪代码，完成版没有这两个变量</td><td>照第七节把两个减法各自平方再相加，整块嵌套进 cd2；删掉自建的 dx/dy</td></tr><tr><td>星星上下浮动方向奇怪，或相位计算对不上</td><td>sbU 的除数写成了 30，或前/后半的 ±3 符号写反</td><td>除数是 <b>15</b>；sbPh&lt;30 时 sbOff = −3×sbU×(2−sbU)，否则 +3×…</td></tr><tr><td>只有第一颗星能被检查，或循环卡住</td><td>「将 si 增加 1」放进了 starFlags=0 的如果里面</td><td>si+1 放在外层如果<b>外面</b>、repeat 里面，每轮必执行</td></tr><tr><td>吃星没有声音，或声音名不对</td><td>「播放声音」下拉写死了 star_1，或槽里放错变量</td><td>声音名槽放变量 <code class='inline'>starSnd</code>，它按 starGot 依次拼成 star_1/2/3</td></tr></tbody></table><div class="callout warn"><span class="ct">修 bug 的顺序</span>先看<b>变量监视器</b>（数值对不对）→ 再看<b>积木是否真的在跑</b>（临时加一个「说」）→ 最后才怀疑物理公式。90% 的「没反应」是条件没进去，不是公式写错。</div>
 </section><section class="page" id="task">
   <h2 class="sec-title">十一、任务单（可打印，做完打勾）</h2>
-<ul class="taskcheck"><li><input type="checkbox" id="t0"><label for="t0">我能按顺序背出 9 层画面，并说出「为什么 HUD 要最后画」；</label></li><li><input type="checkbox" id="t1"><label for="t1">我能指出 render 里任务 A 的注释位置、step 里任务 B 那一段的位置；</label></li><li><input type="checkbox" id="t2"><label for="t2">我的作品画面完整（背景/OmNom/糖果/绳/星/星槽都在），糖果压在绳子上面；</label></li><li><input type="checkbox" id="t3"><label for="t3">我的作品吃到三颗星时星槽会逐个点亮；</label></li><li><input type="checkbox" id="t4"><label for="t4">我的判定半径是 32（平方 1024），不是 40；</label></li><li><input type="checkbox" id="t5"><label for="t5">我能用一句话说清「为什么 y 要 +44」；</label></li><li><input type="checkbox" id="t6"><label for="t6">我改坏过一次并自己修好了（写下现象与原因）。</label></li></ul><div class="callout tip"><span class="ct">交作业前自查三件事</span>① 文件名改成 <code class='inline'>割绳子_本关号_姓名.sb3</code>；② 点绿旗能通关；③ 能一句话说清「我改的是哪一段、改完发生了什么」。</div>
+<ul class="taskcheck"><li><input type="checkbox" id="t0"><label for="t0">我能按顺序背出 9 层画面，并说出「为什么 HUD 要最后画」；</label></li><li><input type="checkbox" id="t1"><label for="t1">我能指出 render 里任务 A 的注释位置、S11【学生·第1课】空积木（任务 B）的位置；</label></li><li><input type="checkbox" id="t2"><label for="t2">我的作品画面完整（背景/OmNom/糖果/绳/星/星槽都在），糖果压在绳子上面；</label></li><li><input type="checkbox" id="t3"><label for="t3">我的作品吃到三颗星时星槽会逐个点亮；</label></li><li><input type="checkbox" id="t4"><label for="t4">我的判定半径是 32（平方 1024），不是 40；</label></li><li><input type="checkbox" id="t5"><label for="t5">我能用一句话说清「为什么 y 要 +44」；</label></li><li><input type="checkbox" id="t6"><label for="t6">我改坏过一次并自己修好了（写下现象与原因）。</label></li></ul><div class="callout tip"><span class="ct">交作业前自查三件事</span>① 文件名改成 <code class='inline'>割绳子_本关号_姓名.sb3</code>；② 点绿旗能通关；③ 能一句话说清「我改的是哪一段、改完发生了什么」。</div>
 </section><section class="page" id="memo">
   <h2 class="sec-title">十二、教师备忘</h2>
 

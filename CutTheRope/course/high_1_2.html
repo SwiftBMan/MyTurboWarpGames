@@ -236,7 +236,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
 <!-- ============ 侧边导航 ============ -->
 <aside id="sidebar">
   <div class="brand"><i class="ico ico-candy"></i>高保真工程导读
-    <small>ctr_high.sb3 · 全十关 + 创作挑战<br>读懂真实的 1717 块积木，再设计自己的关卡</small>
+    <small>ctr_high.sb3 · 全十关 + 创作挑战<br>读懂真实的 1882 块积木，再设计自己的关卡</small>
   </div>
   <nav id="nav">
     <a href="#start" data-target="start">① 开课准备与四次课安排</a>
@@ -265,7 +265,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
   <div class="hero">
     <h1> ctr_high.sb3 全十关<br>工程导读 + 自由创作课</h1>
     <p>这不是从零搭建课，而是一门「工程师读真实工程、再像设计师一样创作」的课：直接打开本仓库生成的高保真复刻作品 <b>ctr_high.sb3</b>，先读懂全部 10 个关卡在工程里的真实数据结构，再在 sb3 副本上用改数据的方式设计自己的挑战关。</p>
-    <p>工程里有 <b>1717 块积木、82 个变量、58 个列表、5 个自制积木</b>，画面由内嵌的 cr2d 画布扩展绘制，绳子是多节点 Verlet 物理模拟，第 5 关还有原版泡泡机制——本课带学生看清它的骨架，而不是逐块复刻它。</p>
+    <p>工程里有 <b>1882 块积木（Game 1876 + Hint 6）、91 个变量、66 个列表、45 个自制积木定义</b>（5 个主流程 + 40 个从长脚本封装出来的带标签子积木），画面由内嵌的 cr2d 画布扩展绘制，绳子是多节点 Verlet 物理模拟，第 5 关还有原版泡泡机制——本课带学生看清它的骨架，而不是逐块复刻它。</p>
     <div class="pills">
       <span class="pill"> 小学 4–6 年级（学过一学期 Scratch/TurboWarp 更佳）</span>
       <span class="pill"> 加速版 4 次课 × 90 分钟（标准系列为第 1–5 课，每关 1 课）</span>
@@ -322,7 +322,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
         <td class="c"><b>第 1 次课</b><br>读懂工程<br>第一关</td>
         <td>工程地图 +<br>一绳三星的数据故事</td>
         <td>
-          <b>前 40′：</b>试玩导入 → 打开 sb3 并授权扩展 → 认识 3 个对象、82 变量、58 列表与 5 个自制积木 → 启动链与主循环 → 第一关截图与原版坐标。<br>
+          <b>前 40′：</b>试玩导入 → 打开 sb3 并授权扩展 → 认识 3 个对象、91 变量、66 列表与 45 个自制积木（5 个主流程 + S/init/anim/frame/画 等带标签子积木）→ 启动链与主循环 → 第一关截图与原版坐标。<br>
           <b> 课间 10′：</b>提醒不要覆盖原 sb3，休息。<br>
           <b>后 40′：</b>第一关质点/约束/绳槽数据表对照监视器 → 切绳机制与命中后的数据变化 → 学生实操切绳 → 随堂测 + 实验 A（跳到第二关看一眼）/实验 B（移动星星）。
         </td>
@@ -367,7 +367,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
     <tbody>
       <tr><td><span class="tag t1">知识</span>读懂工程</td><td>说出本工程「Stage 存数据、Game 跑逻辑、Hint 负责兜底提示」的分工；找到 <code class="inline">level/state/ready</code> 变量与全部 8 张 <code class="inline">L_*</code> 索引表；解释绿旗、reset 广播、R 键三者的区别；说出第 5 关泡泡 <code class="inline">bubState</code> 的 0–4 状态变化。</td></tr>
       <tr><td><span class="tag t2">技能</span>观察验证</td><td>会勾选变量/列表监视器；能把全部 10 关的质点编号（1–152）、约束编号（1–142）、绳槽编号（1–29）、星槽（1–30）与画面实物一一对应；会用「改一个数 → 按 R → 观察 → 还原」的安全流程做实验。</td></tr>
-      <tr><td><span class="tag t3">思维</span>计算思维</td><td>理解「关卡 = 索引表 + 质点池 + 约束池 + 绳表 + 物体表」的数据驱动思想；能发现十关索引行号首尾相接的区间规律；能先预测切绳顺序再用实验验证；能通过监视器数据定位异常，而不是乱改 1717 块积木。</td></tr>
+      <tr><td><span class="tag t3">思维</span>计算思维</td><td>理解「关卡 = 索引表 + 质点池 + 约束池 + 绳表 + 物体表」的数据驱动思想；能发现十关索引行号首尾相接的区间规律；能先预测切绳顺序再用实验验证；能通过监视器数据定位异常，而不是乱改 1882 块积木。</td></tr>
       <tr><td><span class="tag t1">创造</span>设计表达</td><td>能在 sb3 副本中通过修改星星 / Om Nom / 挂钩 / 泡泡 / 绳长等列表行创作一个可玩的挑战关，先写设计单与通关预测，再请同学试玩并据反馈修正，最后讲清「改了哪些数据、为什么这样设计」。</td></tr>
     </tbody>
   </table>
@@ -382,7 +382,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
 
 <!-- ================= ② 工程地图 ================= -->
 <section class="page" id="map">
-  <h2 class="sec-title">② 工程地图：1717 块积木住在哪里</h2>
+  <h2 class="sec-title">② 工程地图：1882 块积木住在哪里</h2>
 
   <h3> 三个对象的分工</h3>
   <table class="tb">
@@ -390,13 +390,13 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
     <tbody>
       <tr>
         <td><b>舞台 Stage</b></td>
-        <td>82 个全局变量<br>58 个列表<br>0 块积木</td>
+        <td>91 个全局变量<br>66 个列表<br>0 块积木</td>
         <td>整个工程的「数据中心」：关卡索引、质点池、约束池、绳表、星星与目标坐标、计时器、物理临时量全部在这里。舞台只有一个 1×1 空白造型。</td>
       </tr>
       <tr>
         <td><b>Game</b></td>
-        <td>1711 块积木<br>13 个顶层脚本<br>5 个自制积木<br>16 个声音</td>
-        <td>唯一的逻辑角色（自身隐藏）。13 个顶层帽子 = 3 个绿旗 + 1 个 R 键 + 4 个广播接收（reset×1、win×2、lose×1）+ 5 个自制积木定义。所有画面通过 cr2d 扩展画在 Canvas 上。</td>
+        <td>1876 块积木<br>53 个顶层块<br>45 个自制积木定义<br>17 个声音</td>
+        <td>唯一的逻辑角色（自身隐藏）。顶层 = 8 个事件帽子（3 个绿旗 + 1 个 R 键 + 4 个广播接收：reset×1、win×2、lose×1）+ 45 个自制积木定义：5 个主流程（setup_level / step / fall / anim_update / render），以及从长脚本封装出来的 S01..S14（step 的 14 个逻辑段）、init01..09（setup_level 初始化段）、anim01..02、fall01、frame01..04（主循环帧段）和 10 只「画…」图层积木。所有画面通过 cr2d 扩展画在 Canvas 上。</td>
       </tr>
       <tr>
         <td><b>Hint</b></td>
@@ -407,13 +407,19 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
   </table>
   <p class="small">工程扩展清单只有一个：<code class="inline">cr2d</code>，其扩展代码以约 493 万字符的 <code class="inline">data:text/javascript;base64</code> 形式内嵌在 sb3 的 <code class="inline">extensionURLs</code> 中，所以断网也能运行。</p>
 
-  <h3> 五个自制积木 = 引擎的五个部门</h3>
+  <h3> 五个主流程自制积木 = 引擎的五个部门</h3>
   <div class="numgrid">
-    <div class="numcard"><b>setup_level</b><span>装关卡：按 level 从 L_* 索引读范围，把 init* 烘焙数据拷贝到运行表，重置绳/星/状态/计时器</span></div>
-    <div class="numcard"><b>step</b><span>游戏进行中每帧调用：物理 + 泡泡捕获 + 切绳判定 + 星星/通关/失败碰撞</span></div>
-    <div class="numcard"><b>fall</b><span>通关后 3 秒演出用：只继续跑物理，让断绳尾段随糖果落下</span></div>
-    <div class="numcard"><b>anim_update</b><span>Om Nom 与糖果特效的帧动画时间线（张嘴、咀嚼、问候、眨眼）</span></div>
-    <div class="numcard"><b>render</b><span>每帧调用约 40 个 cr2d 绘图积木 + 3 个绳子绘制，把全部数据画成画面</span></div>
+    <div class="numcard"><b>setup_level</b><span>装关卡：按 level 从 L_* 索引读范围，把 init* 烘焙数据拷贝到运行表，重置绳/星/状态/计时器；具体初始化步骤在 init01..09 子积木</span></div>
+    <div class="numcard"><b>step</b><span>游戏进行中每帧调用，定义里只剩 S01..S14 共 14 个顺序调用：物理/约束（S01/S02）、泡泡（S03/S04/S05）、切绳（S06）、鼠标记录（S07-S09）、星星（S10/S11）、距离与胜负（S12-S14）</span></div>
+    <div class="numcard"><b>fall</b><span>通关后 3 秒演出用：只继续跑物理（实体在 fall01 子积木），让断绳尾段随糖果落下</span></div>
+    <div class="numcard"><b>anim_update</b><span>Om Nom 与糖果特效的帧动画时间线（张嘴、咀嚼、问候、眨眼），拆为 anim01/anim02</span></div>
+    <div class="numcard"><b>render</b><span>每帧调用 10 只「画…」图层积木（背景/OmNom/提示/绳子/星星/糖果/泡泡/引导/星星特效/HUD），把全部数据画成画面</span></div>
+  </div>
+  <div class="callout tip">
+    <span class="ct"> 标签约定（学生工程里同样适用）</span>
+    全部子积木都带中文前缀：<b>【学生·第 N 课】</b>表示该课初始工程里被留空、要学生填写的定义（如 <code class="inline">S06·滑动切绳与断绳处理【学生·第2课】</code>）；
+    <b>【框架】</b>表示已写好、不要改的底层逻辑（如 <code class="inline">S07·鼠标按下状态记录【框架】</code>、<code class="inline">frame02·自动绳靠近抓取【框架】</code>）；
+    「画…」开头的是画面图层积木。<b>主流程定义（step/render 等）里对子积木的调用始终保留，不要删调用</b>——学生只需把代码写进空的那只 define 帽块下方。
   </div>
 
   <h3> 从绿旗到画面动起来：启动链与主循环</h3>
@@ -448,7 +454,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
     「为什么点了绿旗还要等一下才能操作？」——因为要先加载内嵌图集、等 cr2d 画布 <code class="inline">ready=1</code>，再由 <code class="inline">setup_level</code> 把第一关的 5 个质点、4 条约束、1 根绳装进运行表。<code class="inline">ready</code> 就是「引擎准备好了吗」的总开关。
   </div>
 
-  <h3> 58 个列表的核心思想：关卡是「查」出来的，不是每关重做一套积木</h3>
+  <h3> 66 个列表的核心思想：关卡是「查」出来的，不是每关重做一套积木</h3>
   <p>工程内置 10 个关卡 <code class="inline">LEVELS = ["1_1".."1_10"]</code>。舞台里有一组 <b>关卡索引表</b>，每张表 10 个槽位分别对应 1-1 到 1-10，告诉引擎「这一关的数据在大池子里的哪一段」（下表只列前 5 关，后 5 关同样按递推规律填满）：</p>
   <table class="tb">
     <thead><tr><th>索引列表</th><th class="c">1-1</th><th class="c">1-2</th><th class="c">1-3</th><th class="c">1-4</th><th class="c">1-5</th><th>含义</th></tr></thead>
@@ -619,7 +625,7 @@ L_star0[1]=1             → 星星 = starX/starY 第 1..3 项</pre>
       <div class="timeline">
         <div class="seg"><span class="time">0–8 分钟 · 导入试玩</span><br>教师投影 ctr_high.sb3 实玩第一关（若机房授权受阻，先用本页两张截图）。提问：糖果为什么不掉下来？怎样才算切断？三颗星的位置有什么规律？</div>
         <div class="seg"><span class="time">8–18 分钟 · 打开与授权</span><br>学生打开 <code class="inline">build/high/ctr_high.sb3</code>，完成「Run without sandbox → Allow」；等待绿旗自动进入第一关。教师巡视，确认每个屏幕都有画面；提醒不要覆盖原 sb3。</div>
-        <div class="seg"><span class="time">18–30 分钟 · 工程地图</span><br>对照 <a href="#map">第 ② 板块</a> 认识三对象、82 变量/58 列表、5 个自制积木；教师在投影上展开启动链流程图，学生在任务单填空「ready / reset / setup_level」。</div>
+        <div class="seg"><span class="time">18–30 分钟 · 工程地图</span><br>对照 <a href="#map">第 ② 板块</a> 认识三对象、91 变量/66 列表、45 个自制积木（5 主流程 + 带标签的 S/init/anim/frame/画 子积木）；教师在投影上展开启动链流程图，学生在任务单填空「ready / reset / setup_level」。</div>
         <div class="seg"><span class="time">30–38 分钟 · 坐标体系与监视器</span><br>讲解三套坐标警告；教学生在舞台对象勾选 <code class="inline">level/state/ready/starGot</code> 与 <code class="inline">L_p0/L_pc/L_tail</code>。</div>
         <div class="seg"><span class="time">38–40 分钟 · 阶段保存</span><br>确认工程可运行；需要保留实验的同学用「另存为」存姓名副本，原文件不动。</div>
       </div>
@@ -1356,7 +1362,7 @@ L_star0[2]=4              → 星星 = starX/starY 第 4、5、6 项</pre>
         <tr><td>我能把第一、二关的索引行和质点/约束/绳槽编号与画面一一对应</td><td class="c">☆</td><td class="c">☆</td><td class="c">☆</td></tr>
         <tr><td>我会用「改一个数 → 按 R → 观察 → 还原」的流程做实验，且不覆盖原文件</td><td class="c">☆</td><td class="c">☆</td><td class="c">☆</td></tr>
         <tr><td>第二关我能先预测切绳顺序，再用三轮实验验证并记录差异</td><td class="c">☆</td><td class="c">☆</td><td class="c">☆</td></tr>
-        <tr><td>遇到异常我会先查监视器数据，而不是乱改 1711 块积木</td><td class="c">☆</td><td class="c">☆</td><td class="c">☆</td></tr>
+        <tr><td>遇到异常我会先查监视器数据，而不是乱改 1876 块积木</td><td class="c">☆</td><td class="c">☆</td><td class="c">☆</td></tr>
         <tr><td>第 3–5 关：我能把绳槽 / 质点 / 约束 / 星槽编号与画面对应，并发现五关索引首尾相接的规律</td><td class="c">☆</td><td class="c">☆</td><td class="c">☆</td></tr>
         <tr><td>创作课：我完成了设计单、在 sb3 副本中改造并自测通关，还根据同桌反馈做了迭代与展示</td><td class="c">☆</td><td class="c">☆</td><td class="c">☆</td></tr>
       </tbody>
@@ -1628,7 +1634,7 @@ L_star0[2]=4              → 星星 = starX/starY 第 4、5、6 项</pre>
   </details>
   <details class="answer">
     <summary>Q3. 学生找不到列表监视器 / 列表太多找不到目标。</summary>
-    <div class="ans-body"><p class="small">确认选中的是<b>舞台</b>对象（列表都建在 Stage，Game 角色里看不到）。在「变量」抽屉向下滚动，58 个列表按名称排列；勾选方框后监视器出现在舞台，可拖动、拉宽。教师投影时只开当前关卡相关列表。</p></div>
+    <div class="ans-body"><p class="small">确认选中的是<b>舞台</b>对象（列表都建在 Stage，Game 角色里看不到）。在「变量」抽屉向下滚动，66 个列表按名称排列；勾选方框后监视器出现在舞台，可拖动、拉宽。教师投影时只开当前关卡相关列表。</p></div>
   </details>
   <details class="answer">
     <summary>Q4. R 键、绿旗、重玩按钮有什么区别？</summary>
@@ -1693,7 +1699,7 @@ L_star0[2]=4              → 星星 = starX/starY 第 4、5、6 项</pre>
     <span class="ct"> 全部数字均来自原版资产与本仓库工程实测，未从截图拟合任何坐标</span>
     <ul style="margin:6px 0">
       <li><b>关卡坐标与教程原文</b>：<code class="inline">CutTheRope/assets/levels/json/p00/1_1.json</code> 至 <code class="inline">1_10.json</code> 共 10 个关卡 JSON（原版 320×480 设计坐标，对应工程内置的全部十关）。其中第 1 关教程英文原句对应内嵌中文文字图 <code class="inline">txt_0_0/txt_0_1/txt_1_0</code>，第 5 关对应 <code class="inline">txt_4_0/txt_4_1</code> 与标牌 <code class="inline">signs_4</code>；第 3、4 关原版 JSON 无 tutorial 字段，工程中 <code class="inline">TxtK1/TxtK2/SgK</code> 第 3、4 项为空、<code class="inline">HandOn=0</code>。</li>
-      <li><b>工程数据</b>：对 <code class="inline">build/high/ctr_high.sb3</code> 解压后的 <code class="inline">project.json</code> 实测统计：3 个 target、Stage 82 变量 / 58 列表、Game 1711 块 / 13 顶层帽子 / 5 个自制积木、Hint 6 块、16 声音、1 个内嵌 cr2d 扩展、monitors 为空；本课件所有列表初值（L_*、initPX/initPY、cA/cB/cRest、r*、hook*、star*、target*、TutHold 等）均由脚本从 project.json 直接读出。</li>
+      <li><b>工程数据</b>：对 <code class="inline">build/high/ctr_high.sb3</code> 解压后的 <code class="inline">project.json</code> 实测统计：3 个 target、Stage 91 变量 / 66 列表、Game 1876 块 / 53 个顶层块（8 事件帽子 + 45 自制积木定义）、Hint 6 块、17 声音、1 个内嵌 cr2d 扩展、monitors 为空；本课件所有列表初值（L_*、initPX/initPY、cA/cB/cRest、r*、hook*、star*、target*、TutHold 等）均由脚本从 project.json 直接读出。长脚本封装由 <code class="inline">CutTheRope/tools/refactor_high.py</code> 完成：step 14 段 → S01..S14、render → 10 只图层积木、setup_level → init01..09，另拆 anim/fall/frame 共 40 只子积木；仅搬移块与重命名，不改变逻辑与画面。</li>
       <li><b>机制与行号</b>：<code class="inline">tools/build_high.py</code>——物理常量（SUBSTEPS=2、DT=1/60、G=392、RELAX=30、STAR_R=32、WOFF=44；泡泡 BUB_HALF=30、BUB_DRAG=0.05、BUB_UP=9.0、自动绳 AUTO_DELTA=15）；绳节点生成 L280–309；setup_level L464–524（泡泡初始化 L504–508）；托举时 ropeExt=1.3 见 L554；泡泡吸附 / 戳破判定 L660–691；切绳判定 L697–745；吃星/张嘴/通关/失败 L776–829；泡泡帧动画与 bubState 3→4 见 L1024–1034；脚本编排（绿旗/reset/win/lose/R/音乐）L1296–1326；Hint 兜底 L1360。舞台 480×852、fps=30 见 <code class="inline">tools/scratch_builder.py</code> L552 与 L646–647；鼠标坐标换算见 <code class="inline">ext/cr2d.js</code> L522–529。</li>
       <li><b>截图（共 8 张）</b>：第 1–2 关 <code class="inline">build/shots/ctr_high_4_level1.png</code>、<code class="inline">ctr_high_1_cut.png</code>、<code class="inline">ctr_high_4_level2.png</code>、<code class="inline">ctr_high_5_l2_cut.png</code>；第 3–5 关 <code class="inline">ctr_high_4_level3.png</code>、<code class="inline">ctr_high_4_level4.png</code>、<code class="inline">ctr_high_4_level5.png</code> 与泡泡运载瞬间 <code class="inline">ctr_high_6_1_5_carry.png</code>。均由 <code class="inline">tools/test_high.py</code> 自动化实跑产出，与当前 ctr_high.sb3 同一次构建；课件以 base64 内嵌，未做像素修改。</li>
       <li><b>近似与不确定性</b>：① 截图是自动测试在特定帧截取的物理瞬间，切绳后的糖果位置随切绳段、滑动方向与当前摆动状态变化，课件只把截图作为「一次观察样例」，不宣称唯一解法；② 引导手 HandY=187 与原版 tutorial 坐标 (61,179) 存在绘制口径（WOFF/锚点）差异，课件已注明「以画面为准」，未反推拟合；③ 课堂用「质点 / 绳节 / 约束」描述的就是 high 工程真实运行的 Verlet 模型（每帧 2 子步、每子步 30 轮松弛），不是教科书里的「单段绳」示意；12 节课与本源工程共用这一套真实模型。</li>
