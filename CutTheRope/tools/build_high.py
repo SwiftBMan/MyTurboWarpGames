@@ -567,7 +567,9 @@ def build(levels=None, out=None, img_dir=None):
     P.glist("hookX", hookX); P.glist("hookY", hookY)
     P.glist("hookVar", [1] * NR)
     # 原版自动绳（radius != -1）：autoRad=触发半径(0=普通固定锚点)、
-    # autoAlpha=光圈透明度(初始0.4，挂绳后按 -1.5·dt 淡出)、rDiv=链节点均分分母 count
+    # autoAlpha=光圈透明度(初始0.4，挂绳后按 -1.5·dt 淡出)、rDiv=链节点均分分母 count。
+    # autoRad 会在光圈淡出结束后被运行时写成 0，因此另存 autoRad0 供重开时恢复。
+    P.glist("autoRad0", autoRad)
     P.glist("autoRad", autoRad); P.glist("autoAlpha", autoAlpha)
     P.glist("rDiv", rDiv)
     P.glist("targetX", targetX); P.glist("targetY", targetY)
@@ -621,6 +623,9 @@ def build(levels=None, out=None, img_dir=None):
             replace_list("rCut", var("ri"), 0),
             replace_list("rCutF", var("ri"), 0),
             replace_list("rHide", var("ri"), 0),
+            # 自动绳触发并淡出后 autoRad 会被清零；重开必须先恢复原始半径，
+            # 否则下面会把已用完的自动绳误当成普通固定绳重新挂上。
+            replace_list("autoRad", var("ri"), item("autoRad0", var("ri"))),
             ifelse(gt(item("autoRad", var("ri")), 0), [
                 # 原版自动绳开局不挂绳：关掉该绳全部约束，只画 obj_hook_auto + 半径光圈
                 replace_list("ropeActive", var("ri"), 0),
