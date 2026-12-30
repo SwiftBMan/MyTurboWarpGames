@@ -10,7 +10,7 @@
 封装后的结构（与 build_high.py 生成时的 5 个 warp 过程严格对应）：
   step         14 个直接子块 → 14 只 S01..S14 段积木（名字带课号标签）
   render       36 个直接子块 → 保留 tick-if + cr2d_begin，其后接 10 只「画…」图层积木
-  setup_level  51 个直接子块 → 9 只 init01..init09 初始化积木
+  setup_level  53 个直接子块 → 9 只 init01..init09 初始化积木
   anim_update   6 个直接子块 → 2 只 anim01/anim02 积木
   fall          1 个大循环   → 1 只 fall01 积木
   主循环 ready-if 的 8 个子块 → 4 只 frame01..frame04 积木（render 调用保留在主循环）
@@ -64,17 +64,18 @@ RENDER_LAYERS = [
 ]
 BUBBLE_LAYER = "画泡泡"
 
-# setup_level 51 子块的归组（1 基、连续区间）
+# setup_level 53 子块的归组（1 基、连续区间）。
+# 1..2 是 level 越界收敛；与原 1..9 个参数读取块一起归入 init01。
 SETUP_UNITS = [
-    ("init01·读取本关参数（数量与起点下标）【框架】", list(range(1, 10))),    # 1..9
-    ("init02·质点坐标与初速度【框架】", [10]),
-    ("init03·约束开关初始化【框架】", [11, 12]),
-    ("init04·绳链挂钩与自动绳【框架】", [13, 14]),
-    ("init05·三颗星与相位【框架】", [15, 16]),
-    ("init06·吃星特效槽【框架】", [17, 18]),
-    ("init07·泡泡初始状态【框架】", [19]),
-    ("init08·游戏动画提示状态复位【框架】", list(range(20, 47))),           # 20..46
-    ("init09·输入HUD复位并置ready【框架】", [47, 48, 49, 50, 51]),
+    ("init01·读取本关参数（数量与起点下标）【框架】", list(range(1, 12))),   # 1..11
+    ("init02·质点坐标与初速度【框架】", [12]),
+    ("init03·约束开关初始化【框架】", [13, 14]),
+    ("init04·绳链挂钩与自动绳【框架】", [15, 16]),
+    ("init05·三颗星与相位【框架】", [17, 18]),
+    ("init06·吃星特效槽【框架】", [19, 20]),
+    ("init07·泡泡初始状态【框架】", [21]),
+    ("init08·游戏动画提示状态复位【框架】", list(range(22, 49))),           # 22..48
+    ("init09·输入HUD复位并置ready【框架】", [49, 50, 51, 52, 53]),
 ]
 
 # anim_update 6 子块
@@ -462,11 +463,11 @@ def encapsulate_project(pj, course=None):
         # 图层定义保留在自制积木面板，由学生按任务 A 自行拖接。
         B[rch[1]]["next"] = None
 
-    # 3) setup_level：51 子块 → 9 只 init
+    # 3) setup_level：53 子块 → 9 只 init
     setup = find_proc(B, "setup_level")
     uch = def_children(B, setup)
-    if len(uch) != 51:
-        raise SystemExit("setup_level 直接子块 %d != 51，结构变了，停止" % len(uch))
+    if len(uch) != 53:
+        raise SystemExit("setup_level 直接子块 %d != 53，结构变了，停止" % len(uch))
     splans = [{"kind": "proc", "idxs": idxs, "code": code} for code, idxs in SETUP_UNITS]
     extract_spine(B, uid, "def", setup, uch, splans, col_x=1720, row_h=300)
 

@@ -592,6 +592,11 @@ def build(levels=None, out=None, img_dir=None):
 
     # ---------------------------------------------- setup_level
     reset_body = [
+        # 绿旗/R 键不会把 level 恢复成 sb3 保存时的初值；旧版本或异常时序可能留下
+        # 0、空值或超过本包关卡数的 level（例如旧推进链遗留的 11）。所有装载入口都
+        # 汇聚到 setup_level，因此在这里统一夹回合法槽位，避免用越界索引读空关卡表。
+        if_(lt(var("level"), 1), [setv("level", 1)]),
+        if_(gt(var("level"), len(LEVELS)), [setv("level", len(LEVELS))]),
         setv("ready", 0),
         setv("pointCount", item("L_pc", var("level"))),
         setv("p0", item("L_p0", var("level"))),
