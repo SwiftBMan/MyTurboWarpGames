@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>积木手册 · cr2d 扩展 11 块 + 自制积木 45 个 ｜《割绳子》TurboWarp 编程课</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232d8b5f'/></svg>">
+<link rel="stylesheet" href="lesson.css">
+<style>
+  /* 积木外形：绿色=cr2d 扩展块，粉色=工程自制块 */
+  .sb{display:inline-block;border-radius:8px;color:#fff;padding:4px 12px;margin:3px 2px;
+    font-size:13.5px;line-height:1.9;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);white-space:normal}
+  .sb-ext{background:#2d8b5f}
+  .sb-proc{background:#ff6680}
+  .sb.bool,.sb.rep{border-radius:999px}
+  .sb .a{display:inline-block;background:#fff;color:#222;border-radius:999px;padding:0 9px;margin:0 3px;
+    font-family:Consolas,"Cascadia Mono",monospace;font-size:12.4px;min-width:24px;text-align:center;
+    box-shadow:inset 0 -1px 0 rgba(0,0,0,.15)}
+  .sb .a.txt{border-radius:5px}
+  .sb .a.cur{background:#e9f7ef;color:#1f6b47}
+  .opcode{font-family:Consolas,monospace;font-size:12px;color:var(--muted);margin:2px 0 0}
+  .card.bcard{border-left:6px solid #2d8b5f}
+  .card.pcard{border-left:6px solid #ff6680}
+  .kindtag{font-size:12px;font-weight:700;border-radius:6px;padding:1px 9px;margin-left:8px;vertical-align:middle}
+  .kindtag.cmd{background:#e9f7ef;color:#1f6b47}
+  .kindtag.bool{background:#eef3c9;color:var(--teal-d)}
+  .kindtag.rep{background:#f3e8ff;color:#7a3db8}
+  .keychips code{display:inline-block;background:#f3e5c6;border-radius:6px;padding:1px 8px;margin:2px 3px;
+    font-size:12.6px;color:#6b3a1f}
+  .toc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px;margin:8px 0}
+  .toc-grid a{font-size:14px}
+  @media (max-width:700px){.toc-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside id="sidebar">
+  <div class="brand"><i class="ico ico-candy"></i>割绳子 · 积木手册
+    <small>cr2d 扩展 11 块 · 自制积木 45 个</small>
+  </div>
+  <nav>
+    <div class="grp">入门</div>
+    <a href="#start">这本手册怎么用</a>
+    <a href="#lifecycle">加载、坐标与一帧顺序</a>
+    <a href="#keys">图集 KEY 目录（62 项）</a>
+    <div class="grp">cr2d 扩展积木（11）</div>
+    <a href="#e-load">加载图集</a>
+    <a href="#e-ready">资源就绪?</a>
+    <a href="#e-begin">开始绘制</a>
+    <a href="#e-draw">绘制（最常用）</a>
+    <a href="#e-line">线段</a>
+    <a href="#e-ring">虚线圆</a>
+    <a href="#e-rope">平滑绳索</a>
+    <a href="#e-text">文字</a>
+    <a href="#e-title">标题</a>
+    <a href="#e-mouse">鼠标设计 X / Y</a>
+    <div class="grp">自制积木（整包 45）</div>
+    <a href="#proc">总览与版本差异</a>
+    <a href="#p-main">五个主流程</a>
+    <a href="#p-step">step：S01–S14</a>
+    <a href="#p-fw">init / frame / anim / fall</a>
+    <a href="#p-draw">十只「画…」图层</a>
+    <div class="grp">动手查</div>
+    <a href="#examples">组合例子</a>
+    <a href="#faq">常见问题</a>
+  </nav>
+  <div class="side-tools">
+    <button type="button" onclick="window.print()">打印本手册</button>
+    <a href="index.html">返回课程目录</a>
+    <a href="high_1_2.html">高档工程导读（教师）</a>
+  </div>
+</aside>
+
+<main>
+<div class="lessonbar no-print">
+  <a href="index.html">← 返回课程目录</a>
+  <span class="mid">积木手册 · 扩展积木 + 自制积木逐条说明</span>
+  <span><a href="high_1_2.html">工程导读 →</a></span>
+</div>
+
+<section class="hero">
+  <div class="kicker">配套 ctr_high.sb3 与 ctr_course_1_N.sb3 · 所有签名均从工程文件实测提取</div>
+  <h1>积木手册：cr2d 扩展与 45 个自制积木</h1>
+  <p>工程里的积木分两类：<b style="color:#1f6b47">绿色的「CR2D Renderer」扩展积木</b>负责把原版图集、绳子、文字画到舞台上，并提供设计坐标鼠标；
+  <b style="color:#c22550">粉色的自制积木</b>是把上千块脚本封装后的中文过程（5 个主流程 + S01..S14 + init/frame/anim/fall + 10 只画图层）。
+  本手册逐条说明每只积木<b>做什么、参数怎么填、工程里哪里在用、可以照抄的例子</b>。</p>
+  <div class="pills">
+    <span class="pill">cr2d 扩展：11 块（8 命令 + 1 布尔 + 2 取值）</span>
+    <span class="pill">整包自制积木：45 个定义（全部无参数）</span>
+    <span class="pill">第 1 课初始包：44 个，其中两只画块带 x/y 参数</span>
+    <span class="pill">图集：62 个 KEY（下拉常用 40 个）</span>
+  </div>
+</section>
+
+<!-- ============ 入门 ============ -->
+<section class="page" id="start">
+  <h2 class="sec-title">一、这本手册怎么用</h2>
+  <div class="card">
+    <p><b>先分清三类积木：</b></p>
+    <table class="tb">
+      <thead><tr><th style="width:150px">类别</th><th>在哪里找</th><th>例子</th><th>谁实现的</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="tag t1">扩展积木</span><br>绿色</td>
+          <td>积木区最下方「CR2D Renderer」分类</td>
+          <td><span class="sb sb-ext" style="margin:0">绘制 <i class="a txt">candy</i> 帧 <i class="a">0</i> …</span></td>
+          <td>扩展源码 <code class="inline">build/ext/cr2d.js</code>（ID：<code class="inline">cr2d</code>），已内嵌进每个 sb3，离线可用</td>
+        </tr>
+        <tr>
+          <td><span class="tag t2">自制积木</span><br>粉色</td>
+          <td>「我的积木」分类；定义在 <b>Game</b> 角色</td>
+          <td><span class="sb sb-proc" style="margin:0">S11·星星收集【学生·第1课】</span></td>
+          <td><code class="inline">build_high.py</code> 生成、<code class="inline">refactor_high.py</code> 封装；名字即职责，可 Ctrl+F 搜中文名定位</td>
+        </tr>
+        <tr>
+          <td><span class="tag t3">普通积木</span><br>蓝/橙/紫…</td>
+          <td>Scratch 自带分类（变量、列表、控制、运算等）</td>
+          <td><code class="inline">将 [tick] 增加 (1)</code></td>
+          <td>TurboWarp 自带，本手册不重复；列表都在 <b>Stage</b> 角色下（91 个变量、66 个列表）</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-bottom:0">手册中的积木式样按 Scratch 外观简化绘制（白色圆角槽 = 可填数字/文字/变量）；
+    「工程实测」一栏的调用次数统计自 <code class="inline">ctr_high.sb3</code> 的 <code class="inline">project.json</code>。</p>
+  </div>
+
+  <div class="callout warn"><span class="ct">课程初始包与整包的差异（别对不上号）</span>
+  ① <b>整包 <code class="inline">ctr_high.sb3</code>、10 个单关完成版、第 2–10 课课程包</b>：都是 <b>45 个自制积木定义，且全部没有参数槽</b>（坐标直接读 Stage 列表）。<br>
+  ② <b>第 1 课初始包 <code class="inline">ctr_course_1_1.sb3</code> 与完成包 <code class="inline">ctr_course_1_1_done.sb3</code></b>：只有 <b>44 个</b>定义（1-1 没有泡泡，所以没有「画泡泡」），
+  其中 <span class="sb sb-proc" style="margin:0">画OmNom <i class="a">x</i> <i class="a">y</i></span> 和
+  <span class="sb sb-proc" style="margin:0">画糖果 <i class="a">x</i> <i class="a">y</i></span>
+  是<b>带两个参数</b>的版本，第 1 课任务 A 要把 <code class="inline">targetX/targetY</code>、<code class="inline">pX/pY</code> 填进去。<br>
+  ③ 课程初始包里，本课要写的那只 <code class="inline">Sxx…【学生·第N课】</code> 是<b>空定义</b>并挂着中文任务注释；step 中对它的调用保留，不要删。</div>
+</section>
+
+<!-- ============ 生命周期与坐标 ============ -->
+<section class="page" id="lifecycle">
+  <h2 class="sec-title">二、加载、坐标与「一帧的顺序」（读积木前必读）</h2>
+
+  <h3>2.1 开机链路：先加载图集，再 reset 装关卡</h3>
+  <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>当绿旗被点击
+  加载图集 [embedded]          ← 整包/课程包里是字面量 embedded（图集已内嵌）
+  将 [level v] 设为 (1)
+  等待直到 &lt;资源就绪?&gt;          ← 等 62 个图集条目和 GoodDog 字体加载完
+  等待 (0.05) 秒
+  广播 [reset v]               ← reset 脚本调用 setup_level（init01…init09）</code></pre></div>
+  <p class="small">工程实测：<code class="inline">cr2d_loadAtlas</code> 全工程仅 1 块，就在绿旗脚本最前面，URL 实参为 <code class="inline">embedded</code>；
+  <code class="inline">cr2d_ready</code> 全工程仅 1 块，用在「等待直到」里。</p>
+
+  <h3>2.2 两套坐标：320×568 画布 与 320×480 玩法世界</h3>
+  <div class="card">
+    <ul>
+      <li><b>cr2d 覆盖画布固定设计分辨率 320×568</b>（源码常量 <code class="inline">DW=320, DH=568</code>），
+          覆盖在 TurboWarp 舞台 canvas 上，按舞台显示尺寸和屏幕 DPR 自动缩放；<code class="inline">开始绘制</code> 每帧重置变换。
+          舞台本身是 <b>480×852</b>，正好是 320×568 乘 1.5。</li>
+      <li><b>玩法坐标沿用原版 320×480</b>（糖果、星星、绳质点、OmNom 都在这个世界里）。
+          480 高的世界在 568 高的画布中垂直居中，<b>顶部留 44 设计像素</b>（工程常量 WOFF=44）。</li>
+      <li>所以把玩法坐标画到 cr2d 画布上时：<b>X 不变，Y 要 +44</b>。工程里两种做法：
+        <ul>
+          <li>画图层的 <code class="inline">绘制</code> 积木外再套一个加法：<code class="inline">Y = (pY 第 tailIdx 项) + (44)</code>；</li>
+          <li><code class="inline">平滑绳索</code> 积木自带 <code class="inline">Y偏移 [44]</code> 参数，自动给每个节点加 44。</li>
+        </ul>
+      </li>
+      <li><b>鼠标取值积木返回的已经是玩法坐标</b>：<code class="inline">鼠标设计X = 舞台鼠标X / 1.5 + 160</code>，
+          <code class="inline">鼠标设计Y = 240 − 舞台鼠标Y / 1.5</code>（Y 已减掉顶部 44），可直接和 <code class="inline">pY/starY/targetY</code> 比较，<b>不要再 +44</b>；
+          只有你自己把鼠标位置画成图时，绘制 Y 才需要 +44。</li>
+    </ul>
+  </div>
+
+  <h3>2.3 一帧的调用顺序（所有积木都在这条链上）</h3>
+  <p>绿旗后有一个「重复执行 + 等待」主循环，每帧依次调用 4 个 frame 积木，最后调用 <code class="inline">render</code>：</p>
+  <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="flow"><code>主循环（绿旗 forever，末尾 wait 让出到下一帧）
+  frame01·鼠标坐标与点击标记     ← 内部调用 cr2d_mouseX / cr2d_mouseY
+  frame02·自动绳靠近抓取         ← 1-10 自动绳 radius=45 判定
+  frame03·HUD按钮点击处理        ← 重玩 / 暂停按钮
+  frame04·暂停态物理与动画调度
+      ├─ 游戏中(state=0、未暂停) → step → S01…S14（严格顺序）
+      ├─ 过关演出(state=1)       → fall → fall01
+      └─ 始终                    → anim_update → anim01、anim02
+  render
+      ├─ 控制 if：tick + 1（计数在 if 内部）
+      ├─ cr2d_begin（清屏 + 进入 320×568 坐标系）
+      └─ 画背景 → 画OmNom → 画提示 → 画绳子 → 画星星 → 画糖果
+               → 画泡泡 → 画引导 → 画星星特效 → 画HUD</code></pre></div>
+  <div class="callout tip"><span class="ct">为什么我加的绘制看不到 / 一闪而过？</span>
+  cr2d 是<b>即时模式</b>：<code class="inline">开始绘制</code> 每帧先整块清屏，上一帧画的内容不会保留。
+  所以任何 <code class="inline">绘制/线段/…</code> 都必须在 <code class="inline">render</code>（或每帧被 render 调用的画图层）里、在 <code class="inline">开始绘制</code> 之后执行；
+  放在绿旗脚本里只画一次，下一帧就被清掉了。</div>
+</section>
+
+<!-- ============ KEY 目录 ============ -->
+<section class="page" id="keys">
+  <h2 class="sec-title">三、图集 KEY 目录（绘制积木的第一个参数）</h2>
+  <p><code class="inline">绘制</code> 的 <code class="inline">KEY</code> 是图集条目名（文字，区分大小写），<code class="inline">FRAME</code> 是该条目内的帧序号（<b>从 0 开始</b>，超界自动夹到最后一帧，小数向下取整）。
+  图集共 <b>62 个条目</b>；构建版扩展的下拉菜单注入了其中常用的 <b>40 个</b>，其余 22 个（各课教程标牌）可以直接在 KEY 槽里手填或拖变量。
+  「设计尺寸」= 原图 preCut 尺寸 ÷ 2（图集 k=2），即 <code class="inline">缩放=1</code> 时画出来的大小。</p>
+
+  <h3>3.1 背景（18 个，各 1 帧，320×568）</h3>
+  <div class="card keychips">
+    <code>bg_screen</code><code>bg_01</code><code>bg_02</code><code>bg_03</code><code>bg_04</code><code>bg_05</code>
+    <code>bg_06</code><code>bg_07</code><code>bg_08</code><code>bg_09</code><code>bg_10</code><code>bg_11</code>
+    <code>bg_12</code><code>bg_13</code><code>bg_14</code><code>bg_15</code><code>bg_16</code><code>bg_17</code>
+    <p class="small" style="margin-bottom:0"><code class="inline">bg_screen</code> 是默认纸箱底图；<code class="inline">bg_01…17</code> 对应原版各关背景，由关卡数据的背景编号选用。
+    工程实测：「画背景」固定绘制 <code class="inline">bg_screen</code> 第 0 帧于 (160,284)。</p>
+  </div>
+
+  <h3>3.2 角色、糖果、星星、泡泡、挂钩、手型</h3>
+  <table class="tb">
+    <thead><tr><th>KEY</th><th class="c">帧数</th><th>设计尺寸</th><th>是什么 / 工程里谁在用</th></tr></thead>
+    <tbody>
+      <tr><td><code class="inline">omnom</code></td><td class="c">180</td><td>205×205</td><td>OmNom 全部表情/眨眼/张嘴动画帧；「画OmNom」用变量 <code class="inline">tFrame</code> 选帧，并用到固定帧 54、55</td></tr>
+      <tr><td><code class="inline">support</code></td><td class="c">1</td><td>205×205</td><td>OmNom 身下的支撑/底座图，「画OmNom」先画它再画 omnom</td></tr>
+      <tr><td><code class="inline">candy</code></td><td class="c">1</td><td>126×134</td><td>糖果本体；「画糖果」按 <code class="inline">pX/pY</code> 尾点与 <code class="inline">candyRot</code> 旋转绘制</td></tr>
+      <tr><td><code class="inline">candy_fx</code></td><td class="c">16</td><td>126×134</td><td>糖果相关特效帧（含第 15 帧），「画糖果」在特殊状态下绘制</td></tr>
+      <tr><td><code class="inline">star</code></td><td class="c">19</td><td>177×177</td><td>三颗星（浮动 + 旋转/闪烁帧），「画星星」每颗按相位选帧</td></tr>
+      <tr><td><code class="inline">star_fx</code></td><td class="c">13</td><td>177×177</td><td>吃到星星时的爆炸特效，「画星星特效」用帧变量 <code class="inline">ff</code> 播放</td></tr>
+      <tr><td><code class="inline">bub_idle</code></td><td class="c">4</td><td>80×80</td><td>泡泡待机呼吸动画；「画泡泡」未吸附时循环播放</td></tr>
+      <tr><td><code class="inline">bub_fly</code></td><td class="c">14</td><td>80×80</td><td>泡泡托着糖果飘行的动画</td></tr>
+      <tr><td><code class="inline">bub_pop</code></td><td class="c">12</td><td>144×143</td><td>戳破动画，「画泡泡」用变量 <code class="inline">bubPop</code> 选帧（播完隐藏）</td></tr>
+      <tr><td><code class="inline">hook</code> / <code class="inline">hook2</code> / <code class="inline">hookA</code></td><td class="c">各 2</td><td>88×88</td><td>三种挂钩的两帧（普通/自动等状态）；「画绳子」按绳类型选 KEY 与帧 0/1</td></tr>
+      <tr><td><code class="inline">tut_hand</code></td><td class="c">1</td><td>90.5×102</td><td>新手引导的点击/滑动手型，「画提示」在引导步骤显示</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.3 HUD 与标题</h3>
+  <table class="tb">
+    <thead><tr><th>KEY</th><th class="c">帧数</th><th>设计尺寸</th><th>是什么</th></tr></thead>
+    <tbody>
+      <tr><td><code class="inline">hud_star</code></td><td class="c">11</td><td>32×32</td><td>左上角星星槽：空槽、点亮过程、满星等帧（「画HUD」每颗星画 3 次调用控制帧）</td></tr>
+      <tr><td><code class="inline">hud_btn</code></td><td class="c">6</td><td>320×39</td><td>右上角按钮条（暂停、重玩等按钮状态帧；实测用到帧 0/1/4/5）</td></tr>
+      <tr><td><code class="inline">hud_power_hint</code> / <code class="inline">hud_power_sp</code> / <code class="inline">hud_power_magnet</code></td><td class="c">各 1</td><td>51.5×50.5</td><td>原版三种道具图标（提示、Superpower、磁铁），1-10 HUD 展示用</td></tr>
+      <tr><td><code class="inline">title</code></td><td class="c">1</td><td>154×60</td><td>胜利/关卡标题美术字，「画引导」在结算时绘制</td></tr>
+      <tr><td><code class="inline">txt_0_0</code></td><td class="c">1</td><td>89×45</td><td>第 0 组教程文字图（下拉中有）</td></tr>
+      <tr><td><code class="inline">signs_0</code></td><td class="c">1</td><td>320×568</td><td>第 0 组整屏标牌/提示底图（下拉中有）</td></tr>
+      <tr><td><code class="inline">lab_0</code></td><td class="c">1</td><td>62.5×59</td><td>第 0 组小标签图（下拉中有）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.4 下拉菜单里没有、需要手填的 22 个 KEY（各课教程资源）</h3>
+  <div class="card keychips">
+    <code>txt_0_1</code><code>txt_1_0</code><code>signs_1</code><code>lab_1</code><code>lab_2</code><code>lab_3</code>
+    <code>txt_4_0</code><code>txt_4_1</code><code>signs_4</code><code>signs2_4</code><code>lab_4</code>
+    <code>txt_5_0</code><code>signs_5</code><code>lab_5</code><code>lab_6</code>
+    <code>txt_7_0</code><code>signs_7</code><code>lab_7</code><code>lab_8</code>
+    <code>txt_9_0</code><code>signs_9</code><code>lab_9</code>
+    <p class="small" style="margin-bottom:0">命名规律：<code class="inline">txt_课号_序号</code> 是文字条、<code class="inline">signs_课号</code> 是整屏标牌、<code class="inline">lab_课号</code> 是小标签；
+    它们由「画提示/画引导」按当前关卡选用。完整清单以 <code class="inline">build/high/atlas.json</code> 的 <code class="inline">entries</code> 为准。</p>
+  </div>
+</section>
+
+<!-- ============ 扩展积木逐条 ============ -->
+<section class="page" id="ext">
+  <h2 class="sec-title">四、cr2d 扩展积木逐条说明（11 个 opcode）</h2>
+  <p>扩展在积木区显示为绿色「CR2D Renderer」分类。下面每只给出：积木原形、参数表、行为要点、工程实测用法和可照抄例子。</p>
+
+  <!-- loadAtlas -->
+  <div class="card bcard" id="e-load">
+    <h3 style="margin-top:4px">4.1 加载图集 <span class="kindtag cmd">命令块</span></h3>
+    <p><span class="sb sb-ext">加载图集 <i class="a txt">URL</i></span> <span class="opcode">opcode: cr2d_loadAtlas</span></p>
+    <table class="tb">
+      <thead><tr><th style="width:120px">参数</th><th>填什么</th></tr></thead>
+      <tbody>
+        <tr><td><code class="inline">URL</code>（文字）</td><td>填 <code class="inline">embedded</code> 或留空 = 用构建时内嵌进扩展的图集（整包/课程包就是这样，断网可用）；也可填 <code class="inline">atlas.json</code> 的 http(s) 地址，扩展会 fetch 该 JSON，并按它所在路径加载图片与字体。</td></tr>
+      </tbody>
+    </table>
+    <p><b>行为：</b>异步加载，不阻塞脚本。先把「资源就绪?」置为假 → 读 <code class="inline">entries</code> 与 <code class="inline">font</code> → 并发加载全部图片和 GoodDog 字体（字体失败会被忽略，不影响图片）→ 全部结束后置为就绪。加载失败只在浏览器控制台输出 <code class="inline">[cr2d] load failed</code>，不会弹窗。</p>
+    <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>当绿旗被点击
+  加载图集 [embedded]
+  等待直到 &lt;资源就绪?&gt;
+  广播 [reset v]</code></pre></div>
+    <p class="small" style="margin-bottom:0"><b>工程实测：</b>全工程 1 块，位于绿旗脚本第一行，实参 <code class="inline">"embedded"</code>。
+    扩展源码副本：<a href="../build/ext/cr2d.js" target="_blank" rel="noopener">build/ext/cr2d.js</a>（构建版，已注入 40 项 KEY 菜单）；
+    源文件 <a href="../ext/cr2d.js" target="_blank" rel="noopener">CutTheRope/ext/cr2d.js</a>（菜单为内置 19 项兜底、图集为空，构建时才注入）。</p>
+  </div>
+
+  <!-- ready -->
+  <div class="card bcard" id="e-ready">
+    <h3 style="margin-top:4px">4.2 资源就绪? <span class="kindtag bool">布尔块（六边形）</span></h3>
+    <p><span class="sb sb-ext bool">资源就绪?</span> <span class="opcode">opcode: cr2d_ready · blockType: Boolean</span></p>
+    <p>无参数。图集 JSON、全部图片、字体加载完成后为真；加载中或失败为假。通常放进「等待直到」或作为主循环/绘制的门禁。</p>
+    <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>等待直到 &lt;资源就绪?&gt;
+如果 &lt;资源就绪?&gt; 那么
+  开始绘制
+  画背景</code></pre></div>
+    <p class="small" style="margin-bottom:0"><b>工程实测：</b>1 块，用于绿旗启动脚本的 <code class="inline">等待直到</code>；render 内的绘制块自身在未就绪时也会安全跳过，不会报错。</p>
+  </div>
+
+  <!-- begin -->
+  <div class="card bcard" id="e-begin">
+    <h3 style="margin-top:4px">4.3 开始绘制 <span class="kindtag cmd">命令块</span></h3>
+    <p><span class="sb sb-ext">开始绘制</span> <span class="opcode">opcode: cr2d_begin</span></p>
+    <p>无参数，每帧绘制的<b>第一块</b>。它会：找到 TurboWarp 舞台的 canvas → 创建/复用覆盖层 <code class="inline">#cr2d-overlay</code>（透明、不拦截鼠标、随舞台全屏缩放）→ 按设备像素比设置画布分辨率 → 清空整帧 → 把坐标系设为 <b>320×568 设计坐标</b>（自动乘缩放），并开启高质量图像平滑。</p>
+    <div class="callout warn"><span class="ct">注意</span>它叫「开始」但<b>不会自动结束</b>，也没有对应的「结束绘制」块；后面所有绘制块都画在这一帧上，直到下一帧再次调用它清屏。</div>
+    <p class="small" style="margin-bottom:0"><b>工程实测：</b>1 块，位于 <code class="inline">render</code> 定义主脊（tick 的 if 之后、10 只画图层之前）。</p>
+  </div>
+
+  <!-- draw -->
+  <div class="card bcard" id="e-draw">
+    <h3 style="margin-top:4px">4.4 绘制（最常用的一块） <span class="kindtag cmd">命令块</span></h3>
+    <p><span class="sb sb-ext">绘制 <i class="a txt">KEY</i> 帧 <i class="a">FRAME</i> 位置 <i class="a">X</i> <i class="a">Y</i> 缩放 <i class="a">SCALE</i> 旋转 <i class="a">ROT</i> 混合 <i class="a">BLEND</i> 透明度 <i class="a">ALPHA</i></span>
+    <span class="opcode">opcode: cr2d_draw</span></p>
+    <table class="tb">
+      <thead><tr><th style="width:110px">参数</th><th style="width:150px">类型 / 默认</th><th>含义与取值</th></tr></thead>
+      <tbody>
+        <tr><td><code class="inline">KEY</code></td><td>文字（下拉可搜，也可拖变量）默认 <code class="inline">candy</code></td><td>图集条目名，见<a href="#keys">第三节 KEY 目录</a>。名字不存在或图片没加载时本块什么都不画（不报错）。</td></tr>
+        <tr><td><code class="inline">FRAME</code></td><td>数字，默认 0</td><td>帧序号，从 0 开始；小数向下取整；负数按 0；超过帧数自动用最后一帧。</td></tr>
+        <tr><td><code class="inline">X / Y</code></td><td>数字，默认 160 / 284</td><td>图片<b>中心点</b>在 320×568 画布上的坐标（已自动扣除图集裁剪边距 ox/oy）。玩法坐标的 Y 记得 +44。</td></tr>
+        <tr><td><code class="inline">SCALE</code></td><td>数字，默认 1</td><td>缩放倍数。1 = 条目原始设计尺寸（preCut÷2）；0.5 缩小一半，2 放大一倍。</td></tr>
+        <tr><td><code class="inline">ROT</code></td><td>数字（角度），默认 0</td><td>顺时针旋转的角度，内部转弧度；糖果摆动、星星旋转都用它。</td></tr>
+        <tr><td><code class="inline">BLEND</code></td><td>数字 0 或 1，默认 0</td><td><b>0 = 普通覆盖</b>（source-over）；<b>1 = 加色发光</b>（lighter），适合爆炸/光效叠加。</td></tr>
+        <tr><td><code class="inline">ALPHA</code></td><td>数字 0–1，默认 1</td><td>透明度，自动夹到 [0,1]；0 全透明（等于不显示），1 完全不透明。</td></tr>
+      </tbody>
+    </table>
+    <p><b>工程实测：</b>整包 Game 角色中共 <b>45 块</b> <code class="inline">cr2d_draw</code>，分布在 10 只画图层里；KEY 下拉菜单块（<code class="inline">cr2d_menu_keyMenu</code>）同样 45 个。典型调用：</p>
+    <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>绘制 [candy] 帧 [0]
+     位置 (pX 的第 (tailIdx) 项)
+          ((pY 的第 (tailIdx) 项) + (44))
+     缩放 [1] 旋转 (candyRot) 混合 [0] 透明度 [1]
+
+绘制 [star_fx] 帧 (ff) 位置 (fxX) ((fxY) + (44))
+     缩放 [1] 旋转 [0] 混合 [1] 透明度 (fxAlpha)   ← BLEND=1 发光
+
+绘制 [omnom] 帧 (tFrame) 位置 [160] [330]
+     缩放 [1] 旋转 [0] 混合 [0] 透明度 [1]</code></pre></div>
+    <p class="small" style="margin-bottom:0">每次绘制前后扩展会自行 save/restore 画布状态，旋转、透明度、混合模式不会泄漏给后面的积木。</p>
+  </div>
+
+  <!-- line -->
+  <div class="card bcard" id="e-line">
+    <h3 style="margin-top:4px">4.5 线段 <span class="kindtag cmd">命令块</span></h3>
+    <p><span class="sb sb-ext">线段 <i class="a">X1</i> <i class="a">Y1</i> 到 <i class="a">X2</i> <i class="a">Y2</i> 粗细 <i class="a">W</i></span>
+    <span class="opcode">opcode: cr2d_line</span></p>
+    <table class="tb">
+      <tbody>
+        <tr><th style="width:120px">X1 Y1 / X2 Y2</th><td>两个端点的 320×568 画布坐标（默认都是 0，记得填）。</td></tr>
+        <tr><th>W</th><td>线宽（设计像素），默认 3.5；端点为圆头。</td></tr>
+      </tbody>
+    </table>
+    <p><b>行为：</b>画一条<b>深棕色 <code class="inline">rgb(48,31,19)</code> 的圆头直线段</b>，颜色固定、没有透明度参数。需要虚线/圆圈用「虚线圆」，画原版绳链用「平滑绳索」。</p>
+    <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>线段 [0] [500] 到 [320] [500] 粗细 [3.5]    ← 画一条横向辅助线（画布坐标）
+线段 (mx) ((my) + (44)) 到 (px) ((py) + (44)) 粗细 [2]  ← 两点连线（玩法 Y +44）</code></pre></div>
+    <p class="small" style="margin-bottom:0"><b>工程实测：</b>整包未使用本块（绳链由专用的「平滑绳索」绘制）；它是留给学生做几何实验、调试辅助线的基础块。</p>
+  </div>
+
+  <!-- ring -->
+  <div class="card bcard" id="e-ring">
+    <h3 style="margin-top:4px">4.6 虚线圆 <span class="kindtag cmd">命令块</span></h3>
+    <p><span class="sb sb-ext">虚线圆 位置 <i class="a">X</i> <i class="a">Y</i> 半径 <i class="a">R</i> 粗细 <i class="a">W</i> 透明度 <i class="a">ALPHA</i></span>
+    <span class="opcode">opcode: cr2d_ring</span></p>
+    <table class="tb">
+      <tbody>
+        <tr><th style="width:120px">X / Y</th><td>圆心的 320×568 画布坐标，默认 (160,200)。</td></tr>
+        <tr><th>R</th><td>半径（设计像素），默认 45；<code class="inline">R≤0</code> 时不画。</td></tr>
+        <tr><th>W</th><td>线宽，默认 2.5，圆头。</td></tr>
+        <tr><th>ALPHA</th><td>透明度 0–1，默认 0.4；≤0 时不画。</td></tr>
+      </tbody>
+    </table>
+    <p><b>行为：</b>画一个<b>橙黄色 <code class="inline">rgb(230,128,51)</code> 虚线圆</b>（虚线段 5px、间隔 6px），对应原版 <code class="inline">Grab::drawBack</code> 的自动绳触发光圈。</p>
+    <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>虚线圆 位置 (hookX) ((hookY) + (44)) 半径 [45] 粗细 [2.5] 透明度 (radiusAlpha)</code></pre></div>
+    <p class="small" style="margin-bottom:0"><b>工程实测：</b>1 块，在「画绳子」里，画 1-10 自动绳挂钩的触发圈（R=45、W=2.5，透明度随靠近淡出）。</p>
+  </div>
+
+  <!-- rope -->
+  <div class="card bcard" id="e-rope">
+    <h3 style="margin-top:4px">4.7 平滑绳索（读 Stage 列表画原版绳带） <span class="kindtag cmd">命令块</span></h3>
+    <p><span class="sb sb-ext">平滑绳索 坐标表 <i class="a txt">LX</i> <i class="a txt">LY</i> 起点 <i class="a">START</i> 点数 <i class="a">COUNT</i> 尾点 <i class="a">TAILIDX</i> Y偏移 <i class="a">OFFSET</i> 延长 <i class="a">EXTEND</i> 粗细 <i class="a">WIDTH</i> 透明度 <i class="a">ALPHA</i></span>
+    <span class="opcode">opcode: cr2d_rope</span></p>
+    <table class="tb">
+      <thead><tr><th style="width:120px">参数</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td><code class="inline">LX / LY</code></td><td><b>Stage 列表的名字（文字）</b>，默认 <code class="inline">pX</code> / <code class="inline">pY</code>。注意填的是列表名这个字符串，不是列表积木；扩展按名字到 Stage 查列表，查不到就不画。</td></tr>
+        <tr><td><code class="inline">START</code></td><td>起始项号，<b>从 1 开始</b>（Scratch 列表习惯），默认 1。</td></tr>
+        <tr><td><code class="inline">COUNT</code></td><td>从 START 起连续取多少个节点（含 START）。</td></tr>
+        <tr><td><code class="inline">TAILIDX</code></td><td>额外追加的一个尾点项号（用于把糖果所在的 <code class="inline">tailIdx</code> 节点接到绳尾）；填 0 = 不追加。</td></tr>
+        <tr><td><code class="inline">OFFSET</code></td><td>给每个节点 Y 统一加的偏移；工程固定填 <b>44</b>（玩法坐标 → 画布坐标）。</td></tr>
+        <tr><td><code class="inline">EXTEND</code></td><td>尾端延长的设计像素：只有一个锚点时垂直向下延长（断绳短垂绳）；有多个点时沿最后一段方向延长。填 0 = 不延长。</td></tr>
+        <tr><td><code class="inline">WIDTH</code></td><td>绳身宽度，默认 3。</td></tr>
+        <tr><td><code class="inline">ALPHA</code></td><td>透明度 0–1，默认 1（切绳淡出时传变量）。</td></tr>
+      </tbody>
+    </table>
+    <p><b>行为（与原版一致的两段算法）：</b>① 把取到的物理节点当控制点，用 <b>de Casteljau 算法</b>求高阶贝塞尔曲线（每段 3 个采样），得到平滑绳形；
+    ② 沿曲线弧长每 <b>20 设计像素</b>切一段，奇偶段交替使用两套棕色渐变着色，模拟原版绳带的明暗节。节点不足 2 个时不画。</p>
+    <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>平滑绳索 坐标表 [pX] [pY] 起点 (rStart) 点数 (rLen)
+         尾点 (tailIdx) Y偏移 [44] 延长 [0] 粗细 [3] 透明度 [1]
+
+平滑绳索 坐标表 [pX] [pY] 起点 (...) 点数 (...)
+         尾点 [0] Y偏移 [44] 延长 [30] 粗细 [3] 透明度 (cutAlpha)   ← 断口垂绳</code></pre></div>
+    <p class="small" style="margin-bottom:0"><b>工程实测：</b>3 块，全在「画绳子」内：正常绳（TAILIDX=<code class="inline">tailIdx</code>、OFFSET=44）、断绳尾（TAILIDX=0、EXTEND=30）、第三种绳形态（TAILIDX=<code class="inline">tailIdx</code>），WIDTH 均为 3。</p>
+  </div>
+
+  <!-- text -->
+  <div class="card bcard" id="e-text">
+    <h3 style="margin-top:4px">4.8 文字 <span class="kindtag cmd">命令块</span></h3>
+    <p><span class="sb sb-ext">文字 <i class="a txt">TEXT</i> 位置 <i class="a">X</i> <i class="a">Y</i> 宽度 <i class="a">W</i> 字号 <i class="a">SIZE</i></span>
+    <span class="opcode">opcode: cr2d_text</span></p>
+    <table class="tb">
+      <tbody>
+        <tr><th style="width:120px">TEXT</th><td>要写的文字；<b>星号 <code class="inline">*</code> 会被替换成换行</b>，也可以直接含换行符。</td></tr>
+        <tr><th>X / Y</th><td>文本框<b>左上角</b>的画布坐标（注意不是中心点），默认 (20,20)。</td></tr>
+        <tr><th>W</th><td>自动换行宽度（设计像素），默认 130；英文按空格/词换行。</td></tr>
+        <tr><th>SIZE</th><td>字号，默认 15；行高 = 字号 × 1.27。</td></tr>
+      </tbody>
+    </table>
+    <p><b>样式：</b>GoodDog 字体（加载失败时回退「黑体 / sans-serif」），白色填充 + 深棕描边 <code class="inline">rgb(70,45,20)</code>，描边宽度 = max(2.5, 字号×0.16)。</p>
+    <div class="callout warn"><span class="ct">中文长句不会按汉字自动折行</span>自动换行按空白分词；连续无空格的一长串中文会被当成一个「词」，超宽也不会在字中间断开。
+    写中文提示时请用 <code class="inline">*</code> 或空格手动分行，例如 <code class="inline">拖动鼠标切断绳子*让糖果吃到三颗星</code>。</div>
+    <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>文字 [拖动鼠标切断绳子*让糖果吃到三颗星]
+     位置 [24] [180] 宽度 [272] 字号 [17]</code></pre></div>
+    <p class="small" style="margin-bottom:0"><b>工程实测：</b>整包未使用本块——教程文字已在构建期烘焙成 <code class="inline">txt_*</code> 图集图片（原版 iOS 黑体近似）；本块供学生在自创关卡里写矢量文字。</p>
+  </div>
+
+  <!-- title -->
+  <div class="card bcard" id="e-title">
+    <h3 style="margin-top:4px">4.9 标题 <span class="kindtag cmd">命令块</span></h3>
+    <p><span class="sb sb-ext">标题 <i class="a txt">TEXT</i> 位置 <i class="a">X</i> <i class="a">Y</i> 字号 <i class="a">SIZE</i></span>
+    <span class="opcode">opcode: cr2d_title</span></p>
+    <p>一行<b>居中</b>标题（X/Y 是文字中心点，水平居中、垂直居中），默认位置 (160,200)、字号 36。
+    样式为黄色填充 <code class="inline">rgb(255,240,130)</code> + 棕色描边 <code class="inline">rgb(120,62,22)</code>，描边宽度 = max(3, 字号×0.16)，不自动换行（标题应短）。</p>
+    <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>标题 [第 11 关 · 我的自制关] 位置 [160] [120] 字号 [34]</code></pre></div>
+    <p class="small" style="margin-bottom:0"><b>工程实测：</b>整包未使用本块——胜利标题用的是图集 KEY <code class="inline">title</code> 图片；本块供自创作品快速做矢量标题。</p>
+  </div>
+
+  <!-- mouse -->
+  <div class="card bcard" id="e-mouse">
+    <h3 style="margin-top:4px">4.10 鼠标设计 X / 鼠标设计 Y <span class="kindtag rep">取值块（圆形）</span></h3>
+    <p>
+      <span class="sb sb-ext rep">鼠标设计X</span> <span class="opcode">opcode: cr2d_mouseX</span><br>
+      <span class="sb sb-ext rep">鼠标设计Y</span> <span class="opcode">opcode: cr2d_mouseY</span>
+    </p>
+    <p>无参数，返回换算后的<b>玩法世界坐标</b>（320×480 系）：</p>
+    <ul>
+      <li><code class="inline">鼠标设计X = 舞台鼠标X ÷ 1.5 + 160</code>（范围约 0–320）</li>
+      <li><code class="inline">鼠标设计Y = 240 − 舞台鼠标Y ÷ 1.5</code>（已扣除顶部 44 偏移，可直接与 pY/starY 等比较）</li>
+    </ul>
+    <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>将 [mx v] 设为 (鼠标设计X)
+将 [my v] 设为 (鼠标设计Y)
+如果 &lt;(到 (candyX) (candyY) 的距离) &lt; (30)&gt; 那么 …   ← 与玩法坐标直接比较</code></pre></div>
+    <p class="small" style="margin-bottom:0"><b>工程实测：</b>各 1 块，都在 <code class="inline">frame01·鼠标坐标与点击标记【框架】</code> 内，结果存入鼠标变量，供 S06 切绳线段判定、S05 戳破与 HUD 点击共用。
+    它与 Scratch 自带的「鼠标的 x/y」不同：自带块是 480×852 舞台坐标，不能直接和 320×480 的列表坐标比较。</p>
+  </div>
+</section>
+
+<!-- ============ 自制积木 ============ -->
+<section class="page" id="proc">
+  <h2 class="sec-title">五、自制积木总览（整包 45 个定义）</h2>
+  <div class="card">
+    <p>整包 <code class="inline">ctr_high.sb3</code> 的 Game 角色共有 <b>45 个</b> <code class="inline">procedures_definition</code>，<b>全部没有输入参数</b>——它们通过 Stage 的全局变量和 66 个列表交换数据。按职责分五组：</p>
+    <table class="tb">
+      <thead><tr><th>组</th><th class="c">数量</th><th>积木</th><th>在调用链中的位置</th></tr></thead>
+      <tbody>
+        <tr><td><b>主流程</b></td><td class="c">5</td><td><code class="inline">setup_level</code>、<code class="inline">step</code>、<code class="inline">fall</code>、<code class="inline">anim_update</code>、<code class="inline">render</code></td><td>由绿旗脚本 / reset 广播 / 主循环调度</td></tr>
+        <tr><td><b>step 段</b></td><td class="c">14</td><td><code class="inline">S01…S14</code>（10 只学生段 + 4 只框架段）</td><td>被 <code class="inline">step</code> 按编号顺序逐只调用</td></tr>
+        <tr><td><b>初始化</b></td><td class="c">9</td><td><code class="inline">init01…init09</code></td><td>被 <code class="inline">setup_level</code> 顺序调用</td></tr>
+        <tr><td><b>帧/动画/过关框架</b></td><td class="c">7</td><td><code class="inline">frame01…04</code>、<code class="inline">anim01/02</code>、<code class="inline">fall01</code></td><td>主循环与 frame04 调度</td></tr>
+        <tr><td><b>画图层</b></td><td class="c">10</td><td><code class="inline">画背景/画OmNom/画提示/画绳子/画星星/画糖果/画泡泡/画引导/画星星特效/画HUD</code></td><td>被 <code class="inline">render</code> 按层级顺序调用</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-bottom:0">命名标签含义：<b>【学生·第 N 课】</b>= 对应课程要补的空积木（共 10 只，S01–S06、S11–S14）；<b>【框架】</b>= 已写好、课上不用改的部分。
+    每个名字都是唯一的，在 TurboWarp 里按 <code class="inline">Ctrl+F</code> 搜 <code class="inline">S11</code> 或中文段名即可跳到定义。</p>
+  </div>
+
+  <h3>调用关系一张图</h3>
+  <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="flow"><code>当绿旗 → 加载图集 → 等就绪 → 广播 reset
+reset 收到 → setup_level → init01 → init02 → … → init09
+
+绿旗 forever → frame01 → frame02 → frame03 → frame04 ┬─ step → S01→S02→…→S14
+                                                      ├─ fall → fall01
+                                                      └─ anim_update → anim01 → anim02
+                                            render → begin → 画背景→…→画HUD（10 层）</code></pre></div>
+</section>
+
+<!-- 五个主流程 -->
+<section class="page" id="p-main">
+  <h2 class="sec-title">六、五个主流程自制积木</h2>
+  <p>这 5 只不带编号的积木是引擎的五个「部门」，本身只做编排（按顺序调用下属积木），具体逻辑在下属段里。</p>
+
+  <div class="card pcard">
+    <h3 style="margin-top:4px">6.1 <span class="sb sb-proc">setup_level</span></h3>
+    <p><b>何时执行：</b>收到 <code class="inline">reset</code> 广播时（绿旗启动、按 R、点重玩按钮、过关后自动进级都会广播 reset）。
+    <b>做什么：</b>顺序调用 9 只初始化积木，把当前关卡的质点、约束、绳、星星、泡泡、HUD 全部复位到开局状态。</p>
+    <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>定义 setup_level
+  init01·读取本关参数（数量与起点下标）【框架】
+  init02·质点坐标与初速度【框架】
+  init03·约束开关初始化【框架】
+  init04·绳链挂钩与自动绳【框架】
+  init05·三颗星与相位【框架】
+  init06·吃星特效槽【框架】
+  init07·泡泡初始状态【框架】
+  init08·游戏动画提示状态复位【框架】
+  init09·输入HUD复位并置ready【框架】</code></pre></div>
+  </div>
+
+  <div class="card pcard">
+    <h3 style="margin-top:4px">6.2 <span class="sb sb-proc">step</span></h3>
+    <p><b>何时执行：</b>游戏进行中（<code class="inline">state=0</code> 且未暂停）由 <code class="inline">frame04</code> 每帧调用一次。
+    <b>做什么：</b>按固定顺序调用 S01–S14。<b>顺序不能随意调换</b>：例如必须先做物理积分（S01）和绳约束（S02），切绳（S06）、收集（S11）、胜负（S14）才会基于本帧最新位置判定。</p>
+    <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>定义 step
+  S01·Verlet积分与30轮松弛【学生·第4课】
+  S02·径向硬约束【学生·第3课】
+  S03·泡泡吸附糖果【学生·第5课】
+  S04·泡泡跟随糖果【学生·第8课】
+  S05·点击戳破泡泡【学生·第6课】
+  S06·滑动切绳与断绳处理【学生·第2课】
+  S07·鼠标按下状态记录【框架】
+  S08·记录prevMX【框架】
+  S09·记录prevMY【框架】
+  S10·星星循环计数复位【框架】
+  S11·星星收集【学生·第1课】
+  S12·目标距离cd2【学生·第10课】
+  S13·OmNom张嘴判定【学生·第9课】
+  S14·胜负判定【学生·第7课】</code></pre></div>
+  </div>
+
+  <div class="card pcard">
+    <h3 style="margin-top:4px">6.3 <span class="sb sb-proc">fall</span></h3>
+    <p><b>何时执行：</b>过关演出期（<code class="inline">state=1</code>，胜利画面已显示但糖果还在做吃糖/掉落演出）由 <code class="inline">frame04</code> 调用，替代 step。
+    <b>做什么：</b>目前主体是 <code class="inline">fall01·过关吃糖期物理积分【框架】</code>，让过关后的糖果/OmNom 演出继续符合物理。</p>
+  </div>
+
+  <div class="card pcard">
+    <h3 style="margin-top:4px">6.4 <span class="sb sb-proc">anim_update</span></h3>
+    <p><b>何时执行：</b>由 <code class="inline">frame04</code> 在物理调度之后调用（游戏中和过关期都需要动画）。
+    <b>做什么：</b>顺序调用 <code class="inline">anim01·计时眨眼与闲置【框架】</code> 与 <code class="inline">anim02·OmNom表情时间线状态机【框架】</code>，输出绘制用的 <code class="inline">tFrame</code> 等帧变量（OmNom 共 13 条动画时间线、180 帧图集）。</p>
+  </div>
+
+  <div class="card pcard">
+    <h3 style="margin-top:4px">6.5 <span class="sb sb-proc">render</span></h3>
+    <p><b>何时执行：</b>主循环每帧最后调用一次。
+    <b>做什么：</b>主脊第 1 块是一个控制 <code class="inline">如果</code>（<code class="inline">将 tick 增加 1</code> 在它内部），随后 <code class="inline">cr2d_begin</code> 清屏，再按从底到顶的层级顺序调用 10 只画图层。
+    <b>后调用的图层盖在先调用的上面</b>（所以 HUD 永远最后画）。</p>
+    <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>定义 render
+  如果 &lt;…&gt; 那么
+    将 [tick v] 增加 (1)
+  开始绘制
+  画背景
+  画OmNom
+  画提示
+  画绳子
+  画星星
+  画糖果
+  画泡泡        ← 第 1 课初始包（1-1 无泡泡）没有这一只，共 9 层
+  画引导
+  画星星特效
+  画HUD</code></pre></div>
+  </div>
+</section>
+
+<!-- S01-S14 -->
+<section class="page" id="p-step">
+  <h2 class="sec-title">七、step 里的 S01–S14（学生主要读改的 14 只）</h2>
+  <p>「缺口块数」= 对应课程初始工程里该空积木需要学生搭的语句积木数（统计自课程包，详见各课页面）。框架段没有缺口。</p>
+  <table class="tb">
+    <thead><tr><th class="c" style="width:42px">序</th><th>自制积木全名（Ctrl+F 搜这个）</th><th class="c" style="width:96px">归属 / 课</th><th>职责（用工程语言）</th><th class="c" style="width:70px">缺口块数</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td><code class="inline">S01·Verlet积分与30轮松弛【学生·第4课】</code></td><td class="c"><span class="tag t2">学生·4</span></td><td>对每个质点做重力积分与 Verlet 位置更新（30fps 下每帧 2 个物理子步，对齐原版 60Hz；重力 784 HD / 392 设计），再跑 30 轮约束松弛，让绳链既有重力下坠又不被拉长。</td><td class="c">43</td></tr>
+      <tr><td class="c">2</td><td><code class="inline">S02·径向硬约束【学生·第3课】</code></td><td class="c"><span class="tag t2">学生·3</span></td><td>逐节点把相邻质点距离钳制到静止绳长（径向距离约束，常量 31.5），绳子只能弯不能伸长。</td><td class="c">14</td></tr>
+      <tr><td class="c">3</td><td><code class="inline">S03·泡泡吸附糖果【学生·第5课】</code></td><td class="c"><span class="tag t2">学生·5</span></td><td>糖果进入泡泡中心 ±30 设计px 的方形判定区（反编译常量 30.0）后，把糖果状态切为「在泡泡中」并定位到泡泡中心。</td><td class="c">6</td></tr>
+      <tr><td class="c">4</td><td><code class="inline">S04·泡泡跟随糖果【学生·第8课】</code></td><td class="c"><span class="tag t2">学生·8</span></td><td>吸附后每帧让泡泡位置跟随糖果，保证飘行时泡糖不分离；第 8 课会联动调整 S03/S05。</td><td class="c">3</td></tr>
+      <tr><td class="c">5</td><td><code class="inline">S05·点击戳破泡泡【学生·第6课】</code></td><td class="c"><span class="tag t2">学生·6</span></td><td>在泡泡上按下/点击时进入戳破流程：播放 <code class="inline">bub_pop</code> 帧动画与音效、解除吸附、恢复糖果物理。</td><td class="c">6</td></tr>
+      <tr><td class="c">6</td><td><code class="inline">S06·滑动切绳与断绳处理【学生·第2课】</code></td><td class="c"><span class="tag t2">学生·2</span></td><td>用本帧与上一帧鼠标位置构成滑动线段，与每条绳的绳段做线段相交判定；划断后更新约束开关、绳链节点索引（rStart/rLen/tailIdx）与断绳淡出透明度。</td><td class="c">34</td></tr>
+      <tr><td class="c">7</td><td><code class="inline">S07·鼠标按下状态记录【框架】</code></td><td class="c"><span class="tag t1">框架</span></td><td>维护鼠标/触摸按下状态，供切绳、戳泡泡、HUD 按钮共用，避免各处重复判定。</td><td class="c">—</td></tr>
+      <tr><td class="c">8</td><td><code class="inline">S08·记录prevMX【框架】</code></td><td class="c"><span class="tag t1">框架</span></td><td>帧末把本帧鼠标 X 保存为 <code class="inline">prevMX</code>，下一帧 S06 用「上一点→当前点」做滑动相交。</td><td class="c">—</td></tr>
+      <tr><td class="c">9</td><td><code class="inline">S09·记录prevMY【框架】</code></td><td class="c"><span class="tag t1">框架</span></td><td>同上，保存鼠标 Y 为 <code class="inline">prevMY</code>。</td><td class="c">—</td></tr>
+      <tr><td class="c">10</td><td><code class="inline">S10·星星循环计数复位【框架】</code></td><td class="c"><span class="tag t1">框架</span></td><td>每帧把星星循环计数 <code class="inline">si</code> 复位为本关起始下标 <code class="inline">L_star0 的第 level 项</code>（1-1 时 = 1），随后 S11 用 repeat 遍历本关星星。</td><td class="c">—</td></tr>
+      <tr><td class="c">11</td><td><code class="inline">S11·星星收集【学生·第1课】</code></td><td class="c"><span class="tag t2">学生·1</span></td><td>重复执行本关星星数（1-1 为 3）：按 <code class="inline">tick + starPhase</code> 算星星上下浮动偏移 <code class="inline">sbOff</code>，用<b>距离平方</b> <code class="inline">cd2</code>（不新建 dx/dy 变量）判定糖果是否碰到星星；命中后置 <code class="inline">starFlags</code>、点亮 HUD 星槽、触发 <code class="inline">star_fx</code> 特效与音效。</td><td class="c">22</td></tr>
+      <tr><td class="c">12</td><td><code class="inline">S12·目标距离cd2【学生·第10课】</code></td><td class="c"><span class="tag t2">学生·10</span></td><td>计算糖果到 OmNom 嘴部目标点的距离平方 <code class="inline">cd2</code>，供 S13 张嘴判定与自动绳等逻辑读取；第 10 课缺口只有 1 块表达式（重点是读懂 frame02 自动绳）。</td><td class="c">1</td></tr>
+      <tr><td class="c">13</td><td><code class="inline">S13·OmNom张嘴判定【学生·第9课】</code></td><td class="c"><span class="tag t2">学生·9</span></td><td>依据 <code class="inline">cd2</code> 与阈值切换 OmNom 张嘴/闭嘴状态与动画时间线帧（靠近张嘴、离开闭嘴），并衔接吃糖判定。</td><td class="c">19</td></tr>
+      <tr><td class="c">14</td><td><code class="inline">S14·胜负判定【学生·第7课】</code></td><td class="c"><span class="tag t2">学生·7</span></td><td>汇总本帧胜负条件并切换 <code class="inline">state</code> 与胜利/失败画面（<code class="inline">winShown</code> 等），触发 <code class="inline">win</code> 广播链；整包第 10 关通关后停在胜利结算画面，不自动 reset（按 R / 重玩按钮可重开）。</td><td class="c">29</td></tr>
+    </tbody>
+  </table>
+  <div class="callout tip"><span class="ct">学生怎么读这 14 只</span>课程初始文件里只有本课那只是空的，其余 13 只都有完整实现，是最好的「同项目示例」。
+  例如第 2 课写 S06 前，可以先读已完成的 S11（第 1 课成果），学习本工程「列表取值 + 距离平方 + 状态标志位」的统一写法。</div>
+</section>
+
+<!-- 框架积木 -->
+<section class="page" id="p-fw">
+  <h2 class="sec-title">八、init / frame / anim / fall 框架积木（23 只）</h2>
+
+  <h3>8.1 init01–init09：setup_level 的初始化九步</h3>
+  <table class="tb">
+    <thead><tr><th style="width:230px">积木</th><th>职责</th></tr></thead>
+    <tbody>
+      <tr><td><code class="inline">init01·读取本关参数（数量与起点下标）</code></td><td>从 Stage 的关卡索引列表（<code class="inline">L_p0/L_pc/L_c0/L_cc/L_r0/L_rc/L_star0</code> 等）读出当前 <code class="inline">level</code> 对应的绳数、节点数、星星数和各数据列表的起始下标。整包用它支持 10 关连续推进；单关版里这些索引恒指向唯一一关。</td></tr>
+      <tr><td><code class="inline">init02·质点坐标与初速度</code></td><td>把本关初始坐标 <code class="inline">initPX/initPY</code> 拷进运行时列表 <code class="inline">pX/pY</code>，并初始化上一帧位置 <code class="inline">qX/qY</code> 与质量倒数 <code class="inline">inv</code>。</td></tr>
+      <tr><td><code class="inline">init03·约束开关初始化</code></td><td>把每条绳/约束的启用开关（如 <code class="inline">cOn</code>）复位为 1（未切断）。</td></tr>
+      <tr><td><code class="inline">init04·绳链挂钩与自动绳</code></td><td>复位绳链的挂钩类型与自动绳状态（<code class="inline">ropeActive/rCut/rCutF/rHide</code> 等），随机选择挂钩外观变量 <code class="inline">hookVar</code>（1/2）。</td></tr>
+      <tr><td><code class="inline">init05·三颗星与相位</code></td><td><code class="inline">starFlags</code> 清 0（未收集），并初始化每颗星的浮动/闪烁相位 <code class="inline">starPhase</code>。</td></tr>
+      <tr><td><code class="inline">init06·吃星特效槽</code></td><td>复位星星特效槽位 <code class="inline">fxOn/fxX/fxY/fxT</code>，保证开局没有残留爆炸。</td></tr>
+      <tr><td><code class="inline">init07·泡泡初始状态</code></td><td>按本关数据初始化泡泡位置与状态（有无泡泡、待机帧、吸附/戳破标志）。1-1 无泡泡时相关绘制与判定自然空转。</td></tr>
+      <tr><td><code class="inline">init08·游戏动画提示状态复位</code></td><td>复位 OmNom 动画时间线、教程提示/引导步骤、HUD 临时状态（定义主脊 27 块，是最大的 init 段）。</td></tr>
+      <tr><td><code class="inline">init09·输入HUD复位并置ready</code></td><td>清空鼠标/切绳临时变量与 HUD 按钮状态，最后把 <code class="inline">ready</code> 置 1，主循环开始正常调度。</td></tr>
+    </tbody>
+  </table>
+
+  <h3>8.2 frame01–frame04：主循环每帧的四步</h3>
+  <table class="tb">
+    <thead><tr><th style="width:230px">积木</th><th>职责</th></tr></thead>
+    <tbody>
+      <tr><td><code class="inline">frame01·鼠标坐标与点击标记</code></td><td>调用 <code class="inline">鼠标设计X/Y</code> 更新鼠标坐标变量，维护按下/点击标记，供切绳、戳泡泡、HUD 共用。</td></tr>
+      <tr><td><code class="inline">frame02·自动绳靠近抓取</code></td><td>处理 1-10 的 3 个自动绳挂钩（原版 <code class="inline">obj_hook_auto</code>）：糖果进入 radius+15 = 60 设计px 内生成绳，触发圈淡出后 radius 置 -1；画面上的橙虚线圈由「画绳子」的 cr2d_ring 画出。</td></tr>
+      <tr><td><code class="inline">frame03·HUD按钮点击处理</code></td><td>对右上角 <code class="inline">hud_btn</code> 各按钮做命中判定：重玩（广播 reset）、暂停/继续等。</td></tr>
+      <tr><td><code class="inline">frame04·暂停态物理与动画调度</code></td><td>根据 <code class="inline">paused</code> 与 <code class="inline">state</code> 决定本帧调用 <code class="inline">step</code>（游戏中）还是 <code class="inline">fall</code>（过关演出），并调用 <code class="inline">anim_update</code>；暂停时冻结物理但保留必要动画/UI 响应。</td></tr>
+    </tbody>
+  </table>
+
+  <h3>8.3 anim01 / anim02 / fall01</h3>
+  <table class="tb">
+    <thead><tr><th style="width:230px">积木</th><th>职责</th></tr></thead>
+    <tbody>
+      <tr><td><code class="inline">anim01·计时眨眼与闲置</code></td><td>按 tick 计时驱动 OmNom 眨眼与闲置小动作，输出基础动画帧。</td></tr>
+      <tr><td><code class="inline">anim02·OmNom表情时间线状态机</code></td><td>管理 OmNom 的 13 条表情/张嘴/吃糖时间线（对应 omnom 图集 180 帧），根据游戏状态与 S13 的张嘴判定选择当前帧 <code class="inline">tFrame</code>。</td></tr>
+      <tr><td><code class="inline">fall01·过关吃糖期物理积分</code></td><td><code class="inline">state=1</code> 过关演出期间的物理积分，让糖果落入 OmNom 嘴后的下落/弹跳演出仍符合 Verlet 物理。</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 画图层 -->
+<section class="page" id="p-draw">
+  <h2 class="sec-title">九、十只「画…」图层积木（render 的绘制顺序）</h2>
+  <p>全部无参数（整包/完成版），通过 Stage 列表与状态变量取坐标。下表顺序就是 render 主脊的真实调用顺序（从底到顶），「用到的 KEY」由工程内 45 块 cr2d_draw 实测统计。</p>
+  <table class="tb">
+    <thead><tr><th class="c" style="width:42px">层</th><th style="width:150px">自制积木</th><th>画什么 / 用到的 KEY</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td><code class="inline">画背景</code></td><td>整屏底图：<code class="inline">bg_screen</code> 第 0 帧，固定于 (160,284)。</td></tr>
+      <tr><td class="c">2</td><td><code class="inline">画OmNom</code></td><td>先画 <code class="inline">support</code> 底座，再按 <code class="inline">tFrame</code> 画 <code class="inline">omnom</code>（含固定帧 54/55 的特殊姿态）。</td></tr>
+      <tr><td class="c">3</td><td><code class="inline">画提示</code></td><td>当前课的教程文字/标牌（<code class="inline">txt_*</code>、<code class="inline">signs_*</code>、<code class="inline">lab_*</code>，KEY 由变量选择）+ 引导手型 <code class="inline">tut_hand</code>。</td></tr>
+      <tr><td class="c">4</td><td><code class="inline">画绳子</code></td><td>三种挂钩 <code class="inline">hook/hook2/hookA</code>（帧 0/1）、自动绳触发圈 <code class="inline">cr2d_ring</code>，以及 3 次 <code class="inline">cr2d_rope</code> 画正常绳/断绳尾/特殊绳。</td></tr>
+      <tr><td class="c">5</td><td><code class="inline">画星星</code></td><td>遍历三颗星，按浮动相位与收集状态画 <code class="inline">star</code>（19 帧中选帧）。</td></tr>
+      <tr><td class="c">6</td><td><code class="inline">画糖果</code></td><td><code class="inline">candy</code> 本体（按 <code class="inline">tailIdx</code> 节点坐标与 <code class="inline">candyRot</code> 旋转），特殊状态叠加 <code class="inline">candy_fx</code>（含第 15 帧）。</td></tr>
+      <tr><td class="c">7</td><td><code class="inline">画泡泡</code></td><td>按状态三选一：待机 <code class="inline">bub_idle</code>（4 帧循环）、飘行 <code class="inline">bub_fly</code>（14 帧）、戳破 <code class="inline">bub_pop</code>（12 帧，帧号变量 <code class="inline">bubPop</code>）。<b>1-1 课程初始包无此积木。</b></td></tr>
+      <tr><td class="c">8</td><td><code class="inline">画引导</code></td><td>本关虚线箭头/引导图形（KEY 由变量选择）与结算 <code class="inline">title</code> 标题美术字。</td></tr>
+      <tr><td class="c">9</td><td><code class="inline">画星星特效</code></td><td>吃星爆炸 <code class="inline">star_fx</code>，帧号变量 <code class="inline">ff</code>，通常配合 BLEND=1 加色与衰减透明度。</td></tr>
+      <tr><td class="c">10</td><td><code class="inline">画HUD</code></td><td>3 个星槽（每槽用 3 次 <code class="inline">hud_star</code> 调用控制底槽/点亮帧 10/满星帧）、<code class="inline">hud_btn</code> 按钮（帧 0/1/4/5）、三个道具图标 <code class="inline">hud_power_hint/sp/magnet</code>。</td></tr>
+    </tbody>
+  </table>
+  <div class="callout orig"><span class="ct">第 1 课任务 A 的带参版本（仅 ctr_course_1_1 / _done）</span>
+  第 1 课课程包里「画OmNom」「画糖果」两只定义带 <code class="inline">x、y</code> 两个参数，render 中要这样调用（注意 y 的 +44）：</div>
+  <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>画OmNom (targetX 的第 (level) 项)
+        ((targetY 的第 (level) 项) + (44))
+画糖果 (pX 的第 (tailIdx) 项)
+       ((pY 的第 (tailIdx) 项) + (44))</code></pre></div>
+</section>
+
+<!-- 组合例子 -->
+<section class="page" id="examples">
+  <h2 class="sec-title">十、组合例子（可以照抄改参数）</h2>
+
+  <h3>例 1：最小可运行的一帧（背景 + 糖果）</h3>
+  <p>新建一个自制积木 <code class="inline">我的测试渲染</code>，在主循环 forever 里每帧调用它（或临时挂到 render 末尾）：</p>
+  <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>当绿旗被点击
+  加载图集 [embedded]
+  等待直到 &lt;资源就绪?&gt;
+  （你的主循环里每帧调用「我的测试渲染」）
+
+定义 我的测试渲染
+  开始绘制
+  绘制 [bg_screen] 帧 [0] 位置 [160] [284] 缩放 [1] 旋转 [0] 混合 [0] 透明度 [1]
+  绘制 [candy] 帧 [0] 位置 [160] [284] 缩放 [1] 旋转 [0] 混合 [0] 透明度 [1]</code></pre></div>
+  <p class="small">背景图原始尺寸正好 320×568，中心放在 (160,284) 即铺满整个画布。</p>
+
+  <h3>例 2：让一颗星跟着鼠标（验证坐标换算）</h3>
+  <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>定义 我的测试渲染
+  开始绘制
+  将 [mx v] 设为 (鼠标设计X)
+  将 [my v] 设为 (鼠标设计Y)
+  绘制 [star] 帧 [0] 位置 (mx) ((my) + (44))
+       缩放 [0.6] 旋转 [0] 混合 [0] 透明度 [1]</code></pre></div>
+  <p class="small">鼠标取值是玩法坐标，喂给「绘制」时 Y 要 +44；如果不加 44，星星会比鼠标偏高 44 像素（顶部 HUD 条的高度）。</p>
+
+  <h3>例 3：用平滑绳索画自己列表里的绳</h3>
+  <p>假设你在 Stage 建了两个列表 <code class="inline">myX / myY</code>（玩法坐标，已按顺序存入节点），下面这块画一条从第 1 项起、取 8 个节点并把第 tail 项接到末尾的绳：</p>
+  <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>平滑绳索 坐标表 [myX] [myY] 起点 [1] 点数 [8]
+         尾点 (tail) Y偏移 [44] 延长 [0] 粗细 [3] 透明度 [1]</code></pre></div>
+  <p class="small">前两个参数是列表的<b>名字文字</b>；列表必须建在 Stage（扩展只查舞台）。只有 1 个节点时配合 <code class="inline">延长 [30]</code> 可画一段垂绳。</p>
+
+  <h3>例 4：自创关卡的标题与中文提示</h3>
+  <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>标题 [第 11 关 · 我的自制关] 位置 [160] [110] 字号 [34]
+文字 [拖动鼠标切断绳子*让糖果吃到三颗星]
+     位置 [24] [180] 宽度 [272] 字号 [17]</code></pre></div>
+  <p class="small">多行中文用 <code class="inline">*</code> 分隔；标题是居中的，文字块是左上角定位。</p>
+
+  <h3>例 5：在自己的脚本里调用工程的自制积木</h3>
+  <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>当按下 [r v] 键
+  广播 [reset v]                         ← 复用现成重开流程（setup_level 九步）
+
+当接收到 [my-test v]
+  将 [level v] 设为 (3)
+  广播 [reset v]                         ← 跳到第 3 关（整包；单关版只有 1 关数据）
+
+（在自定义过程里）
+  画背景                                  ← 直接复用图层积木，注意要在「开始绘制」之后
+  画星星</code></pre></div>
+  <div class="callout warn"><span class="ct">不要复制/改名自制积木</span>step、render 里的调用是按积木 ID 绑定的。复制出一只同名新积木不会被主流程调用；
+  想做实验请在第 11 课副本里改，或在自己新建的过程中调用它们。</div>
+</section>
+
+<!-- FAQ -->
+<section class="page" id="faq">
+  <h2 class="sec-title">十一、常见问题</h2>
+  <div class="card">
+    <h4>Q1 舞台全黑 / 扩展积木显示成红色未知块？</h4>
+    <p>打开 sb3 后在 <b>Extension Security</b> 弹窗勾选 <b>Run without sandbox</b> 再点 <b>Allow</b>；扩展代码以 base64 内嵌在工程 <code class="inline">extensionURLs.cr2d</code> 中，正常情况下无需联网或手动加载 js。</p>
+
+    <h4>Q2 调用了绘制积木却看不到东西？</h4>
+    <ol>
+      <li>是否在 <code class="inline">开始绘制</code> <b>之后</b>、且在每帧执行的过程里（render 或它调用的画图层）？只在绿旗执行一次会被下一帧清掉；</li>
+      <li><code class="inline">资源就绪?</code> 是否为真（图集没加载完时绘制静默跳过）；</li>
+      <li>坐标是否在 320×568 范围内、玩法 Y 是否加了 44；ALPHA 是否为 0；</li>
+      <li>KEY 拼写与大小写是否和 <a href="#keys">KEY 目录</a> 完全一致（如 <code class="inline">bub_idle</code> 不是 <code class="inline">bubble_idle</code>）；FRAME 是否超出帧数太多（超界会取最后一帧，不会报错）。</li>
+    </ol>
+
+    <h4>Q3 平滑绳索不显示？</h4>
+    <p>检查：① LX/LY 填的是 Stage 上<b>列表的准确名字</b>（默认 <code class="inline">pX/pY</code>），列表不能建在 Game 角色下；② 起点/点数范围里至少有 2 个有效节点（或 1 个节点 + EXTEND&gt;0）；③ Y偏移 44 后绳是否跑到舞台外；④ ALPHA 是否大于 0。</p>
+
+    <h4>Q4 文字不换行 / 中文溢出？</h4>
+    <p>「文字」按空格分词换行，中文长句请手动插入 <code class="inline">*</code>（会变成换行）或空格，并调小字号/加大宽度。</p>
+
+    <h4>Q5 鼠标坐标和列表坐标对不上？</h4>
+    <p>请使用绿色「鼠标设计X / 鼠标设计Y」块（320×480 玩法坐标），不要用 Scratch 自带的鼠标 x/y（480×852 舞台坐标）。前者可直接与 pY/starY 比较；用「绘制」画鼠标位置时 Y 再 +44。</p>
+
+    <h4>Q6 自制积木在哪里？能加参数吗？</h4>
+    <p>都在 <b>Game</b> 角色的「我的积木」分类，共 45 个（第 1 课初始包 44 个，其中画OmNom/画糖果带 x、y 参数）。整包的 45 个过程均无参数，靠 Stage 变量/列表传数据；不建议给它们新增参数，因为 step/render 中的调用不会自动补参数。</p>
+
+    <h4>Q7 手册和工程对不上 / 积木数量变了？</h4>
+    <p>本页依据 <code class="inline">build/ext/cr2d.js</code> 与提交时的 <code class="inline">ctr_high.sb3</code> 实测编写。若之后修改了 <code class="inline">build_high.py</code> / <code class="inline">refactor_high.py</code> 并重建 sb3，请同步更新本页：扩展积木以 <code class="inline">cr2d.js</code> 的 <code class="inline">getInfo()</code> 为准，自制积木以工程 <code class="inline">procedures_definition</code> 的 <code class="inline">proccode</code> 为准（可用 <code class="inline">refactor_high.py</code> 的校验流程回归）。</p>
+
+    <h4>Q8 想在一个全新的 TurboWarp 作品里试用 cr2d 扩展？</h4>
+    <p>扩展源文件是 <a href="../build/ext/cr2d.js" target="_blank" rel="noopener">build/ext/cr2d.js</a>，图集与图片在 <code class="inline">build/high/atlas.json</code> 与 <code class="inline">build/high/images/</code>。
+    不要用 <code class="inline">file://</code> 直接 fetch 图集；用仓库自带的静态服务（如 <code class="inline">CutTheRope/tools/serve_build.py</code>，在 8770 端口把 <code class="inline">build/</code> 作为根目录，默认图集地址即 <code class="inline">http://127.0.0.1:8770/high/atlas.json</code>），或用课件站 <code class="inline">assets_site/server.py</code>（根目录为 <code class="inline">CutTheRope/</code>）后填写 <code class="inline">/build/high/atlas.json</code> 的完整 http 地址。课堂使用则无需这些——每个课程 sb3 已内嵌扩展与图集。</p>
+  </div>
+</section>
+
+<footer>
+  <p>《割绳子》TurboWarp 编程课 · 积木手册（cr2d 扩展 + 自制积木）</p>
+  <p class="small">事实来源：<code class="inline">CutTheRope/build/ext/cr2d.js</code>（getInfo / 各方法实现）、<code class="inline">CutTheRope/build/high/ctr_high.sb3</code>（project.json 实测）、<code class="inline">CutTheRope/build/high/atlas.json</code>（62 entries）</p>
+  <div class="navnext">
+    <a href="index.html">← 返回课程目录</a>
+    <a href="high_1_2.html">高档工程导读：整体架构与变量表 →</a>
+  </div>
+</footer>
+</main>
+
+<script>
+document.querySelectorAll('.copy-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var pre = btn.parentElement.querySelector('pre');
+    var txt = pre ? pre.innerText : '';
+    var done = function(){ btn.textContent='已复制'; btn.classList.add('done');
+      setTimeout(function(){ btn.textContent='复制'; btn.classList.remove('done'); }, 1200); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, done);
+    } else {
+      var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta);
+      ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done();
+    }
+  });
+});
+// 侧栏当前章节高亮
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('#sidebar nav a[href^="#"]'));
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  var secs = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+  function onScroll(){
+    var pos = window.scrollY + 80, current = null;
+    secs.forEach(function(s){ if (s.offsetTop <= pos) current = s.id; });
+    links.forEach(function(a){ a.classList.remove('active'); });
+    if (current && map[current]) map[current].classList.add('active');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

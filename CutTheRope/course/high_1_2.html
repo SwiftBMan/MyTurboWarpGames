@@ -44,6 +44,7 @@ code,pre,.mono{font-family:Consolas,"Cascadia Mono","Courier New",monospace;}
 }
 #sidebar nav a:hover{background:#f6e4c0; color:#3a2510;}
 #sidebar nav a.active{background:linear-gradient(90deg,#a3b511,#8f9d0c); color:#fffbe8; font-weight:700;}
+#sidebar nav .grp{font-size:12px;color:#9a8459;padding:14px 12px 4px;letter-spacing:.06em;}
 #sidebar .side-tools{margin-top:16px; padding:0 8px;}
 #sidebar .side-tools button{
   width:100%; margin:4px 0; padding:8px 10px; border-radius:9px; cursor:pointer;
@@ -248,6 +249,8 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
     <a href="#labs" data-target="labs">⑦ 安全改造实验室</a>
     <a href="#sheet" data-target="sheet">⑧ 学生任务单</a>
     <a href="#teacher" data-target="teacher">⑨ 教师手册与数据字典</a>
+  <div class="grp">工具手册</div>
+  <a href="blocks.html">积木手册（扩展 + 自制积木）</a>
   </nav>
   <div class="side-tools no-print">
     <button type="button" id="printBtn"> 打印 / 另存 PDF</button>
@@ -405,7 +408,7 @@ footer{color:var(--muted); font-size:13px; text-align:center; margin-top:40px;}
       </tr>
     </tbody>
   </table>
-  <p class="small">工程扩展清单只有一个：<code class="inline">cr2d</code>，其扩展代码以约 493 万字符的 <code class="inline">data:text/javascript;base64</code> 形式内嵌在 sb3 的 <code class="inline">extensionURLs</code> 中，所以断网也能运行。</p>
+  <p class="small">工程扩展清单只有一个：<code class="inline">cr2d</code>，其扩展代码以约 493 万字符的 <code class="inline">data:text/javascript;base64</code> 形式内嵌在 sb3 的 <code class="inline">extensionURLs</code> 中，所以断网也能运行。扩展 11 块积木与工程内 45 个自制积木的逐条参数、例子与图集 KEY 目录，见独立的 <a href="blocks.html">《积木手册：cr2d 扩展与 45 个自制积木》</a>。</p>
 
   <h3> 五个主流程自制积木 = 引擎的五个部门</h3>
   <div class="numgrid">

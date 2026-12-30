@@ -54,6 +54,7 @@ DIRS = [
     "build/high",
     "build/medium",
     "build/low",
+    "build/ext",       # cr2d 扩展源码（积木手册 blocks.html 提供 ../build/ext/cr2d.js 链接）
     "TurboWarp",     # 随包的 TurboWarp 桌面版安装包（download.html 链接 ../TurboWarp/）
 ]
 
