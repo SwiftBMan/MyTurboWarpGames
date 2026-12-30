@@ -1639,11 +1639,15 @@ def build(levels=None, out=None, img_dir=None):
             setv("winShown", 1),
             play_sound("win"),
         ])], 420, 300),
-        # 过关 3s 后重开：整包 1-1~1-9 自动进下一关；最后一关（整包 1-10 或
-        # 单关版自身）不 wrap 回 1-1，而是重开本关（level 不变）。
+        # 过关 3s 后：只有「后面还有关卡」时（整包 level<10）才 level+1 并 reset
+        # 自动进入下一关。最后一关（整包 1-10 或单关版自身）不再 reset 重开——
+        # 停在过关结算画面（state 保持 1，胜利标题与吃糖演出继续），
+        # 玩家可用右上重玩按钮或 R 键手动重开当前关。
         ([when_broadcast("win"), wait(3.0), if_(eq(var("state"), 1), [
-            if_(lt(var("level"), len(LEVELS)), [chgv("level", 1)]),
-            broadcast("reset"),
+            if_(lt(var("level"), len(LEVELS)), [
+                chgv("level", 1),
+                broadcast("reset"),
+            ]),
         ])], 420, 560),
         ([when_broadcast("lose"), wait(1.0), if_(eq(var("state"), 2), [
             broadcast("reset"),
