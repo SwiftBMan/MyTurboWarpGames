@@ -211,6 +211,21 @@ def export_hd_entries():
         "frames": [{"x": 0, "y": 0, "w": bgim.width, "h": bgim.height, "ox": 0, "oy": 0}],
     }
     images["bg_screen"] = (bg_path, "image/png")
+    # 原版 17 章全屏背景：统一用 bg_png 裁 bgr_XX 的 frame0 并缩放到 640x1136
+    # （设计 320x568 @2x，与 bg_screen 同一几何），以 JPEG 入图集。
+    # KEY 为 bg_01…bg_17，供 cr2d「绘制」积木的 KEY 下拉直接切换；
+    # 游戏默认仍使用上面的 bg_screen（= 第 1 章 PNG），默认画面不变。
+    for ch in range(1, 18):
+        chbg = A.bg_png(ch, int(A.DESIGN_W * 2), int(A.DESIGN_H * 2))
+        chfn = "bg_%02d_hd.jpg" % ch
+        chpath = os.path.join(HIGH, "images", chfn)
+        chbg.save(chpath, "JPEG", quality=88, optimize=True)
+        chkey = "bg_%02d" % ch
+        entries[chkey] = {
+            "k": 2, "preCutW": chbg.width, "preCutH": chbg.height,
+            "frames": [{"x": 0, "y": 0, "w": chbg.width, "h": chbg.height, "ox": 0, "oy": 0}],
+        }
+        images[chkey] = (chpath, "image/jpeg")
     # 原版第一章主角站立平台（独立 PNG，逻辑尺寸 98x102 设计像素，中心坐标与 target 相同）
     sp = A.support_png(1)
     sp_path = os.path.join(HIGH, "images", "char_support_01_hd.png")
@@ -265,13 +280,25 @@ def finalize_atlas(entries, images):
     with open(os.path.join(HIGH, "atlas.json"), "w", encoding="utf-8") as f:
         json.dump(atlas_ref, f, ensure_ascii=False)
     src = open(os.path.join(ROOT, "ext", "cr2d.js"), encoding="utf-8").read()
-    marker = "const EMBEDDED_ATLAS = null;"
-    assert marker in src, "cr2d.js marker missing"
-    bundle = src.replace(marker, "const EMBEDDED_ATLAS = "
+    atlas_marker = "const EMBEDDED_ATLAS = null;"
+    menu_marker = "const INJECTED_KEY_MENU = null;"
+    assert atlas_marker in src, "cr2d.js atlas marker missing"
+    assert menu_marker in src, "cr2d.js menu marker missing"
+    # 「绘制」积木 KEY 下拉项：18 个背景 KEY 置顶（bg_screen + bg_01..17），
+    # 其余图集 KEY 按 entries 插入序跟随。
+    bg_keys = ["bg_screen"] + ["bg_%02d" % i for i in range(1, 18)]
+    menu_keys = bg_keys + [k for k in entries.keys() if k not in set(bg_keys)]
+    menu_js = "const INJECTED_KEY_MENU = " + json.dumps(
+        menu_keys, ensure_ascii=False, separators=(",", ":")) + ";"
+    served = src.replace(menu_marker, menu_js)
+    bundle = served.replace(atlas_marker, "const EMBEDDED_ATLAS = "
                          + json.dumps(atlas_emb, ensure_ascii=False, separators=(",", ":"))
                          + ";")
     os.makedirs(EXTD, exist_ok=True)
-    shutil.copyfile(os.path.join(ROOT, "ext", "cr2d.js"), os.path.join(EXTD, "cr2d.js"))
+    # 外部加载版（build/ext/cr2d.js）：注入 KEY 菜单，但图集保持 null，
+    # 运行时由「加载图集」积木 fetch atlas.json。
+    with open(os.path.join(EXTD, "cr2d.js"), "w", encoding="utf-8", newline="") as f:
+        f.write(served)
     ext_url = "data:text/javascript;base64," + base64.b64encode(bundle.encode("utf-8")).decode("ascii")
     return ext_url, len(bundle)
 

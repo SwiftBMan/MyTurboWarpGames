@@ -11,6 +11,9 @@
   const DW = 320, DH = 568;
   // build_high.py 会把内嵌图集（含图片 data URL）注入这一行，避免在积木里塞超大文本输入
   const EMBEDDED_ATLAS = null;
+  // build_high.py 构建时把当前图集全部 KEY 注入「绘制」积木的下拉菜单；
+  // 直接使用源码扩展（未经构建）时退回到下面 getInfo 里的内置背景列表。
+  const INJECTED_KEY_MENU = ["bg_screen","bg_01","bg_02","bg_03","bg_04","bg_05","bg_06","bg_07","bg_08","bg_09","bg_10","bg_11","bg_12","bg_13","bg_14","bg_15","bg_16","bg_17","omnom","hook","hook2","hookA","star","star_fx","bub_idle","bub_fly","bub_pop","candy_fx","hud_star","hud_btn","candy","support","tut_hand","hud_power_hint","hud_power_sp","hud_power_magnet","txt_0_0","signs_0","lab_0","title"];
 
   class CR2DRenderer {
     constructor(runtime) {
@@ -71,7 +74,7 @@
             blockType: "command",
             text: "绘制 [KEY] 帧 [FRAME] 位置 [X] [Y] 缩放 [SCALE] 旋转 [ROT] 混合 [BLEND] 透明度 [ALPHA]",
             arguments: {
-              KEY: { type: "string", defaultValue: "candy" },
+              KEY: { type: "string", defaultValue: "candy", menu: "keyMenu" },
               FRAME: { type: "number", defaultValue: 0 },
               X: { type: "number", defaultValue: 160 },
               Y: { type: "number", defaultValue: 284 },
@@ -147,6 +150,18 @@
           { opcode: "mouseX", blockType: "reporter", text: "鼠标设计X" },
           { opcode: "mouseY", blockType: "reporter", text: "鼠标设计Y" },
         ],
+        // KEY 下拉：acceptReporters 保证仍可手填或拖入变量（如背景变量 bgChoice）。
+        // 构建版由 INJECTED_KEY_MENU 提供图集全部 KEY；源码版用内置背景 KEY 兜底。
+        menus: {
+          keyMenu: {
+            acceptReporters: true,
+            items: (typeof INJECTED_KEY_MENU !== "undefined" && INJECTED_KEY_MENU)
+              ? INJECTED_KEY_MENU
+              : ["bg_screen", "bg_01", "bg_02", "bg_03", "bg_04", "bg_05",
+                 "bg_06", "bg_07", "bg_08", "bg_09", "bg_10", "bg_11",
+                 "bg_12", "bg_13", "bg_14", "bg_15", "bg_16", "bg_17", "candy"],
+          },
+        },
       };
     }
 
