@@ -128,6 +128,27 @@ def arg(v):
     return v
 
 
+# cr2d「绘制」积木 KEY 槽挂的 keyMenu 在工程 JSON 里对应的影子块类型与字段名
+# （从 TurboWarp 运行时 getBlocksXML 实测：<shadow type="cr2d_menu_keyMenu">
+#   <field name="keyMenu">candy</field></shadow>）。
+KEY_MENU_OP = "cr2d_menu_keyMenu"
+KEY_MENU_FIELD = "keyMenu"
+
+
+def key_input(key):
+    """构造 cr2d_draw 的 KEY 输入。
+
+    字面量 -> [1, 菜单影子块]，编辑器里直接显示成可点下拉（旧版序列化成
+    [1,[10,"bg_screen"]] 文本框，只能打字不能选）；
+    表达式（如 item("TxtK1", level)）-> [3, 表达式块, 菜单影子块]，
+    变量/列表取值遮挡菜单时仍保留下拉影子。
+    """
+    if isinstance(key, str):
+        return SB.menu(KEY_MENU_OP, {KEY_MENU_FIELD: [key, None]})
+    return SB.ObscuredMenu(arg(key), KEY_MENU_OP,
+                           {KEY_MENU_FIELD: ["candy", None]})
+
+
 def ext_cmd(opcode, inputs):
     return Cmd(opcode, {k: arg(v) for k, v in inputs.items()})
 
@@ -1062,7 +1083,7 @@ def build(levels=None, out=None, img_dir=None):
     # ---------------------------------------------- render（每帧绘制）
     def draw(key, frame, x, y, scale=1, rot=0, blend=0, alpha=1):
         return ext_cmd("cr2d_draw", {
-            "KEY": txt(key) if isinstance(key, str) else arg(key),
+            "KEY": key_input(key),
             "FRAME": arg(frame), "X": arg(x), "Y": arg(y),
             "SCALE": arg(scale), "ROT": arg(rot), "BLEND": arg(blend),
             "ALPHA": arg(alpha),
