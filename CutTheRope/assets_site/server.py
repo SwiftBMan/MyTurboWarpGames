@@ -51,8 +51,8 @@ SECTIONS = [
      [("assets/audio/music", "audio"), ("assets/audio/sfx", "audio")]),
     ("font", "字体", "原版包内字体（GoodDog 标题体、Segoe Print 教程体）",
      [("assets/fonts", "font")]),
-    ("pack", "游戏工程", "可直接导入 TurboWarp：10 关整包 + 逐关单文件 sb3",
-     [("build/high", "sb3"), ("build/high/levels", "sb3")]),
+    ("pack", "游戏工程", "可直接导入 TurboWarp：10 关整包 + 逐关单文件 sb3 + 课程包",
+     [("build/high", "sb3"), ("build/high/levels", "sb3"), ("build/high/course", "sb3")]),
 ]
 
 # 各类型只收对应后缀，避免把目录里的杂项算进素材
@@ -344,17 +344,25 @@ def main():
     with open(os.path.join(DATA, "frames.json"), "w", encoding="utf-8") as f:
         json.dump(frames, f, ensure_ascii=False, separators=(",", ":"))
 
+    args = sys.argv[1:]
+    dev_mode = "--dev" in args
+    no_browser = "--no-browser" in args
+    positional = [a for a in args if not a.startswith("--")]
     port = DEFAULT_PORT
-    if len(sys.argv) > 1 and sys.argv[1].isdigit():
-        port = int(sys.argv[1])
-    host = sys.argv[2] if len(sys.argv) > 2 else "0.0.0.0"
+    if positional and positional[0].isdigit():
+        port = int(positional[0])
+    host = positional[1] if len(positional) > 1 else "0.0.0.0"
+    entry = "/assets_site/dev.html" if dev_mode else ENTRY
     port = free_port(port, host)
-    url = "http://127.0.0.1:%d%s" % (port, ENTRY)
+    url = "http://127.0.0.1:%d%s" % (port, entry)
     print("=" * 58)
-    print("  割绳子 · 课件与素材站  正在启动…")
+    print("  割绳子 · %s 正在启动…" % ("开发测试台（免打包）" if dev_mode else "课件与素材站"))
     print("  素材：%d 个 / %s" % (man["count"], man["sizeText"]))
     print("  本机打开：%s" % url)
-    print("  课程 / 素材 / 游戏 三个标签页都在这个地址里。")
+    if dev_mode:
+        print("  开发台直接读取 build/high；重建 sb3 后点页面里的“强制重新载入”。")
+    else:
+        print("  课程 / 素材 / 游戏 三个标签页都在这个地址里。")
     print("=" * 58)
     if host != "127.0.0.1":
         ip = lan_ip()
@@ -381,7 +389,8 @@ def main():
         elif how == "none":
             print("  [!] 浏览器没能自动打开，请手动复制上面的地址。")
 
-    threading.Thread(target=_open).start()
+    if not no_browser:
+        threading.Thread(target=_open).start()
     srv = Server((host, port), Handler)
     try:
         srv.serve_forever()

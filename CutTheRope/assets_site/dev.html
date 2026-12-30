@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>割绳子 · 开发测试台（免打包）</title>
+<link rel="icon" type="image/png" href="/assets/images/icons/Icon-Small.png">
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex; flex-direction: column; overflow: hidden;
+    background: #1f2430; color: #eef2ff;
+    font: 14px/1.45 "Microsoft YaHei", "Segoe UI", sans-serif;
+  }
+  .bar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 9px 12px; background: #151922; border-bottom: 1px solid #30384a;
+  }
+  .brand { font-weight: 700; margin-right: 4px; white-space: nowrap; }
+  select, button, .btn {
+    height: 34px; border: 1px solid #46506a; border-radius: 8px;
+    background: #2b3245; color: #fff; padding: 0 12px; font-size: 14px;
+  }
+  select { max-width: min(520px, 46vw); }
+  button, .btn { cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+  button:hover, .btn:hover, select:hover { border-color: #7aa2ff; background: #343d55; }
+  button.primary { background: #315efb; border-color: #315efb; }
+  button.primary:hover { background: #4770ff; }
+  .spacer { flex: 1; }
+  .hint {
+    padding: 7px 12px; background: #fff4d6; color: #5d4300;
+    border-bottom: 1px solid #ead48e; font-size: 13px;
+  }
+  .hint b { color: #8a4b00; }
+  #status { color: #aeb9d6; font-size: 12px; white-space: nowrap; }
+  #stage { flex: 1; width: 100%; border: 0; background: #fff; }
+  .error { padding: 28px; color: #ffd7d7; }
+  code { background: rgba(255,255,255,.12); padding: 1px 5px; border-radius: 4px; }
+  @media (max-width: 720px) {
+    .brand { width: 100%; }
+    select { max-width: 100%; width: 100%; }
+    #status { width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <span class="brand">割绳子 · 开发测试台</span>
+    <select id="project" title="选择 build/high 中最新构建的 sb3"></select>
+    <button class="primary" id="reload" type="button">强制重新载入</button>
+    <a class="btn" id="editor" target="_blank" rel="noopener">编辑器打开</a>
+    <a class="btn" href="/assets_site/index.html#game">素材/下载站</a>
+    <span class="spacer"></span>
+    <span id="status">正在读取工程清单…</span>
+  </div>
+  <div class="hint">
+    这里直接读取仓库里的 <code>CutTheRope/build/high</code>，<b>不需要打包或解压 dist</b>。
+    我重建 sb3 后，点一次 <b>强制重新载入</b> 即可；首次若出现扩展安全提示，勾选后点 <b>Allow</b>。
+  </div>
+  <iframe id="stage" title="TurboWarp 试运行" allow="autoplay; fullscreen; gamepad"></iframe>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var select = $('project'), frame = $('stage'), status = $('status'), editor = $('editor');
+  var STORE_KEY = 'ctr-dev-project';
+  var FALLBACK = 'build/high/levels/ctr_high_1_10.sb3';
+  var projects = [];
+
+  function levelNo(path) {
+    var m = /ctr_(?:high|course)_1_(\d+)(?:_done)?\.sb3$/i.exec(path);
+    return m ? parseInt(m[1], 10) : 999;
+  }
+  function category(path) {
+    if (path.indexOf('/course/') >= 0) return { key: 'course', label: '课程包（含教案改造）' };
+    if (path.indexOf('/levels/') >= 0) return { key: 'level', label: '单关工程' };
+    if (/(^|\/)ctr_high\.sb3$/i.test(path)) return { key: 'main', label: '10 关整包' };
+    return { key: 'other', label: '其他工程' };
+  }
+  function compare(a, b) {
+    var ca = category(a.path).key, cb = category(b.path).key;
+    var order = { main: 0, level: 1, course: 2, other: 3 };
+    if (order[ca] !== order[cb]) return order[ca] - order[cb];
+    var la = levelNo(a.path), lb = levelNo(b.path);
+    if (la !== lb) return la - lb;
+    return a.path < b.path ? -1 : (a.path > b.path ? 1 : 0);
+  }
+  function localProjectUrl(path, bust) {
+    var u = window.location.origin + '/' + String(path).replace(/^\/+/, '');
+    if (bust) u += (u.indexOf('?') >= 0 ? '&' : '?') + 'devcb=' + Date.now();
+    return u;
+  }
+  function embedUrl(path, bust) {
+    return 'https://turbowarp.org/embed?autoplay=1&project_url=' +
+      encodeURIComponent(localProjectUrl(path, bust));
+  }
+  function editorUrl(path) {
+    return 'https://turbowarp.org/editor?project_url=' +
+      encodeURIComponent(localProjectUrl(path, false));
+  }
+  function selectPath(path, remember) {
+    var exists = projects.some(function (p) { return p.path === path; });
+    if (!exists && projects.length) path = projects[0].path;
+    select.value = path;
+    frame.src = embedUrl(path, false);
+    editor.href = editorUrl(path);
+    status.textContent = path;
+    if (remember !== false) {
+      try { localStorage.setItem(STORE_KEY, path); } catch (e) {}
+      var q = new URLSearchParams(window.location.search);
+      q.set('p', path);
+      history.replaceState(null, '', '?' + q.toString());
+    }
+  }
+
+  fetch('/assets_site/data/manifest.json?ts=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) {
+      if (!r.ok) throw new Error('manifest HTTP ' + r.status);
+      return r.json();
+    })
+    .then(function (man) {
+      var group = (man.groups || []).filter(function (g) { return g.id === 'pack'; })[0];
+      projects = group ? group.items.slice() : [];
+      projects.sort(compare);
+      if (!projects.length) throw new Error('build/high 下没有找到 sb3；先运行构建脚本。');
+
+      var groups = { main: [], level: [], course: [], other: [] };
+      projects.forEach(function (it) { groups[category(it.path).key].push(it); });
+      Object.keys(groups).forEach(function (key) {
+        if (!groups[key].length) return;
+        var og = document.createElement('optgroup');
+        og.label = category(groups[key][0].path).label;
+        groups[key].forEach(function (it) {
+          var o = document.createElement('option');
+          o.value = it.path;
+          o.textContent = it.file + '（' + it.sizeText + '）';
+          og.appendChild(o);
+        });
+        select.appendChild(og);
+      });
+
+      var q = new URLSearchParams(window.location.search);
+      var wanted = q.get('p');
+      if (!wanted) {
+        try { wanted = localStorage.getItem(STORE_KEY); } catch (e) {}
+      }
+      if (!wanted) wanted = FALLBACK;
+      selectPath(wanted, true);
+    })
+    .catch(function (err) {
+      status.textContent = '启动失败';
+      document.body.insertAdjacentHTML('beforeend',
+        '<pre class="error">开发台读取工程清单失败：' + String(err && err.message || err) +
+        '\n请确认是通过「启动开发测试.bat」或 python assets_site/server.py --dev 打开，而不是直接双击 dev.html。</pre>');
+    });
+
+  select.addEventListener('change', function () { selectPath(select.value, true); });
+  $('reload').addEventListener('click', function () {
+    var path = select.value;
+    frame.src = embedUrl(path, true);
+    editor.href = editorUrl(path);
+    status.textContent = '已强制重新载入：' + path;
+  });
+})();
+</script>
+</body>
+</html>

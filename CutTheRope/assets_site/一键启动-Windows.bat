@@ -10,9 +10,27 @@ if /I "%PROCESSOR_ARCHITEW6432%"=="AMD64" set "ARCH=win64"
 set "BUNDLED=%~dp0..\SiteRuntime\%ARCH%\python.exe"
 
 if exist "%BUNDLED%" (
-  echo   使用内置 Python 3.8.10 启动（%ARCH%）…
+  echo   使用分发包内置 Python 启动（%ARCH%）…
   set PYTHONIOENCODING=utf-8
   "%BUNDLED%" server.py %*
+  goto :end
+)
+
+rem ---- 源码开发目录：优先使用仓库 Toolbox 的 Python ----
+set "DEV_TOOLBOX=%~dp0..\..\Toolbox\env\%ARCH%\python\python.exe"
+if exist "%DEV_TOOLBOX%" (
+  echo   使用开发仓库 Toolbox Python 启动（%ARCH%）…
+  set PYTHONIOENCODING=utf-8
+  "%DEV_TOOLBOX%" server.py %*
+  goto :end
+)
+
+rem ---- 源码开发目录也可使用仓库根的共享 SiteRuntime ----
+set "DEV_SITE=%~dp0..\..\SiteRuntime\%ARCH%\python.exe"
+if exist "%DEV_SITE%" (
+  echo   使用仓库共享 SiteRuntime Python 启动（%ARCH%）…
+  set PYTHONIOENCODING=utf-8
+  "%DEV_SITE%" server.py %*
   goto :end
 )
 
