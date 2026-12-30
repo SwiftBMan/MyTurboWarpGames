@@ -1,13 +1,23 @@
 # -*- coding: utf-8 -*-
-"""课堂初始工程生成器：从 build/high/levels 的完成版里挖掉本课要写的那一段物理，
-   留下中文注释说明「写什么、用哪些变量、怎么验收」。
+"""课堂初始工程生成器：从 build/high/levels 的完成版生成课程工程。
 
-输出：build/high/course/ctr_course_1_N.sb3（初始版）
-      完成版直接引用 build/high/levels/ctr_high_1_N.sb3，不再复制。
+新结构（封装由 refactor_high.py 统一完成，只搬移积木、不改任何逻辑）：
+  · 整包/单关/课程包里的长脚本都被封装成带标签的自制积木：
+      S01..S14 …【学生·第 N 课】/【框架】、画…（图层）、init..、anim..、fall..、frame..
+  · 课程初始版：本课 hole 对应的那只 S 段积木定义体被清空（step 中的调用保留），
+    学生在「自制积木」面板打开带【学生·第 N 课】标签的空定义写代码；
+  · 第 1 课额外保留任务 A：render 只留 tick + cr2d_begin，画图层积木（1_1 无泡泡，
+    为 9 只）的定义保留、调用由学生自己接；完成版 ctr_course_1_1_done.sb3 调用全部接好。
+
+标准构建顺序（仓库根，统一用 Toolbox 内置 Python）：
+  Toolbox\\py.bat CutTheRope\\tools\\build_high.py
+  Toolbox\\py.bat CutTheRope\\tools\\build_high.py --split
+  Toolbox\\py.bat CutTheRope\\tools\\build_course.py
+  Toolbox\\py.bat CutTheRope\\tools\\refactor_high.py --all
 
 用法：
-  python3 tools/build_course.py            # 生成全部
-  python3 tools/build_course.py --check    # 只做结构自检
+  Toolbox\\py.bat CutTheRope\\tools\\build_course.py            # 生成全部
+  Toolbox\\py.bat CutTheRope\\tools\\build_course.py --check    # 只做结构自检
 """
 import json
 import os
@@ -15,45 +25,15 @@ import shutil
 import sys
 import zipfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import refactor_high as RH
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEV = os.path.join(ROOT, "build", "high", "levels")
 OUTD = os.path.join(ROOT, "build", "high", "course")
 
-# step 过程体里直接子块的顺序固定为 14 段（10 关完全一致，已实测）
-SEG = {
-    1: "Verlet 积分 + 30 轮松弛",
-    2: "径向约束（锚点→第 j 点 = j×31.5 的硬上限）",
-    3: "泡泡吸附（糖果靠近泡泡就被装进去）",
-    4: "泡泡跟随糖果（bubX/bubY 每帧贴住糖果）",
-    5: "戳破泡泡（点击泡泡）",
-    6: "切绳判定 + 断绳处理",
-    7: "鼠标按下状态记录",
-    8: "记录 prevMX",
-    9: "记录 prevMY",
-    10: "星星循环计数复位",
-    11: "星星收集",
-    12: "目标距离 cd2",
-    13: "OmNom 张嘴",
-    14: "胜负判定",
-}
-
 WOFF = 44  # 设计坐标 → 画面坐标的固定偏移（render 里每处 Y 都 +44）
 
-# render 的直接子块固定 36 个（10 关实测一致）。按「一个图层」切成一只工具箱积木：
-#   (积木名, 直接子块序号[1 起], 参数来源)
-#   参数来源 = (取 X 的列表, X 的下标变量, 取 Y 的列表)；None 表示无参
-RENDER_UNITS = [
-    ("画背景",     [3], None),
-    ("画OmNom",    [4, 5, 6], ("targetX", "level", "targetY")),
-    ("画提示",     [7, 8, 9, 10, 11], None),
-    ("画绳子",     [12, 13, 14, 15, 16, 17], None),
-    ("画星星",     [18, 19], None),
-    ("画糖果",     [20], ("pX", "tailIdx", "pY")),
-    ("画泡泡",     [21, 22, 23], None),
-    ("画引导",     [24, 25, 26], None),
-    ("画星星特效", [27, 28], None),
-    ("画HUD",      [29, 30, 31, 32, 33, 34, 35, 36], None),
-]
 
 def render_task_text(has_bubble):
     """生成任务 A 注释文本。has_bubble=False 时去掉「画泡泡」行（第 1 课 1_1 无泡泡）。"""
@@ -454,240 +434,19 @@ HEADER = """★★★ 课堂初始工程（初始版）· 第 %d 课 %s ★★�
 这是一份「素材、数据、渲染、音效都齐了，只缺一段逻辑」的工程：
   · 关卡数据已经装好（Stage 里的 initPX / initPY / cA / cB / starX … 都是本关真值）
   · 画面、HUD、动画、音效全部可用
-  · 本课要写的那一段被挖掉了，缺口处就挂着这条注释（就在 Game 角色的 step 过程里）
+  · 所有长脚本都已封装成带中文标签的自制积木（Game 角色 → 左侧「自制积木」分类）：
+      【学生·第 N 课】= 本课要写的空积木，点开它的 define 把代码写进壳内
+      【框架】        = 已写好的底层逻辑，不要改
+      「画…」         = 画面图层积木（第 1 课任务 A 会用到）
+  · step 定义里按顺序保留了 S01..S14 全部调用，包括本课那只 —— 不要删调用。
 
 怎么找到缺口：
-  Game 角色 → 变量/自制积木区找到「step」定义 → 从上往下数，注释标着「★ 第 N 课任务」的那一块。
+  Game 角色 → 自制积木分类 → 找到名字带【学生·第 %d 课】的积木 → 点开它的定义
+  （定义内部现在是空的，这条任务注释就挂在定义上）。
 
 %s
 
 （本注释可以删，删了不影响运行。完成版对照：ctr_high_1_%d.sb3）"""
-
-
-def find_proc(B, name):
-    for k, v in B.items():
-        if isinstance(v, dict) and v.get("opcode") == "procedures_definition":
-            proto = B.get(v["inputs"]["custom_block"][1])
-            if isinstance(proto, dict) and proto.get("mutation", {}).get("proccode") == name:
-                return k
-    raise SystemExit("找不到 %s 定义" % name)
-
-
-_UID = [0]
-
-
-def nid(tag):
-    _UID[0] += 1
-    return "tB_%s_%d" % (tag, _UID[0])
-
-
-def mk(B, opcode, parent, inputs=None, fields=None, shadow=False, top=False, x=0, y=0):
-    bid = nid(opcode)
-    v = {"opcode": opcode, "next": None, "parent": parent, "inputs": inputs or {},
-         "fields": fields or {}, "shadow": shadow, "topLevel": top}
-    if top:
-        v["x"] = x
-        v["y"] = y
-    B[bid] = v
-    return bid
-
-
-def _list_item(B, parent, lst, idxvar):
-    """取「列表 lst 的第 (变量 idxvar) 项」。"""
-    bid = nid("item")
-    vid = nid("var")
-    B[bid] = {"opcode": "data_itemoflist", "next": None, "parent": parent,
-              "inputs": {"INDEX": [3, vid, [4, "0"]]},
-              "fields": {"LIST": [lst, lst]}, "shadow": False, "topLevel": False}
-    B[vid] = {"opcode": "data_variable", "next": None, "parent": bid, "inputs": {},
-              "fields": {"VARIABLE": [idxvar, idxvar]}, "shadow": False, "topLevel": False}
-    return bid
-
-
-def _add_woff(B, parent, lst, idxvar):
-    """(列表 lst 的第 idxvar 项) + 44。"""
-    aid = nid("add")
-    B[aid] = {"opcode": "operator_add", "next": None, "parent": parent, "fields": {},
-              "inputs": {}, "shadow": False, "topLevel": False}
-    B[aid]["inputs"] = {"NUM1": [3, _list_item(B, aid, lst, idxvar), [4, "0"]],
-                        "NUM2": [1, [4, str(WOFF)]]}
-    return aid
-
-
-def _is_item(B, bid, lst):
-    v = B.get(bid)
-    return (isinstance(v, dict) and v.get("opcode") == "data_itemoflist"
-            and v.get("fields", {}).get("LIST", [None])[0] == lst)
-
-
-def _match_xy(B, draw, pat):
-    lx, _, ly = pat
-    x = draw["inputs"].get("X")
-    y = draw["inputs"].get("Y")
-    if not (isinstance(x, list) and len(x) > 1 and isinstance(x[1], str) and _is_item(B, x[1], lx)):
-        return False
-    if not (isinstance(y, list) and len(y) > 1 and isinstance(y[1], str)):
-        return False
-    yb = B.get(y[1])
-    if not (isinstance(yb, dict) and yb.get("opcode") == "operator_add"):
-        return False
-    n1 = yb["inputs"].get("NUM1")
-    return isinstance(n1, list) and len(n1) > 1 and _is_item(B, n1[1], ly)
-
-
-def iter_group(B, first, last):
-    """一组连续积木（含内部的 SUBSTACK）。"""
-    out = []
-    k = first
-    while k:
-        v = B.get(k)
-        if not isinstance(v, dict):
-            break
-        out.append(k)
-        for key in ("SUBSTACK", "SUBSTACK2"):
-            arr = v.get("inputs", {}).get(key)
-            if isinstance(arr, list) and len(arr) > 1 and isinstance(arr[1], str):
-                out.extend(iter_group(B, arr[1], None))
-        if k == last:
-            break
-        k = v.get("next")
-    return out
-
-
-def refactor_render(B, skip_names=None):
-    """把 render 绘制链切成 10 只自制积木（工具箱），render 只剩「清屏 + 计时」。
-
-    逐块搬移（不是重写），所以绘制顺序、坐标、帧号与原版逐字节一致；
-    只有 OmNom / 糖果 两处把 X/Y 换成参数，学生调用时自己填表取值 + 44。
-
-    skip_names: 要跳过的积木名集合（不创建工具箱定义，原组积木被 gc 清理）。
-                第 1 课 level=1 无泡泡，跳过「画泡泡」。
-    """
-    skip_names = skip_names or set()
-    render = find_proc(B, "render")
-    ch = children(B, render)
-    if len(ch) != 36:
-        raise SystemExit("render 直接子块 %d != 36，结构变了，停止" % len(ch))
-    # 保留「tick 计时」和「cr2d_begin 清屏」两块，其余整条链搬进工具箱
-    B[ch[1]]["next"] = None
-    calls = []
-    for ui, (name, idxs, pat) in enumerate(RENDER_UNITS):
-        first, last = ch[idxs[0] - 1], ch[idxs[-1] - 1]
-        B[last]["next"] = None
-        if name in skip_names:
-            continue  # 不创建工具箱定义，原组积木由 gc() 清理
-        argnames, argids = [], []
-        if pat:
-            argnames = ["x", "y"]
-            argids = ["tB_ax", "tB_ay"]
-            hit = 0
-            for bid in iter_group(B, first, last):
-                v = B[bid]
-                if v.get("opcode") != "cr2d_draw" or not _match_xy(B, v, pat):
-                    continue
-                ax = mk(B, "argument_reporter_string_number", bid, fields={"VALUE": ["x", None]})
-                ay = mk(B, "argument_reporter_string_number", bid, fields={"VALUE": ["y", None]})
-                v["inputs"]["X"] = [3, ax, [4, "0"]]
-                v["inputs"]["Y"] = [3, ay, [4, "0"]]
-                hit += 1
-            if hit == 0:
-                raise SystemExit("参数化 %s 失败：组内没有匹配 %s 的绘制" % (name, pat))
-        proccode = name + (" %s" * len(argnames))
-        did = nid("def")
-        pid = nid("proto")
-        B[did] = {"opcode": "procedures_definition", "next": first, "parent": None,
-                  "inputs": {"custom_block": [1, pid]}, "fields": {},
-                  "shadow": False, "topLevel": True, "x": 1240, "y": 40 + ui * 300}
-        B[pid] = {"opcode": "procedures_prototype", "next": None, "parent": did,
-                  "inputs": {}, "fields": {}, "shadow": True, "topLevel": False,
-                  "mutation": {"tagName": "mutation", "children": [], "proccode": proccode,
-                               "argumentids": json.dumps(argids),
-                               "argumentnames": json.dumps(argnames),
-                               "argumentdefaults": json.dumps([""] * len(argnames)),
-                               "warp": "false"}}
-        for an, aid in zip(argnames, argids):
-            sh = mk(B, "argument_reporter_string_number", pid, fields={"VALUE": [an, None]}, shadow=True)
-            B[pid]["inputs"][aid] = [1, sh]
-        B[first]["parent"] = did
-        calls.append((proccode, argnames, argids, pat))
-    return calls
-
-
-def fill_render(B, calls):
-    """在 render 清屏之后按顺序接上 10 只画面积木。"""
-    render = find_proc(B, "render")
-    tail = B[render]["next"]
-    while B[tail].get("next"):
-        tail = B[tail]["next"]
-    for proccode, argnames, argids, pat in calls:
-        cid = nid("call")
-        B[cid] = {"opcode": "procedures_call", "next": None, "parent": tail,
-                  "inputs": {}, "fields": {}, "shadow": False, "topLevel": False,
-                  "mutation": {"tagName": "mutation", "children": [], "proccode": proccode,
-                               "argumentids": json.dumps(argids), "warp": "false"}}
-        if pat:
-            lx, iv, ly = pat
-            B[cid]["inputs"][argids[0]] = [3, _list_item(B, cid, lx, iv), [4, "0"]]
-            B[cid]["inputs"][argids[1]] = [3, _add_woff(B, cid, ly, iv), [4, "0"]]
-        B[tail]["next"] = cid
-        tail = cid
-
-
-def gc(B):
-    """删掉搬移后没人引用的孤儿块（旧 X/Y 表达式）。"""
-    keep = set()
-    stack = [k for k, v in B.items() if isinstance(v, dict) and v.get("topLevel")]
-    while stack:
-        k = stack.pop()
-        if k in keep or not isinstance(B.get(k), dict):
-            continue
-        keep.add(k)
-        v = B[k]
-        if v.get("next"):
-            stack.append(v["next"])
-        for arr in v.get("inputs", {}).values():
-            if isinstance(arr, list):
-                for it in arr[1:]:
-                    if isinstance(it, str):
-                        stack.append(it)
-                    elif isinstance(it, list) and len(it) > 1 and isinstance(it[1], str):
-                        stack.append(it[1])
-    for k in [k for k in B if k not in keep]:
-        del B[k]
-
-
-def find_step(B):
-    for k, v in B.items():
-        if isinstance(v, dict) and v.get("opcode") == "procedures_definition":
-            proto = B[v["inputs"]["custom_block"][1]]
-            if proto.get("mutation", {}).get("proccode") == "step":
-                return k
-    raise SystemExit("找不到 step 定义")
-
-
-def children(B, def_id):
-    out = []
-    k = B[def_id].get("next")
-    while k:
-        out.append(k)
-        k = B[k].get("next")
-    return out
-
-
-def collect(B, bid, acc, stop=None):
-    stack = [bid]
-    while stack:
-        k = stack.pop()
-        while k and k != stop:
-            v = B.get(k)
-            if not isinstance(v, dict) or k in acc:
-                break
-            acc.add(k)
-            for key, arr in v.get("inputs", {}).items():
-                if isinstance(arr, list) and len(arr) > 1 and isinstance(arr[1], str) \
-                        and arr[1] in B and key in ("SUBSTACK", "SUBSTACK2"):
-                    stack.append(arr[1])
-            k = v.get("next")
 
 
 def build_one(cfg, done=False, check_only=False):
@@ -698,80 +457,37 @@ def build_one(cfg, done=False, check_only=False):
         pj = json.loads(z.read("project.json").decode("utf-8"))
         blobs = {nm: z.read(nm) for nm in names if nm != "project.json"}
 
-    g = None
-    for t in pj["targets"]:
-        if t["name"] == "Game":
-            g = t
+    # 课程封装参数：
+    #  · 非完成版：清空本课 hole 对应的 S 段定义体（step 中的调用保留）
+    #  · 第 1 课：render 图层参数化；初始版删光图层调用（任务 A 由学生接）；1_1 无泡泡层
+    course = {
+        "holes": set() if done else set(cfg["holes"]),
+        "lesson1_render": bool(cfg.get("render")),
+        "drop_render": {BUBBLE_GROUP} if cfg.get("render") and cfg.get("level") == 1 else set(),
+        "remove_render_calls": bool(cfg.get("render") and not done),
+        "focus_hole": not done,
+    }
+    info = RH.encapsulate_project(pj, course=course)
+    if info.get("skipped"):
+        raise SystemExit("第 %d 课：源单关已被封装，请先重跑 build_high.py --split：%s" % (n, src))
+
+    g = RH.game_blocks(pj)[0]
     B = g["blocks"]
-
-    # 第 1 课要把 render 拆成工具箱（本期唯一动画面的课）
-    # level=1（1_1）无泡泡：跳过「画泡泡」组，不生成该工具箱积木
-    skip = {BUBBLE_GROUP} if cfg.get("level") == 1 else set()
-    calls = refactor_render(B, skip) if cfg.get("render") else None
-    if calls and done:
-        fill_render(B, calls)
-
-    step = find_step(B)
-    ch = children(B, step)
-    if len(ch) != 14:
-        raise SystemExit("第 %d 课：step 子块数 %d != 14，结构变了，停止" % (n, len(ch)))
-
-    removed = set()
-    anchor = step
-    if not done:
-        for idx in cfg["holes"]:
-            bid = ch[idx - 1]
-            prev = None
-            for c in ch:
-                if c == bid:
-                    break
-                prev = c
-            nxt = B[bid].get("next")
-            if prev is None:
-                B[step]["next"] = nxt
-            else:
-                B[prev]["next"] = nxt
-            collect(B, bid, removed, stop=nxt)
-            # 记下注释锚点
-            anchor = prev or step
-
-    for bid in removed:
-        B.pop(bid, None)
-
-    gc(B)
-
-    # 校验没有悬空引用
-    dangling = []
-    for k, v in B.items():
-        if not isinstance(v, dict):
-            continue
-        nx = v.get("next")
-        if nx and nx not in B:
-            dangling.append((k, "next", nx))
-        for key, arr in v.get("inputs", {}).items():
-            if isinstance(arr, list) and len(arr) > 1 and isinstance(arr[1], str):
-                if arr[1] not in B and key in ("SUBSTACK", "SUBSTACK2"):
-                    dangling.append((k, key, arr[1]))
-    if dangling:
-        raise SystemExit("第 %d 课：悬空引用 %s" % (n, dangling[:5]))
 
     if not done:
         g.setdefault("comments", {})
-        # 任务 B：step 里的缺口
+        # 任务 B：挂在被清空的 S 段空定义上
         cid = "ctr_course_%d_task" % n
+        anchor = info["step_dids"][cfg["holes"][0]]["did"]
         g["comments"][cid] = {
-            "blockId": anchor, "x": 40, "y": 40, "width": 560, "height": 640,
+            "blockId": anchor, "x": 60, "y": 150, "width": 620, "height": 600,
             "minimized": False,
-            "text": HEADER % (n, cfg.get("title", ""), cfg["task"], cfg["level"]),
+            "text": HEADER % (n, cfg.get("title", ""), n, cfg["task"], cfg["level"]),
         }
         B[anchor]["comment"] = cid
-        # 任务 A：render 里的缺口
-        if calls:
-            render = find_proc(B, "render")
-            tail = render
-            while B[tail].get("next"):
-                tail = B[tail]["next"]
-            # level=1 无泡泡：注释文本去掉「画泡泡」行
+        # 任务 A：挂在 render 的 cr2d_begin 块上
+        if cfg.get("render"):
+            tail = info["render_tail"]
             task_text = render_task_text(has_bubble=(cfg.get("level") != 1))
             g["comments"]["ctr_course_%d_ui" % n] = {
                 "blockId": tail, "x": 40, "y": 800, "width": 620, "height": 720,
@@ -780,9 +496,8 @@ def build_one(cfg, done=False, check_only=False):
             B[tail]["comment"] = "ctr_course_%d_ui" % n
 
     tag = "完成版" if done else "初始版"
-    print("  第 %2d 课 1_%-2d %s 挖掉 %s → %d 块 (减 %d)"
-          % (n, cfg["level"], tag, cfg["holes"] if not done else "-",
-             len(B), len(removed)))
+    print("  第 %2d 课 1_%-2d %s 空段 %s → %d 块"
+          % (n, cfg["level"], tag, cfg["holes"] if not done else "-", len(B)))
     if check_only:
         return None
 
