@@ -185,3 +185,20 @@ footer .navnext a.dis{opacity:.4;pointer-events:none}
   pre{white-space:pre-wrap;word-break:break-word}
   a{color:#000;text-decoration:none}
 }
+
+/* 点击示意图放大查看 */
+.figure.zoomable{cursor:zoom-in;transition:border-color .15s,box-shadow .15s}
+.figure.zoomable:hover,.figure.zoomable:focus-visible{border-color:#d4a64a;box-shadow:0 6px 20px rgba(90,60,10,.14);outline:none}
+.figure.zoomable .svg-wrap{position:relative}
+.figure.zoomable .svg-wrap::after{content:"点击放大";position:absolute;right:8px;bottom:8px;background:rgba(40,25,10,.62);color:#fff;font-size:11px;line-height:1;padding:4px 8px;border-radius:999px;pointer-events:none;opacity:.85}
+.figure.wide .svg-wrap{max-width:900px}
+body.lightbox-on{overflow:hidden}
+.lightbox{position:fixed;inset:0;z-index:99999;background:rgba(20,14,6,.88);display:none;align-items:center;justify-content:center;flex-direction:column;padding:18px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox-body{display:flex;align-items:center;justify-content:center;max-width:96vw;max-height:88vh;cursor:default}
+.lightbox-body svg{border-radius:10px;background:#fffaf0;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.lightbox-body img{border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.lightbox-cap{color:#fff7e0;font-size:14px;line-height:1.6;max-width:min(92vw,900px);margin-top:12px;text-align:center;cursor:default}
+.lightbox-close{position:fixed;top:12px;right:16px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:28px;line-height:36px;cursor:pointer;z-index:100000}
+.lightbox-close:hover{background:rgba(255,255,255,.32)}
+@media print{.lightbox{display:none!important}}

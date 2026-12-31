@@ -3,29 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第 10 课 · 一块积木决定两条链路 ｜《割绳子》TurboWarp 12 节课</title>
+<title>第 10 课 · 自动挂绳：一块积木管两件事 ｜《割绳子》TurboWarp 12 节课</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23a3b511'/></svg>">
 <link rel="stylesheet" href="lesson.css">
 </head>
 <body data-lesson="10">
 <aside id="sidebar">
   <div class="brand"><i class="ico ico-candy"></i>割绳子 · 12 节课
-    <small>第 10 课 · 共享变量</small>
+    <small>第 10 课 · 自动挂绳</small>
   </div>
   <nav>
 <div class="grp">12 节课 · 每课一关</div>
 <a class="" href="l1.html"><b>第 1 课</b> · 搭画面 + 星星</a>
-<a class="" href="l2.html"><b>第 2 课</b> · 切绳判定</a>
-<a class="" href="l3.html"><b>第 3 课</b> · 绳长上限</a>
-<a class="" href="l4.html"><b>第 4 课</b> · 积分与松弛</a>
-<a class="" href="l5.html"><b>第 5 课</b> · 泡泡吸附</a>
-<a class="" href="l6.html"><b>第 6 课</b> · 戳破时机</a>
-<a class="" href="l7.html"><b>第 7 课</b> · 输赢判定</a>
-<a class="" href="l8.html"><b>第 8 课</b> · 泡泡跟随</a>
-<a class="" href="l9.html"><b>第 9 课</b> · 张嘴动画</a>
-<a class="active" href="l10.html"><b>第 10 课</b> · 共享变量</a>
+<a class="" href="l2.html"><b>第 2 课</b> · 切断绳子</a>
+<a class="" href="l3.html"><b>第 3 课</b> · 绳子拉不长</a>
+<a class="" href="l4.html"><b>第 4 课</b> · 绳子怎么晃</a>
+<a class="" href="l5.html"><b>第 5 课</b> · 泡泡吸糖果</a>
+<a class="" href="l6.html"><b>第 6 课</b> · 戳破泡泡</a>
+<a class="" href="l7.html"><b>第 7 课</b> · 吃糖过关</a>
+<a class="" href="l8.html"><b>第 8 课</b> · 泡泡跟着走</a>
+<a class="" href="l9.html"><b>第 9 课</b> · Om Nom 张嘴</a>
+<a class="active" href="l10.html"><b>第 10 课</b> · 自动挂绳</a>
 <a class="" href="l11.html"><b>第 11 课</b> · 自由改造</a>
-<a class="" href="l12.html"><b>第 12 课</b> · 展评回顾</a>
+<a class="" href="l12.html"><b>第 12 课</b> · 展示与回顾</a>
   <div class="grp">工具手册</div>
   <a href="blocks.html">积木手册（扩展 + 自制积木）</a>
   </nav>
@@ -41,71 +41,208 @@
 <main>
 <div class="lessonbar no-print">
   <a href="index.html">← 返回课程目录</a>
-  <span class="mid">第 10 课 / 共 12 课 · 一块积木决定两条链路</span>
+  <span class="mid">第 10 课 / 共 12 课 · 自动挂绳：一块积木管两件事</span>
   <span><a href="l9.html">← 第 9 课</a> &nbsp; <a href="l11.html">第 11 课 →</a></span>
 </div>
 <section class="hero">
-  <div class="kicker">第 10 课 · 90 分钟 · 耦合与机关</div>
-  <h1>一块积木决定两条链路</h1>
-  <p>cd2 只有一行赋值，却被「张嘴」和「胜负」同时读取。补完它整关才活。本关真正的机关是原版的「自动绳」：3 个 radius=45 的挂钩，糖果进入范围（radius+15=60）才自动挂绳。</p>
-  <div class="pills"><span class="pill">关卡 1-10 · 4 个挂钩（3 自动）· radius=45</span><span class="pill">缺口：S12 目标距离cd2【学生·第10课】（1 块，空定义）</span><span class="pill">机关 = 自动绳触发圈</span></div>
+  <div class="kicker">第 10 课 · 90 分钟 · 自动挂绳 + 一颗糖果的距离</div>
+  <h1>自动挂绳：一块积木管两件事</h1>
+  <p>这一课有两件事要做。第一件（<b>任务 A，限时 5 分钟</b>）：补上一块叫 <code class="inline">cd2</code> 的积木，它算的是「糖果离 Om Nom 有多远」。这个数算好以后，「Om Nom 张不张嘴」和「过没过关」两处都要用它；<code class="inline">cd2</code> 要是留着上一次的旧数，Om Nom 就不会按距离张嘴，糖果进了嘴也可能不算过关。第二件（<b>任务 B、C</b>）：读懂 1-10 最有趣的机关——原版的「自动绳」。1-10 里有 3 个挂钩写着 <code class="inline">radius=45</code>：开局它们不挂绳，只显示挂钩和一个半径 45 的虚线光圈；糖果靠近到 60（45+15）以内，绳子才会自动长出来挂住糖果；挂上以后光圈慢慢淡出，淡完这根挂钩就变成普通挂钩，切断了也不会再长绳。第 4 个挂钩是普通固定挂钩，开局就挂着绳。</p>
+  <div class="pills"><span class="pill">关卡 1-10 · 4 个挂钩（3 个自动绳）· radius=45</span><span class="pill">任务 A 缺口：S12 目标距离cd2【学生·第10课】（1 块积木，里面空着）</span><span class="pill">机关 = 自动绳（靠近 60 才挂绳）</span></div>
 </section><section class="page" id="goal">
   <h2 class="sec-title">一、本课保底目标（人人必达）</h2>
-<div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li>打开 <b>ctr_course_1_10.sb3</b>：1-10 有 3 个 radius=45 的<b>自动绳</b>挂钩 + 1 个普通固定挂钩；</li><li><b>A（限时 5 分钟）</b>在 S12 空积木里补齐 <code class='inline'>cd2</code>（原 step 第 12 段）：不补，cd2 读到的是星星循环/切绳检测留下的旧值，OmNom 不按距离张嘴、进嘴也可能不过关；</li><li><b>B（读懂）</b>打开 <code class='inline'>frame02·自动绳靠近抓取【框架】</code> 读「原版自动绳」注释段：触发条件 radius+15=60、光圈淡出、rope_get 音效；</li><li><b>C（改参数对照）</b>每次只改一处：触发余量 15→30、淡出速度 0.05→0.01、光圈 autoRad 45→20/70；</li><li>全部做完：3 个自动挂钩带虚线圈，切掉固定绳后糖果下落会被自动绳接住，再依次切绳甩进 OmNom。</li></ol></div>
+<div class="card"><p><b>下课前 5 分钟，对着这张清单，做到一条就打一个勾：</b></p><ol>
+<li>打开 <b>ctr_course_1_10.sb3</b>：弹出提示时先勾 <b>Run without sandbox</b>，再点 <b>Allow</b>；舞台是 480×852 的竖屏就对了；1-10 有 4 个挂钩，其中 <b>3 个是 radius=45 的自动绳挂钩</b>，还有 <b>1 个普通固定挂钩</b>；</li>
+<li><b>A（限时 5 分钟）</b>：在 S12 空积木里补齐 <code class='inline'>cd2</code>（原来是 step 的第 12 段）。不补的话，<code class='inline'>cd2</code> 读到的是星星循环、切绳检查留下的旧数，Om Nom 不按距离张嘴、糖果进嘴也可能不过关；</li>
+<li><b>B（读懂）</b>：打开 <code class='inline'>frame02·自动绳靠近抓取【框架】</code>，读注释「原版自动绳」那一段：什么时候挂绳（触发条件 45+15=60）、光圈怎么淡出、挂上时播放 <code class='inline'>rope_get</code> 声音；</li>
+<li><b>C（改参数对照）</b>：每次只改一处：触发余量 15→30、淡出速度 0.05→0.01、光圈 autoRad 45→20 或 70；</li>
+<li>全部做完：点绿旗后 3 个自动挂钩带着橙黄虚线光圈；切掉固定绳，糖果下落会被自动绳接住；再依次切绳，把糖果甩进 Om Nom。</li></ol></div>
+<div class="card">
+<h4 style="margin-top:0">三分钟认识这一课：cd2 和自动绳</h4>
+<ul>
+<li><b>一块积木管两件事：</b><code class="inline">cd2</code> 里存的是「糖果离 Om Nom 距离的平方」。后面「Om Nom 张不张嘴」（第 13 段）和「过没过关」（第 14 段）都要读它。它就像黑板上写的一个数：擦掉没写，两处都会读到以前的旧数，所以一起出错。</li>
+<li><b>为什么存「距离的平方」不开根号：</b>后面会用到「100×100=10000」和「30×30=900」。距离平方小于 10000 就是离 Om Nom 不到 100，Om Nom 会张嘴；小于 900 就是进嘴了（不到 30）。只比大小，不用开根号，算起来简单也不容易错。</li>
+<li><b>自动绳是什么：</b>1-10 的前 3 个挂钩是自动绳（<code class="inline">radius=45</code>）。<b>开局它们不挂绳</b>，画面上只有一个挂钩和一个半径 45 的虚线光圈；<b>糖果靠近到 60（45+15）以内</b>，绳子才会马上长出来挂住糖果；<b>挂上以后</b>光圈一点点变淡，淡完就变成普通挂钩，切断以后不会再长出新绳。第 4 个挂钩（<code class="inline">autoRad=0</code>）是普通固定挂钩，开局就挂着绳。</li>
+<li><b>radius=45 不是转盘半径：</b>它不是让糖果绕着转的圆盘，而是自动绳的「触发距离」。判断挂不挂绳时用的是 <code class="inline">(autoRad + 15)²</code>，也就是 <code class="inline">60²</code>。</li>
+</ul>
+</div>
 </section><section class="page" id="dl">
   <h2 class="sec-title">二、本课文件（点这里下载，不用去汇总页找）</h2>
 
 <div class="grid2">
   <div class="card">
     <h4 style="margin-top:0">① 初始文件（上课用这个）</h4>
-    <p class="small">素材、关卡数据、渲染、HUD、音效全部就位，<b>只缺本课那一小段逻辑</b>。缺口处挂着一条中文注释。</p>
+    <p class="small">图片素材、关卡数据、画面、左上角星星格子、声音全都已经准备好了，<b>只缺本课那一小段积木</b>：<code class="inline">S12</code> 里面是空的。空着的地方挂着一条中文注释。</p>
     <p><a class="dlbtn" href="../build/high/course/ctr_course_1_10.sb3" download>下载 ctr_course_1_10.sb3</a></p>
     <p class="small mono">../build/high/course/ctr_course_1_10.sb3</p>
   </div>
   <div class="card">
     <h4 style="margin-top:0">② 完成文件（对照用）</h4>
-    <p class="small">本关的<b>完整可通关版</b>，逻辑与原版一致。用来对照你自己写的那段，也用来演示「应该长什么样」。</p>
+    <p class="small">这是本关的<b>完整答案版</b>，玩法和原版一样。你可以拿它对照自己写的那一块，也可以看看「做完应该长什么样」。</p>
     <p><a class="dlbtn alt" href="../build/high/levels/ctr_high_1_10.sb3" download>下载 ctr_high_1_10.sb3</a></p>
     <p class="small mono">../build/high/levels/ctr_high_1_10.sb3</p>
   </div>
 </div>
 <p class="small">机房里更省事：浏览器打开课件站首页 →「<a href="download.html" target="_blank" rel="noopener">课堂文件下载</a>」，
 按课号点一下就下来，老师不用挨个传文件。</p>
-<div class="callout tip"><span class="ct">两个文件怎么配合</span>A 只有 1 块（5 分钟），主体是 B/C 的「读懂自动绳 + 改参数对照」；完成版 1-10 就是原版自动绳玩法的对照。</div>
+<div class="callout tip"><span class="ct">两个文件怎么用</span>初始文件里任务 A 只有 1 块（5 分钟）；这节课的主体是任务 B、C 的「读懂自动绳 + 改参数对照」。完成版 1-10 就是原版自动绳玩法的对照。</div>
 <div class="card"><ol>
-  <li>装 <b>TurboWarp 桌面版</b>（离线可用），或直接用浏览器打开 turbowarp.org；</li>
-  <li>把 sb3 文件拖进窗口（或「文件 → 从电脑中载入」）；</li>
-  <li>第一次会弹出 <b>Extension Security</b> 提示 —— 这个工程用了自制扩展 <code class="inline">cr2d</code>（Canvas2D 渲染），
-      必须勾选 <b>Run without sandbox</b> 再点 <b>Allow</b>，否则舞台是黑的；</li>
-  <li>点绿旗。舞台比例 <b>480×852</b>，看着是竖屏就对了。</li>
+  <li>装好 <b>TurboWarp 桌面版</b>（不用联网也能用），或者直接用浏览器打开 turbowarp.org；</li>
+  <li>把 sb3 文件拖进窗口（也可以点「文件 → 从电脑中载入」）；</li>
+  <li>第一次打开会弹出 <b>Extension Security</b>（扩展安全）提示——这个工程用了自己加的画画扩展 <code class="inline">cr2d</code>，
+      必须勾选 <b>Run without sandbox</b>，再点 <b>Allow</b>，不然舞台会黑屏；</li>
+  <li>点绿旗。舞台是 <b>480×852</b> 的竖屏，看到竖屏就对了。</li>
 </ol></div>
 
 </section><section class="page" id="data">
-  <h2 class="sec-title">三、本关数据（工程里的真值，不是估算）</h2>
+  <h2 class="sec-title">三、这一关的数据（都是工程里真实的数据，不是随便估的）</h2>
 
 <figure class="figure"><div class="svg-wrap"><svg viewBox="0 0 320 480" role="img" aria-label="第 10 关真实绳链几何"><rect x="0" y="0" width="320" height="480" rx="12" fill="#f7e9cd" stroke="#d8c39a" stroke-width="2"/><line x1="32" y1="0" x2="32" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="64" y1="0" x2="64" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="96" y1="0" x2="96" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="128" y1="0" x2="128" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="160" y1="0" x2="160" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="192" y1="0" x2="192" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="224" y1="0" x2="224" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="256" y1="0" x2="256" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="288" y1="0" x2="288" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="32" x2="320" y2="32" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="64" x2="320" y2="64" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="96" x2="320" y2="96" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="128" x2="320" y2="128" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="160" x2="320" y2="160" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="192" x2="320" y2="192" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="224" x2="320" y2="224" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="256" x2="320" y2="256" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="288" x2="320" y2="288" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="320" x2="320" y2="320" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="352" x2="320" y2="352" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="384" x2="320" y2="384" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="416" x2="320" y2="416" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="448" x2="320" y2="448" stroke="#e7d6b3" stroke-width="1"/><polyline points="88.0,189.0 78.2,173.2 68.4,157.4 58.6,141.6 48.8,125.8 216.0,352.0" fill="none" stroke="#a9744f" stroke-width="2.4"/><circle cx="78.2" cy="173.2" r="2.2" fill="#c08a62"/><circle cx="68.4" cy="157.4" r="2.2" fill="#c08a62"/><circle cx="58.6" cy="141.6" r="2.2" fill="#c08a62"/><circle cx="48.8" cy="125.8" r="2.2" fill="#c08a62"/><polyline points="216.0,352.0 180.6,303.6 145.2,255.2 109.8,206.8 74.4,158.4 152.0,270.0" fill="none" stroke="#a9744f" stroke-width="2.4"/><circle cx="180.6" cy="303.6" r="2.2" fill="#c08a62"/><circle cx="145.2" cy="255.2" r="2.2" fill="#c08a62"/><circle cx="109.8" cy="206.8" r="2.2" fill="#c08a62"/><circle cx="74.4" cy="158.4" r="2.2" fill="#c08a62"/><polyline points="152.0,270.0 129.4,238.0 106.8,206.0 84.2,174.0 61.6,142.0 42.0,43.0" fill="none" stroke="#a9744f" stroke-width="2.4"/><circle cx="129.4" cy="238.0" r="2.2" fill="#c08a62"/><circle cx="106.8" cy="206.0" r="2.2" fill="#c08a62"/><circle cx="84.2" cy="174.0" r="2.2" fill="#c08a62"/><circle cx="61.6" cy="142.0" r="2.2" fill="#c08a62"/><polyline points="42.0,43.0 41.0,65.3 40.0,87.7 39.0,110.0" fill="none" stroke="#a9744f" stroke-width="2.4"/><circle cx="41.0" cy="65.3" r="2.2" fill="#c08a62"/><circle cx="40.0" cy="87.7" r="2.2" fill="#c08a62"/><polygon points="84.0,259.0 86.8,266.1 94.5,266.6 88.6,271.5 90.5,278.9 84.0,274.8 77.5,278.9 79.4,271.5 73.5,266.6 81.2,266.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><polygon points="204.0,421.0 206.8,428.1 214.5,428.6 208.6,433.5 210.5,440.9 204.0,436.8 197.5,440.9 199.4,433.5 193.5,428.6 201.2,428.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><polygon points="148.0,343.0 150.8,350.1 158.5,350.6 152.6,355.5 154.5,362.9 148.0,358.8 141.5,362.9 143.4,355.5 137.5,350.6 145.2,350.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><ellipse cx="264" cy="430" rx="19" ry="14" fill="#a3b511" stroke="#6d7d08" stroke-width="2"/><circle cx="258" cy="425" r="3.2" fill="#fffdf5"/><circle cx="258" cy="425" r="1.5" fill="#3a2510"/><circle cx="270" cy="425" r="3.2" fill="#fffdf5"/><circle cx="270" cy="425" r="1.5" fill="#3a2510"/><circle cx="88" cy="189" r="7" fill="#fffdf5" stroke="#8a5528" stroke-width="2.2"/><circle cx="88" cy="189" r="1.8" fill="#8a5528"/><text x="88" y="178" font-size="9" fill="#8a5528" text-anchor="middle">1</text><circle cx="216" cy="352" r="7" fill="#fffdf5" stroke="#8a5528" stroke-width="2.2"/><circle cx="216" cy="352" r="1.8" fill="#8a5528"/><text x="216" y="341" font-size="9" fill="#8a5528" text-anchor="middle">2</text><circle cx="152" cy="270" r="7" fill="#fffdf5" stroke="#8a5528" stroke-width="2.2"/><circle cx="152" cy="270" r="1.8" fill="#8a5528"/><text x="152" y="259" font-size="9" fill="#8a5528" text-anchor="middle">3</text><circle cx="42" cy="43" r="7" fill="#fffdf5" stroke="#8a5528" stroke-width="2.2"/><circle cx="42" cy="43" r="1.8" fill="#8a5528"/><text x="42" y="32" font-size="9" fill="#8a5528" text-anchor="middle">4</text><circle cx="39" cy="110" r="9.5" fill="#e0294a" stroke="#a81b34" stroke-width="2"/><circle cx="36" cy="107" r="3" fill="rgba(255,255,255,.6)"/></svg></div>
-<figcaption>第 10 关（1-10）的<b>锚点与关卡分布</b>：圆点=挂钩（编号 1~4，其中 1~3 是 radius=45 的自动绳挂钩、4 是固定挂钩），红球=糖果，黄星=星星。自动绳开局不挂出，糖果进入半径 60 设计px 内才动态生成绳。设计坐标 320×480，y 向下。</figcaption></figure>
-<table class="tb "><thead><tr><th>物件</th><th>设计坐标</th><th>在哪张列表的第几项</th><th>说明</th></tr></thead><tbody><tr><td>糖果（尾点）</td><td>(39.0, 110.0)</td><td>initPX/initPY 第 13 项</td><td>整条链的最后一个点，所有物理都作用在它身上</td></tr><tr><td>挂钩 1（自动绳）</td><td>(88.0, 189.0)</td><td>initPX/initPY 第 1 项</td><td>autoRad=45；开局 ropeActive=0 不挂绳，糖果进入 60px 内生成绳（3 节点 3 段约束，rest 30×3）</td></tr><tr><td>挂钩 2（自动绳）</td><td>(216.0, 352.0)</td><td>initPX/initPY 第 4 项</td><td>autoRad=45；同上，动态挂绳</td></tr><tr><td>挂钩 3（自动绳）</td><td>(152.0, 270.0)</td><td>initPX/initPY 第 7 项</td><td>autoRad=45；同上，动态挂绳</td></tr><tr><td>挂钩 4（固定）</td><td>(42.0, 43.0)</td><td>initPX/initPY 第 10 项</td><td>autoRad=0；普通固定挂钩，开局已挂绳（3 节点 3 段约束，rest 30/30/20）</td></tr><tr><td>星星 1</td><td>(84, 270)</td><td>starX/starY 第 1 项</td><td>吃到得 ★；上下浮动 ±3 设计px</td></tr><tr><td>星星 2</td><td>(204, 432)</td><td>starX/starY 第 2 项</td><td>吃到得 ★；上下浮动 ±3 设计px</td></tr><tr><td>星星 3</td><td>(148, 354)</td><td>starX/starY 第 3 项</td><td>吃到得 ★；上下浮动 ±3 设计px</td></tr><tr><td>Om Nom</td><td>(264.0, 430.0)</td><td>targetX/targetY 第 1 项</td><td>进嘴判定 30、张嘴 100（设计px）</td></tr><tr><td>绳结构</td><td>—</td><td>rStart/rN/rC0/rConLast 第 1~4 项</td><td>点 1~13，约束 1~12，共 13 个点 / 12 条约束（自动绳的链节点在挂绳时按当前糖果位置重排）</td></tr></tbody></table>
-<div class="callout orig"><span class="ct">舞台 480×852 与设计坐标 320×480 的关系</span>工程里的所有坐标都是 <b>320×480 设计坐标</b>（与原版 iPhone 5 一致）；cr2d 扩展绘制时整体乘 <b>1.5</b>，所以舞台是 480×852。<b>你改的是列表里的设计坐标，不用自己乘 1.5</b>——乘 1.5 是渲染层的事。</div>
-<div class="callout tip"><span class="ct">这几张列表在哪看</span>点 <b>Stage</b> 角色 → 变量分类里勾选 <code class='inline'>initPX</code>、<code class='inline'>initPY</code>、<code class='inline'>cRest</code>、<code class='inline'>starX/starY</code> 等列表，编辑器上就会出现列表监视器，可以直接看到每一关的数据切片。单关工程里只有 1 关的数据，所以项号从 1 开始。</div>
+<figcaption>第 10 关（1-10）的<b>挂钩、糖果和星星位置</b>：圆点=挂钩（编号 1~4，其中 1~3 是 radius=45 的自动绳挂钩、4 是固定挂钩），红球=糖果，黄星=星星。自动绳开局不挂绳，糖果进入半径 60（45+15）设计像素以内才把绳子长出来。关卡坐标按 320×480 来记：原点在左上角，y 往下变大。</figcaption></figure>
+<table class="tb "><thead><tr><th>物件</th><th>关卡里的坐标</th><th>在哪张列表的第几项</th><th>说明</th></tr></thead><tbody><tr><td>糖果（尾巴点）</td><td>(39.0, 110.0)</td><td>initPX/initPY 第 13 项</td><td>整条绳最后的那一个点，糖果就挂在这里，糖果的位置怎么变全都看它</td></tr><tr><td>挂钩 1（自动绳）</td><td>(88.0, 189.0)</td><td>initPX/initPY 第 1 项</td><td>autoRad=45；开局 ropeActive=0 不挂绳，糖果进到 60px 以内才挂绳（3 个点、3 小段，每小段最多 30，rest 30×3）</td></tr><tr><td>挂钩 2（自动绳）</td><td>(216.0, 352.0)</td><td>initPX/initPY 第 4 项</td><td>autoRad=45；同上，糖果靠近才挂绳</td></tr><tr><td>挂钩 3（自动绳）</td><td>(152.0, 270.0)</td><td>initPX/initPY 第 7 项</td><td>autoRad=45；同上，糖果靠近才挂绳</td></tr><tr><td>挂钩 4（固定）</td><td>(42.0, 43.0)</td><td>initPX/initPY 第 10 项</td><td>autoRad=0；普通固定挂钩，开局就已经挂着绳（3 个点、3 小段，rest 30/30/20）</td></tr><tr><td>星星 1</td><td>(84, 270)</td><td>starX/starY 第 1 项</td><td>糖果碰到它就得到一颗 ★；它会上下轻轻飘 ±3（设计像素）</td></tr><tr><td>星星 2</td><td>(204, 432)</td><td>starX/starY 第 2 项</td><td>糖果碰到它就得到一颗 ★；它会上下轻轻飘 ±3（设计像素）</td></tr><tr><td>星星 3</td><td>(148, 354)</td><td>starX/starY 第 3 项</td><td>糖果碰到它就得到一颗 ★；它会上下轻轻飘 ±3（设计像素）</td></tr><tr><td>Om Nom</td><td>(264.0, 430.0)</td><td>targetX/targetY 第 1 项</td><td>嘴巴的位置：糖果离它 30 以内算进嘴，离它 100 以内会靠近张嘴（设计像素）</td></tr><tr><td>绳结构</td><td>—</td><td>rStart/rN/rC0/rConLast 第 1~4 项</td><td>点 1~13，小段 1~12，一共 13 个点 / 12 小段（自动绳挂绳的时候，会按糖果当时的位置重新排好这根绳的点）</td></tr></tbody></table>
+<div class="callout warn"><span class="ct">先记牢：这个游戏的坐标和 Scratch 里的不一样</span>
+本工程关卡列表里的数字是 <b>320×480</b> 的坐标：<b>原点 (0,0) 在左上角</b>，x 往右变大，<b>y 往下变大</b>（越往下数字越大）。<br>
+cr2d 画图用的是 <b>320×568</b> 的画布，比 320×480 上下各多留 44，所以画图时 y 要写成 <b>y + 44</b>。<br>
+舞台显示出来是 <b>480×852</b>，这是 cr2d 自动乘了 <b>1.5</b>，<b>不用你自己算</b>。<br>
+你在 Scratch 课里学的默认坐标是「原点在正中间、y 向上」，<b>和这一套不能混着用</b>；本工程画图全部交给 cr2d，用的是上面这套坐标。</div>
+
+<details style="margin:14px 0"><summary style="cursor:pointer;font-weight:700">忘了坐标换算？点开看图复习</summary>
+<figure class="figure wide"><div class="svg-wrap"><img src="figures/coord_space.png" alt="Scratch 默认坐标系与本游戏关卡数据坐标系对比" style="width:100%;height:auto;display:block;border-radius:10px"></div><figcaption>图 A：Scratch 默认坐标（中心原点、y 向上）与本游戏关卡列表坐标（左上角原点、y 向下）完全不同。</figcaption></figure>
+<figure class="figure wide"><div class="svg-wrap"><img src="figures/coord_chain.png" alt="从关卡列表坐标到 cr2d 画布和舞台像素的换算" style="width:100%;height:auto;display:block;border-radius:10px"></div><figcaption>图 B：列表 (x, y) → cr2d 绘制 (x, y + 44) → 舞台像素 (x×1.5, (y+44)×1.5)。</figcaption></figure>
+</details>
+
+<div class="callout orig"><span class="ct">舞台 480×852 和列表里的 320×480 是什么关系</span>工程里的坐标都是 <b>320×480 关卡坐标</b>（和原版 iPhone 5 一样）；cr2d 画图时会整体乘 <b>1.5</b>，所以舞台是 480×852。<b>你改的是列表里的坐标，不用自己乘 1.5</b>——放大是画图积木自动做的。</div>
+<div class="callout tip"><span class="ct">这几张列表在哪看</span>左边角色区只有 <b>Game</b> 和 <b>Hint</b> 两个角色；<b>舞台（Stage）不是角色</b>，它是编辑器<b>右下角的舞台缩略图</b>，所有变量和列表都放在舞台里。点一下右下角的<b>舞台缩略图</b> → 在「变量」分类里勾选 <code class='inline'>initPX</code>、<code class='inline'>initPY</code>、<code class='inline'>cRest</code>、<code class='inline'>starX/starY</code> 等列表，编辑器上就会出现列表小窗口（列表监视器），可以直接看到这一关的数据。单关工程里只有 1 关的数据，所以项号从 1 开始数。</div>
 
 </section><section class="page" id="where">
-  <h2 class="sec-title">四、缺口在哪（这段代码写到哪里）</h2>
+  <h2 class="sec-title">四、缺口在哪（任务 A 写 cd2，任务 B、C 读自动绳）</h2>
 
 <div class="card">
-  <p><b>你的代码写在哪？</b>只有三个定位步骤，记住这一条路径，12 节课都一样：</p>
+  <p><b>你的代码写在哪？</b>三步就能找到，12 节课都是这样找：</p>
   <ol>
-    <li>左侧角色列表，点 <b>Game</b>（整个游戏只有 3 个角色：Stage / Game / Hint）；</li>
-    <li>打开工程后，视野左上角就是本课要写的空自制积木 <b><code class="inline">S12·目标距离cd2【学生·第10课】</code></b>，黄色任务注释挂在 define 上，代码直接写在帽块下方；</li>
-    <li>如果拖动过视图找不到它：在左侧「自制积木」分类里找带 <b>【学生·第10课】</b> 标签的粉色 define（也可按 <code class="inline">Ctrl+F</code> 搜 <code class="inline">S12</code> 或「学生·第10课」）。<b>step 定义里对 S12 的调用保留着，不要删调用。</b></li>
+    <li>左边角色区里点 <b>Game</b>（左边只有 <b>Game</b> 和 <b>Hint</b> 两个角色；右下角的<b>舞台 Stage 不是角色</b>）；</li>
+    <li>打开工程后，视野左上角就是本课要写的空自制积木 <b><code class="inline">S12·目标距离cd2【学生·第10课】</code></b>，上面挂着一条黄色的任务注释，积木就直接搭在这块粉色「帽子」下面；</li>
+    <li>如果拖动过视图、找不到它了：在左边「自制积木」分类里找带 <b>【学生·第10课】</b> 标签的粉色积木（也可以按 <code class="inline">Ctrl+F</code> 搜 <code class="inline">S12</code> 或「学生·第10课」）。<b>step 里面调用 S12 的那一块已经留着了，不要删掉它。</b></li>
   </ol>
-  <p>被挖空的是独立自制积木 <b><code class="inline">S12·目标距离cd2【学生·第10课】</code></b>（原 step 的第 12 段 · 目标距离 cd2，只有 1 块）。现在的 <code class="inline">step</code> 定义只按顺序保留 S01..S14 共 14 个调用；下表的「段」号就是积木名开头的 S 编号，对照如下：</p>
-  <table class="tb "><thead><tr><th>段</th><th>积木形态</th><th>块数</th><th>这一段在做什么</th><th></th></tr></thead><tbody><tr><td>1</td><td>repeat 2</td><td>39</td><td>Verlet 积分 + 30 轮松弛</td><td></td></tr><tr><td>2</td><td>if</td><td>14</td><td>径向约束（锚点→第 j 点 ≤ j×31.5）</td><td></td></tr><tr><td>3</td><td>if</td><td>6</td><td>泡泡吸附</td><td></td></tr><tr><td>4</td><td>if</td><td>3</td><td>泡泡跟随糖果（bubX/bubY 贴住糖果）</td><td></td></tr><tr><td>5</td><td>if</td><td>6</td><td>戳破泡泡</td><td></td></tr><tr><td>6</td><td>if</td><td>34</td><td>切绳判定 + 断绳处理</td><td></td></tr><tr><td>7</td><td>if/else</td><td>5</td><td>鼠标按下状态</td><td></td></tr><tr><td>8</td><td>set</td><td>1</td><td>记录 prevMX</td><td></td></tr><tr><td>9</td><td>set</td><td>1</td><td>记录 prevMY</td><td></td></tr><tr><td>10</td><td>set</td><td>1</td><td>星星计数复位</td><td></td></tr><tr><td>11</td><td>repeat 3</td><td>22</td><td>星星收集</td><td></td></tr><tr><td>12</td><td>set</td><td>1</td><td>目标距离 cd2</td><td><b style="color:#c0392b">← 本课缺口</b></td></tr><tr><td>13</td><td>if/else</td><td>19</td><td>OmNom 张嘴</td><td></td></tr><tr><td>14</td><td>if/else</td><td>24</td><td>胜负判定</td><td></td></tr></tbody></table>
+  <p>空着的就是这一块独立的自制积木 <b><code class="inline">S12·目标距离cd2【学生·第10课】</code></b>（原来是 step 的第 12 段 · 目标距离 cd2，只有 1 块积木）。现在的 <code class="inline">step</code> 里只按顺序留下 S01..S14 共 14 块调用；下表里的「段」就是积木名开头的 S 编号，对照如下：</p>
+  <table class="tb "><thead><tr><th>段</th><th>用的是哪块积木</th><th>块数</th><th>这一段在做什么</th><th></th></tr></thead><tbody><tr><td>1</td><td>重复执行 2 次</td><td>39</td><td>让糖果和绳子动起来：每小步重算 2 次，每次把绳子一段一段理顺 30 遍</td><td></td></tr><tr><td>2</td><td>如果…那么</td><td>14</td><td>绳子拉不长：从挂钩数第 j 个点，离挂钩最多 j×31.5</td><td></td></tr><tr><td>3</td><td>如果…那么</td><td>6</td><td>泡泡吸住糖果</td><td></td></tr><tr><td>4</td><td>如果…那么</td><td>3</td><td>泡泡跟着糖果走（bubX/bubY 贴在糖果上）</td><td></td></tr><tr><td>5</td><td>如果…那么</td><td>6</td><td>戳破泡泡</td><td></td></tr><tr><td>6</td><td>如果…那么</td><td>34</td><td>看看有没有切到绳子，切断了就把绳子分开</td><td></td></tr><tr><td>7</td><td>如果…否则</td><td>5</td><td>记下鼠标现在是不是按着</td><td></td></tr><tr><td>8</td><td>设为</td><td>1</td><td>记下上一次鼠标在哪个 x（prevMX）</td><td></td></tr><tr><td>9</td><td>设为</td><td>1</td><td>记下上一次鼠标在哪个 y（prevMY）</td><td></td></tr><tr><td>10</td><td>设为</td><td>1</td><td>准备开始数星星（把 si 设好）</td><td></td></tr><tr><td>11</td><td>重复执行 3 次</td><td>22</td><td>吃星星：星星上下飘、看看糖果有没有碰到、放特效、放声音</td><td></td></tr><tr><td>12</td><td>设为</td><td>1</td><td>算一算糖果离 Om Nom 有多远（记到 cd2 里）</td><td><b style="color:#c0392b">← 本课要你写</b></td></tr><tr><td>13</td><td>如果…否则</td><td>19</td><td>Om Nom 张嘴、嚼糖</td><td></td></tr><tr><td>14</td><td>如果…否则</td><td>24</td><td>看看是过关了，还是没吃到糖果</td><td></td></tr></tbody></table>
 </div>
-<div class="callout warn"><span class="ct">这一课要动两个地方</span>① <b>S12 空积木</b>（缺口，放 A 的 cd2）；② <b><code class="inline">frame02·自动绳靠近抓取【框架】</code> 积木里注释「原版自动绳」那一段</b>（放 C 的参数实验；它由主绿旗循环每帧调用，<b>不属于 step 的 S01..S14</b>，在「自制积木」分类按 <code class="inline">frame02</code> 找）。step 里的物理、泡泡、星星、胜负都不用动 —— 切绳与物理照旧工作。</div>
+<div class="callout warn"><span class="ct">这一课要动两个地方</span>① <b>S12 空积木</b>（缺口，放任务 A 的 cd2）；② <b><code class="inline">frame02·自动绳靠近抓取【框架】</code> 积木里注释「原版自动绳」那一段</b>（任务 B 读懂、任务 C 改参数；它由点绿旗后每次刷新画面都会调用的那段积木来叫，<b>不属于 step 的 S01..S14</b>，在「自制积木」分类按 <code class="inline">frame02</code> 找）。step 里让糖果和绳子动起来、泡泡、星星、胜负那几段都不用动 —— 切绳和绳子晃动照旧能玩。</div>
 
 </section><section class="page" id="code">
-  <h2 class="sec-title">五、保底代码（A 限时 5 分钟，主任务在读改自动绳）</h2>
+  <h2 class="sec-title">五、必做代码：补 cd2 + 读懂自动绳（任务 A 限时 5 分钟，B、C 是主任务）</h2>
+  <div class="card">
+    <p style="margin-top:0"><b>这一课的任务分三块：</b></p>
+    <ul>
+      <li><b>任务 A（限时 5 分钟，人人必做）</b>：在 <code class="inline">S12·目标距离cd2【学生·第10课】</code> 里补 1 块 <code class="inline">cd2</code>，算「糖果离 Om Nom 有多远」；</li>
+      <li><b>任务 B（主任务，读懂）</b>：在 <code class="inline">frame02·自动绳靠近抓取【框架】</code> 里，照着「原版自动绳」那段一块一块读懂 1-10 的自动绳机关；</li>
+      <li><b>任务 C（改参数对照）</b>：在任务 B 那段里每次只改一个数字，改完玩 3 次，看看手感怎么变。</li>
+    </ul>
+    <p><b>写在哪：</b>左边点 <b>Game</b>；任务 A 在 <code class="inline">S12·目标距离cd2【学生·第10课】</code>；任务 B、C 在左边「自制积木」分类里按 <code class="inline">frame02</code> 找 <code class="inline">frame02·自动绳靠近抓取【框架】</code>。</p>
+    <p><b>为什么不要一口气抄完？</b><code class="inline">cd2</code> 虽然只有 1 块，可是里面要拼「横着差多少的平方 + 竖着差多少的平方」；自动绳那段也要分「什么时候看 → 看哪一根 → 已经挂上怎么办 → 还没挂上怎么办」。我们一步一步来，每做完一步就停下来检查，哪一步错了马上能发现。</p>
+    <p class="small" style="margin-bottom:0"><b>先认识一下会用到的名字：</b><code class="inline">pX / pY</code> = 绳子上每个点的位置，第 <code class="inline">tailIdx</code> 项就是糖果；<code class="inline">targetX / targetY</code> = Om Nom 嘴巴的位置，第 <code class="inline">level</code> 项才是本关的；<code class="inline">cd2</code> = 糖果和 Om Nom 之间距离的平方；<code class="inline">paused</code> = 1 是暂停、0 是正常玩；<code class="inline">state</code> = 0 是正在玩，别的数表示过关或失败；<code class="inline">r0 / ropeCount</code> = 本关第一根绳的编号、一共有几根绳；<code class="inline">ri</code> = 现在看第几根绳；<code class="inline">autoRad</code> = 自动绳的触发半径（0 就是普通挂钩）；<code class="inline">autoAlpha</code> = 光圈现在有多明显（1 最亮，0 看不见）；<code class="inline">ropeActive</code> = 这根自动绳有没有挂上（0 没挂，1 挂上了）；<code class="inline">rDiv</code> = 挂绳时把绳子的点按什么比例排开；<code class="inline">cOn</code> = 每一小段绳有没有打开。<b>这些变量和列表工程里都已经建好了，直接用，不要自己新建。</b></p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 1 步（任务 A）：先拼出「横着差多少的平方」</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>((pX 的第 (tailIdx) 项) - (targetX 的第 (level) 项)) * ((pX 的第 (tailIdx) 项) - (targetX 的第 (level) 项))</code></pre></div>
+    <p><b>为什么这样做：</b><br>
+    ① 糖果的横坐标是 <code class="inline">pX 的第 tailIdx 项</code>，Om Nom 的横坐标是 <code class="inline">targetX 的第 level 项</code>，两个一减，就是「糖果往右（或往左）比 Om Nom 差了多少」；<br>
+    ② 「平方」就是一个数乘它自己。把一个差自己乘自己，得到的是「横着差的平方」；<br>
+    ③ 为什么要用 <code class="inline">第 level 项</code>，不写死第 1 项？因为 <code class="inline">targetX</code> 是整包所有关卡共用的一张列表，单关版里 <code class="inline">level</code> 是 1，整包版里每一关不一样。写死第 1 项，换一关就会算错。</p>
+    <p class="small"><b>做完检查：</b>看这一长串，减号前面和减号后面是不是一模一样（都是 <code class="inline">pX 的第 tailIdx 项 减 targetX 的第 level 项</code>），中间是「乘」。不要拼成「横坐标减纵坐标」。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 2 步（任务 A）：拼出「竖着差多少的平方」，和横的一起放进 cd2</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>将 [cd2 v] 设为 ((((pX 的第 (tailIdx) 项) - (targetX 的第 (level) 项)) * ((pX 的第 (tailIdx) 项) - (targetX 的第 (level) 项)))
+               + (((pY 的第 (tailIdx) 项) - (targetY 的第 (level) 项)) * ((pY 的第 (tailIdx) 项) - (targetY 的第 (level) 项))))</code></pre></div>
+    <p><b>为什么这样做：</b><br>
+    ① 竖着差多少，也是同样的办法：<code class="inline">pY 的第 tailIdx 项</code> 减 <code class="inline">targetY 的第 level 项</code>，再自己乘自己；<br>
+    ② 横着差的平方 + 竖着差的平方，就是糖果到 Om Nom 距离的平方（和数学课上的勾股定理一样），把它存进 <code class="inline">cd2</code>；<br>
+    ③ 为什么不开根号？后面判断「离 Om Nom 不到 100」用的是 <code class="inline">cd2 &lt; 10000</code>（100×100），判断「进嘴（不到 30）」用的是 <code class="inline">cd2 &lt; 900</code>（30×30），只比大小就够了，不用开根号；<br>
+    ④ 这里<b>不用 +44</b>：糖果和 Om Nom 两边都是列表里的坐标，相减的时候 44 自己被减掉了。</p>
+    <p class="small"><b>做完检查：</b>点绿旗，把糖果甩到 Om Nom 附近：离它 100 以内 Om Nom 会张嘴，糖果进到 30 以内会进嘴过关；在左边变量窗口盯一眼 <code class="inline">cd2</code>：糖果越靠近 Om Nom，<code class="inline">cd2</code> 越小，贴到嘴边应该小于 900。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 3 步（任务 B）：找到自动绳那段，先看「什么时候才看」</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>如果 &lt;&lt;(paused) = (0)&gt; 且 &lt;(state) = (0)&gt;&gt; 那么
+  （后面第 4~6 步都放在这个「如果」里面）</code></pre></div>
+    <p><b>为什么这样做：</b><br>
+    ① 这段已经在 <code class="inline">frame02·自动绳靠近抓取【框架】</code> 里写好了，<b>任务 B 不用你重新搭，是照着读</b>（它也不在 step 的 S01..S14 里）；<br>
+    ② <code class="inline">paused = 0</code> 是「游戏没暂停」，<code class="inline">state = 0</code> 是「还在玩，没赢也没输」；中间是「且」，两个都要满足才往下走。暂停了、过关了、失败了都不用去检查挂绳。</p>
+    <p class="small"><b>做完检查：</b>在「自制积木」分类搜 <code class="inline">frame02</code>，点开 <code class="inline">frame02·自动绳靠近抓取【框架】</code>，找到中文注释「原版自动绳」；确认最外面这行是「且」，不是「或」。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 4 步（任务 B）：一根一根看，只看自动绳挂钩</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>  重复执行 (ropeCount) 次（ri 从 r0 开始）：
+    如果 &lt;(autoRad 的第 (ri) 项) &gt; (0)&gt; 那么
+      （第 5 步、第 6 步放在里面）</code></pre></div>
+    <p><b>为什么这样做：</b><br>
+    ① <code class="inline">ropeCount</code> 是这一关一共有几根绳，<code class="inline">ri</code> 是现在正在看第几根绳；从 <code class="inline">r0</code> 开始数（<code class="inline">r0</code> 是这一关第一根绳的编号，单关版里是 1，<b>不要直接写死 1</b>，整包版里会变）；<br>
+    ② <code class="inline">autoRad 的第 ri 项 &gt; 0</code> 才是「自动绳挂钩」：1-10 里前 3 个挂钩是 <code class="inline">autoRad=45</code>，会进这个「如果」；第 4 个固定挂钩是 <code class="inline">autoRad=0</code>，直接跳过。</p>
+    <p class="small"><b>做完检查：</b>打开右下角舞台缩略图，在「变量」分类里勾出 <code class="inline">autoRad</code> 列表看看：第 1~4 项应该是 45、45、45、0。数一数，能进「如果」的自动挂钩有 3 个。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 5 步（任务 B）：已经挂上了 → 光圈慢慢淡出，淡完就变普通挂钩</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>        如果 &lt;(ropeActive 的第 (ri) 项) = (1)&gt; 那么
+          将 [autoAlpha 的第 (ri) 项] 减去 (0.05)        ← 每次刷新画面减一点，光圈就慢慢变淡
+          如果 &lt;(autoAlpha 的第 (ri) 项) &lt;= (0)&gt; 那么
+            将 [autoAlpha 的第 (ri) 项] 设为 (0)
+            将 [autoRad 的第 (ri) 项] 设为 (0)          ← 淡完就变普通挂钩：原版 radius=-1，切断了不会再长绳</code></pre></div>
+    <p><b>为什么这样做：</b><br>
+    ① <code class="inline">ropeActive 的第 ri 项 = 1</code> 表示这根自动绳已经挂上了；<br>
+    ② 每刷新一次画面，代表光圈亮度的 <code class="inline">autoAlpha</code> 减 <code class="inline">0.05</code>，从 1 减到 0 要 20 次左右，看上去就是慢慢淡出；<br>
+    ③ 淡到 0 以下以后，把 <code class="inline">autoAlpha</code> 归零，再把 <code class="inline">autoRad</code> 设成 0。这跟原版淡完把 <code class="inline">radius</code> 设成 <code class="inline">-1</code> 是一个意思：光圈没了，以后它就是普通挂钩，切断了也不会再自动长绳；<br>
+    ④ 为什么不一下子消失？原版就是慢慢淡出的（用 <code class="inline">radiusAlpha</code> 按 <code class="inline">1.5·dt</code> 的速度减），工程里用每次减 0.05 来做出同样的淡出效果。</p>
+    <p class="small"><b>做完检查：</b>盯着变量窗口里的 <code class="inline">autoRad</code>、<code class="inline">autoAlpha</code>、<code class="inline">ropeActive</code>：挂上前 ropeActive=0、autoRad=45、autoAlpha=1；挂上以后 autoAlpha 每次减 0.05 直到 0，然后 autoRad 变成 0。切掉这根自动绳后，糖果再靠近那个挂钩，不会再挂上（因为 autoRad 已经是 0）。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 6 步（任务 B）：还没挂上 → 糖果进到 60 以内，就把绳子长出来挂上</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>        否则
+          算糖果尾点到挂钩的距离²
+          如果 &lt;距离² &lt; ((autoRad 的第 (ri) 项) + (15))²&gt; 那么    ← radius+15 = 60
+            把该绳的每个点沿 挂钩→糖果 按 j / rDiv 重新排好（pX/pY 和 qX/qY 一起写）
+            把该绳全部 cOn 置 1
+            将 [ropeActive 的第 (ri) 项] 设为 (1)
+            播放声音 (rope_get)</code></pre></div>
+    <p><b>为什么这样做：</b><br>
+    ① 进到「否则」，说明这根自动绳<b>还没挂上</b>；<br>
+    ② 先算糖果（<code class="inline">pX / pY 的第 tailIdx 项</code>）到挂钩的距离平方，拿它和 <code class="inline">(autoRad + 15)²</code> 比；<code class="inline">autoRad=45</code> 时就是 <code class="inline">60²</code>，还没开根号也能比大小；<br>
+    ③ 距离平方小于 <code class="inline">60²</code>，说明糖果进到挂绳的范围里了：把这一根绳的每个点沿着「挂钩 → 糖果」的方向、按 <code class="inline">j / rDiv</code> 重新排好（<code class="inline">pX/pY</code> 和 <code class="inline">qX/qY</code> 要一起写）；<br>
+    ④ 把这一整根绳的 <code class="inline">cOn</code> 全部设成 1（每一小段都打开），把 <code class="inline">ropeActive 的第 ri 项</code> 设成 1（记住「已经挂上了」），再播放 <code class="inline">rope_get</code> 声音。这样开局不挂绳、糖果靠近才长出来，和原版一样。</p>
+    <p class="small"><b>做完检查：</b>点绿旗，开局 3 个自动挂钩只显示虚线光圈、没有绳子；把固定绳切掉让糖果下落，经过自动挂钩附近时听到 <code class="inline">rope_get</code>、绳子出现并接住糖果。如果一直不挂上，看看糖果离挂钩是不是超过了 60；再看挂绳时 <code class="inline">pX/pY</code>、<code class="inline">qX/qY</code> 和 <code class="inline">cOn</code> 是不是都写了。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 7 步（任务 C-①）：把触发余量 15 改成 30</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>如果 &lt;距离² &lt; ((autoRad 的第 (ri) 项) + (30))²&gt; 那么    ← 原来是 + 15</code></pre></div>
+    <p><b>为什么这样做：</b>原来 <code class="inline">+ 15</code> 时触发距离是 <code class="inline">45+15=60</code>；改成 <code class="inline">+ 30</code> 以后变成 <code class="inline">45+30=75</code>，糖果离挂钩还有 75 就会被挂住，<b>更早挂上</b>。每次只改这一处，改完玩 3 次，看看关卡变简单还是变难。</p>
+    <p class="small"><b>做完检查：</b>确认改的是自动绳段里的 <code class="inline">+ 15</code>，不是别的地方；玩完记得改回 <code class="inline">+ 15</code>。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 8 步（任务 C-②）：把淡出速度 0.05 改成 0.01</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>将 [autoAlpha 的第 (ri) 项] 减去 (0.01)        ← 原来是 0.05</code></pre></div>
+    <p><b>为什么这样做：</b>每次减的少了（从 0.05 变成 0.01），从 1 减到 0 要 100 次左右，<b>光圈要更久才消失</b>；改成 0.05 以上则更快消失。每次只改这一处，玩 3 次对比。</p>
+    <p class="small"><b>做完检查：</b>挂上一根自动绳，盯着光圈看它是不是变慢才消失；玩完记得改回 <code class="inline">0.05</code>。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 9 步（任务 C-③）：把光圈大小 autoRad 45 改成 20 或 70</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>点右下角舞台缩略图 →「变量」里勾出 autoRad 列表
+autoRad 第 1~3 项：45 → 20 或 70</code></pre></div>
+    <p><b>为什么这样做：</b><code class="inline">autoRad</code> 同时管两件事：<b>光圈画多大</b>和<b>判断距离用多大</b>（判断时还要 <code class="inline">+15</code>）。改成 20 光圈变小、触发更晚；改成 70 光圈变大、触发更早。<b>绳长按搭关卡时的 45+15 固定</b>，不会跟着变。</p>
+    <p class="small"><b>做完检查：</b>点绿旗看 3 个自动挂钩的光圈是不是变大或变小了；每组玩 3 次；玩完记得把第 1~3 项改回 <code class="inline">45</code>。</p>
+  </div>
+<div class="callout tip"><span class="ct">为什么自动绳开局不挂出来</span>原版里自动绳挂钩（<code class="inline">radius != -1</code>）在加载关卡的时候<b>只画挂钩和半径 45 的虚线光圈</b>，<b>不挂绳子</b>；每刷新一次画面检查糖果和挂钩的距离，进到 <code class="inline">radius+15</code>（45+15=60）以内，才把绳子长出来挂上；挂上后把光圈标记成「该淡出了」，光圈慢慢变淡，淡完就把 <code class="inline">radius</code> 设成 <code class="inline">-1</code>，从此变成普通挂钩（切断了不会再长绳）。所以看上去是「先有圈、后长绳、圈淡出」三步。</div>
+
+<div class="callout tip"><span class="ct">全部搭完了？点开对照一下</span>下面是完成版 <code class="inline">ctr_high_1_10.sb3</code> 里这三段的完整样子，顺序、变量名、数字都一致。建议自己按前面的步骤做完再展开，不要一开始就照着抄。</div>
+  <details style="margin:14px 0"><summary style="cursor:pointer;font-weight:700">全部搭完后再展开对照：A 的 cd2 完整代码 + 自动绳那一段</summary>
 <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>── A：cd2（S12 空积木，1 块，限时 5 分钟）────
 将 [cd2 v] 设为 ((((pX 的第 (tailIdx) 项) - (targetX 的第 (level) 项)) * ((pX 的第 (tailIdx) 项) - (targetX 的第 (level) 项)))
                + (((pY 的第 (tailIdx) 项) - (targetY 的第 (level) 项)) * ((pY 的第 (tailIdx) 项) - (targetY 的第 (level) 项))))
@@ -119,59 +256,74 @@
           将 [autoAlpha 的第 (ri) 项] 减去 (0.05)        ← 挂上后光圈淡出
           如果 &lt;(autoAlpha 的第 (ri) 项) &lt;= (0)&gt; 那么
             将 [autoAlpha 的第 (ri) 项] 设为 (0)
-            将 [autoRad 的第 (ri) 项] 设为 (0)          ← 原版 radius=-1：断后不再重生
+            将 [autoRad 的第 (ri) 项] 设为 (0)          ← 原版 radius=-1：切断了也不会再长绳
         否则
           算糖果尾点到挂钩的距离²
           如果 &lt;距离² &lt; ((autoRad 的第 (ri) 项) + (15))²&gt; 那么    ← radius+15 = 60
-            把该绳节点沿 锚点→糖果 按 j / rDiv 重排（横纵坐标与 qX/qY 一起写）
-            把该绳全部约束 cOn 置 1
+            把该绳的每个点沿 挂钩→糖果 按 j / rDiv 重新排好（pX/pY 和 qX/qY 一起写）
+            把该绳全部 cOn 置 1
             将 [ropeActive 的第 (ri) 项] 设为 (1)
             播放声音 (rope_get)
 
 ── C：改参数做对照实验（每次只改一处，改完玩 3 次）──
 ① 触发余量：把自动绳段里的 (autoRad 的第 ri 项) + 15 改成 + 30 → 触发圈 60 → 75，更早挂上
 ② 淡出速度：把 0.05 改成 0.01 → 光圈要更久才消失
-③ 光圈大小：Stage 列表 autoRad 第 1~3 项 45 → 20 或 70（光圈与触发范围一起变；绳长按构建时 45+15 固定）
-</code></pre></div><div class="callout tip"><span class="ct">为什么自动绳开局不挂出来</span>原版 <code class="inline">Grab</code> 的 <code class="inline">radius != -1</code> 表示「自动绳」：加载时只调用 <code class="inline">setRadius:</code>（画 <code class="inline">obj_hook_auto</code> 底图和半径 45 的虚线光圈），不建 <code class="inline">Bungee</code>；每帧检查糖果与挂钩距离 ≤ radius+15 时才 <code class="inline">initWithHead:...andLength: radius+15</code>，并置 <code class="inline">hideRadius=1</code> 让光圈以 -1.5·dt 淡出，淡尽后 <code class="inline">radius=-1</code> 变成普通固定挂钩。</div><div class="goplus"><h4>拔高：让自动绳断后还能重生</h4><div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>完成版在光圈淡尽时把 autoRad 置 0，所以自动绳挂上一次、被切断后就变成普通挂钩。
-把这一行注释掉（保留 autoAlpha=0），再玩 1-10：
+③ 光圈大小：autoRad 列表第 1~3 项 45 → 20 或 70（光圈和触发范围一起变；绳长按搭关卡时的 45+15 固定）
+</code></pre></div>
+  </details>
+
+<div class="goplus"><h4>拔高：让自动绳断掉后还能重新长出来（和原版不一样，自己试试）</h4>
+<p class="why" style="margin-top:0"><b>先用人话讲思路：</b>现在的自动绳是一次性的——挂上后光圈淡完，<code class="inline">autoAlpha</code> 变成 0，<code class="inline">autoRad</code> 也变成 0，这根挂钩就变成普通挂钩；以后你把它切断，糖果再靠近也不会长绳了（原版就是这样设计的）。如果想让它在断掉后还能重新长出来，那就<b>别把 autoRad 清零</b>：淡出那段只保留「将 autoAlpha 设为 0」，把「将 autoRad 设为 0」这一行删掉或停用。这样挂钩会一直记得自己是自动绳（<code class="inline">autoRad</code> 还是 45），只是光圈已经看不见了；等绳子被切断后，糖果下一次再进到距离 60 以内，它就会重新挂上。</p>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>找到这一段（frame02·自动绳靠近抓取【框架】里）：
+  如果 &lt;(autoAlpha 的第 (ri) 项) &lt;= (0)&gt; 那么
+    将 [autoAlpha 的第 (ri) 项] 设为 (0)
+    将 [autoRad 的第 (ri) 项] 设为 (0)      ← 把这一行删掉 / 停用
+
+只保留：
+  如果 &lt;(autoAlpha 的第 (ri) 项) &lt;= (0)&gt; 那么
+    将 [autoAlpha 的第 (ri) 项] 设为 (0)
+
+改完再玩 1-10：
   ① 切掉自动绳后，糖果再次进入 60px 内 → 会不会重新挂上？
   ② 对比原版：原版淡尽即 radius=-1，断后不再重生 —— 哪种更难/更简单？
-  ③ 想只允许重生一次？加一个 autoUsed 列表计数即可。</code></pre></div><p class="why">原版把「触发圈半径」和「是否是一次性」绑在两个状态里（radius / radiusAlpha）；改一个变量就能改变整关难度，这是读原版数值的意义。</p></div>
+  ③ 想只允许重生一次？加一个 autoUsed 列表计数即可。</code></pre></div>
+<p class="why"><b>为什么要做这一步：</b>原版用两个数一起管自动绳：<code class="inline">radius</code> 决定触发圈多大、还是不是自动绳；<code class="inline">radiusAlpha</code> 决定光圈还亮不亮。改其中一个数，整关的难易就变了——这就是要把原版的数字看明白的原因。</p></div>
 </section><section class="page" id="time">
   <h2 class="sec-title">六、90 分钟怎么排</h2>
 
 <div class="grid2">
-  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–6 分钟 · 先玩</span><br>完成版 1-10：切固定绳 → 糖果被自动绳接住 → 依次切绳甩到下一个自动挂钩 → 甩进 OmNom。</div><div class="seg"><span class="time">6–12 分钟 · 读数据</span><br>3 个 radius=45 挂钩是自动绳（radius 不是转盘半径，触发距离 45+15=60），第 4 个是固定挂钩。</div><div class="seg"><span class="time">12–17 分钟 · 找缺口</span><br>S12 积木（1 块）是空的：cd2 读到旧值，OmNom 不按距离张嘴、进嘴判定也乱。</div><div class="seg"><span class="time">17–22 分钟 ★ A：cd2</span><br>限时 5 分钟。写完立刻验收：靠近 100px 张嘴、进嘴（30px）正常过关。</div><div class="seg"><span class="time">22–40 分钟 ★ B：读自动绳</span><br>打开 frame02 框架积木读「原版自动绳」段：autoRad / autoAlpha / rDiv / hookVar=3，init04 初始化积木开局 ropeActive=0、约束关闭。</div></div></div>
-  <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 复习</span><br>提问：为什么自动绳开局不挂绳？为什么挂上后光圈会淡出、断后不再重生？</div><div class="seg"><span class="time">55–78 分钟 ★ C：改参数对照</span><br>余量 15→30、淡出 0.05→0.01、autoRad 45→20/70；每组改完玩 3 次记录手感。</div><div class="seg"><span class="time">78–85 分钟 · 调参讨论</span><br>对比原版 1-10：触发圈 60 更容易还是更难？自动绳如果无限重生会怎样？</div><div class="seg"><span class="time">85–88 分钟 · 自测</span><br>逐项打勾；把「radius=45 是触发半径」写进笔记。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>预告：第 11 课自由创作，可以把自动绳机关装到别的关卡。</div></div></div>
+  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–6 分钟 · 先玩</span><br>完成版 1-10：切固定绳 → 糖果被自动绳接住 → 依次切绳，把糖果甩到下一个自动挂钩 → 甩进 Om Nom。</div><div class="seg"><span class="time">6–12 分钟 · 读数据</span><br>3 个 radius=45 的挂钩是自动绳（radius 不是转盘半径，自动绳靠近才会挂，触发距离 45+15=60），第 4 个是固定挂钩。</div><div class="seg"><span class="time">12–17 分钟 · 找缺口</span><br>S12 积木（1 块）是空的：cd2 读到旧数，Om Nom 不按距离张嘴、进嘴判断也乱。</div><div class="seg"><span class="time">17–22 分钟 ★ A：cd2</span><br>限时 5 分钟。写完立刻验收：离 Om Nom 100 以内会张嘴，进到 30 以内（进嘴）正常过关。</div><div class="seg"><span class="time">22–40 分钟 ★ B：读自动绳</span><br>打开 frame02 框架积木，读「原版自动绳」那段：autoRad / autoAlpha / rDiv / hookVar=3；init04 这块开局准备积木里，ropeActive=0（还没挂绳）、每一小段绳的 cOn 都还是 0（关着）。</div></div></div>
+  <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 复习</span><br>提问：为什么自动绳开局不挂绳？为什么挂上后光圈会淡出、淡完后不再重生？</div><div class="seg"><span class="time">55–78 分钟 ★ C：改参数对照</span><br>余量 15→30、淡出 0.05→0.01、autoRad 45→20/70；每组改完玩 3 次，记下感觉。</div><div class="seg"><span class="time">78–85 分钟 · 调参讨论</span><br>对比原版 1-10：触发圈 60 更容易还是更难？自动绳如果能一直重生会怎样？</div><div class="seg"><span class="time">85–88 分钟 · 自测</span><br>逐项打勾；把「radius=45 是自动绳的触发半径」写进笔记。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>预告：第 11 课自由创作，可以把自动绳机关装到别的关卡。</div></div></div>
 </div>
-<div class="break-note">40–50 分钟：课间 10 分钟。提醒学生先保存；老师用这 10 分钟处理扩展加载失败的机器。</div>
+<div class="break-note">40–50 分钟：课间休息 10 分钟。先保存作品；老师用这 10 分钟处理扩展加载失败的机器。</div>
 
 </section><section class="page" id="check">
   <h2 class="sec-title">七、自测清单与两个小测</h2>
-<ul class="taskcheck"><li><input type="checkbox" id="c0"><label for="c0">补完 cd2 后 OmNom 靠近 100px 张嘴、进嘴能正常过关；</label></li><li><input type="checkbox" id="c1"><label for="c1">cd2 用的是第 level 项（不是写死第 1 项）；</label></li><li><input type="checkbox" id="c2"><label for="c2">点绿旗，3 个自动挂钩显示橙黄虚线光圈（半径 45），第 4 个固定挂钩没有光圈；</label></li><li><input type="checkbox" id="c3"><label for="c3">切掉固定绳后，糖果下落到自动挂钩 60px 内自动挂上绳；切掉后能甩到下一个自动挂钩；</label></li><li><input type="checkbox" id="c4"><label for="c4">把触发余量 15 改成 30 后，糖果更早被自动挂住（对照 autoRad / autoAlpha）；</label></li><li><input type="checkbox" id="c5"><label for="c5">我能说清「radius=45 不是转盘半径，而是自动绳的触发半径」。</label></li></ul><div class="quiz" data-answer="a" data-ok="对：共享变量是效率来源，也是耦合来源。"><p class="q">cd2 只改了一处，为什么两条链路同时坏了？</p><button class="opt" data-opt="a">张嘴和胜负都读同一个 cd2，共享变量一坏两条链路都坏</button><button class="opt" data-opt="b">因为 cd2 是全局开关</button><p class="fb"></p></div><div class="quiz" data-answer="a" data-ok="对：原版挂绳时 hideRadius=1 让 radiusAlpha 衰减，淡尽后 radius=-1，变成普通挂钩不再重生。"><p class="q">自动绳挂上后，光圈为什么会慢慢消失？</p><button class="opt" data-opt="a">原版置 hideRadius=1，radiusAlpha 按 1.5·dt 衰减到 0 后把 radius 设为 -1（普通挂钩，断后不重生）</button><button class="opt" data-opt="b">因为糖果挡住了光圈</button><p class="fb"></p></div>
+<ul class="taskcheck"><li><input type="checkbox" id="c0"><label for="c0">补完 cd2 后，Om Nom 在 100 以内会张嘴、糖果进到 30 以内（进嘴）能正常过关；</label></li><li><input type="checkbox" id="c1"><label for="c1">cd2 用的是第 level 项（不是写死第 1 项）；</label></li><li><input type="checkbox" id="c2"><label for="c2">点绿旗，3 个自动挂钩显示橙黄虚线光圈（半径 45），第 4 个固定挂钩没有光圈；</label></li><li><input type="checkbox" id="c3"><label for="c3">切掉固定绳后，糖果下落到自动挂钩 60 以内会自动挂上绳；切掉后能甩到下一个自动挂钩；</label></li><li><input type="checkbox" id="c4"><label for="c4">把触发余量 15 改成 30 后，糖果更早被自动挂住（对照 autoRad / autoAlpha）；</label></li><li><input type="checkbox" id="c5"><label for="c5">我能说清「radius=45 不是转盘半径，而是自动绳的触发半径」。</label></li></ul><div class="quiz" data-answer="a" data-ok="对：同一个数被两处使用，它既省事，又容易一起出错。"><p class="q">cd2 只改了一处，为什么「张嘴」和「过关」两件事同时坏了？</p><button class="opt" data-opt="a">张嘴和过关都要读同一个 cd2，这个数一坏，两处都跟着坏</button><button class="opt" data-opt="b">因为 cd2 是全局开关</button><p class="fb"></p></div><div class="quiz" data-answer="a" data-ok="对：原版挂绳时把 hideRadius 设为 1，radiusAlpha 按 1.5·dt 慢慢减到 0，再把 radius 设为 -1，变成普通挂钩不再重生。"><p class="q">自动绳挂上后，光圈为什么会慢慢消失？</p><button class="opt" data-opt="a">原版把 hideRadius 设为 1，radiusAlpha 按 1.5·dt 衰减到 0 后把 radius 设为 -1（普通挂钩，断了不重生）</button><button class="opt" data-opt="b">因为糖果挡住了光圈</button><p class="fb"></p></div>
 </section><section class="page" id="bug">
   <h2 class="sec-title">八、常见 bug 与救场</h2>
-<table class="tb "><thead><tr><th>现象</th><th>原因</th><th>怎么修</th></tr></thead><tbody><tr><td>补了 cd2 还是不过关</td><td>targetX 是整包列表，第 1 项不是本关的值</td><td>用 <code class='inline'>第 level 项</code></td></tr><tr><td>OmNom 行为乱/进嘴不过关</td><td>cd2 读到星星循环或切绳检测留下的旧值</td><td>补上 A 段 cd2</td></tr><tr><td>自动绳一直不挂上</td><td>糖果离挂钩超过 radius+15=60，或 autoRad 被提前置 0</td><td>看 autoRad / autoAlpha 监视器；对照触发条件</td></tr><tr><td>挂上后绳子看不见</td><td>只改了 ropeActive，没启用约束 cOn 或没重排节点</td><td>挂绳时同时把该绳 cOn 全置 1、节点沿锚点→糖果重排</td></tr><tr><td>自动绳无限重生</td><td>光圈淡尽时没把 autoRad 置 0</td><td>原版淡尽即 radius=-1，断后不再重生；补上 autoRad 置 0</td></tr><tr><td>光圈一直不消失</td><td>淡出段没跑（paused/state 条件）或 0.05 改成 0</td><td>确认 autoAlpha 每帧减 0.05，≤0 时归零并清 autoRad</td></tr></tbody></table><div class="callout warn"><span class="ct">修 bug 的顺序</span>先看<b>变量监视器</b>（数值对不对）→ 再看<b>积木是否真的在跑</b>（临时加一个「说」）→ 最后才怀疑物理公式。90% 的「没反应」是条件没进去，不是公式写错。</div>
+<table class="tb "><thead><tr><th>看到的现象</th><th>原因</th><th>怎么修</th></tr></thead><tbody><tr><td>补了 cd2 还是不过关</td><td>targetX 是整包列表，第 1 项不是本关的值</td><td>用 <code class='inline'>第 level 项</code></td></tr><tr><td>Om Nom 行为乱 / 进嘴不过关</td><td>cd2 读到星星循环或切绳检查留下的旧数</td><td>补上任务 A 的 cd2</td></tr><tr><td>自动绳一直不挂上</td><td>糖果离挂钩超过 radius+15=60，或 autoRad 被提前设成 0</td><td>看 autoRad / autoAlpha 列表监视器；对照触发条件</td></tr><tr><td>挂上后绳子看不见</td><td>只改了 ropeActive，没把这一根绳的 cOn 全设成 1，或没把绳子的点重新排好</td><td>挂绳时同时把该绳 cOn 全设成 1、每个点沿 挂钩→糖果 重排（pX/pY 和 qX/qY 一起写）</td></tr><tr><td>自动绳无限重生</td><td>光圈淡完时没把 autoRad 设成 0</td><td>原版淡完就是 radius=-1，断了不再重生；补上 autoRad 设成 0</td></tr><tr><td>光圈一直不消失</td><td>淡出那段没跑（paused/state 条件），或把 0.05 改成了 0</td><td>确认 autoAlpha 每次刷新画面减 0.05，减到 ≤0 时归零并把 autoRad 设 0</td></tr></tbody></table><div class="callout warn"><span class="ct">修 bug 的顺序</span>先看<b>变量监视器</b>（数字对不对）→ 再看<b>积木有没有真的在跑</b>（可以临时加一个「说」）→ 最后才怀疑算距离的公式。90% 的「没反应」是条件没进去，不是公式写错。</div>
 </section><section class="page" id="task">
   <h2 class="sec-title">九、任务单（可打印，做完打勾）</h2>
-<ul class="taskcheck"><li><input type="checkbox" id="t0"><label for="t0">我在 5 分钟内补完了 cd2；</label></li><li><input type="checkbox" id="t1"><label for="t1">我能说出 cd2 被哪两段使用；</label></li><li><input type="checkbox" id="t2"><label for="t2">我能说出 1-10 哪 3 个挂钩是自动绳、触发距离怎么算（45+15=60）；</label></li><li><input type="checkbox" id="t3"><label for="t3">我读了绿旗脚本的自动绳段，并改了至少一组参数做对照；</label></li><li><input type="checkbox" id="t4"><label for="t4">我能解释为什么自动绳挂上后光圈淡出且不再重生；</label></li><li><input type="checkbox" id="t5"><label for="t5">我记录了今天的坑。</label></li></ul><div class="callout tip"><span class="ct">交作业前自查三件事</span>① 文件名改成 <code class='inline'>割绳子_本关号_姓名.sb3</code>；② 点绿旗能通关；③ 能一句话说清「我改的是哪一段、改完发生了什么」。</div>
+<ul class="taskcheck"><li><input type="checkbox" id="t0"><label for="t0">我在 5 分钟内补完了 cd2；</label></li><li><input type="checkbox" id="t1"><label for="t1">我能说出 cd2 被哪两段使用；</label></li><li><input type="checkbox" id="t2"><label for="t2">我能说出 1-10 哪 3 个挂钩是自动绳、触发距离怎么算（45+15=60）；</label></li><li><input type="checkbox" id="t3"><label for="t3">我读了点绿旗后每次刷新画面都会跑的那段自动绳积木，并改了至少一组参数做对照；</label></li><li><input type="checkbox" id="t4"><label for="t4">我能解释为什么自动绳挂上后光圈会淡出、而且不再重生；</label></li><li><input type="checkbox" id="t5"><label for="t5">我记录了今天踩的坑。</label></li></ul><div class="callout tip"><span class="ct">交作业前自查三件事</span>① 文件名改成 <code class='inline'>割绳子_本关号_姓名.sb3</code>；② 点绿旗能通关；③ 能一句话说清「我改的是哪一段、改完发生了什么」。</div>
 </section><section class="page" id="memo">
   <h2 class="sec-title">十、教师备忘</h2>
 
 <div class="card">
   <h4 style="margin-top:0">1-10 的原版机关是「自动绳」，不是转盘</h4>
-  <p>关卡 JSON 里 3 个挂钩写了 <code class="inline">radius=45</code>，早期误读成「绕半径 45 的圆盘旋转」；
-  对照原版反编译 <code class="inline">GameScene</code>/<code class="inline">Grab</code> 可确认：<code class="inline">radius != -1</code> 是自动绳挂钩
-  （贴图 <code class="inline">obj_hook_auto</code>，画半径 45 虚线光圈），糖果进入 radius+15 设计px 内才
-  <code class="inline">initWithHead:...andLength: radius+15</code>；挂上后 <code class="inline">radiusAlpha</code> 按 1.5·dt 淡出到 0，
-  <code class="inline">radius</code> 变 -1（断后不再重生）。完成版已按原版实现，工程里 <code class="inline">autoRad / autoAlpha</code> 列表可直接查看。</p>
+  <p>关卡数据文件里 3 个挂钩写了 <code class="inline">radius=45</code>，早期误读成「绕半径 45 的圆盘旋转」；
+  对照原版反编译 <code class="inline">GameScene</code>/<code class="inline">Grab</code> 可以确认：<code class="inline">radius != -1</code> 是自动绳挂钩
+  （贴图 <code class="inline">obj_hook_auto</code>，加载时用 <code class="inline">setRadius:</code> 画半径 45 的虚线光圈，不建绳子 <code class="inline">Bungee</code>），
+  糖果进入 <code class="inline">radius+15</code>（=60）设计像素以内才
+  <code class="inline">initWithHead:...andLength: radius+15</code> 挂上绳；挂上后置 <code class="inline">hideRadius=1</code>，让 <code class="inline">radiusAlpha</code> 按 1.5·dt 淡出到 0，
+  然后把 <code class="inline">radius</code> 变成 -1（断了以后不再重生）。完成版已按原版实现，工程里 <code class="inline">autoRad / autoAlpha</code> 列表可以直接查看。</p>
   <p><b>分层</b>：A 是保底底线（5 分钟，人人必须做）；B 是读懂脚本（约 15 分钟）；C 是改参数做对照实验（约 25 分钟）。
   学生问「为什么以前说会转」时，可以直接承认修正：读原版实现后确认是自动绳机关。</p>
 </div>
 
 </section>
 <footer>
-  <div class="navnext no-print"><a href="l9.html">← 第 9 课 · 张嘴动画</a><a href="l11.html" style="text-align:right">第 11 课 · 自由改造 →</a></div>
+  <div class="navnext no-print"><a href="l9.html">← 第 9 课 · Om Nom 张嘴</a><a href="l11.html" style="text-align:right">第 11 课 · 自由改造 →</a></div>
   <p>《割绳子》TurboWarp 编程课 · 第 10 课（1-10）· 90 分钟 · 保底优先，拔高只用在剩余时间</p>
   <p class="small">本页坐标全部取自 <code class="inline">build/high/levels/ctr_high_1_10.sb3</code> 与
   <code class="inline">assets/levels/json/p00/1_10.json</code>
@@ -238,5 +390,6 @@ document.querySelectorAll('.copy-btn').forEach(function(btn){
   paint();
 })();
 </script>
+<script src="lesson.js"></script>
 </body>
 </html>
