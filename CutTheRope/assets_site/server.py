@@ -22,8 +22,13 @@ import sys
 import threading
 import time
 import urllib.parse
+import urllib.request
 import webbrowser
 
+DEV_MODE = False
+_TW_CACHE = {}
+_TW_UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+          "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36")
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)                      # CutTheRope/
 DATA = os.path.join(HERE, "data")
@@ -240,8 +245,62 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                              % (ascii_name, urllib.parse.quote(name)))
         http.server.SimpleHTTPRequestHandler.end_headers(self)
 
+    def _json(self, obj, status=200):
+        body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _proxy_tw(self, path_with_query, cache):
+        """把 TurboWarp 网页版静态资源代理到本机，避免 Chrome 本地网络权限拦截。"""
+        if cache and path_with_query in _TW_CACHE:
+            body, ctype = _TW_CACHE[path_with_query]
+        else:
+            url = "https://turbowarp.org" + path_with_query
+            req = urllib.request.Request(url, headers={"User-Agent": _TW_UA, "Accept": "*/*"})
+            try:
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    body = r.read()
+                    ctype = r.headers.get("Content-Type", "application/octet-stream")
+            except Exception as e:
+                self._json({"ok": False, "error": "无法从 turbowarp.org 拉取 %s：%s" % (path_with_query, e)}, 502)
+                return
+            if cache:
+                _TW_CACHE[path_with_query] = (body, ctype)
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _dev_open(self):
+        """开发测试台专用：只允许本机请求，用 TurboWarp Desktop 打开 build/high 下的 sb3。"""
+        who = self.client_address[0] if self.client_address else ""
+        if who not in ("127.0.0.1", "::1", "::ffff:127.0.0.1"):
+            return self._json({"ok": False, "error": "只允许本机调用"}, 403)
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+        rel = (q.get("path") or [""])[0].replace("\\", "/").lstrip("/")
+        build_dir = os.path.abspath(os.path.join(ROOT, "build"))
+        target = os.path.abspath(os.path.join(ROOT, rel))
+        if (not rel.lower().endswith(".sb3")
+                or os.path.commonpath([build_dir, target]) != build_dir
+                or not os.path.isfile(target)):
+            return self._json({"ok": False, "error": "工程文件不存在：%s" % rel}, 404)
+        err = launch_turbowarp(target)
+        if err:
+            return self._json({"ok": False, "error": err}, 500)
+        return self._json({"ok": True, "path": rel})
+
     def do_GET(self):
         raw = urllib.parse.urlparse(self.path).path
+        if raw == "/__open":
+            return self._dev_open()
+        if DEV_MODE and raw == "/__tw/embed":
+            return self._proxy_tw(self.path[len("/__tw"):], cache=False)
+        if DEV_MODE and (raw.startswith("/js/pentapod/") or raw.startswith("/static/assets/")):
+            return self._proxy_tw(self.path, cache=True)
         if raw in ("/", "/index.html"):
             self.send_response(302)
             self.send_header("Location", ENTRY)
@@ -290,6 +349,7 @@ def lan_ip():
 def free_port(start, host="127.0.0.1"):
     for port in range(start, start + 40):
         s = socket.socket()
+        s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         try:
             s.bind((host, port))
             return port
@@ -314,6 +374,38 @@ def find_chrome():
     return None
 
 
+def launch_turbowarp(target):
+    """用本机 TurboWarp Desktop 打开 sb3；成功返回空字符串，失败返回原因。"""
+    if sys.platform == "darwin":
+        tries = (
+            ["open", "-b", "org.turbowarp.desktop", target],
+            ["open", "-a", "TurboWarp", target],
+            ["open", target],
+        )
+        for args in tries:
+            try:
+                r = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            except Exception:
+                continue
+            if r.returncode == 0:
+                return ""
+        return "没找到 TurboWarp Desktop，请先安装 TurboWarp 1.17.1（站点 download 页可下载）"
+    if sys.platform.startswith("win"):
+        try:
+            os.startfile(target)          # 交给系统用默认关联的 TurboWarp 打开
+            return ""
+        except Exception as e:
+            return "无法打开 TurboWarp Desktop：%s（请确认已安装并关联 .sb3）" % e
+    for args in (["xdg-open", target],):
+        try:
+            r = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        except Exception:
+            continue
+        if r.returncode == 0:
+            return ""
+    return "没找到可用的 TurboWarp Desktop"
+
+
 def open_browser(url):
     """优先用 Chrome 打开；找不到 Chrome 时退回系统默认浏览器。"""
     chrome = find_chrome()
@@ -334,6 +426,7 @@ def open_browser(url):
 
 
 def main():
+    global DEV_MODE
     t0 = time.time()
     if not os.path.isdir(DATA):
         os.makedirs(DATA)
@@ -346,6 +439,7 @@ def main():
 
     args = sys.argv[1:]
     dev_mode = "--dev" in args
+    DEV_MODE = dev_mode
     no_browser = "--no-browser" in args
     positional = [a for a in args if not a.startswith("--")]
     port = DEFAULT_PORT
@@ -360,7 +454,7 @@ def main():
     print("  素材：%d 个 / %s" % (man["count"], man["sizeText"]))
     print("  本机打开：%s" % url)
     if dev_mode:
-        print("  开发台直接读取 build/high；重建 sb3 后点页面里的“强制重新载入”。")
+        print("  开发台直接读取 build/high；选择工程会用本机 TurboWarp 桌面版打开。")
     else:
         print("  课程 / 素材 / 游戏 三个标签页都在这个地址里。")
     print("=" * 58)

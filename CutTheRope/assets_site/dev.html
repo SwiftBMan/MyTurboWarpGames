@@ -30,7 +30,7 @@
   .spacer { flex: 1; }
   .hint {
     padding: 7px 12px; background: #fff4d6; color: #5d4300;
-    border-bottom: 1px solid #ead48e; font-size: 13px;
+    border-bottom: 1px solid #ead48e; font-size: 12.5px;
   }
   .hint b { color: #8a4b00; }
   #status { color: #aeb9d6; font-size: 12px; white-space: nowrap; }
@@ -49,14 +49,15 @@
     <span class="brand">割绳子 · 开发测试台</span>
     <select id="project" title="选择 build/high 中最新构建的 sb3"></select>
     <button class="primary" id="reload" type="button">强制重新载入</button>
-    <a class="btn" id="editor" target="_blank" rel="noopener">编辑器打开</a>
+    <button id="desktop" type="button" title="用本机 TurboWarp Desktop 打开当前工程">桌面版打开</button>
     <a class="btn" href="/assets_site/index.html#game">素材/下载站</a>
     <span class="spacer"></span>
     <span id="status">正在读取工程清单…</span>
   </div>
   <div class="hint">
     这里直接读取仓库里的 <code>CutTheRope/build/high</code>，<b>不需要打包或解压 dist</b>。
-    我重建 sb3 后，点一次 <b>强制重新载入</b> 即可；首次若出现扩展安全提示，勾选后点 <b>Allow</b>。
+    网页版通过本机代理加载（避免新版浏览器拦截 <code>127.0.0.1</code>）；首次若出现扩展安全提示，勾选后点 <b>Allow</b>。
+    若网页版仍不可用，点 <b>桌面版打开</b>。
   </div>
   <iframe id="stage" title="TurboWarp 试运行" allow="autoplay; fullscreen; gamepad"></iframe>
 
@@ -64,7 +65,7 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var select = $('project'), frame = $('stage'), status = $('status'), editor = $('editor');
+  var select = $('project'), frame = $('stage'), status = $('status'), desktop = $('desktop');
   var STORE_KEY = 'ctr-dev-project';
   var FALLBACK = 'build/high/levels/ctr_high_1_10.sb3';
   var projects = [];
@@ -93,19 +94,19 @@
     return u;
   }
   function embedUrl(path, bust) {
-    return 'https://turbowarp.org/embed?autoplay=1&project_url=' +
+    // 走本地代理，iframe 与页面同源，TurboWarp 再抓 127.0.0.1 不会被本地网络权限拦截
+    return window.location.origin + '/__tw/embed?autoplay=1&project_url=' +
       encodeURIComponent(localProjectUrl(path, bust));
   }
-  function editorUrl(path) {
-    return 'https://turbowarp.org/editor?project_url=' +
-      encodeURIComponent(localProjectUrl(path, false));
+  function currentItem() {
+    var p = select.value;
+    return projects.filter(function (it) { return it.path === p; })[0] || null;
   }
   function selectPath(path, remember) {
     var exists = projects.some(function (p) { return p.path === path; });
     if (!exists && projects.length) path = projects[0].path;
     select.value = path;
     frame.src = embedUrl(path, false);
-    editor.href = editorUrl(path);
     status.textContent = path;
     if (remember !== false) {
       try { localStorage.setItem(STORE_KEY, path); } catch (e) {}
@@ -113,6 +114,20 @@
       q.set('p', path);
       history.replaceState(null, '', '?' + q.toString());
     }
+  }
+  function openDesktop() {
+    var it = currentItem();
+    if (!it) return;
+    status.textContent = '正在调用桌面版…';
+    fetch('/__open?path=' + encodeURIComponent(it.path), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || !res.ok) throw new Error((res && res.error) || '打开失败');
+        status.textContent = '已发送给 TurboWarp 桌面版：' + it.file;
+      })
+      .catch(function (err) {
+        status.textContent = '桌面版打开失败：' + String(err && err.message || err);
+      });
   }
 
   fetch('/assets_site/data/manifest.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -153,16 +168,16 @@
       status.textContent = '启动失败';
       document.body.insertAdjacentHTML('beforeend',
         '<pre class="error">开发台读取工程清单失败：' + String(err && err.message || err) +
-        '\n请确认是通过「启动开发测试.bat」或 python assets_site/server.py --dev 打开，而不是直接双击 dev.html。</pre>');
+        '\n请确认是通过「启动开发测试.bat / 启动开发测试.command」或 python assets_site/server.py --dev 打开，而不是直接双击 dev.html。</pre>');
     });
 
   select.addEventListener('change', function () { selectPath(select.value, true); });
   $('reload').addEventListener('click', function () {
     var path = select.value;
     frame.src = embedUrl(path, true);
-    editor.href = editorUrl(path);
     status.textContent = '已强制重新载入：' + path;
   });
+  desktop.addEventListener('click', openDesktop);
 })();
 </script>
 </body>
