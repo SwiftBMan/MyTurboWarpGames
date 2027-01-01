@@ -114,6 +114,11 @@
 cr2d 画图用的是 <b>320×568</b> 的画布，比 320×480 上下各多留 44，所以画图时 y 要写成 <b>y + 44</b>。<br>
 舞台显示出来是 <b>480×852</b>，这是 cr2d 自动乘了 <b>1.5</b>，<b>不用你自己算</b>。<br>
 你在 Scratch 课里学的默认坐标是「原点在正中间、y 向上」，<b>和这一套不能混着用</b>；本工程画图全部交给 cr2d，用的是上面这套坐标。</div>
+<div class="callout tip"><span class="ct">为什么要这样设计（不是故意绕弯）</span>
+① <b>列表数字保持原版 320×480 不动</b>：这样可以直接对照原版关卡数据，不用把每个坐标都改一遍；<br>
+② <b>cr2d 画布用 320×568</b>：把 320×480 上下各留 44 像素放在正中间，<code class="inline">(568 − 480) ÷ 2 = 44</code>，所以只在画图时 y + 44；<br>
+③ <b>舞台设成 480×852</b>：正好是 320×568 的 <b>1.5 倍</b>（320×1.5=480，568×1.5=852），画面更大更清楚，cr2d 会自动放大，不用你算。<br>
+理论上舞台也可以改成 320×568 直接 1 比 1 显示，但那样画面会更小、更糊；而且整个工程、截图和教程都统一按 480×852 制作，所以保留 480×852。</div>
 
 <details style="margin:14px 0"><summary style="cursor:pointer;font-weight:700">忘了坐标换算？点开看图复习</summary>
 <figure class="figure wide"><div class="svg-wrap"><img src="figures/coord_space.png" alt="Scratch 默认坐标系与本游戏关卡数据坐标系对比" style="width:100%;height:auto;display:block;border-radius:10px"></div><figcaption>图 A：Scratch 默认坐标（中心原点、y 向上）与本游戏关卡列表坐标（左上角原点、y 向下）完全不同。</figcaption></figure>

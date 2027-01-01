@@ -211,7 +211,12 @@
 <tr><td>TurboWarp 舞台上的实际像素</td><td>480×852</td><td>左上角</td><td>向下；cr2d 自动把 320×568 放大 1.5 倍</td></tr>
 </tbody></table>
 
-<div class="callout orig"><span class="ct">所以 y 才要 +44，1.5 倍不用管</span>原版关卡画面是 <b>320×480</b>，而本工程 cr2d 画布是 <b>320×568</b>（iPhone 5 的竖屏大小）：<code class="inline">(568 − 480) ÷ 2 = 44</code>，上下各留 44 像素把 320×480 的画面放在正中间。所以你写积木时：<b>列表里的 y 必须 +44 才是 cr2d 画布坐标</b>。至于放大 1.5 倍（320×568 → 480×852）是 cr2d 画图时自动做的，<b>你不需要自己乘</b>。另外，这个工程把 TurboWarp 舞台尺寸设成了 480×852，所以 Scratch 自带的角色坐标变成 x −240~+240、y −426~+426（仍是中心原点、y 向上）；但本工程画画全部用 cr2d，不用 Scratch 的角色坐标。</div>
+<div class="callout orig"><span class="ct">所以 y 才要 +44，1.5 倍不用管</span>原版关卡画面是 <b>320×480</b>，而本工程 cr2d 画布是 <b>320×568</b>（原版在 iPhone 5 这类加长竖屏上用的画布大小）：<code class="inline">(568 − 480) ÷ 2 = 44</code>，上下各留 44 像素把 320×480 的画面放在正中间。所以你写积木时：<b>列表里的 y 必须 +44 才是 cr2d 画布坐标</b>。至于放大 1.5 倍（320×568 → 480×852）是 cr2d 画图时自动做的，<b>你不需要自己乘</b>。另外，这个工程把 TurboWarp 舞台尺寸设成了 480×852，所以 Scratch 自带的角色坐标变成 x −240~+240、y −426~+426（仍是中心原点、y 向上）；但本工程画画全部用 cr2d，不用 Scratch 的角色坐标。</div>
+<div class="callout tip"><span class="ct">为什么要这样设计（不是故意绕弯）</span>
+① <b>列表数字保持原版 320×480 不动</b>：这样可以直接对照原版关卡数据，不用把每个坐标都改一遍；<br>
+② <b>cr2d 画布用 320×568</b>：把 320×480 上下各留 44 像素放在正中间，<code class="inline">(568 − 480) ÷ 2 = 44</code>，所以只在画图时 y + 44；<br>
+③ <b>舞台设成 480×852</b>：正好是 320×568 的 <b>1.5 倍</b>（320×1.5=480，568×1.5=852），画面更大更清楚，cr2d 会自动放大，不用你算。<br>
+理论上舞台也可以改成 320×568 直接 1 比 1 显示，但那样画面会更小、更糊；而且整个工程、截图和教程都统一按 480×852 制作，所以保留 480×852。</div>
 <div class="callout tip"><span class="ct">这几张列表去哪里看</span>点右下角的<b>舞台</b>缩略图（工程里叫 Stage，它不是角色）→ 在变量分类里勾选 <code class='inline'>initPX</code>、<code class='inline'>initPY</code>、<code class='inline'>cRest</code>、<code class='inline'>starX/starY</code> 等列表，编辑器上就会出现列表小窗口，可以直接看到这一关的数据。单关工程里只有这一关，所以从第 1 项开始数。</div>
 
 </section><section class="page" id="where">
