@@ -65,8 +65,8 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var select = $('project'), frame = $('stage'), status = $('status'), editor = $('editor');
-  var STORE_KEY = 'ctr-dev-project';
-  var FALLBACK = 'build/high/levels/ctr_high_1_10.sb3';
+  var STORE_KEY = 'ctr-dev-project-v2';
+  var FALLBACK = 'build/high/course/ctr_course_1_10_done.sb3';
   var projects = [];
 
   function levelNo(path) {
@@ -74,14 +74,20 @@
     return m ? parseInt(m[1], 10) : 999;
   }
   function category(path) {
-    if (path.indexOf('/course/') >= 0) return { key: 'course', label: '课程包（含教案改造）' };
-    if (path.indexOf('/levels/') >= 0) return { key: 'level', label: '单关工程' };
+    var base = path.split('/').pop();
+    if (path.indexOf('/course/') >= 0) {
+      if (/_done\.sb3$/i.test(base)) {
+        return { key: 'course-done', label: '课程完成对照版（course/*_done.sb3）' };
+      }
+      return { key: 'course-starter', label: '课程学生初始版（course/ctr_course_1_N.sb3）' };
+    }
+    if (path.indexOf('/levels/') >= 0) return { key: 'level', label: '构建用单关源文件（levels/）' };
     if (/(^|\/)ctr_high\.sb3$/i.test(path)) return { key: 'main', label: '10 关整包' };
     return { key: 'other', label: '其他工程' };
   }
   function compare(a, b) {
     var ca = category(a.path).key, cb = category(b.path).key;
-    var order = { main: 0, level: 1, course: 2, other: 3 };
+    var order = { main: 0, 'course-done': 1, 'course-starter': 2, level: 3, other: 4 };
     if (order[ca] !== order[cb]) return order[ca] - order[cb];
     var la = levelNo(a.path), lb = levelNo(b.path);
     if (la !== lb) return la - lb;
@@ -126,7 +132,7 @@
       projects.sort(compare);
       if (!projects.length) throw new Error('build/high 下没有找到 sb3；先运行构建脚本。');
 
-      var groups = { main: [], level: [], course: [], other: [] };
+      var groups = { main: [], 'course-done': [], 'course-starter': [], level: [], other: [] };
       projects.forEach(function (it) { groups[category(it.path).key].push(it); });
       Object.keys(groups).forEach(function (key) {
         if (!groups[key].length) return;

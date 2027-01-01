@@ -95,12 +95,12 @@
     <p class="small mono">build/high/course/ctr_course_1_1.sb3 … 1_10.sb3</p>
   </div>
   <div class="card">
-    <h4 style="margin-top:0">② 完成文件 <code class="inline">ctr_high_1_N.sb3</code></h4>
-    <p class="small">同一关的<b>完整可通关版</b>（与原版逻辑一致），供老师备课、学生卡住时对照。
-    不发给学生当起点，避免直接抄。</p>
-    <p class="small mono">build/high/levels/ctr_high_1_1.sb3 … 1_10.sb3</p>
-    <p class="small">第 1 课的完成文件是 <code class="inline">ctr_course_1_1_done.sb3</code>：
-    render 里就是学生要摆的那 9 只画面积木，便于逐块对照。</p>
+    <h4 style="margin-top:0">② 完成文件 <code class="inline">ctr_course_1_N_done.sb3</code></h4>
+    <p class="small">同一课的<b>完整可通关版</b>（与原版逻辑一致），统一放在 <code class="inline">build/high/course/</code>，
+    供老师备课、学生卡住时对照。不发给学生当起点，避免直接抄。</p>
+    <p class="small mono">build/high/course/ctr_course_1_1_done.sb3 … ctr_course_1_10_done.sb3</p>
+    <p class="small">第 1 课的完成版同样遵循该命名；其中 render 保留学生要摆的那 9 只画面积木，便于逐块对照。
+    <code class="inline">build/high/levels/ctr_high_1_N.sb3</code> 是构建用的单关源文件，不作为课堂下载入口。</p>
   </div>
 </div>
 <div class="callout orig"><span class="ct">整包 <code class='inline'>ctr_high.sb3</code> 什么时候用</span>整包是 10 关连打（1-1~1-9 过关自动进下一关；1-10 是最后一关，通关后停在胜利结算画面、不再自动开出下一关，按 R 或右上重玩按钮可重玩），<code class='inline'>level</code> 变量就是跳关开关。<b>课堂用单关版</b>（列表项号从 1 开始，表格对得上；单关版过关后同样停在胜利画面，按 R 重开）；绿旗/重新运行保持当前关卡重开，不强制回到 1-1；整包留给第 11 课自由创作和老师演示。</div>
@@ -193,7 +193,7 @@
 <footer>
   <p>《割绳子》TurboWarp 编程课 · 12 节课系列 · 每课一份独立教案</p>
   <p class="small">关卡数据来自 <code class="inline">assets/levels/json/p00/1_1…1_10.json</code>，
-  坐标与 <code class="inline">build/high/levels/ctr_high_1_N.sb3</code> 内的列表完全一致（320×480 设计坐标）</p>
+  坐标与 <code class="inline">build/high/course/ctr_course_1_N_done.sb3</code> 内的列表完全一致（320×480 设计坐标）</p>
 </footer>
 </main>
 <script>

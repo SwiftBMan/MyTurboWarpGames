@@ -448,7 +448,7 @@ HEADER = """★★★ 课堂初始工程（初始版）· 第 %d 课 %s ★★�
 
 %s
 
-（本注释可以删，删了不影响运行。完成版对照：ctr_high_1_%d.sb3）"""
+（本注释可以删，删了不影响运行。完成版对照：ctr_course_1_%d_done.sb3）"""
 
 
 def build_one(cfg, done=False, check_only=False):
@@ -522,10 +522,11 @@ def main():
         out = build_one(cfg, False, check)
         if out:
             print("    →", os.path.relpath(out, ROOT))
-        if cfg.get("render"):
-            out = build_one(cfg, True, check)
-            if out:
-                print("    →", os.path.relpath(out, ROOT))
+        # 每课都在 course/ 下输出同名规则的 _done 完成对照版，避免课件分别
+        # 引用 course/ 初始包和 levels/ 完成包造成命名口径不一致。
+        out = build_one(cfg, True, check)
+        if out:
+            print("    →", os.path.relpath(out, ROOT))
 
 
 if __name__ == "__main__":

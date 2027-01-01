@@ -18,7 +18,6 @@ import refactor_high as RH  # noqa: E402
 
 OUT = os.path.join(ROOT, "course", "download.html")
 CUR = os.path.join(ROOT, "build", "high", "course")
-LEVELS = os.path.join(ROOT, "build", "high", "levels")
 LEVEL_NAMES = {
     1: "1 根绳 + 3 颗星", 2: "3 根绳（最难的一关）", 3: "3 根不等长绳",
     4: "4 根绳（四面拉）", 5: "2 绳 + 1 泡泡", 6: "1 绳 + 1 泡泡（高空星星）",
@@ -89,7 +88,10 @@ a.dl.alt:hover{background:#8a6a12}
 .warn b{color:#c0392b}
 .small{font-size:12.5px;color:var(--muted)}
 footer{margin-top:30px;text-align:center;color:var(--muted);font-size:12.5px}
-@media (max-width:820px){.steps{grid-template-columns:1fr}table{font-size:13px}}
+@media (max-width:820px){.steps{grid-template-columns:1fr}
+  table{font-size:13px;display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  th,td{white-space:normal}
+  th{white-space:nowrap}}
 """
 
 
@@ -100,11 +102,8 @@ def main():
         n, lv = cfg["n"], cfg["level"]
         starter = "ctr_course_1_%d.sb3" % lv
         p, mb = size_of(starter)
-        # 第 1 课的完成版是工具箱版；其余课的完成版就是同源的单关完整工程
-        if cfg.get("render"):
-            dn, ddir, rel = "ctr_course_1_%d_done.sb3" % lv, CUR, "course"
-        else:
-            dn, ddir, rel = "ctr_high_1_%d.sb3" % lv, LEVELS, "levels"
+        # 所有课程的完成对照版统一放在 course/ 下，命名为 ctr_course_1_N_done.sb3。
+        dn, ddir, rel = "ctr_course_1_%d_done.sb3" % lv, CUR, "course"
         dp, dmb = size_of(dn, ddir)
         done = (dn, dmb, "../build/high/%s/%s" % (rel, dn)) if dp else None
         cell = ""
@@ -148,6 +147,13 @@ def main():
       勾选 <b>Run without sandbox</b> → 点 <b>Allow</b>，再点绿旗。</span></div>
   </div>
 
+  <div class="note">
+    <b>看不懂工程里的积木？</b>
+    新整理的 <a href="blocks.html"><b>积木手册（cr2d 扩展 11 块 + 自制积木 45 个）</b></a>
+    逐条说明每只积木的作用、参数、在工程里的位置，并带可照抄的例子与图集 KEY 目录；
+    教师还可参考 <a href="high_1_2.html">高保真工程导读</a> 与 <a href="index.html">课程目录</a>。
+  </div>
+
   <h2>第 1–10 课：本课初始工程</h2>
   <table>
     <thead><tr><th>课</th><th>关卡</th><th>这一关长什么样</th><th>本课要补的缺口</th><th>文件</th></tr></thead>
@@ -178,8 +184,8 @@ def main():
 
   <div class="note">
     <b>两个文件怎么用</b>　「初始文件」是上课用的，本课那只 <b>【学生·第 N 课】</b> 积木是空的、
-    上面挂着中文任务注释；「完成版」只在<b>卡住超过 10 分钟</b>时打开对照，不要一开始就抄。<b>十节课都有完成版</b>：
-    第 1 课的完成版是 9 只「画…」图层积木全部接回 render 的版本（和你自己摆的一模一样，可逐块比），
+    上面挂着中文任务注释；「完成版」统一命名为 <code>ctr_course_1_N_done.sb3</code>，只在<b>卡住超过 10 分钟</b>时打开对照，不要一开始就抄。
+    <b>十节课都有同目录、同命名规则的完成版</b>：第 1 课的完成版保留 9 只「画…」图层积木接回 render 的结构（和你自己摆的一模一样，可逐块比）；
     第 2–10 课的完成版与初始文件同源，只有本课那只 S 积木的定义体不同，对照最准。
   </div>
 
