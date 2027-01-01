@@ -15,19 +15,19 @@
   <nav>
 <div class="grp">12 节课 · 每课一关</div>
 <a class="active" href="l1.html"><b>第 1 课</b> · 搭画面 + 星星</a>
-<a class="" href="l2.html"><b>第 2 课</b> · 切绳判定</a>
-<a class="" href="l3.html"><b>第 3 课</b> · 绳长上限</a>
-<a class="" href="l4.html"><b>第 4 课</b> · 积分与松弛</a>
-<a class="" href="l5.html"><b>第 5 课</b> · 泡泡吸附</a>
-<a class="" href="l6.html"><b>第 6 课</b> · 戳破时机</a>
-<a class="" href="l7.html"><b>第 7 课</b> · 输赢判定</a>
-<a class="" href="l8.html"><b>第 8 课</b> · 泡泡跟随</a>
-<a class="" href="l9.html"><b>第 9 课</b> · 张嘴动画</a>
-<a class="" href="l10.html"><b>第 10 课</b> · 共享变量</a>
+<a class="" href="l2.html"><b>第 2 课</b> · 切断绳子</a>
+<a class="" href="l3.html"><b>第 3 课</b> · 绳子拉不长</a>
+<a class="" href="l4.html"><b>第 4 课</b> · 绳子怎么晃</a>
+<a class="" href="l5.html"><b>第 5 课</b> · 泡泡吸糖果</a>
+<a class="" href="l6.html"><b>第 6 课</b> · 戳破泡泡</a>
+<a class="" href="l7.html"><b>第 7 课</b> · 吃糖过关</a>
+<a class="" href="l8.html"><b>第 8 课</b> · 泡泡跟着走</a>
+<a class="" href="l9.html"><b>第 9 课</b> · Om Nom 张嘴</a>
+<a class="" href="l10.html"><b>第 10 课</b> · 自动挂绳</a>
 <a class="" href="l11.html"><b>第 11 课</b> · 自由改造</a>
-<a class="" href="l12.html"><b>第 12 课</b> · 展评回顾</a>
+<a class="" href="l12.html"><b>第 12 课</b> · 展示与回顾</a>
   <div class="grp">工具手册</div>
-  <a href="blocks.html">积木手册（扩展 + 自制积木）</a>
+  <a href="blocks.html">积木手册（不会就来查）</a>
   </nav>
   <div class="side-tools">
     <button type="button" onclick="window.print()">打印本课</button>
@@ -45,135 +45,421 @@
   <span><a class="dis" href="#">← 已是第一课</a> &nbsp; <a href="l2.html">第 2 课 →</a></span>
 </div>
 <section class="hero">
-  <div class="kicker">第 1 课 · 90 分钟 · 先搭画面，再写逻辑</div>
+  <div class="kicker">第 1 课 · 90 分钟 · 先让画面出现，再让星星能被吃掉</div>
   <h1>一根绳子的甜蜜起点</h1>
-  <p>这一课先花 20 分钟看懂这台引擎：工程有 3 个角色（Stage / Game / Hint），Game 上的长脚本都已封装成带中文标签的自制积木——5 个主流程（setup_level / step / fall / anim_update / render）、S01..S14 段积木、init/anim/frame 等【框架】积木，以及 9 只「画…」图层积木（课程初始版共 44 个定义；完整工程 45 个，多出的一只是「画泡泡」）。然后动手两件事：把 9 层画面按顺序接回 render，再在空的 S11 积木里写星星收集。下课时你的 1-1 是一关完整可玩的游戏。<b>注意：1-1 这一关没有泡泡</b>，所以画面只有 9 层，不要去接「画泡泡」。</p>
-  <div class="pills"><span class="pill">关卡 1-1 · 1 根绳 · 3 颗星 · 无泡泡</span><span class="pill">缺口 A：render 绘制链（9 层）</span><span class="pill">缺口 B：S11 星星收集【学生·第1课】（22 块，空定义）</span></div>
+  <p>这一课我们要做两件事：<b>先让游戏画面显示出来</b>，<b>再写好「糖果碰到星星会消失」的规则</b>。打开工程后，左边角色区只有 2 个角色：Game（负责计算和画画）和 Hint（显示提示）；右边是舞台（工程文件里叫 Stage，它不是角色，而是贴背景和放数据的地方）。Game 里的长积木已经分好组、起好了中文名字，你只要找到 9 个名字以「画」开头的积木，按顺序接起来，就能看到完整的 1-1 画面；然后再到空的 <code>S11·星星收集【学生·第1课】</code> 里，把吃星星的规则搭好。下课时，你的 1-1 就是一道能玩、能吃星星、能过关的完整关卡。<b>提醒：1-1 没有泡泡</b>，所以只有 9 层画面，千万不要去接「画泡泡」。</p>
+  <div class="pills"><span class="pill">关卡 1-1 · 1 根绳 · 3 颗星 · 没有泡泡</span><span class="pill">任务 A：把 9 层画面按顺序接起来</span><span class="pill">任务 B：给 S11 写「吃星星」的积木（22 块）</span></div>
 </section><section class="page" id="goal">
   <h2 class="sec-title">一、本课保底目标（人人必达）</h2>
-<div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li style="list-style:none;margin:14px 0 5px -22px"><b>① 环境自检（10 分钟内全部打勾）</b></li><li>打开 <b>ctr_course_1_1.sb3</b>：勾选 <b>Run without sandbox</b> → <b>Allow</b>，舞台是竖屏（480×852）；</li><li>点绿旗，<b>舞台是白的</b>——因为 render 还只剩清屏。这是正常的，任务 A 就是把它填满；</li><li>在 Game 里按 <code class="inline">Ctrl+F</code> 搜「第 1 课任务」，两条注释都能搜到；</li><li>左侧「自制积木」里能看到 9 只名字以「画」开头的积木。</li><li style="list-style:none;margin:14px 0 5px -22px"><b>② 本课任务 A：把画面搭起来（9 层，按顺序）</b></li><li><b>画背景 → 画OmNom → 画提示 → 画绳子 → 画星星 → 画糖果 → 画引导 → 画星星特效 → 画HUD</b>（共 9 只，<b>没有「画泡泡」</b>——1-1 无泡泡）；</li><li>画出来以后：米色背景、OmNom 站在下方、糖果挂在绳子上晃、三颗星在飘、左上角有星槽；</li><li>两个带参数的积木要填对：OmNom 用 <code class="inline">targetX/targetY</code>，糖果用 <code class="inline">pX/pY</code>，<b>y 都要 +44</b>。</li><li style="list-style:none;margin:14px 0 5px -22px"><b>③ 本课任务 B：星星收集（第一段真正的逻辑）</b></li><li><b>糖果穿过三颗星时，星槽逐个点亮、星星消失、有音效</b>；三颗都吃到显示 3/3。</li><li>任务 A 没做完就不要开始 B —— 看不见画面，你无法判断星星到底吃没吃到。</li></ol></div><div class="card">
-<h4 style="margin-top:0">三分钟认识这台引擎（后面 9 课都在这上面改）</h4>
+<div class="card"><p><b>下课前 5 分钟，对着下面这张表，做到一条就打一个勾：</b></p><ol><li style="list-style:none;margin:14px 0 5px -22px"><b>① 环境自检（10 分钟内全部打勾）</b></li><li>打开 <b>ctr_course_1_1.sb3</b>：弹出提示时先勾选 <b>Run without sandbox</b>，再点 <b>Allow</b>；舞台是竖着的（480×852）；</li><li>点绿旗，<b>舞台是白的</b>——这是正常的，因为画画的积木还没接上，任务 A 就是把它变出来；</li><li>在 Game 里按 <code class="inline">Ctrl+F</code> 搜「第 1 课任务」，两条中文注释都能搜到；</li><li>左边「自制积木」里能看到 9 个名字以「画」开头的积木。</li><li style="list-style:none;margin:14px 0 5px -22px"><b>② 本课任务 A：把画面搭起来（9 层，按顺序）</b></li><li><b>画背景 → 画OmNom → 画提示 → 画绳子 → 画星星 → 画糖果 → 画引导 → 画星星特效 → 画HUD</b>（一共 9 个，<b>没有「画泡泡」</b>，因为 1-1 没有泡泡）；</li><li>接对以后能看到：米色背景、OmNom 站在下面、糖果挂在绳子上晃、三颗星星在飘、左上角有星星格子；</li><li>两个要填数字的积木别填错：OmNom 用 <code class="inline">targetX/targetY</code>，糖果用 <code class="inline">pX/pY</code>，<b>y 都要再 +44</b>。</li><li style="list-style:none;margin:14px 0 5px -22px"><b>③ 本课任务 B：吃到星星</b></li><li><b>糖果穿过三颗星时，左上角的星星格子会一个一个亮起来，星星消失，还会响一声</b>；三颗都吃到就显示 3/3。</li><li>任务 A 没做完先别做任务 B——画面都看不到，就没法判断星星到底有没有被吃到。</li></ol></div><div class="card">
+<h4 style="margin-top:0">三分钟认识这个工程（后面 9 课都在它上面改）</h4>
 <ul>
-  <li><b>角色只有 3 个</b>：Stage（存全部数据）、Game（全部逻辑与绘制）、Hint（提示层）。</li>
-  <li><b>Game 里的脚本全部封装成了带标签的自制积木</b>：5 个主流程
-      <code class="inline">setup_level / step / fall / anim_update / render</code>；
-      step 的 14 个逻辑段各自是一只 <code class="inline">S01..S14</code> 积木（带【学生·第 N 课】/【框架】标签）；
-      初始化、动画、主循环还有 <code class="inline">init01..09 / anim01..02 / fall01 / frame01..04</code> 等【框架】积木；
-      外加 9 只以「画」开头的画面积木（任务 A 要接的就是它们）。
-      课程初始版共 44 个自制积木定义（完整工程 45 个，多一只「画泡泡」）。
-      Stage 角色上有 91 个变量、66 个列表。</li>
-  <li><b>数据全在 Stage 的列表里</b>：<code class="inline">initPX / initPY</code>（绳结点）、
-      <code class="inline">cA / cB / cRest</code>（约束）、<code class="inline">starX / starY</code>（星星）……</li>
-  <li><b>物理只在 <code class="inline">step</code> 里</b>：每帧调用一次，内部跑 2 个子步（对齐原版 60Hz），
-      每个子步 30 轮松弛。</li>
-  <li><b>画面只在 <code class="inline">render</code> 里</b>：每帧从头画一遍，全部用扩展 cr2d 画在图集上
-      （不是角色贴图），所以舞台上只看得到一个空 Stage —— 这是正常的。</li>
+  <li><b>角色区只有 2 个角色，再加上右边的舞台：</b>左边角色区里是 Game（负责计算和画画）和 Hint（显示提示）；右边是舞台（工程文件里叫 Stage，不是角色），所有变量和列表都保存在舞台里。</li>
+  <li><b>Game 里的积木已经分好组，名字都写好了：</b>
+      5 个负责大步骤的积木：<code class="inline">setup_level / step / fall / anim_update / render</code>；
+      step 里的 14 小段分别叫 <code class="inline">S01..S14</code>（名字里带【学生·第 N 课】的是以后要你写的，带【框架】的是已经写好的）；
+      还有 <code class="inline">init01..09 / anim01..02 / fall01 / frame01..04</code> 这些【框架】积木；
+      再加上 9 个以「画」开头的积木——任务 A 要接的就是它们。
+      学生用的初始工程里一共有 44 个自制积木；完整的工程有 45 个，多出来的那个叫「画泡泡」。
+      舞台（Stage）里保存着 91 个变量、67 个列表（别被数字吓到，这一课只用其中几个）。</li>
+  <li><b>所有的数据都放在舞台（Stage）的列表里</b>：<code class="inline">initPX / initPY</code>（绳子每个结的位置）、
+      <code class="inline">cA / cB / cRest</code>（绳子每一段该多长）、<code class="inline">starX / starY</code>（星星的位置）……</li>
+  <li><b>糖果和绳子怎么动，都在 <code class="inline">step</code> 里算</b>：每刷新一次画面就算一次，一次里面重复算 2 小次，和原版游戏一样快；
+      每一小次里还要反复调整 30 遍，让绳子看起来自然。</li>
+  <li><b>画面只在 <code class="inline">render</code> 里画</b>：每次刷新都从头画一遍，全部用扩展 <code class="inline">cr2d</code> 直接画在舞台上，不是用角色贴图。
+      所以舞台上看起来空空的，这是正常的。</li>
 </ul>
-</div><div class="callout tip"><span class="ct">第 1 课为什么是「先搭画面、再补逻辑」</span>看不见画面，就验证不了逻辑。所以第 1 课分两段：<b>任务 A 把 9 层画面搭起来</b>（画面一出来，整关就看得见了），<b>任务 B 再补星星收集</b>（第一段真正的游戏逻辑）。两段都做完，1-1 就是一关完整可玩的游戏。</div>
+</div><div class="callout tip"><span class="ct">第 1 课为什么先搭画面、再补规则</span>因为看不见画面，就没法检查规则对不对。所以第 1 课分成两步：<b>任务 A 把 9 层画面按顺序接起来</b>（画面一出来，整关就看得见了），<b>任务 B 再写好「吃星星」的规则</b>。两步都完成，1-1 就是一道完整可玩的游戏。</div>
 </section><section class="page" id="dl">
   <h2 class="sec-title">二、本课文件（点这里下载，不用去汇总页找）</h2>
 
 <div class="grid2">
   <div class="card">
     <h4 style="margin-top:0">① 初始文件（上课用这个）</h4>
-    <p class="small">关卡数据、物理、切绳、HUD、音效全部就位；<b>render 只剩 tick 计时 + 清屏</b>（9 个图层调用要由你接回），<b>S11·星星收集【学生·第1课】是空定义</b>。两处各挂着一条中文注释，打开工程后都在视野左上角。</p>
+    <p class="small">关卡数据、糖果晃动、切绳、左上角星星格子、声音全都已经准备好了；只有两处空着：<b>render 里只有计时和清屏</b>（9 层画面要你自己接上），<b>S11·星星收集【学生·第1课】里是空的</b>。这两处各有一条中文注释，打开工程就能在左上角看到。</p>
     <p><a class="dlbtn" href="../build/high/course/ctr_course_1_1.sb3" download>下载 ctr_course_1_1.sb3</a></p>
     <p class="small mono">../build/high/course/ctr_course_1_1.sb3</p>
   </div>
   <div class="card">
     <h4 style="margin-top:0">② 完成文件（对照用）</h4>
-    <p class="small">本关的<b>完整可通关版</b>，逻辑与原版一致。用来对照你自己写的那段，也用来演示「应该长什么样」。</p>
+    <p class="small">这是本关的<b>完整答案版</b>，玩法跟原版一样。你可以拿它对照自己搭的积木，也可以看看「做完应该长什么样」。</p>
     <p><a class="dlbtn alt" href="../build/high/course/ctr_course_1_1_done.sb3" download>下载 ctr_course_1_1_done.sb3</a></p>
     <p class="small mono">../build/high/course/ctr_course_1_1_done.sb3</p>
   </div>
 </div>
 <p class="small">机房里更省事：浏览器打开课件站首页 →「<a href="download.html" target="_blank" rel="noopener">课堂文件下载</a>」，
 按课号点一下就下来，老师不用挨个传文件。</p>
-<div class="callout tip"><span class="ct">两个文件怎么配合</span>第 1 课的完成文件是<b>工具箱版</b>（render 里就是那 9 只画面积木，和你写的一模一样），不是展开版。先自己搭 10 分钟，卡住了再开它对。</div>
+<div class="callout tip"><span class="ct">两个文件怎么用</span>第 1 课的完成版里，用的积木和你要搭的一模一样（不是把一大段展开的版本）。先自己试着搭 10 分钟，卡住了再打开它对照。</div>
 <div class="card"><ol>
-  <li>装 <b>TurboWarp 桌面版</b>（离线可用），或直接用浏览器打开 turbowarp.org；</li>
-  <li>把 sb3 文件拖进窗口（或「文件 → 从电脑中载入」）；</li>
-  <li>第一次会弹出 <b>Extension Security</b> 提示 —— 这个工程用了自制扩展 <code class="inline">cr2d</code>（Canvas2D 渲染），
-      必须勾选 <b>Run without sandbox</b> 再点 <b>Allow</b>，否则舞台是黑的；</li>
-  <li>点绿旗。舞台比例 <b>480×852</b>，看着是竖屏就对了。</li>
+  <li>装好 <b>TurboWarp 桌面版</b>（不用联网也能用），或者直接用浏览器打开 turbowarp.org；</li>
+  <li>把 sb3 文件拖进窗口（也可以点「文件 → 从电脑中载入」）；</li>
+  <li>第一次打开会弹出 <b>Extension Security</b>（扩展安全）提示——这个工程用了自己加的扩展 <code class="inline">cr2d</code> 来画画，
+      必须勾选 <b>Run without sandbox</b>，再点 <b>Allow</b>，不然舞台会黑屏；</li>
+  <li>点绿旗。舞台是 <b>480×852</b> 的竖屏，看到竖屏就对了。</li>
 </ol></div>
 
 </section><section class="page" id="data">
-  <h2 class="sec-title">三、本关数据（工程里的真值，不是估算）</h2>
+  <h2 class="sec-title">三、这一关的数据（都是工程里真实的数据，不是随便估的）</h2>
 
 <figure class="figure"><div class="svg-wrap"><svg viewBox="0 0 320 480" role="img" aria-label="第 1 关真实绳链几何"><rect x="0" y="0" width="320" height="480" rx="12" fill="#f7e9cd" stroke="#d8c39a" stroke-width="2"/><line x1="32" y1="0" x2="32" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="64" y1="0" x2="64" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="96" y1="0" x2="96" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="128" y1="0" x2="128" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="160" y1="0" x2="160" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="192" y1="0" x2="192" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="224" y1="0" x2="224" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="256" y1="0" x2="256" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="288" y1="0" x2="288" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="32" x2="320" y2="32" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="64" x2="320" y2="64" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="96" x2="320" y2="96" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="128" x2="320" y2="128" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="160" x2="320" y2="160" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="192" x2="320" y2="192" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="224" x2="320" y2="224" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="256" x2="320" y2="256" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="288" x2="320" y2="288" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="320" x2="320" y2="320" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="352" x2="320" y2="352" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="384" x2="320" y2="384" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="416" x2="320" y2="416" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="448" x2="320" y2="448" stroke="#e7d6b3" stroke-width="1"/><polyline points="159.0,51.0 158.4,68.6 157.8,86.2 157.2,103.8 156.0,139.0" fill="none" stroke="#a9744f" stroke-width="2.4"/><circle cx="158.4" cy="68.6" r="2.2" fill="#c08a62"/><circle cx="157.8" cy="86.2" r="2.2" fill="#c08a62"/><circle cx="157.2" cy="103.8" r="2.2" fill="#c08a62"/><polygon points="162.0,225.0 164.8,232.1 172.5,232.6 166.6,237.5 168.5,244.9 162.0,240.8 155.5,244.9 157.4,237.5 151.5,232.6 159.2,232.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><polygon points="161.0,290.0 163.8,297.1 171.5,297.6 165.6,302.5 167.5,309.9 161.0,305.8 154.5,309.9 156.4,302.5 150.5,297.6 158.2,297.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><polygon points="161.0,356.0 163.8,363.1 171.5,363.6 165.6,368.5 167.5,375.9 161.0,371.8 154.5,375.9 156.4,368.5 150.5,363.6 158.2,363.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><ellipse cx="161" cy="433" rx="19" ry="14" fill="#a3b511" stroke="#6d7d08" stroke-width="2"/><circle cx="155" cy="428" r="3.2" fill="#fffdf5"/><circle cx="155" cy="428" r="1.5" fill="#3a2510"/><circle cx="167" cy="428" r="3.2" fill="#fffdf5"/><circle cx="167" cy="428" r="1.5" fill="#3a2510"/><circle cx="159" cy="51" r="7" fill="#fffdf5" stroke="#8a5528" stroke-width="2.2"/><circle cx="159" cy="51" r="1.8" fill="#8a5528"/><text x="159" y="40" font-size="9" fill="#8a5528" text-anchor="middle">1</text><circle cx="156" cy="139" r="9.5" fill="#e0294a" stroke="#a81b34" stroke-width="2"/><circle cx="153" cy="136" r="3" fill="rgba(255,255,255,.6)"/></svg></div>
-<figcaption>第 1 关（1-1）的<b>真实绳链几何</b>——不是示意图：折线就是 <code class="inline">initPX/initPY</code> 里每个绳结的位置，
-圆点=锚点（编号 1~1），红球=糖果尾点，黄星=星星。设计坐标 320×480，y 向下。</figcaption></figure>
-<table class="tb "><thead><tr><th>物件</th><th>设计坐标</th><th>在哪张列表的第几项</th><th>说明</th></tr></thead><tbody><tr><td>糖果（尾点）</td><td>(156.0, 139.0)</td><td>initPX/initPY 第 5 项</td><td>整条链的最后一个点，所有物理都作用在它身上</td></tr><tr><td>锚点 1（挂钩）</td><td>(159.0, 51.0)</td><td>initPX/initPY 第 1 项</td><td>inv=0 钉死；这根绳 4 个节点、4 段约束，末端静止长 31.5</td></tr><tr><td>星星 1</td><td>(162, 236)</td><td>starX/starY 第 1 项</td><td>吃到得 ★；上下浮动 ±3 设计px</td></tr><tr><td>星星 2</td><td>(161, 301)</td><td>starX/starY 第 2 项</td><td>吃到得 ★；上下浮动 ±3 设计px</td></tr><tr><td>星星 3</td><td>(161, 367)</td><td>starX/starY 第 3 项</td><td>吃到得 ★；上下浮动 ±3 设计px</td></tr><tr><td>Om Nom</td><td>(161.0, 433.0)</td><td>targetX/targetY 第 1 项</td><td>进嘴判定 30、张嘴 100（设计px）</td></tr><tr><td>绳结构</td><td>—</td><td>rStart/rN/rC0/rConLast 第 1~1 项</td><td>点 1~5，约束 1~4，共 5 个点 / 4 条约束</td></tr></tbody></table>
-<div class="callout orig"><span class="ct">舞台 480×852 与设计坐标 320×480 的关系</span>工程里的所有坐标都是 <b>320×480 设计坐标</b>（与原版 iPhone 5 一致）；cr2d 扩展绘制时整体乘 <b>1.5</b>，所以舞台是 480×852。<b>你改的是列表里的设计坐标，不用自己乘 1.5</b>——乘 1.5 是渲染层的事。</div>
-<div class="callout tip"><span class="ct">这几张列表在哪看</span>点 <b>Stage</b> 角色 → 变量分类里勾选 <code class='inline'>initPX</code>、<code class='inline'>initPY</code>、<code class='inline'>cRest</code>、<code class='inline'>starX/starY</code> 等列表，编辑器上就会出现列表监视器，可以直接看到每一关的数据切片。单关工程里只有 1 关的数据，所以项号从 1 开始。</div>
+<figcaption>第 1 关（1-1）的<b>真实绳子和星星位置</b>（不是示意图）：折线上的每个点，就是 <code class="inline">initPX/initPY</code> 里记的绳子结；
+圆点是挂钩，红球是糖果，黄星是三颗星星。坐标按 320×480 来记，y 越大越靠下。</figcaption></figure>
+<table class="tb "><thead><tr><th>物件</th><th>设计坐标</th><th>在哪张列表的第几项</th><th>说明</th></tr></thead><tbody><tr><td>糖果（尾点）</td><td>(156.0, 139.0)</td><td>initPX/initPY 第 5 项</td><td>绳子的最后一个点，糖果就挂在这里，所有计算都以它为准</td></tr><tr><td>锚点 1（挂钩）</td><td>(159.0, 51.0)</td><td>initPX/initPY 第 1 项</td><td>固定不动的挂钩；这根绳一共 5 个点、4 段，每段最长 31.5</td></tr><tr><td>星星 1</td><td>(162, 236)</td><td>starX/starY 第 1 项</td><td>碰到就能得到一颗星；会上下轻轻飘 ±3（设计像素）</td></tr><tr><td>星星 2</td><td>(161, 301)</td><td>starX/starY 第 2 项</td><td>碰到就能得到一颗星；会上下轻轻飘 ±3（设计像素）</td></tr><tr><td>星星 3</td><td>(161, 367)</td><td>starX/starY 第 3 项</td><td>碰到就能得到一颗星；会上下轻轻飘 ±3（设计像素）</td></tr><tr><td>Om Nom</td><td>(161.0, 433.0)</td><td>targetX/targetY 第 1 项</td><td>嘴巴位置；糖果离它 30 以内算进嘴，离它 100 以内算靠近会张嘴（设计像素）</td></tr><tr><td>绳结构</td><td>—</td><td>rStart/rN/rC0/rConLast 第 1~1 项</td><td>点 1~5，4 段绳子，一共 5 个点 / 4 段</td></tr></tbody></table>
+<h3 style="margin:26px 0 10px">先讲清楚：这个游戏的坐标，和 Scratch 原来的不一样</h3>
+<div class="callout warn"><span class="ct">为什么不先讲坐标就没法做？</span>你在 Scratch 课里学的舞台坐标是：<b>原点在正中间，x 向右为正，y 向上为正</b>。但《割绳子》关卡列表里的数字来自原版手机游戏：<b>原点在左上角，x 向右，y 向下（越往下数字越大）</b>。方向、原点、大小都不同！如果不先分清楚，直接把列表里的 y 填进积木，角色就会上下跑偏。</div>
+
+<figure class="figure wide"><div class="svg-wrap"><svg viewBox="0 0 900 510" role="img" aria-label="Scratch 默认坐标系与本游戏关卡坐标系的对比">
+  <defs><marker id="cArrR" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#c0392b"/></marker></defs>
+  <text x="202" y="36" font-size="18" font-weight="700" text-anchor="middle" fill="#2c3e50">① Scratch 原来的舞台坐标（以前学的）</text>
+  <rect x="30" y="80" width="345" height="259" rx="14" fill="#eef5fb" stroke="#8fb3cc" stroke-width="2"/>
+  <g stroke="#d7e6f0" stroke-width="1">
+    <line x1="116" y1="80" x2="116" y2="339"/><line x1="202.5" y1="80" x2="202.5" y2="339"/><line x1="289" y1="80" x2="289" y2="339"/>
+    <line x1="30" y1="145" x2="375" y2="145"/><line x1="30" y1="209.5" x2="375" y2="209.5"/><line x1="30" y1="274" x2="375" y2="274"/>
+  </g>
+  <line x1="45" y1="209.5" x2="362" y2="209.5" stroke="#c0392b" stroke-width="2.5" marker-end="url(#cArrR)"/>
+  <line x1="202.5" y1="320" x2="202.5" y2="96" stroke="#c0392b" stroke-width="2.5" marker-end="url(#cArrR)"/>
+  <circle cx="202.5" cy="209.5" r="4.5" fill="#c0392b"/>
+  <text x="212" y="200" font-size="13" font-weight="700" fill="#c0392b">原点 (0, 0) 在正中间</text>
+  <text x="40" y="232" font-size="12" fill="#2c3e50">x = −240</text>
+  <text x="320" y="232" font-size="12" fill="#2c3e50">x = +240</text>
+  <text x="212" y="110" font-size="12" fill="#2c3e50">y = +180 ↑</text>
+  <text x="212" y="322" font-size="12" fill="#2c3e50">y = −180</text>
+  <text x="202.5" y="368" font-size="15" font-weight="700" text-anchor="middle" fill="#2c3e50">480×360 · 原点在中心 · y 向上为正</text>
+  <text x="202.5" y="391" font-size="13" text-anchor="middle" fill="#5a6a78">x：−240 ~ +240　y：−180 ~ +180</text>
+
+  <text x="466" y="250" font-size="52" font-weight="700" text-anchor="middle" fill="#c0392b">≠</text>
+  <text x="466" y="280" font-size="14" text-anchor="middle" fill="#8a5a1a">不是同一套坐标</text>
+
+  <text x="666" y="36" font-size="18" font-weight="700" text-anchor="middle" fill="#2c3e50">② 本游戏列表里的关卡坐标</text>
+  <rect x="580" y="80" width="173" height="259" rx="12" fill="#fdf4df" stroke="#d4b072" stroke-width="2"/>
+  <g stroke="#ead8b5" stroke-width="1">
+    <line x1="614.6" y1="80" x2="614.6" y2="339"/><line x1="649.1" y1="80" x2="649.1" y2="339"/><line x1="683.6" y1="80" x2="683.6" y2="339"/><line x1="718.1" y1="80" x2="718.1" y2="339"/>
+    <line x1="580" y1="131.8" x2="753" y2="131.8"/><line x1="580" y1="183.7" x2="753" y2="183.7"/><line x1="580" y1="235.5" x2="753" y2="235.5"/><line x1="580" y1="287.4" x2="753" y2="287.4"/>
+  </g>
+  <line x1="580" y1="80" x2="776" y2="80" stroke="#c0392b" stroke-width="2.5" marker-end="url(#cArrR)"/>
+  <line x1="580" y1="80" x2="580" y2="360" stroke="#c0392b" stroke-width="2.5" marker-end="url(#cArrR)"/>
+  <text x="590" y="103" font-size="12" font-weight="700" fill="#c0392b">原点 (0,0) 在左上角</text>
+  <text x="742" y="70" font-size="12" font-weight="700" fill="#c0392b">x 向右</text>
+  <text x="570" y="238" font-size="12" font-weight="700" text-anchor="end" fill="#c0392b">y 向下</text>
+  <circle cx="664.2" cy="155.1" r="4.5" fill="#e0294a" stroke="#a81b34"/>
+  <text x="676" y="152" font-size="12" fill="#7a2a1a">糖果 (156, 139)</text>
+  <polygon points="667.5,197.4 670.7,204.4 678.4,205.3 672.6,210.5 674.3,218.1 667.5,214 660.7,218.1 662.4,210.5 656.6,205.3 664.3,204.4" fill="#f7c948" stroke="#c9a12b" stroke-width="1.3"/>
+  <text x="686" y="208" font-size="12" fill="#8a5a1a">星星1 (162, 236)</text>
+  <ellipse cx="666.9" cy="313.8" rx="12" ry="9" fill="#a3b511" stroke="#6d7d08" stroke-width="1.8"/>
+  <circle cx="662.8" cy="311" r="2.1" fill="#fffdf5"/><circle cx="662.8" cy="311" r="1" fill="#3a2510"/>
+  <circle cx="670.9" cy="311" r="2.1" fill="#fffdf5"/><circle cx="670.9" cy="311" r="1" fill="#3a2510"/>
+  <text x="568" y="317" font-size="12" text-anchor="end" fill="#5a6a1a">Om Nom (161, 433)</text>
+  <text x="666" y="368" font-size="15" font-weight="700" text-anchor="middle" fill="#2c3e50">320×480 · 原点在左上角 · y 向下为正</text>
+  <text x="666" y="391" font-size="13" text-anchor="middle" fill="#5a6a78">x：0 ~ 320　y：0 ~ 480</text>
+
+  <rect x="30" y="425" width="840" height="68" rx="10" fill="#fff7e0" stroke="#d4b072"/>
+  <text x="50" y="452" font-size="14" fill="#5a3a14"><tspan font-weight="700">Scratch：</tspan>原点在正中间，x 向右为正、y 向上为正；范围 x −240~+240，y −180~+180</text>
+  <text x="50" y="478" font-size="14" fill="#5a3a14"><tspan font-weight="700">本游戏列表：</tspan>原点在左上角，x 向右、y 向下；范围 x 0~320，y 0~480（单位：设计像素）</text>
+</svg></div><figcaption>图 A：左边是你在 Scratch 课里熟悉的坐标系（中心原点、y 向上）；右边是本游戏关卡列表里的坐标（左上角原点、y 向下）。原点、y 方向、范围都不一样，不能混着用。</figcaption></figure>
+
+<figure class="figure wide"><div class="svg-wrap"><svg viewBox="0 0 920 530" role="img" aria-label="从关卡数据坐标到 cr2d 画布再到舞台像素的换算图">
+  <defs><marker id="mArr" markerWidth="9" markerHeight="9" refX="8" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#c0392b"/></marker></defs>
+  <text x="115" y="38" font-size="17" font-weight="700" text-anchor="middle" fill="#2c3e50">① 列表坐标（320×480）</text>
+  <rect x="35" y="85" width="160" height="240" rx="10" fill="#fdf4df" stroke="#d4b072" stroke-width="2"/>
+  <line x1="35" y1="85" x2="203" y2="85" stroke="#c0392b" stroke-width="2" marker-end="url(#mArr)"/>
+  <line x1="35" y1="85" x2="35" y2="333" stroke="#c0392b" stroke-width="2" marker-end="url(#mArr)"/>
+  <text x="45" y="106" font-size="11" font-weight="700" fill="#c0392b">原点在左上角，y 向下</text>
+  <polygon points="116,193 119.2,200 126.9,200.9 121.1,206.1 122.8,213.7 116,209.6 109.2,213.7 110.9,206.1 105.1,200.9 112.8,200 116,193" fill="#f7c948" stroke="#c9a12b" stroke-width="1.3"/>
+  <text x="116" y="205" font-size="11" font-weight="700" text-anchor="middle" fill="#7a4a12">1</text>
+
+  <line x1="205" y1="235" x2="318" y2="235" stroke="#c0392b" stroke-width="2.5" marker-end="url(#mArr)"/>
+  <text x="261" y="220" font-size="20" font-weight="700" text-anchor="middle" fill="#c0392b">+44</text>
+  <text x="261" y="255" font-size="12" text-anchor="middle" fill="#5a6a78">y 加 44</text>
+  <text x="261" y="272" font-size="11" text-anchor="middle" fill="#5a6a78">上下各留 44</text>
+
+  <text x="418" y="38" font-size="17" font-weight="700" text-anchor="middle" fill="#2c3e50">② cr2d 画布（320×568）</text>
+  <image href="../build/high/images/bg_screen_hd.png" x="330" y="85" width="176" height="312.4" preserveAspectRatio="none" opacity="0.95"/>
+  <rect x="330" y="85" width="176" height="24.2" fill="#ffb74d" opacity="0.45"/>
+  <rect x="330" y="373.2" width="176" height="24.2" fill="#ffb74d" opacity="0.45"/>
+  <line x1="330" y1="109.2" x2="506" y2="109.2" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="330" y1="373.2" x2="506" y2="373.2" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="330" y="85" width="176" height="312.4" rx="8" fill="none" stroke="#8a5528" stroke-width="2"/>
+  <text x="418" y="102" font-size="12" font-weight="700" text-anchor="middle" fill="#8a4a06">多 44</text>
+  <text x="418" y="390" font-size="12" font-weight="700" text-anchor="middle" fill="#8a4a06">多 44</text>
+  <circle cx="419.1" cy="239" r="11" fill="#f7c948" stroke="#b8860b" stroke-width="2"/>
+  <text x="419.1" y="244" font-size="13" font-weight="700" text-anchor="middle" fill="#7a4a12">1</text>
+
+  <line x1="508" y1="235" x2="608" y2="235" stroke="#c0392b" stroke-width="2.5" marker-end="url(#mArr)"/>
+  <text x="558" y="220" font-size="20" font-weight="700" text-anchor="middle" fill="#c0392b">×1.5</text>
+  <text x="558" y="255" font-size="12" text-anchor="middle" fill="#5a6a78">cr2d 自动放大</text>
+  <text x="558" y="272" font-size="11" text-anchor="middle" fill="#5a6a78">你不用自己算</text>
+
+  <text x="710" y="38" font-size="17" font-weight="700" text-anchor="middle" fill="#2c3e50">③ 舞台像素（480×852）</text>
+  <image href="../build/high/images/bg_screen_hd.png" x="620" y="85" width="180" height="319.5" preserveAspectRatio="none" opacity="0.95"/>
+  <rect x="620" y="85" width="180" height="319.5" rx="8" fill="none" stroke="#8a5528" stroke-width="2"/>
+  <circle cx="711.1" cy="242.5" r="11" fill="#f7c948" stroke="#b8860b" stroke-width="2"/>
+  <text x="711.1" y="247.5" font-size="13" font-weight="700" text-anchor="middle" fill="#7a4a12">1</text>
+
+  <text x="115" y="360" font-size="14" text-anchor="middle" fill="#2c3e50">列表写：星星1 (162, 236)</text>
+  <text x="418" y="430" font-size="14" text-anchor="middle" fill="#2c3e50">画图写：星星1 (162, 280)</text>
+  <text x="710" y="430" font-size="14" text-anchor="middle" fill="#2c3e50">屏幕在：星星1 (243, 420)</text>
+
+  <rect x="20" y="458" width="880" height="60" rx="8" fill="#fff7e0" stroke="#d4b072"/>
+  <text x="460" y="482" font-size="14" font-weight="700" text-anchor="middle" fill="#5a3a14">换算：列表 (x, y) → cr2d 绘制 (x, y + 44) → 舞台像素 (x × 1.5, (y + 44) × 1.5)</text>
+  <text x="460" y="505" font-size="13" text-anchor="middle" fill="#7a5a20">例：Om Nom 列表 (161, 433) → cr2d (161, 477) → 舞台 (241.5, 715.5)</text>
+</svg></div><figcaption>图 B：同一个星星在三种坐标里的位置。列表里是 (162, 236)；320×480 的画面要放进 320×568 画布正中间，上下各留 44，所以画图时写 236 + 44 = 280；最后 cr2d 自动放大 1.5 倍画到 480×852 舞台上，变成 (243, 420)。</figcaption></figure>
+
+<table class="tb"><thead><tr><th>在哪里用</th><th>大小 / 范围</th><th>原点在哪</th><th>y 方向</th></tr></thead><tbody>
+<tr><td>Scratch 课里学的舞台坐标</td><td>480×360，x −240~+240，y −180~+180</td><td>正中间</td><td>向上为正</td></tr>
+<tr><td>本游戏的关卡列表（initPX/starX/targetY 等）</td><td>320×480，x 0~320，y 0~480</td><td>左上角</td><td>向下为正（越往下数字越大）</td></tr>
+<tr><td>cr2d 的「绘制」积木坐标</td><td>320×568，x 0~320，y 0~568</td><td>左上角</td><td>向下为正；<b>比列表 y 多 44</b></td></tr>
+<tr><td>TurboWarp 舞台上的实际像素</td><td>480×852</td><td>左上角</td><td>向下；cr2d 自动把 320×568 放大 1.5 倍</td></tr>
+</tbody></table>
+
+<div class="callout orig"><span class="ct">所以 y 才要 +44，1.5 倍不用管</span>原版关卡画面是 <b>320×480</b>，而本工程 cr2d 画布是 <b>320×568</b>（原版在 iPhone 5 这类加长竖屏上用的画布大小）：<code class="inline">(568 − 480) ÷ 2 = 44</code>，上下各留 44 像素把 320×480 的画面放在正中间。所以你写积木时：<b>列表里的 y 必须 +44 才是 cr2d 画布坐标</b>。至于放大 1.5 倍（320×568 → 480×852）是 cr2d 画图时自动做的，<b>你不需要自己乘</b>。另外，这个工程把 TurboWarp 舞台尺寸设成了 480×852，所以 Scratch 自带的角色坐标变成 x −240~+240、y −426~+426（仍是中心原点、y 向上）；但本工程画画全部用 cr2d，不用 Scratch 的角色坐标。</div>
+<div class="callout tip"><span class="ct">为什么要这样设计（不是故意绕弯）</span>
+① <b>列表数字保持原版 320×480 不动</b>：这样可以直接对照原版关卡数据，不用把每个坐标都改一遍；<br>
+② <b>cr2d 画布用 320×568</b>：把 320×480 上下各留 44 像素放在正中间，<code class="inline">(568 − 480) ÷ 2 = 44</code>，所以只在画图时 y + 44；<br>
+③ <b>舞台设成 480×852</b>：正好是 320×568 的 <b>1.5 倍</b>（320×1.5=480，568×1.5=852），画面更大更清楚，cr2d 会自动放大，不用你算。<br>
+理论上舞台也可以改成 320×568 直接 1 比 1 显示，但那样画面会更小、更糊；而且整个工程、截图和教程都统一按 480×852 制作，所以保留 480×852。</div>
+<div class="callout tip"><span class="ct">这几张列表去哪里看</span>点右下角的<b>舞台</b>缩略图（工程里叫 Stage，它不是角色）→ 在变量分类里勾选 <code class='inline'>initPX</code>、<code class='inline'>initPY</code>、<code class='inline'>cRest</code>、<code class='inline'>starX/starY</code> 等列表，编辑器上就会出现列表小窗口，可以直接看到这一关的数据。单关工程里只有这一关，所以从第 1 项开始数。</div>
 
 </section><section class="page" id="where">
   <h2 class="sec-title">四、缺口在哪（两块地方，先 A 后 B）</h2>
 
 <div class="card">
-  <p><b>本课有两个缺口，都在 Game 角色里，各挂着一条注释：</b></p>
+  <p><b>这一课有两个空着的地方，都在 Game 角色里，而且各有一条中文注释：</b></p>
   <ol>
-    <li><b>任务 A · 画面</b>：左侧「自制积木」里找到 <code class="inline">render</code> 定义。
-        它现在只剩「tick 计时」和 <code class="inline">cr2d_begin</code> 两块清屏积木，
-        下面挂着注释 <b>「★★★ 课堂初始工程 · 第 1 课任务 A」</b>。
-        <b>你要把 9 只画面积木按顺序接在 cr2d_begin 后面。</b></li>
-    <li><b>任务 B · 逻辑</b>：打开工程后左上角就是空的
-        <code class="inline">S11·星星收集【学生·第1课】</code> 定义（一个「重复执行 3 次」整段，22 个语句积木），
-        上面挂着<b>「★★★ 课堂初始工程（初始版）· 第 1 课」</b>任务注释。<b>你要把星星判定写进这只空 define。</b>
-        如果视图被拖走：左侧「自制积木」分类找带 <b>【学生·第1课】</b> 标签的粉色 define，或 <code class="inline">Ctrl+F</code> 搜 <code class="inline">S11</code>。
-        注意它前面的 <code class="inline">S10·星星循环计数复位【框架】</code> 里「将 si 设为 L_star0 的第 level 项」工程已保留，不用重写；
-        <b>step 定义里对 S11 的调用也保留着，不要删调用。</b></li>
+    <li><b>任务 A · 画面</b>：在左边「自制积木」里找到 <code class="inline">render</code>。
+        它现在只有「让 tick 加 1」和 <code class="inline">cr2d_begin</code>（清屏）两块积木，
+        下面有一条注释 <b>「★★★ 课堂初始工程 · 第 1 课任务 A」</b>。
+        <b>你要做的：把 9 个画面积木按顺序接在 cr2d_begin 后面。</b></li>
+    <li><b>任务 B · 吃星星</b>：打开工程后，左上角就是空的
+        <code class="inline">S11·星星收集【学生·第1课】</code>（里面什么都没有，做完一共有 22 块能接起来的积木），
+        上面挂着<b>「★★★ 课堂初始工程（初始版）· 第 1 课」</b>任务注释。<b>你要做的：把「糖果碰到星星怎么办」的积木写进这只空积木里。</b>
+        如果找不到它：在左边「自制积木」里找带 <b>【学生·第1课】</b> 的粉色积木，或者按 <code class="inline">Ctrl+F</code> 搜 <code class="inline">S11</code>。
+        它前面的 <code class="inline">S10·星星循环计数复位【框架】</code> 里已经写好「将 si 设为 L_star0 的第 level 项」，不用改；
+        <b>step 里调用 S11 的积木也已经留着，不要删掉。</b></li>
   </ol>
-  <p class="small">找注释的捷径：在 Game 的积木区按 <code class="inline">Ctrl+F</code> 搜「第 1 课任务」或 <code class="inline">S11</code>，
-  两条注释都能搜到，点结果就直接跳过去。</p>
+  <p class="small">找注释的小窍门：在 Game 的积木区按 <code class="inline">Ctrl+F</code>，搜「第 1 课任务」或 <code class="inline">S11</code>，
+  点一下就能跳过去。</p>
 </div>
-<p>step 的 14 个逻辑段现在各自是一只独立自制积木，名字以 <b>S01..S14</b> 开头并带课号标签（第 11 段 = <code class="inline">S11·星星收集【学生·第1课】</code>，本课为空定义；第 10 段 = <code class="inline">S10·星星循环计数复位【框架】</code>，已完整保留）。<code class="inline">step</code> 定义里只剩按顺序排列的 14 个调用，下表的「段」号就是 S 编号：</p>
-<table class="tb "><thead><tr><th>段</th><th>积木形态</th><th>块数</th><th>这一段在做什么</th><th></th></tr></thead><tbody><tr><td>1</td><td>repeat 2</td><td>43</td><td>Verlet 积分 + 30 轮松弛</td><td></td></tr><tr><td>2</td><td>if</td><td>14</td><td>径向约束（锚点→第 j 点 ≤ j×31.5）</td><td></td></tr><tr><td>3</td><td>if</td><td>6</td><td>泡泡吸附（1-1 无泡泡，条件不成立，空跑）</td><td></td></tr><tr><td>4</td><td>if</td><td>3</td><td>泡泡跟随糖果（bubX/bubY 贴住糖果；1-1 空跑）</td><td></td></tr><tr><td>5</td><td>if</td><td>6</td><td>戳破泡泡（1-1 空跑）</td><td></td></tr><tr><td>6</td><td>if</td><td>34</td><td>切绳判定 + 断绳处理</td><td></td></tr><tr><td>7</td><td>if/else</td><td>3</td><td>鼠标按下状态</td><td></td></tr><tr><td>8</td><td>set</td><td>1</td><td>记录 prevMX</td><td></td></tr><tr><td>9</td><td>set</td><td>1</td><td>记录 prevMY</td><td></td></tr><tr><td>10</td><td>set</td><td>1</td><td>星星计数复位：si = L_star0 的第 level 项（已保留）</td><td></td></tr><tr><td>11</td><td>repeat 3</td><td>22</td><td>星星收集（含浮动相位、距离判定、特效、音效）</td><td><b style="color:#c0392b">← 本课缺口</b></td></tr><tr><td>12</td><td>set</td><td>1</td><td>目标距离 cd2（进嘴判定用，阈值 10000）</td><td></td></tr><tr><td>13</td><td>if/else</td><td>19</td><td>OmNom 张嘴 / 咀嚼</td><td></td></tr><tr><td>14</td><td>if/else</td><td>29</td><td>胜负判定</td><td></td></tr></tbody></table>
-<p class="small">表中「块数」= <b>语句积木数</b>（能挂上下一根积木的那些：控制、变量赋值、列表替换、声音、广播等），不含嵌在输入槽里的运算/变量/列表取值积木。例如 S11（原 step 第 11 段）语句是 22 块，但连同内部的加减乘除、列表取值在内，整个子树共 66 个 JSON 积木。数字由 <code class="inline">ctr_course_1_1_done.sb3</code> 实测统计。</p>
+<p>原来 step 里的 14 段，现在每一段都单独做成了一个自制积木，名字是 <b>S01..S14</b>，还标了是哪一课要学的。第 10 段 <code class="inline">S10·星星循环计数复位【框架】</code> 已经写好；第 11 段 <code class="inline">S11·星星收集【学生·第1课】</code> 就是这一课要补的。step 里只按顺序调用这 14 个积木，下面表的「段」就是指 S 后面的编号：</p>
+<table class="tb "><thead><tr><th>段</th><th>用的积木</th><th>块数</th><th>这一段在做什么</th><th></th></tr></thead><tbody><tr><td>1</td><td>重复执行 2 次</td><td>43</td><td>让糖果和绳子动起来：每小步重算 2 次，每次反复调整 30 遍</td><td></td></tr><tr><td>2</td><td>如果…那么</td><td>14</td><td>让绳子每一段不能拉得太长（从挂钩数第 j 个点，离挂钩不能超过 j×31.5）</td><td></td></tr><tr><td>3</td><td>如果…那么</td><td>6</td><td>泡泡吸住糖果（1-1 没有泡泡，这段跳过）</td><td></td></tr><tr><td>4</td><td>如果…那么</td><td>3</td><td>泡泡跟着糖果走（1-1 没有泡泡，这段跳过）</td><td></td></tr><tr><td>5</td><td>如果…那么</td><td>6</td><td>戳破泡泡（1-1 没有泡泡，这段跳过）</td><td></td></tr><tr><td>6</td><td>如果…那么</td><td>34</td><td>看看有没有切到绳子，切断了就把绳子分开</td><td></td></tr><tr><td>7</td><td>如果…否则</td><td>3</td><td>记下鼠标现在是不是按着</td><td></td></tr><tr><td>8</td><td>设为</td><td>1</td><td>记下上一次鼠标在哪个 x（prevMX）</td><td></td></tr><tr><td>9</td><td>设为</td><td>1</td><td>记下上一次鼠标在哪个 y（prevMY）</td><td></td></tr><tr><td>10</td><td>设为</td><td>1</td><td>准备开始数星星：si = L_star0 的第 level 项（已经写好）</td><td></td></tr><tr><td>11</td><td>重复执行 3 次</td><td>22</td><td>吃星星：让星星上下飘、看看糖果有没有碰到、播特效、放声音</td><td><b style="color:#c0392b">← 这一课要你写</b></td></tr><tr><td>12</td><td>设为</td><td>1</td><td>算一算糖果离 Om Nom 有多远（后面判断有没有进嘴用，超过 10000 就算很远）</td><td></td></tr><tr><td>13</td><td>如果…否则</td><td>19</td><td>Om Nom 张嘴、嚼糖</td><td></td></tr><tr><td>14</td><td>如果…否则</td><td>29</td><td>看看是过关了，还是没吃到糖果</td><td></td></tr></tbody></table>
+<p class="small">表里的「块数」是指能一块接一块搭起来的积木数量（比如控制、变量、列表、声音这些），不包括塞在里面的数字和运算积木。比如 S11 是 22 块能接起来的积木；如果把里面所有加减乘除、列表取值都算上，一共有 66 块。这些数字是从 <code class="inline">ctr_course_1_1_done.sb3</code> 里实际数出来的。</p>
 
 </section><section class="page" id="ui">
-  <h2 class="sec-title">五、先讲清：画面是一层一层叠出来的</h2>
+  <h2 class="sec-title">五、先弄明白：画面是一层一层叠上去的</h2>
 
 <div class="card">
-  <p><b>render 每一帧都从「清屏」开始，然后按固定顺序把 9 层画上去。</b>
-  这和 Scratch 里角色的「图层」是同一个道理：后画的盖住先画的。顺序错了画面就错——
-  糖果会跑到绳子底下、HUD 会被背景盖住。</p>
-  <p class="small">这 9 层已经打包成 <b>9 只自制积木</b>（左侧「自制积木」分类，名字都以「画」开头）。
-  一只积木 = 一层。你不需要重抄里面一百多块 cr2d 绘制，只要<b>按顺序把它们接起来</b>，
-  并给 OmNom 和糖果填对坐标。</p>
+  <p><b>render 每次刷新都会先「清屏」，然后按固定顺序把 9 层画上去。</b>
+  这就像 Scratch 里角色的「图层」：后画的会盖住先画的。顺序错了画面就会乱——
+  糖果会躲到绳子下面，左上角的星星格子会被背景盖住。</p>
+  <p class="small">这 9 层已经做好了，就是左边「自制积木」里名字以「画」开头的 <b>9 个积木</b>。
+  一个积木就代表一层。你不用重新抄里面那一百多块画图积木，只要<b>按顺序把它们接起来</b>，
+  再帮 Om Nom 和糖果填对坐标就行。</p>
 </div>
 <figure class="figure"><div class="svg-wrap"><svg viewBox="0 0 320 268" role="img" aria-label="9 层绘制顺序"><rect x="56" y="244" width="248" height="20" rx="6" fill="#cfe3f5" stroke="#9fb6a2"/><text x="248" y="258" font-size="11.5" fill="#33413a" text-anchor="end">画背景</text><text x="30" y="258" font-size="11" fill="#8a6a12" text-anchor="middle">第 1 层</text><rect x="56" y="220" width="248" height="20" rx="6" fill="#dff0d8" stroke="#9fb6a2"/><text x="248" y="234" font-size="11.5" fill="#33413a" text-anchor="end">画OmNom (x) (y)</text><text x="30" y="234" font-size="11" fill="#8a6a12" text-anchor="middle">第 2 层</text><rect x="56" y="196" width="248" height="20" rx="6" fill="#dff0d8" stroke="#9fb6a2"/><text x="248" y="210" font-size="11.5" fill="#33413a" text-anchor="end">画提示</text><text x="30" y="210" font-size="11" fill="#8a6a12" text-anchor="middle">第 3 层</text><rect x="56" y="172" width="248" height="20" rx="6" fill="#dff0d8" stroke="#9fb6a2"/><text x="248" y="186" font-size="11.5" fill="#33413a" text-anchor="end">画绳子</text><text x="30" y="186" font-size="11" fill="#8a6a12" text-anchor="middle">第 4 层</text><rect x="56" y="148" width="248" height="20" rx="6" fill="#fdf0c4" stroke="#9fb6a2"/><text x="248" y="162" font-size="11.5" fill="#33413a" text-anchor="end">画星星</text><text x="30" y="162" font-size="11" fill="#8a6a12" text-anchor="middle">第 5 层</text><rect x="56" y="124" width="248" height="20" rx="6" fill="#dff0d8" stroke="#9fb6a2"/><text x="248" y="138" font-size="11.5" fill="#33413a" text-anchor="end">画糖果 (x) (y)</text><text x="30" y="138" font-size="11" fill="#8a6a12" text-anchor="middle">第 6 层</text><rect x="56" y="100" width="248" height="20" rx="6" fill="#dff0d8" stroke="#9fb6a2"/><text x="248" y="114" font-size="11.5" fill="#33413a" text-anchor="end">画引导</text><text x="30" y="114" font-size="11" fill="#8a6a12" text-anchor="middle">第 7 层</text><rect x="56" y="76" width="248" height="20" rx="6" fill="#dff0d8" stroke="#9fb6a2"/><text x="248" y="90" font-size="11.5" fill="#33413a" text-anchor="end">画星星特效</text><text x="30" y="90" font-size="11" fill="#8a6a12" text-anchor="middle">第 8 层</text><rect x="56" y="52" width="248" height="20" rx="6" fill="#f5d7d7" stroke="#9fb6a2"/><text x="248" y="66" font-size="11.5" fill="#33413a" text-anchor="end">画HUD</text><text x="30" y="66" font-size="11" fill="#8a6a12" text-anchor="middle">第 9 层</text></svg></div><figcaption>绘制顺序表（从下往上读）——下面第 1 层先画，压在最底下；第 9 层最后画，盖在最上面。1-1 没有泡泡，所以没有「画泡泡」这一层。</figcaption></figure>
-<table class="tb "><thead><tr><th>顺序</th><th>工具箱积木</th><th>参数怎么填</th><th>画的是什么</th><th>对应 cr2d 图集 KEY</th></tr></thead><tbody><tr><td>1</td><td>画背景</td><td>—</td><td>米色底图，铺满整屏（可换其他章节背景，见下方提示）</td><td>bg_screen / bg_01…bg_17</td></tr><tr><td>2</td><td>画OmNom <b>(x) (y)</b></td><td>targetX / targetY 的第 level 项，y 再 +44</td><td>底托 + OmNom（会眨眼）</td><td>support / omnom</td></tr><tr><td>3</td><td>画提示</td><td>—</td><td>教程文字 + 手指</td><td>txt_1 / txt_2 / tut_hand</td></tr><tr><td>4</td><td>画绳子</td><td>—</td><td>挂钩 + 整条绳链</td><td>hook / hook2 / rope</td></tr><tr><td>5</td><td>画星星</td><td>—</td><td>三颗星（上下浮动 + 旋转帧）</td><td>star</td></tr><tr><td>6</td><td>画糖果 <b>(x) (y)</b></td><td>pX / pY 的第 tailIdx 项，y 再 +44</td><td>糖果（0.71 缩放）+ 吃糖特效</td><td>candy / candy_fx</td></tr><tr><td>7</td><td>画引导</td><td>—</td><td>本关的虚线、箭头提示图</td><td>signs_1</td></tr><tr><td>8</td><td>画星星特效</td><td>—</td><td>吃星时的爆星动画</td><td>star_fx</td></tr><tr><td>9</td><td>画HUD</td><td>—</td><td>星槽 3 个 + 按钮 2 个 + 道具图标 3 个</td><td>hud_star / hud_btn / hud_power_*</td></tr></tbody></table>
-<div class="callout orig"><span class="ct">为什么每处 y 都要 +44</span>Stage 列表里存的是 <b>320×480 设计坐标</b>（y 向下，0 在屏幕顶端）；cr2d 用的是「以屏幕中心为原点、y 向上」的坐标系，两者差一个常量 44。所以 render 里每处 y 都写成 <code class='inline'>(设计 y) + 44</code>。<b>漏了 +44，整层角色会整体偏上 44 像素</b>——这是第 1 课最容易犯的错。</div>
-<div class="callout tip"><span class="ct">先画底、再画角色、最后画 HUD</span>记住三个判断：① 背景一定第一个画；② 会动的东西（绳、星、糖果）按「谁该压在谁上面」排；③ HUD 永远最后画，它必须盖住一切。1-1 没有泡泡，所以不用考虑泡泡图层；第 5 课遇到泡泡时，它插在糖果与引导之间。</div>
-<div class="callout tip"><span class="ct">想换背景：KEY 下拉里有原版 17 张章节背景</span>cr2d「绘制」积木的 <b>KEY</b> 槽现在带下拉菜单：<code class='inline'>bg_screen</code> 是第 1 章纸箱底图的 PNG 版（游戏默认值，作业保持不动），<code class='inline'>bg_01</code>…<code class='inline'>bg_17</code> 是从原版资产裁出的 17 张全屏章节背景（与 bg_screen 同一 640×1136 几何）。打开「画背景」自制积木的定义，把里面那块 cr2d 绘制积木的 KEY 从下拉改成任意 <code class='inline'>bg_NN</code>，整屏背景就切换了，X/Y 与其余 8 层都不用动；KEY 槽仍可手填或拖入变量。换背景只供自由实验，课程作业与截图一律以默认 <code class='inline'>bg_screen</code> 为准。</div>
+<table class="tb "><thead><tr><th>顺序</th><th>用哪个积木</th><th>参数怎么填</th><th>画的是什么</th><th>用的图片素材名（KEY）</th></tr></thead><tbody><tr><td>1</td><td>画背景</td><td>—</td><td>米色底图，铺满整个舞台（可以换成别的关卡背景，看下面提示）</td><td>bg_screen / bg_01…bg_17</td></tr><tr><td>2</td><td>画OmNom <b>(x) (y)</b></td><td>targetX / targetY 的第 level 项，y 还要 +44</td><td>Om Nom 和它脚下的垫子（会眨眼）</td><td>support / omnom</td></tr><tr><td>3</td><td>画提示</td><td>—</td><td>第 1 关的教程文字和手指</td><td>txt_1 / txt_2 / tut_hand</td></tr><tr><td>4</td><td>画绳子</td><td>—</td><td>挂钩和整条绳子</td><td>hook / hook2 / rope</td></tr><tr><td>5</td><td>画星星</td><td>—</td><td>三颗星星（上下飘 + 转动）</td><td>star</td></tr><tr><td>6</td><td>画糖果 <b>(x) (y)</b></td><td>pX / pY 的第 tailIdx 项，y 还要 +44</td><td>糖果（缩小到 0.71 倍）和吃糖特效</td><td>candy / candy_fx</td></tr><tr><td>7</td><td>画引导</td><td>—</td><td>这一关的虚线、箭头提示</td><td>signs_1</td></tr><tr><td>8</td><td>画星星特效</td><td>—</td><td>吃到星星时炸开的动画</td><td>star_fx</td></tr><tr><td>9</td><td>画HUD</td><td>—</td><td>左上角星星格子 3 个 + 按钮 2 个 + 道具图标 3 个</td><td>hud_star / hud_btn / hud_power_*</td></tr></tbody></table>
+<div class="callout orig"><span class="ct">为什么 y 都要加 44</span>列表里记的是 <b>320×480 的坐标</b>（0 在最上面，y 越往下越大）；而 cr2d 的画布是 <b>320×568</b>，比 320×480 上下各多出 44 像素，用来把 320×480 的画面放在正中间。所以 render 里每个 y 都要写成 <code class='inline'>(列表里的 y) + 44</code>，才是 cr2d 画布上的位置。<b>忘了加 44，整层东西会整体往上跑 44 像素</b>——这是第 1 课最容易错的地方。</div>
+<div class="callout tip"><span class="ct">先画底、再画角色、最后画星星格子</span>记三句话：① 背景永远第一个画；② 会动的东西（绳子、星星、糖果）想一想谁应该压在谁上面；③ 画HUD 永远放最后，因为它要盖住所有东西。1-1 没有泡泡，所以不用管泡泡；第 5 课有泡泡时，它会放在糖果和引导中间。</div>
+<div class="callout tip"><span class="ct">想换背景？KEY 下拉菜单里有原版 17 张背景</span>打开「画背景」这个自制积木，找到里面那块 cr2d 画图积木，把 <b>KEY</b> 从 <code class='inline'>bg_screen</code> 改成任意一个 <code class='inline'>bg_NN</code>（比如 <code class='inline'>bg_01</code>），整个背景就换了，其他 8 层都不用动。KEY 也可以手动输入或拖入变量。换背景只是好玩试试，作业和截图请保持默认的 <code class='inline'>bg_screen</code>。</div>
 
+<div class="card" id="draw-detail">
+  <h4 style="margin-top:0">9 个「画…」积木里面到底做了什么</h4>
+  <p class="small">这些积木老师已经写好了，但你不能只会拖——下面按工程里的真实积木，把每个积木里面画了什么、用到哪些变量，用大白话说清楚。你以后想改画面时，就知道该点进哪一个积木里改。</p>
+  <ol>
+    <li><b>画背景</b>：里面只有 1 块 <code class="inline">cr2d_draw</code>。用图片 <code class="inline">bg_screen</code> 的第 0 帧，固定画在 <code class="inline">X=160、Y=284</code>，缩放 1、不旋转、透明度 1。所以它什么都不用算，每次刷新都把米色底图铺满整屏。</li>
+    <li><b>画OmNom (x) (y)</b>：先画脚下的垫子 <code class="inline">support</code>（第 0 帧），再画 Om Nom 身体 <code class="inline">omnom</code>（用变量 <code class="inline">tFrame</code> 当作当前动作第几帧）。接着判断眨眼：如果 <code class="inline">blinkOn = 1</code>，就看 <code class="inline">blinkK</code>：等于 0 时在上面补画 <code class="inline">omnom</code> 的第 54 帧，否则补画第 55 帧。两次画图的 x、y 都是你传进来的参数，别的什么都不改。</li>
+    <li><b>画提示</b>：负责教程文字和手指，里面有 3 件事。
+      <br>① 第二段提示（<code class="inline">h2</code>）：当 <code class="inline">bubState = 2</code> 并且糖果跑到右边（<code class="inline">pX &gt; 200</code>、<code class="inline">pY &lt; 100</code>）时，用 <code class="inline">h2Tick</code> 计时，按 0~30 帧淡入、30~330 帧保持、330~345 帧淡出算出透明度 <code class="inline">ta2</code>。
+      <br>② 教程文字：从列表 <code class="inline">TxtK1 / TxtK2</code> 取图片名，从 <code class="inline">TxtCx / TxtCy</code> 取位置（y 记得 +44），从 <code class="inline">TxtSp</code> 决定用哪段透明度。<code class="inline">ta</code> 按 <code class="inline">tutTick</code> 和 <code class="inline">TutHold</code> 这关要停留多久来算：前 30 帧淡入、中间保持、最后 15 帧淡出。
+      <br>③ 手指：只有 <code class="inline">HandOn</code> 这一关等于 1 时才画。用 <code class="inline">tutTick 除以 93 的余数</code> 当作一轮动画：手指从 <code class="inline">HandX</code> 出发向右滑到 <code class="inline">HandX + 220</code>，然后停住，等下一轮（93 次刷新后）再从左边重新淡入；<code class="inline">HandY + 44</code> 是高度，图片是 <code class="inline">tut_hand</code>，旋转 10 度；开头 15 帧淡入、结尾 15 帧淡出。</li>
+    <li><b>画绳子</b>：分 3 遍循环，循环次数是 <code class="inline">ropeCount</code>（这一关只有 1 根绳）。
+      <br>① 先画每根绳的挂钩：<code class="inline">hookVar = 3</code> 画 <code class="inline">hookA</code>，并且如果 <code class="inline">autoAlpha &gt; 0</code> 就用 <code class="inline">cr2d_ring</code> 画虚线圈（半径 <code class="inline">autoRad</code>，第 10 课自动绳才会用到）；<code class="inline">hookVar = 1</code> 画 <code class="inline">hook</code>，否则画 <code class="inline">hook2</code>。坐标是 <code class="inline">hookX、hookY + 44</code>。
+      <br>② 再画绳子身体：<code class="inline">ropeActive = 1</code> 时，用 <code class="inline">cr2d_rope</code> 把 <code class="inline">pX / pY</code> 里从 <code class="inline">rStart</code> 开始、<code class="inline">rN</code> 个点连成线，尾巴位置 <code class="inline">tailIdx</code>，偏移 44，宽度 3。绳子被切开时（<code class="inline">rCutF &gt; 0</code>），前半段逐渐变透明（<code class="inline">rCutF ÷ 60</code>），并在没隐藏的情况下（<code class="inline">rHide = 0</code>）单独画剩下的半截。
+      <br>③ 最后再画一遍挂钩的第 1 帧，让钩子压在绳子上面，看起来绳子是系在钩子上的。三遍里所有 y 都 +44。</li>
+    <li><b>画星星</b>：先让 <code class="inline">si = L_star0 的第 level 项</code>，然后重复 3 次（本关 3 颗星）。如果 <code class="inline">starFlags[si] = 0</code>（还没吃到）并且 <code class="inline">state ≠ 1</code>：
+      <br>① 算上下飘：<code class="inline">sbPh = (tick + starPhase[si]) 除以 60 的余数</code>；前半段（小于 30）往上升，后半段往下落，算出偏移 <code class="inline">sbOff</code>（−3 到 +3）。
+      <br>② 先画一层 <code class="inline">star</code> 第 0 帧，再叠一层会转的星星：第 <code class="inline">floor(tick ÷ 1.5) 除以 18 的余数 + 1</code> 帧。两层坐标都是 <code class="inline">starX[si]、starY[si] + sbOff + 44</code>。</li>
+    <li><b>画糖果 (x) (y)</b>：分两种情况。
+      <br>① 过关吃糖动画（<code class="inline">state = 1</code> 且 <code class="inline">winK &lt; 3</code>）：糖果从 <code class="inline">winX0 / winY0</code> 沿着直线飞向 Om Nom 的嘴巴，同时越变越小（缩放 <code class="inline">0.71 × (1 − winK ÷ 3)</code>）。
+      <br>② 平时：在传进来的 x、y 画 <code class="inline">candy</code> 第 0 帧，缩放 0.71。如果 <code class="inline">cbTick</code> 在 30~55 之间，还会叠一层吃糖小特效 <code class="inline">candy_fx</code>：30~49 是第 5 帧往后逐帧播放，50~55 用第 15 帧并慢慢变透明（<code class="inline">1 − (cbTick−50) ÷ 6</code>）。</li>
+    <li><b>画引导</b>：3 段判断。
+      <br>① 如果这一关有引导图 <code class="inline">SgK</code>、还没显示胜利（<code class="inline">winShown = 0</code>）且 <code class="inline">tutTick &lt; 45 + TutHold</code>，就在 <code class="inline">X=160、Y=284</code> 画引导图，透明度用 <code class="inline">ta</code>。
+      <br>② 如果 <code class="inline">ta2 &gt; 0</code> 且 <code class="inline">Sg2K</code> 不为空，就在同一个位置再画第二张引导图，透明度用 <code class="inline">ta2</code>。
+      <br>③ 如果已经过关并显示胜利画面（<code class="inline">state = 1</code> 且 <code class="inline">winShown = 1</code>），就在 <code class="inline">X=160、Y=224</code> 画 <code class="inline">title</code>（胜利标题）。</li>
+    <li><b>画星星特效</b>：让 <code class="inline">fi = 1</code>，重复 3 次（3 个特效槽）。如果 <code class="inline">fxOn[fi] = 1</code>，就用 <code class="inline">ff = floor((tick − fxT[fi]) ÷ 1.5)</code> 算现在播到第几帧：<code class="inline">ff &lt; 13</code> 时画 <code class="inline">star_fx</code> 的第 <code class="inline">ff</code> 帧，位置是 <code class="inline">fxX[fi]、fxY[fi] + 44</code>；播到 13 帧以后，把 <code class="inline">fxOn[fi]</code> 改回 0，这个特效就结束了。</li>
+    <li><b>画HUD</b>：画左上角星星格子和两个按钮、三个道具图标。
+      <br>① 3 个星星格子：位置分别是 <code class="inline">X=140、172、204，Y=18.5</code>。吃到第几颗就点亮第几个：<code class="inline">starGot &gt; 0 / 1 / 2</code> 时点亮对应格子；正在播放点亮动画（<code class="inline">hudSlot</code> 等于这个格子且 <code class="inline">hudAnim &gt; 0</code>）时，用第 <code class="inline">floor((12 − hudAnim) × 10 ÷ 12)</code> 帧，不然用第 10 帧（亮着）；没吃到就用第 0 帧（暗着）。
+      <br>② 两个按钮：根据鼠标有没有按下、位置在不在按钮范围内，画 <code class="inline">hud_btn</code> 的普通帧或按下帧（第 1 个按钮用第 0/1 帧，第 2 个用第 4/5 帧）。
+      <br>③ 最后固定画 3 个道具图标：<code class="inline">hud_power_hint、hud_power_sp、hud_power_magnet</code>，分别在 <code class="inline">X=18 / 53.5 / 88.5、Y=19.5</code>。</li>
+  </ol>
+</div>
 </section><section class="page" id="code">
-  <h2 class="sec-title">六、保底代码 A：搭渲染链（9 只积木，15 分钟）</h2>
-<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>如果 &lt;(paused) = (0)&gt; 那么
-  将 [tick v] 增加 (1)                        ← 工程已写好（在 if 内部），别动
-cr2d_begin                                    ← 工程已写好：清屏，在 if 外面
+  <h2 class="sec-title">六、必做代码 A：一层一层把画面搭起来（分 6 步，15 分钟）</h2>
+  <div class="card">
+    <p><b>不要一口气把 9 个积木全接上。</b>我们分 6 步来做，每做完一步就点一次绿旗，看看画面多了什么，再决定下一步。这样哪一层放错了，一眼就能发现。</p>
+    <p class="small">开始前先在 Game 里找到 <code class="inline">render</code>。它里面已经有两块积木，<b>不要改</b>：<br>
+    ① <code class="inline">如果 paused = 0 那么 将 tick 增加 1</code>：没暂停时，让计时器 tick 加 1；<br>
+    ② <code class="inline">cr2d_begin</code>：把舞台擦干净（清屏）。<br>
+    你要做的所有积木，都接在 <code class="inline">cr2d_begin</code> 的下面。</p>
+  </div>
 
-画背景                                        ← 第 1 层：米色底图
-画OmNom (targetX 的第 (level) 项) ((targetY 的第 (level) 项) + (44))
-画提示                                        ← 教程文字 + 手指
-画绳子                                        ← 挂钩 + 绳链
-画星星                                        ← 三颗星（浮动 + 转帧）
-画糖果 (pX 的第 (tailIdx) 项) ((pY 的第 (tailIdx) 项) + (44))
-画引导                                        ← 本关虚线箭头（1-1 无泡泡，没有「画泡泡」）
-画星星特效                                    ← 吃星爆炸
-画HUD                                         ← 星槽 + 按钮 + 道具图标
-</code></pre></div><div class="callout tip"><span class="ct">两个参数槽怎么填（本课全部的「手写部分」）</span>① 把 <b>列表取值积木</b>（<code class='inline'>… 的第 … 项</code>）拖进参数槽，列表选 <code class='inline'>targetX</code>、下标用变量 <code class='inline'>level</code>；② y 要再套一层 <b>加法</b> 加 44；③ 糖果用 <code class='inline'>pX / pY</code>，下标是变量 <code class='inline'>tailIdx</code>（糖果尾点的项号）。单关工程里 level 恒等于 1，所以「第 level 项」就是第 1 项 —— 但别把 level 写成 1，整包版里它是会变的。</div><div class="goplus"><h4>拔高 A：再加一层自己画的纸纹</h4><div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>在「画背景」后面插一层（图层可以无限叠）：
-  重复执行 8 次（k 从 1 到 8）：
-    cr2d_draw  KEY = paper   FRAME = 0
-               X = ((k) * 40)    Y = ((k) * 60)    SCALE = 1    ALPHA = 0.25
-（X/Y 是画面坐标；这层夹在底图和角色之间，就是「墙上的纸」）</code></pre></div><p class="why">原版这一层是预渲染进 bg_screen 的；自己插一层能亲眼看到「后画的盖住先画的」。</p></div>
+  <div class="card">
+    <h4 style="margin-top:0">第 1 步：先画背景</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>cr2d_begin    ← 已经有了，不动
+画背景         ← 新加这一块</code></pre></div>
+    <p><b>为什么先画它：</b>背景在最底下，如果放到后面画，就会把 Om Nom、糖果、星星全盖住。所以背景必须第一个画。</p>
+    <p class="small"><b>做完检查：</b>点绿旗，舞台不再是白色，而是出现了米色底图。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 2 步：画 Om Nom</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>画背景         ← 第 1 步已经接好
+画OmNom (targetX 的第 (level) 项) ((targetY 的第 (level) 项) + (44))</code></pre></div>
+    <p><b>为什么这样填：</b>「画OmNom」需要两个数字，告诉你把 Om Nom 画在哪个位置。x 用 <code class="inline">targetX 的第 level 项</code>，y 用 <code class="inline">targetY 的第 level 项</code>；因为列表里是 320×480 坐标，而 cr2d 画布是 320×568，所以 <b>y 还要再加 44</b>。<br>
+    为什么放在背景后面、绳子前面？因为 Om Nom 要站在背景上，但绳子要压在它前面。</p>
+    <p class="small"><b>做完检查：</b>点绿旗，画面下方出现 Om Nom；没出现就先查 y 是不是漏了 +44。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 3 步：画教程提示和绳子</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>画OmNom (...) (...)   ← 第 2 步已经接好
+画提示
+画绳子</code></pre></div>
+    <p><b>为什么一次加这两块：</b>它们都是“场景里的固定东西”。<code class="inline">画提示</code>负责教程文字和手指；<code class="inline">画绳子</code>负责挂钩和绳子。绳子要接在 Om Nom 后面画，这样绳子才不会被 Om Nom 挡住。</p>
+    <p class="small"><b>做完检查：</b>画面里能看到教程提示、挂钩和绳子；糖果还没出现是正常的。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 4 步：画星星和糖果</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>画绳子         ← 第 3 步已经接好
+画星星
+画糖果 (pX 的第 (tailIdx) 项) ((pY 的第 (tailIdx) 项) + (44))</code></pre></div>
+    <p><b>为什么这样填：</b><code class="inline">画星星</code>不需要填数字，它会自己去列表里找每颗星的位置。<code class="inline">画糖果</code>和 Om Nom 一样要填 x、y：x 是 <code class="inline">pX 的第 tailIdx 项</code>，y 是 <code class="inline">pY 的第 tailIdx 项</code>，<b>y 也要记得 +44</b>。为什么星星先画、糖果后画？因为糖果要压在星星上面。</p>
+    <p class="small"><b>做完检查：</b>三颗星星出现，糖果挂在绳子下面；晃一晃绳子，糖果会跟着动。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 5 步：画引导虚线</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>画糖果 (...) (...)   ← 第 4 步已经接好
+画引导</code></pre></div>
+    <p><b>为什么放在这里：</b><code class="inline">画引导</code>画的是这一关的虚线和箭头提示，它要压在星星和糖果上面，但不能盖住左上角的星星格子，所以放在糖果后面、特效和 HUD 前面。</p>
+    <p class="small"><b>做完检查：</b>画面上出现这一关的虚线或箭头提示。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 6 步：画吃星特效和左上角星星格子</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>画引导         ← 第 5 步已经接好
+画星星特效
+画HUD</code></pre></div>
+    <p><b>为什么最后画它们：</b><code class="inline">画星星特效</code>负责吃到星星时炸开的小动画，要出现在星星原来的位置附近；<code class="inline">画HUD</code>画的是左上角 3 个星星格子和按钮，它必须<b>最后一个画</b>，才能盖住画面里所有东西。</p>
+    <p class="small"><b>做完检查：</b>整个画面都出现了——米色背景、Om Nom、教程提示、绳子、三颗星星、糖果、引导线、左上角星星格子。到这里，任务 A 完成。</p>
+  </div>
+
+  <div class="callout tip"><span class="ct">两个要填数字的积木（这一课要你手填的就这两处）</span>① OmNom 的 x 放 <code class='inline'>targetX</code> 的第 <code class='inline'>level</code> 项，y 放 <code class='inline'>targetY</code> 的第 <code class='inline'>level</code> 项，再套一个 <b>「+ 44」</b>；② 糖果的 x 放 <code class='inline'>pX</code> 的第 <code class='inline'>tailIdx</code> 项，y 放 <code class='inline'>pY</code> 的第 <code class='inline'>tailIdx</code> 项，再加 44。单关工程里 level 永远是 1，所以「第 level 项」就是第 1 项——但<b>不要直接写 1</b>，整包工程里它会变成别的数字。</div>
+<div class="goplus"><h4>拔高 A：加 3 颗装饰星星，看懂「后画的盖住先画的」</h4>
+<p class="why" style="margin-top:0">之前写的 KEY 叫 <code class="inline">paper</code>，但工程里没有这张图，所以那块不用做。下面换一个能找到真实素材的练习：在背景上叠 3 颗半透明星星。</p>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>在 render 里，把下面 3 块「cr2d 绘制」积木插在「画背景」和「画OmNom」中间：
+
+cr2d 绘制  KEY = star  帧 = 0  位置 X = 60    Y = 80    缩放 = 0.5  旋转 = 0  混合 = 0  透明度 = 0.4
+cr2d 绘制  KEY = star  帧 = 0  位置 X = 260   Y = 80    缩放 = 0.5  旋转 = 0  混合 = 0  透明度 = 0.4
+cr2d 绘制  KEY = star  帧 = 0  位置 X = 160   Y = 477   缩放 = 0.7  旋转 = 0  混合 = 0  透明度 = 0.5
+
+（「cr2d 绘制」就是扩展分类里最上面那块「绘制 KEY 帧 ...」积木，KEY 填 star）</code></pre></div>
+<p class="why"><b>怎么看懂谁盖住谁：</b>第 3 颗星星的 Y 是 477，正好在 Om Nom 的位置（Om Nom 的 y = 433 + 44 = 477），所以它会被后面画的 Om Nom 压住一部分。把第 3 块拖到「画OmNom」后面再试一次，星星就会跑到 Om Nom 上面——这就是「后画的盖住先画的」。试完记得把这 3 块删掉。</p></div>
 </section><section class="page" id="codeb">
-  <h2 class="sec-title">七、保底代码 B：星星收集（S11 空积木，22 个语句积木）</h2>
-<div class="card"><p style="margin-top:0"><b>这一段就是完成版 <code class="inline">ctr_course_1_1_done.sb3</code> 里 <code class="inline">S11·星星收集</code> 定义的内容（原 step 第 11 段），下面的积木顺序、变量名、数字都和工程逐块一致。</b>
-它是一个 <b>「重复执行 3 次」</b>整段（本关 3 颗星）。它前面的 <code class="inline">S10·星星循环计数复位【框架】</code> 已经写好 <code class="inline">将 si 设为 L_star0 的第 level 项</code>（本课 = 1），所以你在 S11 空 define 里从 repeat 开始搭即可。</p>
-<p class="small" style="margin-bottom:0"><b>重要：完成版里没有 <code class="inline">dx</code>、<code class="inline">dy</code> 这两个变量。</b>距离平方 <code class="inline">cd2</code> 是一整块嵌套运算，直接把两个平方相加，不要自己新建 dx/dy 变量（旧讲义里的 dx/dy 是简化伪代码，已废弃）。</p></div>
+  <h2 class="sec-title">七、必做代码 B：让糖果能吃到星星（分 8 步，每步都讲为什么）</h2>
+  <div class="card">
+    <p style="margin-top:0">任务 B 要在空的 <code class="inline">S11·星星收集【学生·第1课】</code> 里搭。它前面的 <code class="inline">S10·星星循环计数复位【框架】</code> 已经写好 <code class="inline">将 si 设为 L_star0 的第 level 项</code>（这一课 si = 1），所以 S11 一进来就是检查第 1 颗星。</p>
+    <p><b>为什么不用一次抄完？</b>吃星星的规则是一环扣一环的：先知道“糖果在哪、星星在哪”，才能算“有没有碰到”；先知道“碰到了”，才去“让星星消失、加分、放动画、放声音”。我们一步一步加，每加一步都知道自己在做什么、为什么这么做。</p>
+    <p class="small" style="margin-bottom:0"><b>重要：</b>完成版里没有 <code class="inline">dx</code>、<code class="inline">dy</code> 这两个变量；<code class="inline">cd2</code> 是一整块拼出来的，不要自己新建 dx、dy。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 1 步：先搭出“检查 3 颗星”的外框</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>重复执行 (3) 次
+  如果 &lt;(starFlags 的第 (si) 项) = (0)&gt; 那么
+    （里面先空着，第 2 步开始往里放）</code></pre></div>
+    <p><b>为什么这样做：</b>这一关有 3 颗星星，所以重复检查 3 次。<code class="inline">starFlags</code> 记着每颗星有没有被吃掉：<b>0 = 还没吃，1 = 已经吃</b>。所以先判断 <code class="inline">= 0</code>，已经吃过的星星就跳过，不会再被算一次分。</p>
+    <p class="small"><b>做完检查：</b>现在里面还是空的，点绿旗看不出画面变化，属正常现象；可以在变量窗口看到 <code class="inline">si</code> 等于 1。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 2 步：算出星星现在飘到哪个高度</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>将 [sbPh v] 设为 (((tick) + (starPhase 的第 (si) 项)) 除以 (60) 的余数)
+如果 &lt;(sbPh) &lt; (30)&gt; 那么
+  将 [sbU v] 设为 ((sbPh) / (15))
+  将 [sbOff v] 设为 ((-3) * ((sbU) * ((2) - (sbU))))
+否则
+  将 [sbU v] 设为 (((sbPh) - (30)) / (15))
+  将 [sbOff v] 设为 ((3) * ((sbU) * ((2) - (sbU))))</code></pre></div>
+    <p><b>为什么这样做：</b>星星会轻轻上下飘，所以判断“糖果有没有碰到星星”时，不能只看星星的固定位置，要看它<b>现在飘到了哪里</b>。<br>
+    ① <code class="inline">tick</code> 是画面刷新次数，加上 <code class="inline">starPhase</code>（每颗星星不同的起始时间）再除以 60 取余数，得到 0~59 的循环时间，这样三颗星不会一起升、一起降。<br>
+    ② 0~29 是前半段，让 <code class="inline">sbOff</code> 变成负数（负数在屏幕上是往上）；30~59 是后半段，让 <code class="inline">sbOff</code> 变成正数（往下落）。<br>
+    ③ 除以 15 是为了把 30 帧的一半分成 0~2 的变化，<code class="inline">sbU × (2 − sbU)</code> 会从 0 慢慢变到最大再回到 0，所以星星不是突然跳，而是平滑地上下飘。</p>
+    <p class="small"><b>做完检查：</b>点绿旗，在变量窗口盯着 <code class="inline">sbOff</code>，会看到它在 −3 到 +3 之间变化。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 3 步：算糖果离星星有多远</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>将 [cd2 v] 设为 (  ((pX 的第 (tailIdx) 项) - (starX 的第 (si) 项))
+                     * ((pX 的第 (tailIdx) 项) - (starX 的第 (si) 项))
+                   + ((pY 的第 (tailIdx) 项) - ((starY 的第 (si) 项) + (sbOff)))
+                     * ((pY 的第 (tailIdx) 项) - ((starY 的第 (si) 项) + (sbOff))) )</code></pre></div>
+    <p><b>为什么这样做：</b><br>
+    ① 糖果的位置取 <code class="inline">pX / pY 的第 tailIdx 项</code>（绳子的最后一个点，糖果就挂在那里），这和原版计算的位置一致。<br>
+    ② 星星的位置要用 <code class="inline">starY 的第 si 项 + sbOff</code>，因为星星正在上下飘；不加 <code class="inline">sbOff</code>，判断就会用错高度。<br>
+    ③ 距离本来要开根号，但比较“离得近不近”时，把两个方向的距离各自乘自己再加起来，和开根号比大小是一样的，所以不用开根号，快一点。</p>
+    <p class="small"><b>做完检查：</b>在变量窗口盯着 <code class="inline">cd2</code>：糖果离某颗星很远时数字很大，靠近时会变小。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 4 步：碰到星星，就让星星消失</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>如果 &lt;(cd2) &lt; (1024)&gt; 那么
+  将 [starFlags v] 的第 (si) 项替换为 (1)</code></pre></div>
+    <p><b>为什么这样做：</b><code class="inline">1024 = 32 × 32</code>，也就是原版里“糖果离星星不超过 32（设计像素）就算吃到”。<code class="inline">cd2</code> 是距离的平方，所以拿它和 1024 比。<br>
+    把 <code class="inline">starFlags</code> 的第 si 项改成 1，是在告诉 <code class="inline">画星星</code>：“这颗星已经吃掉了，别再画它。”所以星星会马上从画面上消失。</p>
+    <p class="small"><b>做完检查：</b>晃晃绳子让糖果穿过一颗星，那颗星会消失；但左上角星星格子还不会亮，因为还没写加分。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 5 步：加分数，并点亮左上角星星格子</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>将 [starGot v] 增加 (1)
+将 [hudSlot v] 设为 ((starGot) - (1))
+将 [hudAnim v] 设为 (12)</code></pre></div>
+    <p><b>为什么这样做：</b><br>
+    ① <code class="inline">starGot</code> 记录一共吃到几颗星，每吃一颗就 +1，后面的 3/3 也是靠它。<br>
+    ② 左上角星星格子是从 0 开始数的（第 1 个格子是 0，第 2 个是 1，第 3 个是 2），所以 <code class="inline">hudSlot = starGot − 1</code>。<br>
+    ③ <code class="inline">hudAnim = 12</code> 是在告诉 <code class="inline">画HUD</code>：“开始播 12 次刷新的点亮动画”。</p>
+    <p class="small"><b>做完检查：</b>吃到一颗星时，左上角对应的格子会亮起来并弹一下。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 6 步：在星星的位置播放爆星特效</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>将 [fxSlot v] 设为 (((si) - (L_star0 的第 (level) 项)) + (1))
+将 [fxOn v] 的第 (fxSlot) 项替换为 (1)
+将 [fxX v] 的第 (fxSlot) 项替换为 (starX 的第 (si) 项)
+将 [fxY v] 的第 (fxSlot) 项替换为 ((starY 的第 (si) 项) + (sbOff))
+将 [fxT v] 的第 (fxSlot) 项替换为 (tick)</code></pre></div>
+    <p><b>为什么这样做：</b>特效列表只有 3 个槽，一关用 1~3 号。整包版里 <code class="inline">si</code> 不是从 1 开始，所以要算 <code class="inline">fxSlot = si − L_star0 的第 level 项 + 1</code>，这样每一关都从 1 号特效槽开始。<br>
+    把 <code class="inline">fxOn</code> 设为 1 是“打开特效”；<code class="inline">fxX / fxY</code> 告诉它画在哪里（y 要加星星当前的高度 <code class="inline">sbOff</code>）；<code class="inline">fxT</code> 记下现在是多少次刷新，<code class="inline">画星星特效</code>就能算出已经播了几帧。</p>
+    <p class="small"><b>做完检查：</b>吃到星星时，星星原来的位置会炸开一圈小特效。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 7 步：播放吃星声音</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>将 [starSnd v] 设为 (连接 [star_] ((((starGot) - (1)) 除以 (3) 的余数) + (1)))
+播放声音 (starSnd)</code></pre></div>
+    <p><b>为什么这样做：</b>吃第 1 颗星放 <code class="inline">star_1</code>，第 2 颗放 <code class="inline">star_2</code>，第 3 颗放 <code class="inline">star_3</code>。用刚加过的 <code class="inline">starGot</code> 算出编号，再用「连接」把 <code class="inline">star_</code> 和数字拼成声音名。<b>不要在「播放声音」的下拉菜单里写死 star_1</b>，否则三颗星都是同一个声音；声音名槽里要放变量 <code class="inline">starSnd</code>。</p>
+    <p class="small"><b>做完检查：</b>每次吃到星星都会响一声，而且三声不一样。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 8 步：让循环去检查下一颗星</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>  将 [si v] 增加 (1)    ← 放在「如果」外面、但在「重复执行 3 次」里面</code></pre></div>
+    <p><b>为什么放在「如果」外面：</b>如果把它放进「如果 starFlags = 0」里面，那么遇到一颗已经吃过的星（starFlags = 1）时，「如果」进不去，si 就不会加 1，循环会一直卡在这颗星上，后面的星星永远检查不到。放在「如果」外面，每一轮不管这颗星吃没吃，检查完都会去看下一颗。</p>
+    <p class="small"><b>做完检查：</b>把三颗星都吃到：左上角三个格子全部亮起，三声不同音效，星星依次出现爆星特效——任务 B 完成！</p>
+  </div>
+
+  <div class="callout tip"><span class="ct">全部搭完了？点开对照一下</span>下面是完成版 <code class="inline">ctr_course_1_1_done.sb3</code> 里 S11 的完整积木，顺序、变量名、数字都一致。建议自己按 8 步搭完再展开检查，不要一开始就照着抄。</div>
+  <details style="margin:14px 0"><summary style="cursor:pointer;font-weight:700">展开：S11 完整代码对照</summary>
 <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>重复执行 (3) 次                                  ← 本关 3 颗星（语句块 1：repeat）
   如果 &lt;(starFlags 的第 (si) 项) = (0)&gt; 那么        ← 0=还没吃，1=已收集
     将 [sbPh v] 设为 (((tick) + (starPhase 的第 (si) 项)) 除以 (60) 的余数)
@@ -203,75 +489,69 @@ cr2d_begin                                    ← 工程已写好：清屏，在
       播放声音 (starSnd)                          ← 声音名槽里放「变量 starSnd」
   将 [si v] 增加 (1)                              ← 遍历下一颗；在 if 外、repeat 内
 </code></pre></div>
-<div class="card">
-<h4 style="margin-top:0">建议按 5 小步搭，不要一次抄一大坨</h4>
-<ol style="margin-bottom:0">
-<li><b>先搭骨架（3 块）</b>：<code class="inline">重复执行 3 次</code> → 里面放 <code class="inline">如果 starFlags[si] = 0 那么</code>；再把 <code class="inline">将 si 增加 1</code> 放在「如果」外面、repeat 里面。</li>
-<li><b>搭浮动相位（4 个赋值 + 1 个 if/else）</b>：sbPh → 按 sbPh&lt;30 分支算 sbU、sbOff。注意<b>除数是 15</b>，前半系数 −3、后半 +3。</li>
-<li><b>搭距离 cd2（1 个赋值，表达式最长）</b>：照上面原样嵌套两个「相乘」再「相加」。两个平方里的减法方向无所谓（平方后相同），但星星 y 必须是 <code class="inline">starY[si] + sbOff</code>。</li>
-<li><b>搭吃到后的 11 个语句</b>：内层 <code class="inline">如果 cd2 &lt; 1024</code> 里依次放 starFlags、fx 五连、starGot、hudSlot、hudAnim、starSnd、播放声音。</li>
-<li><b>对照完成版</b>：卡住或数字对不上时，打开 <code class="inline">ctr_course_1_1_done.sb3</code> 的 <code class="inline">S11·星星收集</code> 定义逐块比（step 里只有调用，代码在 S11 定义内部）。</li>
-</ol>
-</div>
-<table class="tb"><thead><tr><th>名字</th><th>类型 / 位置</th><th>含义与本课取值</th></tr></thead><tbody>
-<tr><td><code class="inline">si</code></td><td>变量</td><td>当前检查的星星在 starX/starY/starFlags 列表里的<b>项号</b>。S10 框架积木已设 <code class="inline">si = L_star0[level]</code>，本课 = 1；S11 循环末尾 +1，依次取 1、2、3。</td></tr>
-<tr><td><code class="inline">level</code></td><td>变量</td><td>当前关卡号。单关版恒为 1，但<b>不要手写 1</b>，整包版会变。</td></tr>
-<tr><td><code class="inline">tailIdx</code></td><td>变量</td><td>糖果尾点在 pX/pY 列表里的项号，本课 = 5（绳链最后一个质点）。</td></tr>
-<tr><td><code class="inline">tick</code></td><td>变量</td><td>全局帧计数，render 每帧 +1；30fps 下 60 tick ≈ 2 秒。</td></tr>
-<tr><td><code class="inline">starX / starY</code></td><td>Stage 列表</td><td>每颗星的基准坐标（设计像素）。本课 3 项：(162,236)、(161,301)、(161,367)。</td></tr>
-<tr><td><code class="inline">starPhase</code></td><td>Stage 列表</td><td>每颗星的初始相位（0..59），让三颗星的上下浮动错开，不会同步。</td></tr>
-<tr><td><code class="inline">starFlags</code></td><td>Stage 列表</td><td>每颗星状态：<b>0 未吃 / 1 已吃</b>。render 的「画星星」据此决定还画不画。</td></tr>
-<tr><td><code class="inline">sbPh</code></td><td>变量</td><td>这颗星当前的相位 = <code class="inline">(tick + starPhase[si]) mod 60</code>，范围 0..59。</td></tr>
-<tr><td><code class="inline">sbU</code></td><td>变量</td><td>半周期归一化进度。前半 <code class="inline">sbPh/15</code>，后半 <code class="inline">(sbPh−30)/15</code>。</td></tr>
-<tr><td><code class="inline">sbOff</code></td><td>变量</td><td>星星本帧的 y 偏移（设计像素），范围 <b>−3..+3</b>；前半向上浮（负值），后半向下沉（正值）。</td></tr>
-<tr><td><code class="inline">cd2</code></td><td>变量</td><td>糖果尾点到星星当前位置的<b>距离平方</b>。不开根号，直接和 1024 比，省一次开方。</td></tr>
-<tr><td><code class="inline">1024</code></td><td>数字常量</td><td>判定半径 <b>32</b> 的平方（32×32），对应原版 <code class="inline">STAR_R = 32</code> 设计像素。不是 40。</td></tr>
-<tr><td><code class="inline">fxSlot</code></td><td>变量</td><td>吃星特效槽号 = 本关第几颗星：<code class="inline">si − L_star0[level] + 1</code>，本课取 1、2、3。</td></tr>
-<tr><td><code class="inline">fxOn / fxX / fxY / fxT</code></td><td>Stage 列表</td><td>爆星特效槽：开关、x、y、起始 tick。render 的「画星星特效」读它们播放原版 <code class="inline">obj_star_disappear</code> 的 13 帧动画。</td></tr>
-<tr><td><code class="inline">starGot</code></td><td>变量</td><td>已吃到的星星总数（0..3），也是结算 3/3 的来源。</td></tr>
-<tr><td><code class="inline">hudSlot / hudAnim</code></td><td>变量</td><td>hudSlot = 要点亮的星槽序号（<b>0 起</b>，所以是 starGot−1）；hudAnim=12 是点亮缩放动画的帧数。</td></tr>
-<tr><td><code class="inline">starSnd</code></td><td>变量</td><td>本次要播的声音名：按收集顺序 <code class="inline">star_1 → star_2 → star_3</code> 循环（<code class="inline">(starGot−1) mod 3 + 1</code>）。「播放声音」积木的声音名槽要放这个变量，而不是在下拉里写死。</td></tr>
+  </details>
+
+  <div class="callout tip"><span class="ct">最容易错的 4 个地方（做完对照检查）</span>① <b>不要自己新建 dx、dy</b>，cd2 要用一整块拼好；② sbU 的除数是 <b>15</b>（不是 30），前半段 sbOff 用 <b>−3</b>，后半段用 <b>+3</b>，写反了星星会倒着飘；③ <code class="inline">将 si 增加 1</code> 要放在「如果 starFlags=0」<b>外面</b>，不然循环会卡住；④「播放声音」的槽里要放变量 <code class="inline">starSnd</code>。</div>
+
+<table class="tb"><thead><tr><th>名字</th><th>类型 / 位置</th><th>是什么意思（这一课取什么值）</th></tr></thead><tbody>
+<tr><td><code class="inline">si</code></td><td>变量</td><td>现在正在检查第几颗星（在 starX/starY/starFlags 里是第几项）。S10 已经设好 <code class="inline">si = L_star0 的第 level 项</code>，这一课是 1；每检查完一颗，S11 最后会让 si 加 1，所以依次检查 1、2、3。</td></tr>
+<tr><td><code class="inline">level</code></td><td>变量</td><td>当前是第几关。单关版里永远是 1，但<b>不要直接写 1</b>，整包版里会变。</td></tr>
+<tr><td><code class="inline">tailIdx</code></td><td>变量</td><td>糖果在 pX/pY 列表里的第几项，这一课是 5（绳子的最后一个点）。</td></tr>
+<tr><td><code class="inline">tick</code></td><td>变量</td><td>从游戏开始到现在画面刷新了多少次，render 每刷新一次 +1；每秒大约刷新 30 次，60 次大约就是 2 秒。</td></tr>
+<tr><td><code class="inline">starX / starY</code></td><td>舞台列表</td><td>每颗星星的固定位置（320×480 坐标）。这一课 3 颗星分别是 (162,236)、(161,301)、(161,367)。</td></tr>
+<tr><td><code class="inline">starPhase</code></td><td>舞台列表</td><td>每颗星星开始上下飘的时间点（0 到 59）。三颗星的时间点不同，所以不会一起升、一起降。</td></tr>
+<tr><td><code class="inline">starFlags</code></td><td>舞台列表</td><td>每颗星星的状态：<b>0 还没吃到 / 1 已经吃到</b>。render 里的「画星星」看到 1 就不画这颗星了。</td></tr>
+<tr><td><code class="inline">sbPh</code></td><td>变量</td><td>这颗星星现在飘到哪个时间点：等于 <code class="inline">(tick + starPhase 的第 si 项) 除以 60 的余数</code>，结果是 0 到 59。</td></tr>
+<tr><td><code class="inline">sbU</code></td><td>变量</td><td>用来算星星上下飘多少的中间数。前半段是 <code class="inline">sbPh ÷ 15</code>，后半段是 <code class="inline">(sbPh − 30) ÷ 15</code>。</td></tr>
+<tr><td><code class="inline">sbOff</code></td><td>变量</td><td>这颗星星这一次刷新往上或往下偏多少（设计像素），范围是 <b>−3 到 +3</b>：前半段往上飘（负数），后半段往下落（正数）。</td></tr>
+<tr><td><code class="inline">cd2</code></td><td>变量</td><td>糖果到星星的「横向差 × 横向差 + 纵向差 × 纵向差」。不用开根号，直接和 1024 比，省一步计算。</td></tr>
+<tr><td><code class="inline">1024</code></td><td>数字常量</td><td>吃星范围的平方：<b>32 × 32 = 1024</b>，也就是原版里糖果离星星不超过 <b>32</b>（设计像素）就算吃到。不是 40。</td></tr>
+<tr><td><code class="inline">fxSlot</code></td><td>变量</td><td>这是本关第几颗星（第 1、2、3 颗），用来控制对应的爆星特效：<code class="inline">si − L_star0 的第 level 项 + 1</code>。</td></tr>
+<tr><td><code class="inline">fxOn / fxX / fxY / fxT</code></td><td>舞台列表</td><td>爆星特效的四个列表：要不要播、x、y、从哪一次刷新开始播。render 里的「画星星特效」会读它们，播放原版 <code class="inline">obj_star_disappear</code> 的 13 帧动画。</td></tr>
+<tr><td><code class="inline">starGot</code></td><td>变量</td><td>一共吃到了几颗星（0 到 3），最后显示 3/3 也是看它。</td></tr>
+<tr><td><code class="inline">hudSlot / hudAnim</code></td><td>变量</td><td>hudSlot = 要点亮第几个星星格子（<b>从 0 开始数</b>，所以是 starGot−1）；hudAnim=12 表示点亮动画播 12 次刷新（12 帧）。</td></tr>
+<tr><td><code class="inline">starSnd</code></td><td>变量</td><td>这次要播哪个声音，按吃的顺序轮流用 <code class="inline">star_1 → star_2 → star_3</code>（<code class="inline">(starGot−1) 除以 3 的余数 + 1</code>）。「播放声音」积木的声音槽里要放这个变量，不要在下拉菜单里写死。</td></tr>
 </tbody></table>
-<div class="callout tip"><span class="ct">最容易错的 4 个地方（对照完成版自查）</span>① <b>不要新建 dx/dy</b>，cd2 是一整块嵌套表达式；② sbU 的除数是 <b>15</b>（不是 30），前半 sbOff 系数是 <b>−3</b>、后半 <b>+3</b>，写反会变成星星上下颠倒地浮；③ <code class="inline">将 si 增加 1</code> 在「如果 starFlags=0」<b>外面</b>，否则吃过的星会让循环卡住；④ 「播放声音」的槽里放变量 <code class="inline">starSnd</code>。</div>
-<div class="goplus"><h4>拔高 B：改判定半径试手感（fx 特效已经在保底里）</h4><p class="why" style="margin-top:0">吃星特效 fxOn/fxX/fxY/fxT 已包含在上面的 22 块中，不需要再补。学有余力时，把内层比较的 <code class="inline">1024</code> 分别改成 <code class="inline">400</code>（半径 20，很难吃到）和 <code class="inline">1600</code>（半径 40，很容易），各试玩一次，体会「距离²判定」里平方半径的手感差异——<b>改完记得改回 1024</b>。</p></div>
+
+<div class="goplus"><h4>拔高 B：改一改吃星范围，试试手感</h4><p class="why" style="margin-top:0">吃星特效已经包含在必做里了。学有余力时，把第 4 步里的 <code class="inline">1024</code> 分别改成 <code class="inline">400</code>（范围半径 20，很难吃到）和 <code class="inline">1600</code>（范围半径 40，很容易），各玩一次，感受一下范围大小有什么不同——<b>改完记得改回 1024</b>。</p></div>
 </section><section class="page" id="time">
   <h2 class="sec-title">八、90 分钟怎么排</h2>
 
 <div class="grid2">
-  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–5 分钟 · 先玩</span><br>老师放 30 秒成品，只问两个问题：糖果为什么挂在上面？玩家做了什么动作？</div><div class="seg"><span class="time">5–13 分钟 · 认识工程</span><br>Game 角色上的脚本都封装成了带标签自制积木（5 个主流程 + S01..S14 + init/anim/frame 框架积木 + 9 只画面，初始版共 44 个定义），以及 91 个变量、66 个列表（只看不改）。</div><div class="seg"><span class="time">13–22 分钟 · 读数据 + 讲图层</span><br>对照表格找项号；讲清「后画的盖住先画的」和「y 要 +44」。</div><div class="seg"><span class="time">22–25 分钟 · 找缺口</span><br>Game → render → 点开「任务 A」注释（Ctrl+F 搜「第 1 课任务」）。</div><div class="seg"><span class="time">25–40 分钟 ★ 任务 A 搭 9 层</span><br>照第六节接 9 只积木；先接背景 + OmNom 就能看到人。</div></div></div>
-  <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 验收 A</span><br>同桌互查：画面齐不齐？糖果在绳子上面还是下面？HUD 盖住一切了吗？</div><div class="seg"><span class="time">55–75 分钟 ★ 任务 B 补星星</span><br>打开左上角 S11 空积木（或自制积木分类搜 S11），照第七节写循环 + 距离平方 + 置位/计数/HUD/音效。</div><div class="seg"><span class="time">75–82 分钟 · 对照检查与拔高</span><br>打开完成版的 S11 定义逐块比对；学有余力把判定半径 32 改成 20 / 40 试手感（吃完记得改回 1024）。</div><div class="seg"><span class="time">82–88 分钟 · 自测</span><br>对照自测清单逐项打勾；把今天最花时间的一个坑写进病历本。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>按命名规则交作业；预告：下一课要补「切绳」，那是全系列最难的一段。</div></div></div>
+  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–5 分钟 · 先玩</span><br>老师放 30 秒成品，只问两个问题：糖果为什么挂在上面？你看到玩家做了什么动作？</div><div class="seg"><span class="time">5–13 分钟 · 认识工程</span><br>Game 里的积木已经分好组、起好名字（5 个大步骤 + S01..S14 + init/anim/frame + 9 个画面积木，初始版共 44 个自制积木），还有 91 个变量、67 个列表（只看不改）。</div><div class="seg"><span class="time">13–22 分钟 · 看数据 + 讲坐标和图层</span><br>对照表格找「第几项」；看对比图分清 Scratch 中心坐标和本游戏左上角坐标，弄懂「y 为什么要 +44」和「后画的盖住先画的」。</div><div class="seg"><span class="time">22–25 分钟 · 找空着的地方</span><br>点 Game → render → 找到「任务 A」注释（也可以按 Ctrl+F 搜「第 1 课任务」）。</div><div class="seg"><span class="time">25–40 分钟 ★ 任务 A 搭 9 层</span><br>按第六节接 9 个积木；先接背景 + OmNom 就能看到 Om Nom 了。</div></div></div>
+  <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 检查 A</span><br>同桌互相检查：画面齐不齐？糖果在绳子上面还是下面？左上角星星格子有没有被盖住？</div><div class="seg"><span class="time">55–75 分钟 ★ 任务 B 吃星星</span><br>打开左上角空的 S11 空积木（或者在自制积木里搜 S11），按第七节搭：重复 3 次 + 星星上下飘 + 算距离 + 点亮星星格子 + 放声音。</div><div class="seg"><span class="time">75–82 分钟 · 对照检查和拔高</span><br>打开完成版的 S11 一块一块比；还有时间就把 1024 改成 400 / 1600 试试，玩完记得改回 1024。</div><div class="seg"><span class="time">82–88 分钟 · 自测</span><br>对着自测清单打勾；把今天最花时间的那一个错误写进错题本。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>按命名规则交作业；预告：下一课学「切绳」，那是整个课程里最难的一段。</div></div></div>
 </div>
-<div class="break-note">40–50 分钟：课间 10 分钟。提醒学生先保存；老师用这 10 分钟处理扩展加载失败的机器。</div>
+<div class="break-note">40–50 分钟：课间休息 10 分钟。先保存作品；老师用这 10 分钟帮扩展没加载成功的同学。</div>
 
 </section><section class="page" id="check">
   <h2 class="sec-title">九、自测清单与两个小测</h2>
-<ul class="taskcheck"><li><input type="checkbox" id="c0"><label for="c0">点绿旗后能看到米色背景、OmNom、糖果、绳子、三颗星、左上角星槽（任务 A 完成）；</label></li><li><input type="checkbox" id="c1"><label for="c1">浅色的 HUD 压在星星和糖果上面，没有被角色盖住（顺序对了）；</label></li><li><input type="checkbox" id="c2"><label for="c2">把 OmNom 的 x/y 参数临时改成 (0, 0)，OmNom 会跑到左上角（说明参数真的用上了）；</label></li><li><input type="checkbox" id="c3"><label for="c3">划过绳子能把绳子切断（这一段我没挖）；</label></li><li><input type="checkbox" id="c4"><label for="c4">糖果穿过三颗星 → 星槽 1→2→3 依次点亮，星星消失（任务 B 完成）；</label></li><li><input type="checkbox" id="c5"><label for="c5">糖果进嘴能过关（就算一颗星没吃也能过关，原版允许）。</label></li></ul><div class="quiz" data-answer="a" data-ok="对：cr2d 是画家算法，顺序 = 图层。HUD 放前面就会被背景和角色盖掉。"><p class="q">为什么「画HUD」一定要放在最后画？</p><button class="opt" data-opt="a">因为后画的盖住先画的，HUD 必须盖住所有角色</button><button class="opt" data-opt="b">因为 HUD 的坐标最大</button><p class="fb"></p></div><div class="quiz" data-answer="a" data-ok="对：整个画面都是 Game 用扩展画的，没有可碰撞的角色。"><p class="q">星星为什么用「距离平方 < 1024」而不是「碰到星星角色」？</p><button class="opt" data-opt="a">因为星星是 cr2d 画出来的，舞台上没有星星角色，碰不到</button><button class="opt" data-opt="b">因为平方比开根号快，而且 1024 是 32²</button><p class="fb"></p></div><div class="quiz" data-answer="a" data-ok="对：单关工程里它恒为 1，但整包版里 1-2 从第 4 项开始。"><p class="q">si 的起点为什么要用 L_star0 的第 level 项？</p><button class="opt" data-opt="a">因为整包版里十个关卡共用一个 starFlags 列表，每关的星星从不同项开始</button><button class="opt" data-opt="b">因为 si 必须是奇数</button><p class="fb"></p></div>
+<ul class="taskcheck"><li><input type="checkbox" id="c0"><label for="c0">点绿旗后能看到米色背景、Om Nom、糖果、绳子、三颗星星、左上角星星格子（任务 A 完成）；</label></li><li><input type="checkbox" id="c1"><label for="c1">左上角的星星格子压在星星和糖果上面，没有被角色盖住（顺序对了）；</label></li><li><input type="checkbox" id="c2"><label for="c2">把 Om Nom 的 x、y 临时都改成 0，Om Nom 会跑到左上角（说明参数真的用上了）；</label></li><li><input type="checkbox" id="c3"><label for="c3">用手指在绳子上划一下，绳子会被切断（这一段老师已经写好，不用你写）；</label></li><li><input type="checkbox" id="c4"><label for="c4">糖果穿过三颗星星 → 左上角星星格子 1→2→3 依次亮起，星星消失（任务 B 完成）；</label></li><li><input type="checkbox" id="c5"><label for="c5">糖果进到 Om Nom 嘴里就过关（一颗星都没吃到也能过关，原版就是这样）。</label></li></ul><div class="quiz" data-answer="a" data-ok="对：后画的会盖住先画的，画HUD 要盖住所有角色和背景。"><p class="q">为什么「画HUD」一定要放在最后画？</p><button class="opt" data-opt="a">因为后画的会盖住先画的，星星格子要盖住所有东西</button><button class="opt" data-opt="b">因为它的坐标最大</button><p class="fb"></p></div><div class="quiz" data-answer="a" data-ok="对：整个画面都是 Game 用扩展画的，舞台上没有星星角色，碰不到。"><p class="q">为什么判断吃星星用「距离的平方 &lt; 1024」，而不是「碰到星星角色」？</p><button class="opt" data-opt="a">因为星星是 cr2d 画出来的，舞台上没有星星角色，碰不到</button><button class="opt" data-opt="b">因为平方比开根号快，而且 1024 是 32×32</button><p class="fb"></p></div><div class="quiz" data-answer="a" data-ok="对：单关版里它永远是 1，但整包版里 1-2 是从第 4 项开始的。"><p class="q">si 的起点为什么要用 L_star0 的第 level 项？</p><button class="opt" data-opt="a">因为整包里十个关卡共用一个 starFlags 列表，每一关的星星从不同位置开始</button><button class="opt" data-opt="b">因为 si 必须是单数</button><p class="fb"></p></div>
 </section><section class="page" id="bug">
   <h2 class="sec-title">十、常见 bug 与救场</h2>
-<table class="tb "><thead><tr><th>现象</th><th>原因</th><th>怎么修</th></tr></thead><tbody><tr><td>舞台全白，什么都没有</td><td>任务 A 没做（render 只剩清屏）</td><td>把 9 只画面积木按第六节的顺序接在 cr2d_begin 后面</td></tr><tr><td>有画面，但糖果被绳子盖住 / HUD 被背景盖住</td><td>9 只积木顺序接反了</td><td>照第五节表从下往上接：背景→OmNom→提示→绳子→星星→糖果→引导→特效→HUD（第 1 关没有泡泡，共 9 只）</td></tr><tr><td>OmNom 或糖果整体偏上 44 像素</td><td>参数忘了 +44</td><td>y 参数写成 <code class='inline'>(列表取值) + 44</code></td></tr><tr><td>糖果不动，卡在左上角</td><td>糖果的参数填了 0 或空</td><td>x = <code class='inline'>pX 的第 tailIdx 项</code>，y = <code class='inline'>pY 的第 tailIdx 项</code> + 44</td></tr><tr><td>糖果穿过星星完全没反应</td><td>半径写小了 / 用了「碰到」/ si 从 0 开始（列表报错）</td><td>半径 32、用 cd2 比较、si 从 <code class='inline'>L_star0 的第 level 项</code> 开始</td></tr><tr><td>星槽亮了，但星星还在画面上</td><td>只改了 hudSlot，忘了把 starFlags 置 1</td><td>starFlags 是 render 判断「这颗星还画不画」的唯一开关</td></tr><tr><td>改完点绿旗没变化</td><td>改在了完成版上，或者没保存就点了绿旗</td><td>确认标题栏文件名是 ctr_course_1_1，改完先 Ctrl+S</td></tr><tr><td>cd2 表达式搭不出来 / 新建了 dx、dy 变量</td><td>旧讲义的 dx/dy 是伪代码，完成版没有这两个变量</td><td>照第七节把两个减法各自平方再相加，整块嵌套进 cd2；删掉自建的 dx/dy</td></tr><tr><td>星星上下浮动方向奇怪，或相位计算对不上</td><td>sbU 的除数写成了 30，或前/后半的 ±3 符号写反</td><td>除数是 <b>15</b>；sbPh&lt;30 时 sbOff = −3×sbU×(2−sbU)，否则 +3×…</td></tr><tr><td>只有第一颗星能被检查，或循环卡住</td><td>「将 si 增加 1」放进了 starFlags=0 的如果里面</td><td>si+1 放在外层如果<b>外面</b>、repeat 里面，每轮必执行</td></tr><tr><td>吃星没有声音，或声音名不对</td><td>「播放声音」下拉写死了 star_1，或槽里放错变量</td><td>声音名槽放变量 <code class='inline'>starSnd</code>，它按 starGot 依次拼成 star_1/2/3</td></tr></tbody></table><div class="callout warn"><span class="ct">修 bug 的顺序</span>先看<b>变量监视器</b>（数值对不对）→ 再看<b>积木是否真的在跑</b>（临时加一个「说」）→ 最后才怀疑物理公式。90% 的「没反应」是条件没进去，不是公式写错。</div>
+<table class="tb "><thead><tr><th>看到的现象</th><th>原因</th><th>怎么修</th></tr></thead><tbody><tr><td>舞台全白，什么都没有</td><td>任务 A 还没做（render 里只有清屏）</td><td>把 9 个画面积木按第六节的顺序接在 cr2d_begin 后面</td></tr><tr><td>有画面，但糖果被绳子盖住 / 星星格子被背景盖住</td><td>9 个积木的顺序接反了</td><td>照第五节表格从下往上接：背景→OmNom→提示→绳子→星星→糖果→引导→特效→HUD（第 1 关没有泡泡，共 9 个）</td></tr><tr><td>Om Nom 或糖果整体偏上 44 像素</td><td>y 参数忘了 +44</td><td>y 参数写成 <code class='inline'>(列表里的值) + 44</code></td></tr><tr><td>糖果不动，卡在左上角</td><td>糖果的参数填了 0 或空着</td><td>x = <code class='inline'>pX 的第 tailIdx 项</code>，y = <code class='inline'>pY 的第 tailIdx 项 + 44</code></td></tr><tr><td>糖果穿过星星，一点反应都没有</td><td>吃星范围写小了 / 用了「碰到」/ si 从 0 开始（列表会报错）</td><td>用 cd2 和 1024 比较，si 从 <code class='inline'>L_star0 的第 level 项</code> 开始</td></tr><tr><td>星星格子亮了，但星星还在画面上</td><td>只改了 hudSlot，忘了把 starFlags 改成 1</td><td>starFlags 是 render 判断「这颗星还画不画」的唯一开关</td></tr><tr><td>改完点绿旗没变化</td><td>改在了完成版上，或者没保存就点了绿旗</td><td>确认标题栏文件名是 ctr_course_1_1，改完先按 Ctrl+S 保存</td></tr><tr><td>cd2 拼不出来 / 自己新建了 dx、dy 变量</td><td>旧讲义里的 dx/dy 只是示范写法，完成版没有这两个变量</td><td>照第七节把两个减法各自平方再相加，整块拼进 cd2；删掉自己新建的 dx、dy</td></tr><tr><td>星星上下飘得奇怪，或时间点对不上</td><td>sbU 的除数写成了 30，或前半/后半的 ±3 符号写反了</td><td>除数是 <b>15</b>；sbPh&lt;30 时 sbOff = −3×sbU×(2−sbU)，否则 +3×…</td></tr><tr><td>只有第一颗星能被检查，或者循环卡住</td><td>「将 si 增加 1」放进了 starFlags=0 的如果里面</td><td>si+1 要放在外层如果<b>外面</b>、repeat 里面，每一轮都要执行</td></tr><tr><td>吃星没有声音，或声音名不对</td><td>「播放声音」下拉菜单写死了 star_1，或者槽里放错变量</td><td>声音名槽里放变量 <code class='inline'>starSnd</code>，它会按 starGot 拼成 star_1/2/3</td></tr></tbody></table><div class="callout warn"><span class="ct">修 bug 的顺序</span>先看<b>变量窗口</b>（数字对不对）→ 再看<b>积木有没有真的在运行</b>（可以临时加一个「说」）→ 最后才怀疑公式。90% 的「没反应」都是没有进入「如果」，不是公式写错。</div>
 </section><section class="page" id="task">
   <h2 class="sec-title">十一、任务单（可打印，做完打勾）</h2>
-<ul class="taskcheck"><li><input type="checkbox" id="t0"><label for="t0">我能按顺序背出 9 层画面，并说出「为什么 HUD 要最后画」；</label></li><li><input type="checkbox" id="t1"><label for="t1">我能指出 render 里任务 A 的注释位置、S11【学生·第1课】空积木（任务 B）的位置；</label></li><li><input type="checkbox" id="t2"><label for="t2">我的作品画面完整（背景/OmNom/糖果/绳/星/星槽都在），糖果压在绳子上面；</label></li><li><input type="checkbox" id="t3"><label for="t3">我的作品吃到三颗星时星槽会逐个点亮；</label></li><li><input type="checkbox" id="t4"><label for="t4">我的判定半径是 32（平方 1024），不是 40；</label></li><li><input type="checkbox" id="t5"><label for="t5">我能用一句话说清「为什么 y 要 +44」；</label></li><li><input type="checkbox" id="t6"><label for="t6">我改坏过一次并自己修好了（写下现象与原因）。</label></li></ul><div class="callout tip"><span class="ct">交作业前自查三件事</span>① 文件名改成 <code class='inline'>割绳子_本关号_姓名.sb3</code>；② 点绿旗能通关；③ 能一句话说清「我改的是哪一段、改完发生了什么」。</div>
+<ul class="taskcheck"><li><input type="checkbox" id="t0"><label for="t0">我能按顺序说出 9 层画面，并说出「为什么画HUD 要最后画」；</label></li><li><input type="checkbox" id="t1"><label for="t1">我能指出 render 里任务 A 的注释位置、S11【学生·第1课】空积木（任务 B）的位置；</label></li><li><input type="checkbox" id="t2"><label for="t2">我的作品画面完整（背景、Om Nom、糖果、绳子、星星、星星格子都在），糖果压在绳子上面；</label></li><li><input type="checkbox" id="t3"><label for="t3">我的作品吃到三颗星时，左上角星星格子会一个一个亮起来；</label></li><li><input type="checkbox" id="t4"><label for="t4">我的吃星范围是 32（平方 1024），不是 40；</label></li><li><input type="checkbox" id="t5"><label for="t5">我能用一句话说清「为什么 y 要 +44」；</label></li><li><input type="checkbox" id="t6"><label for="t6">我改坏过一次并自己修好了（写下了现象和原因）。</label></li></ul><div class="callout tip"><span class="ct">交作业前自查三件事</span>① 文件名改成 <code class='inline'>割绳子_本关号_姓名.sb3</code>；② 点绿旗能过关；③ 能一句话说清「我改的是哪一段、改完发生了什么」。</div>
 </section><section class="page" id="memo">
   <h2 class="sec-title">十二、教师备忘</h2>
 
 <div class="card">
   <h4 style="margin-top:0">这一课老师只盯四件事</h4>
   <ol>
-    <li><b>扩展能不能加载</b>：九成的「舞台是黑的」都是没勾 Run without sandbox。让学生互相检查这一项。</li>
-    <li><b>任务 A 有没有卡超过 15 分钟</b>：超过就让他开完成文件对着摆，别把下半场耗掉。</li>
-    <li><b>先顺序、后参数</b>：先让他把 9 只积木接对（顺序错一眼能看出来），再填参数（+44 最容易漏）。</li>
-    <li><b>看不看得见</b>：任何「逻辑没反应」的报修，先问「画面里能看到糖果和星星吗」——看不到就先回去做 A。</li>
+    <li><b>扩展能不能加载</b>：十次「舞台黑屏」有九次是没勾 Run without sandbox。让学生互相检查这一项。</li>
+    <li><b>任务 A 有没有卡超过 15 分钟</b>：超过了就让他打开完成版跟着摆，别把下半场时间耗掉。</li>
+    <li><b>先顺序、后参数</b>：先让他把 9 个积木接对（顺序错一眼能看出来），再填参数（+44 最容易漏）。</li>
+    <li><b>看不看得见</b>：任何「逻辑没反应」的问题，先问「画面里能看到糖果和星星吗」——看不到就先回去做任务 A。</li>
   </ol>
 </div>
-<div class="callout warn"><span class="ct">不要发给学生整包 ctr_high.sb3</span>整包会自动跳关，学生一节课会滑到 1-10；而且列表项号不是从 1 开始，第 1 课的表格会对不上。</div>
+<div class="callout warn"><span class="ct">不要把整包 ctr_high.sb3 发给学生</span>整包会自动进入下一关，学生一节课可能一路滑到 1-10；而且列表里的项号不是从 1 开始，第 1 课的表格会对不上。</div>
 <div class="card">
   <h4 style="margin-top:0">两个经常被问到的问题</h4>
-  <p><b>「为什么这 9 层不直接写进 render，要打包成积木？」</b>——展开是一百三十多块的一条链，没人看得懂、也没法讲。
-  打包成 9 只积木后「一层 = 一只积木」，顺序一目了然；想改某一层就进那只积木里改，不影响别层。</p>
-  <p><b>「整包的 ctr_high.sb3 和单关的有什么区别？」</b>——整包含 1-1~1-10 十关、1-1~1-9 过关自动进下一关，
-  打完 1-10 停在胜利画面、不会再冒出一关（按 R 可重玩）；
-  单关只含一关、数据从第 1 项开始，过关后停在胜利画面。课堂上都用单关版，避免学生跳关。</p>
+  <p><b>「为什么这 9 层不直接写进 render，而是做成 9 个积木？」</b>——如果全部展开，是一百三十多块积木接成的一条长链，没人看得懂，也没法讲。
+  做成 9 个积木后，一层就是一个积木，顺序一目了然；想改哪一层就点进那个积木里改，不会影响其他层。</p>
+  <p><b>「整包的 ctr_high.sb3 和单关的有什么不一样？」</b>——整包里有 1-1 到 1-10 十关，1-1 到 1-9 过关后会自动进入下一关，
+  打完 1-10 会停在胜利画面，不会再冒出下一关（按 R 可以重玩）；
+  单关只有一个关卡，数据从第 1 项开始，过关后停在胜利画面。上课都用单关版，避免学生跳关。</p>
 </div>
 
 </section>
@@ -343,5 +623,6 @@ document.querySelectorAll('.copy-btn').forEach(function(btn){
   paint();
 })();
 </script>
+<script src="lesson.js"></script>
 </body>
 </html>

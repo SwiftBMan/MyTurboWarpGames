@@ -3,29 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第 4 课 · Verlet 积分与 30 轮松弛 ｜《割绳子》TurboWarp 12 节课</title>
+<title>第 4 课 · 绳子怎么晃 ｜《割绳子》TurboWarp 12 节课</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23a3b511'/></svg>">
 <link rel="stylesheet" href="lesson.css">
 </head>
 <body data-lesson="4">
 <aside id="sidebar">
   <div class="brand"><i class="ico ico-candy"></i>割绳子 · 12 节课
-    <small>第 4 课 · 积分与松弛</small>
+    <small>第 4 课 · 绳子怎么晃</small>
   </div>
   <nav>
 <div class="grp">12 节课 · 每课一关</div>
 <a class="" href="l1.html"><b>第 1 课</b> · 搭画面 + 星星</a>
-<a class="" href="l2.html"><b>第 2 课</b> · 切绳判定</a>
-<a class="" href="l3.html"><b>第 3 课</b> · 绳长上限</a>
-<a class="active" href="l4.html"><b>第 4 课</b> · 积分与松弛</a>
-<a class="" href="l5.html"><b>第 5 课</b> · 泡泡吸附</a>
-<a class="" href="l6.html"><b>第 6 课</b> · 戳破时机</a>
-<a class="" href="l7.html"><b>第 7 课</b> · 输赢判定</a>
-<a class="" href="l8.html"><b>第 8 课</b> · 泡泡跟随</a>
-<a class="" href="l9.html"><b>第 9 课</b> · 张嘴动画</a>
-<a class="" href="l10.html"><b>第 10 课</b> · 共享变量</a>
+<a class="" href="l2.html"><b>第 2 课</b> · 切断绳子</a>
+<a class="" href="l3.html"><b>第 3 课</b> · 绳子拉不长</a>
+<a class="active" href="l4.html"><b>第 4 课</b> · 绳子怎么晃</a>
+<a class="" href="l5.html"><b>第 5 课</b> · 泡泡吸糖果</a>
+<a class="" href="l6.html"><b>第 6 课</b> · 戳破泡泡</a>
+<a class="" href="l7.html"><b>第 7 课</b> · 吃糖过关</a>
+<a class="" href="l8.html"><b>第 8 课</b> · 泡泡跟着走</a>
+<a class="" href="l9.html"><b>第 9 课</b> · Om Nom 张嘴</a>
+<a class="" href="l10.html"><b>第 10 课</b> · 自动挂绳</a>
 <a class="" href="l11.html"><b>第 11 课</b> · 自由改造</a>
-<a class="" href="l12.html"><b>第 12 课</b> · 展评回顾</a>
+<a class="" href="l12.html"><b>第 12 课</b> · 展示与回顾</a>
   <div class="grp">工具手册</div>
   <a href="blocks.html">积木手册（扩展 + 自制积木）</a>
   </nav>
@@ -41,76 +41,170 @@
 <main>
 <div class="lessonbar no-print">
   <a href="index.html">← 返回课程目录</a>
-  <span class="mid">第 4 课 / 共 12 课 · Verlet 积分与 30 轮松弛</span>
+  <span class="mid">第 4 课 / 共 12 课 · 绳子怎么晃</span>
   <span><a href="l3.html">← 第 3 课</a> &nbsp; <a href="l5.html">第 5 课 →</a></span>
 </div>
 <section class="hero">
-  <div class="kicker">第 4 课 · 90 分钟 · 物理核心</div>
-  <h1>Verlet 积分与 30 轮松弛</h1>
-  <p>全课最难的一段：积分给惯性，松弛把每段绳拉回静止长。挖掉它，整关一动不动——因为后面所有机关都在算一堆不动的点。</p>
-  <div class="pills"><span class="pill">关卡 1-4 · 4 根绳</span><span class="pill">缺口：S01 Verlet积分与松弛【学生·第4课】（39 块，空定义）</span><span class="pill">保底 = 糖果会掉、绳会拉</span></div>
+  <div class="kicker">第 4 课 · 90 分钟 · 让糖果会掉、绳子会拉</div>
+  <h1>绳子怎么晃</h1>
+  <p>这一课要补的，是全课最难、但也最像玩绳子的一段：让糖果被重力往下拽着「拉一拉」，绳子再把它「弹回来」拉回原来的长度，一次不够就反复调整 <b>30 遍</b>。这段积木被拿掉以后，点绿旗画面都在，但糖果一动不动、绳子僵住——因为后面所有玩法，都要靠这堆点动起来。</p>
+  <div class="pills"><span class="pill">关卡 1-4 · 4 根绳</span><span class="pill">缺口：S01·Verlet积分与30轮松弛【学生·第4课】（39 块，空积木）</span><span class="pill">保底 = 糖果会掉、绳会拉</span></div>
 </section><section class="page" id="goal">
   <h2 class="sec-title">一、本课保底目标（人人必达）</h2>
-<div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li>打开 <b>ctr_course_1_4.sb3</b>：1-4 有<b>四根绳</b>从四个方向拉住糖果；</li><li><b>本课缺口是 S01 空积木（39 块）：Verlet 积分 + 30 轮松弛</b>，全课最难；</li><li>挖掉后：点绿旗画面在，但糖果一动不动、绳子僵住（物理没跑）；</li><li>补上后：糖果会晃、绳会摆，四根绳互相牵扯；</li><li>四根都切断，糖果才会落进 OmNom 的嘴。</li></ol></div>
+<div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li>打开 <b>ctr_course_1_4.sb3</b>：1-4 有<b>四根绳</b>从四个方向拉住糖果；</li><li><b>本课缺口是 S01 空积木（39 块）：<code class="inline">S01·Verlet积分与30轮松弛【学生·第4课】</code></b>，它负责「糖果往下掉、绳子把它拉回来」，全课最难；</li><li>挖掉后：点绿旗画面在，但糖果一动不动、绳子僵住（让点动起来的积木没跑）；</li><li>补上后：糖果会晃、绳会摆，四根绳互相牵扯；</li><li>四根都切断，糖果才会落进 OmNom 的嘴。</li></ol></div>
 </section><section class="page" id="dl">
   <h2 class="sec-title">二、本课文件（点这里下载，不用去汇总页找）</h2>
 
 <div class="grid2">
   <div class="card">
     <h4 style="margin-top:0">① 初始文件（上课用这个）</h4>
-    <p class="small">素材、关卡数据、渲染、HUD、音效全部就位，<b>只缺本课那一小段逻辑</b>。缺口处挂着一条中文注释。</p>
+    <p class="small">关卡数据、画图、左上角星星格子、声音全部就位，<b>只缺本课那一小段积木</b>。缺口处挂着一条中文注释。</p>
     <p><a class="dlbtn" href="../build/high/course/ctr_course_1_4.sb3" download>下载 ctr_course_1_4.sb3</a></p>
     <p class="small mono">../build/high/course/ctr_course_1_4.sb3</p>
   </div>
   <div class="card">
     <h4 style="margin-top:0">② 完成文件（对照用）</h4>
-    <p class="small">本关的<b>完整可通关版</b>，逻辑与原版一致。用来对照你自己写的那段，也用来演示「应该长什么样」。</p>
+    <p class="small">本关的<b>完整可通关版</b>，玩法和原版一样。用来对照你自己写的那段，也用来看看「做完应该长什么样」。</p>
     <p><a class="dlbtn alt" href="../build/high/course/ctr_course_1_4_done.sb3" download>下载 ctr_course_1_4_done.sb3</a></p>
     <p class="small mono">../build/high/course/ctr_course_1_4_done.sb3</p>
   </div>
 </div>
 <p class="small">机房里更省事：浏览器打开课件站首页 →「<a href="download.html" target="_blank" rel="noopener">课堂文件下载</a>」，
 按课号点一下就下来，老师不用挨个传文件。</p>
-<div class="callout tip"><span class="ct">两个文件怎么配合</span>这一课不要追求一次写完：先让糖果「会掉」，再让绳子「会拉」，最后才调 30 轮。</div>
+<div class="callout tip"><span class="ct">两个文件怎么配合</span>这一课不要追求一次写完：先让糖果「会掉」，再让绳子「会拉」，最后才调 30 遍。</div>
 <div class="card"><ol>
   <li>装 <b>TurboWarp 桌面版</b>（离线可用），或直接用浏览器打开 turbowarp.org；</li>
   <li>把 sb3 文件拖进窗口（或「文件 → 从电脑中载入」）；</li>
-  <li>第一次会弹出 <b>Extension Security</b> 提示 —— 这个工程用了自制扩展 <code class="inline">cr2d</code>（Canvas2D 渲染），
+  <li>第一次会弹出 <b>Extension Security</b> 提示 —— 这个工程用了自己加的扩展 <code class="inline">cr2d</code> 来画画，
       必须勾选 <b>Run without sandbox</b> 再点 <b>Allow</b>，否则舞台是黑的；</li>
   <li>点绿旗。舞台比例 <b>480×852</b>，看着是竖屏就对了。</li>
 </ol></div>
 
 </section><section class="page" id="data">
-  <h2 class="sec-title">三、本关数据（工程里的真值，不是估算）</h2>
+  <h2 class="sec-title">三、这一关的数据（都是工程里的真实数据，不是随便估的）</h2>
 
 <figure class="figure"><div class="svg-wrap"><svg viewBox="0 0 320 480" role="img" aria-label="第 4 关真实绳链几何"><rect x="0" y="0" width="320" height="480" rx="12" fill="#f7e9cd" stroke="#d8c39a" stroke-width="2"/><line x1="32" y1="0" x2="32" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="64" y1="0" x2="64" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="96" y1="0" x2="96" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="128" y1="0" x2="128" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="160" y1="0" x2="160" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="192" y1="0" x2="192" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="224" y1="0" x2="224" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="256" y1="0" x2="256" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="288" y1="0" x2="288" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="32" x2="320" y2="32" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="64" x2="320" y2="64" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="96" x2="320" y2="96" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="128" x2="320" y2="128" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="160" x2="320" y2="160" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="192" x2="320" y2="192" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="224" x2="320" y2="224" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="256" x2="320" y2="256" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="288" x2="320" y2="288" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="320" x2="320" y2="320" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="352" x2="320" y2="352" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="384" x2="320" y2="384" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="416" x2="320" y2="416" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="448" x2="320" y2="448" stroke="#e7d6b3" stroke-width="1"/><polyline points="161.0,315.0 160.4,289.4 159.8,263.8 159.2,238.2 158.6,212.6 289.0,186.0" fill="none" stroke="#a9744f" stroke-width="2.4"/><circle cx="160.4" cy="289.4" r="2.2" fill="#c08a62"/><circle cx="159.8" cy="263.8" r="2.2" fill="#c08a62"/><circle cx="159.2" cy="238.2" r="2.2" fill="#c08a62"/><circle cx="158.6" cy="212.6" r="2.2" fill="#c08a62"/><polyline points="289.0,186.0 262.8,186.2 236.6,186.4 210.4,186.6 184.2,186.8 162.0,57.0" fill="none" stroke="#a9744f" stroke-width="2.4"/><circle cx="262.8" cy="186.2" r="2.2" fill="#c08a62"/><circle cx="236.6" cy="186.4" r="2.2" fill="#c08a62"/><circle cx="210.4" cy="186.6" r="2.2" fill="#c08a62"/><circle cx="184.2" cy="186.8" r="2.2" fill="#c08a62"/><polyline points="162.0,57.0 161.2,83.0 160.4,109.0 159.6,135.0 158.8,161.0 33.0,186.0" fill="none" stroke="#a9744f" stroke-width="2.4"/><circle cx="161.2" cy="83.0" r="2.2" fill="#c08a62"/><circle cx="160.4" cy="109.0" r="2.2" fill="#c08a62"/><circle cx="159.6" cy="135.0" r="2.2" fill="#c08a62"/><circle cx="158.8" cy="161.0" r="2.2" fill="#c08a62"/><polyline points="33.0,186.0 58.0,186.2 83.0,186.4 108.0,186.6 133.0,186.8 158.0,187.0" fill="none" stroke="#a9744f" stroke-width="2.4"/><circle cx="58.0" cy="186.2" r="2.2" fill="#c08a62"/><circle cx="83.0" cy="186.4" r="2.2" fill="#c08a62"/><circle cx="108.0" cy="186.6" r="2.2" fill="#c08a62"/><circle cx="133.0" cy="186.8" r="2.2" fill="#c08a62"/><polygon points="159.0,215.0 161.8,222.1 169.5,222.6 163.6,227.5 165.5,234.9 159.0,230.8 152.5,234.9 154.4,227.5 148.5,222.6 156.2,222.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><polygon points="32.0,301.0 34.8,308.1 42.5,308.6 36.6,313.5 38.5,320.9 32.0,316.8 25.5,320.9 27.4,313.5 21.5,308.6 29.2,308.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><polygon points="161.0,423.0 163.8,430.1 171.5,430.6 165.6,435.5 167.5,442.9 161.0,438.8 154.5,442.9 156.4,435.5 150.5,430.6 158.2,430.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><ellipse cx="262" cy="362" rx="19" ry="14" fill="#a3b511" stroke="#6d7d08" stroke-width="2"/><circle cx="256" cy="357" r="3.2" fill="#fffdf5"/><circle cx="256" cy="357" r="1.5" fill="#3a2510"/><circle cx="268" cy="357" r="3.2" fill="#fffdf5"/><circle cx="268" cy="357" r="1.5" fill="#3a2510"/><circle cx="161" cy="315" r="7" fill="#fffdf5" stroke="#8a5528" stroke-width="2.2"/><circle cx="161" cy="315" r="1.8" fill="#8a5528"/><text x="161" y="304" font-size="9" fill="#8a5528" text-anchor="middle">1</text><circle cx="289" cy="186" r="7" fill="#fffdf5" stroke="#8a5528" stroke-width="2.2"/><circle cx="289" cy="186" r="1.8" fill="#8a5528"/><text x="289" y="175" font-size="9" fill="#8a5528" text-anchor="middle">2</text><circle cx="162" cy="57" r="7" fill="#fffdf5" stroke="#8a5528" stroke-width="2.2"/><circle cx="162" cy="57" r="1.8" fill="#8a5528"/><text x="162" y="46" font-size="9" fill="#8a5528" text-anchor="middle">3</text><circle cx="33" cy="186" r="7" fill="#fffdf5" stroke="#8a5528" stroke-width="2.2"/><circle cx="33" cy="186" r="1.8" fill="#8a5528"/><text x="33" y="175" font-size="9" fill="#8a5528" text-anchor="middle">4</text><circle cx="158" cy="187" r="9.5" fill="#e0294a" stroke="#a81b34" stroke-width="2"/><circle cx="155" cy="184" r="3" fill="rgba(255,255,255,.6)"/></svg></div>
 <figcaption>第 4 关（1-4）的<b>真实绳链几何</b>——不是示意图：折线就是 <code class="inline">initPX/initPY</code> 里每个绳结的位置，
 圆点=锚点（编号 1~4），红球=糖果尾点，黄星=星星。设计坐标 320×480，y 向下。</figcaption></figure>
 <table class="tb "><thead><tr><th>物件</th><th>设计坐标</th><th>在哪张列表的第几项</th><th>说明</th></tr></thead><tbody><tr><td>糖果（尾点）</td><td>(158.0, 187.0)</td><td>initPX/initPY 第 21 项</td><td>整条链的最后一个点，所有物理都作用在它身上</td></tr><tr><td>锚点 1（挂钩）</td><td>(161.0, 315.0)</td><td>initPX/initPY 第 1 项</td><td>inv=0 钉死；这根绳 5 个节点、5 段约束，末端静止长 31.5</td></tr><tr><td>锚点 2（挂钩）</td><td>(289.0, 186.0)</td><td>initPX/initPY 第 6 项</td><td>inv=0 钉死；这根绳 5 个节点、5 段约束，末端静止长 31.5</td></tr><tr><td>锚点 3（挂钩）</td><td>(162.0, 57.0)</td><td>initPX/initPY 第 11 项</td><td>inv=0 钉死；这根绳 5 个节点、5 段约束，末端静止长 31.5</td></tr><tr><td>锚点 4（挂钩）</td><td>(33.0, 186.0)</td><td>initPX/initPY 第 16 项</td><td>inv=0 钉死；这根绳 5 个节点、5 段约束，末端静止长 31.5</td></tr><tr><td>星星 1</td><td>(159, 226)</td><td>starX/starY 第 1 项</td><td>吃到得 ★；上下浮动 ±3 设计px</td></tr><tr><td>星星 2</td><td>(32, 312)</td><td>starX/starY 第 2 项</td><td>吃到得 ★；上下浮动 ±3 设计px</td></tr><tr><td>星星 3</td><td>(161, 434)</td><td>starX/starY 第 3 项</td><td>吃到得 ★；上下浮动 ±3 设计px</td></tr><tr><td>Om Nom</td><td>(262.0, 362.0)</td><td>targetX/targetY 第 1 项</td><td>进嘴判定 30、张嘴 100（设计px）</td></tr><tr><td>绳结构</td><td>—</td><td>rStart/rN/rC0/rConLast 第 1~4 项</td><td>点 1~21，约束 1~20，共 21 个点 / 20 条约束</td></tr></tbody></table>
-<div class="callout orig"><span class="ct">舞台 480×852 与设计坐标 320×480 的关系</span>工程里的所有坐标都是 <b>320×480 设计坐标</b>（与原版 iPhone 5 一致）；cr2d 扩展绘制时整体乘 <b>1.5</b>，所以舞台是 480×852。<b>你改的是列表里的设计坐标，不用自己乘 1.5</b>——乘 1.5 是渲染层的事。</div>
-<div class="callout tip"><span class="ct">这几张列表在哪看</span>点 <b>Stage</b> 角色 → 变量分类里勾选 <code class='inline'>initPX</code>、<code class='inline'>initPY</code>、<code class='inline'>cRest</code>、<code class='inline'>starX/starY</code> 等列表，编辑器上就会出现列表监视器，可以直接看到每一关的数据切片。单关工程里只有 1 关的数据，所以项号从 1 开始。</div>
+<div class="callout orig"><span class="ct">坐标别弄混：记住这四句话</span>① 本工程关卡列表里的数字都是 <b>320×480</b>，原点在<b>左上角</b>，y 向下（越往下数字越大）；② cr2d 画图用的画布是 <b>320×568</b>，上下各比 320×480 多 44，所以画图时 <code class="inline">y</code> 要 <b>+44</b>；③ TurboWarp 舞台是 <b>480×852</b>，这是 cr2d 自动把 320×568 乘 <b>1.5</b> 放大出来的，你不用自己乘；④ Scratch 默认的坐标是<b>中心原点、y 向上</b>（本工程舞台放大后是 x −240~+240、y −426~+426），<b>和上面三套不能混着用</b>。</div>
+<div class="callout tip"><span class="ct">为什么要这样设计（不是故意绕弯）</span>
+① <b>列表数字保持原版 320×480 不动</b>：这样可以直接对照原版关卡数据，不用把每个坐标都改一遍；<br>
+② <b>cr2d 画布用 320×568</b>：把 320×480 上下各留 44 像素放在正中间，<code class="inline">(568 − 480) ÷ 2 = 44</code>，所以只在画图时 y + 44；<br>
+③ <b>舞台设成 480×852</b>：正好是 320×568 的 <b>1.5 倍</b>（320×1.5=480，568×1.5=852），画面更大更清楚，cr2d 会自动放大，不用你算。<br>
+理论上舞台也可以改成 320×568 直接 1 比 1 显示，但那样画面会更小、更糊；而且整个工程、截图和教程都统一按 480×852 制作，所以保留 480×852。</div>
+<details style="margin:14px 0"><summary style="cursor:pointer;font-weight:700">忘了坐标换算？点开看图复习</summary>
+<figure class="figure wide"><div class="svg-wrap"><img src="figures/coord_space.png" alt="Scratch 默认坐标系与本游戏关卡数据坐标系对比" style="width:100%;height:auto;display:block;border-radius:10px"></div><figcaption>图 A：Scratch 默认坐标（中心原点、y 向上）与本游戏关卡列表坐标（左上角原点、y 向下）完全不同。</figcaption></figure>
+<figure class="figure wide"><div class="svg-wrap"><img src="figures/coord_chain.png" alt="从关卡列表坐标到 cr2d 画布和舞台像素的换算" style="width:100%;height:auto;display:block;border-radius:10px"></div><figcaption>图 B：列表 (x, y) → cr2d 绘制 (x, y + 44) → 舞台像素 (x×1.5, (y+44)×1.5)。</figcaption></figure>
+</details>
+<div class="callout orig"><span class="ct">舞台 480×852 与设计坐标 320×480 的关系</span>工程里的所有坐标都是 <b>320×480 设计坐标</b>（原版关卡的基础设计尺寸；原版 iPhone 5 屏幕是 320×568，关卡画面上下各留 44 居中）；cr2d 画图时会自己整体乘 <b>1.5</b>，所以舞台是 480×852。<b>你改的是列表里的设计坐标，不用自己乘 1.5</b>——乘 1.5 是 cr2d 画图时自己做好的。</div>
+<div class="callout tip"><span class="ct">这几张列表在哪看</span>左边角色区只有 <b>Game</b> 和 <b>Hint</b> 两个角色；右下角的<b>舞台缩略图</b>（工程里叫 Stage）<b>不是角色</b>，所有变量和列表都在舞台里。点右下角的舞台缩略图 → 在「变量」分类里勾选 <code class='inline'>initPX</code>、<code class='inline'>initPY</code>、<code class='inline'>cRest</code>、<code class='inline'>starX/starY</code> 等列表，编辑器上就会出现列表小窗口，可以直接看到这一关的数据。单关工程里只有 1 关的数据，所以从第 1 项开始数。</div>
 
 </section><section class="page" id="where">
-  <h2 class="sec-title">四、缺口在哪（这段代码写到哪里）</h2>
+  <h2 class="sec-title">四、缺口在哪（这段积木写到哪里）</h2>
 
 <div class="card">
-  <p><b>你的代码写在哪？</b>只有三个定位步骤，记住这一条路径，12 节课都一样：</p>
+  <p><b>你的积木写在哪？</b>只有三个定位步骤，记住这一条路径，12 节课都一样：</p>
   <ol>
-    <li>左侧角色列表，点 <b>Game</b>（整个游戏只有 3 个角色：Stage / Game / Hint）；</li>
-    <li>打开工程后，视野左上角就是本课要写的空自制积木 <b><code class="inline">S01·Verlet积分与30轮松弛【学生·第4课】</code></b>，黄色任务注释挂在 define 上，代码直接写在帽块下方；</li>
-    <li>如果拖动过视图找不到它：在左侧「自制积木」分类里找带 <b>【学生·第4课】</b> 标签的粉色 define（也可按 <code class="inline">Ctrl+F</code> 搜 <code class="inline">S01</code> 或「学生·第4课」）。<b>step 定义里对 S01 的调用保留着，不要删调用。</b></li>
+    <li>左侧角色列表，点 <b>Game</b>（左边只有 Game 和 Hint 两个角色；右下角的舞台 Stage 不是角色，它负责贴背景、放变量和列表）；</li>
+    <li>打开工程后，视野左上角就是本课要写的空自制积木 <b><code class="inline">S01·Verlet积分与30轮松弛【学生·第4课】</code></b>，黄色任务注释就挂在它上面，积木直接接在这块粉色帽子积木下面；</li>
+    <li>如果拖动过视图找不到它：在左侧「自制积木」分类里找带 <b>【学生·第4课】</b> 标签的粉色帽子积木（也可按 <code class="inline">Ctrl+F</code> 搜 <code class="inline">S01</code> 或「学生·第4课」）。<b>step 里调用 S01 的积木已经留着，不要删调用。</b></li>
   </ol>
-  <p>被挖空的是独立自制积木 <b><code class="inline">S01·Verlet积分与30轮松弛【学生·第4课】</code></b>（原 step 的第 1 段 · Verlet 积分 + 松弛）。现在的 <code class="inline">step</code> 定义只按顺序保留 S01..S14 共 14 个调用；下表的「段」号就是积木名开头的 S 编号，对照如下：</p>
-  <table class="tb "><thead><tr><th>段</th><th>积木形态</th><th>块数</th><th>这一段在做什么</th><th></th></tr></thead><tbody><tr><td>1</td><td>repeat 2</td><td>39</td><td>Verlet 积分 + 30 轮松弛</td><td><b style="color:#c0392b">← 本课缺口</b></td></tr><tr><td>2</td><td>if</td><td>14</td><td>径向约束（锚点→第 j 点 ≤ j×31.5）</td><td></td></tr><tr><td>3</td><td>if</td><td>7</td><td>泡泡吸附</td><td></td></tr><tr><td>4</td><td>if</td><td>3</td><td>泡泡跟随糖果（bubX/bubY 贴住糖果）</td><td></td></tr><tr><td>5</td><td>if</td><td>16</td><td>戳破泡泡</td><td></td></tr><tr><td>6</td><td>if</td><td>34</td><td>切绳判定 + 断绳处理</td><td></td></tr><tr><td>7</td><td>if/else</td><td>5</td><td>鼠标按下状态</td><td></td></tr><tr><td>8</td><td>set</td><td>1</td><td>记录 prevMX</td><td></td></tr><tr><td>9</td><td>set</td><td>1</td><td>记录 prevMY</td><td></td></tr><tr><td>10</td><td>set</td><td>1</td><td>星星计数复位</td><td></td></tr><tr><td>11</td><td>repeat 3</td><td>22</td><td>星星收集</td><td></td></tr><tr><td>12</td><td>set</td><td>1</td><td>目标距离 cd2</td><td></td></tr><tr><td>13</td><td>if/else</td><td>19</td><td>OmNom 张嘴</td><td></td></tr><tr><td>14</td><td>if/else</td><td>24</td><td>胜负判定</td><td></td></tr></tbody></table>
+  <p>被挖空的是独立自制积木 <b><code class="inline">S01·Verlet积分与30轮松弛【学生·第4课】</code></b>（原来 step 的第 1 段，负责让点会掉、再把绳拉回来）。现在的 <code class="inline">step</code> 只按顺序调用 S01..S14 共 14 个积木；下表的「段」号就是积木名开头的 S 编号，对照如下：</p>
+  <table class="tb "><thead><tr><th>段</th><th>用的积木</th><th>块数</th><th>这一段在做什么</th><th></th></tr></thead><tbody><tr><td>1</td><td>重复执行 2 次</td><td>39</td><td>让糖果和绳子动起来：先往下掉，再反复调整 30 遍把绳拉回原长</td><td><b style="color:#c0392b">← 本课缺口</b></td></tr><tr><td>2</td><td>如果…那么</td><td>14</td><td>绳子不能拉太长：从挂钩数第 j 个绳结，离挂钩不能超过 j×31.5</td><td></td></tr><tr><td>3</td><td>如果…那么</td><td>7</td><td>泡泡吸住糖果（1-4 没有泡泡，这段跳过）</td><td></td></tr><tr><td>4</td><td>如果…那么</td><td>3</td><td>泡泡跟着糖果走（bubX/bubY 贴住糖果；1-4 没有泡泡，跳过）</td><td></td></tr><tr><td>5</td><td>如果…那么</td><td>16</td><td>戳破泡泡（1-4 没有泡泡，跳过）</td><td></td></tr><tr><td>6</td><td>如果…那么</td><td>34</td><td>看看有没有切到绳子，切断了就把绳子分开</td><td></td></tr><tr><td>7</td><td>如果…否则</td><td>5</td><td>记下鼠标现在是不是按着</td><td></td></tr><tr><td>8</td><td>设为</td><td>1</td><td>记下上一次鼠标在哪个 x（prevMX）</td><td></td></tr><tr><td>9</td><td>设为</td><td>1</td><td>记下上一次鼠标在哪个 y（prevMY）</td><td></td></tr><tr><td>10</td><td>设为</td><td>1</td><td>准备开始数星星（星星计数复位）</td><td></td></tr><tr><td>11</td><td>重复执行 3 次</td><td>22</td><td>吃星星：看看糖果有没有碰到星星，加分、放特效、放声音</td><td></td></tr><tr><td>12</td><td>设为</td><td>1</td><td>算一算糖果离 Om Nom 有多远，结果放进 cd2</td><td></td></tr><tr><td>13</td><td>如果…否则</td><td>19</td><td>Om Nom 张嘴、嚼糖</td><td></td></tr><tr><td>14</td><td>如果…否则</td><td>24</td><td>看看是过关了，还是糖果掉出去了</td><td></td></tr></tbody></table>
 </div>
-<div class="callout warn"><span class="ct">为什么这一段是全课最难</span>它是整套物理的地基：<b>积分</b>（每个点靠惯性 + 重力移动）和<b>松弛</b>（30 轮把每段绳拉回静止长）。少了它，后面所有段落（泡泡、切绳、星星、胜负）都在算一堆不动的东西 —— 看起来「什么都没发生」。</div>
+<div class="callout warn"><span class="ct">为什么这一段是全课最难</span>它是整套晃动的根：① 让每个点被重力往下拽（拉一拉）；② 每一小步都反复调整 30 遍，把每小段绳拉回原来的长度（弹回来）。少了它，后面所有段落（泡泡、切绳、星星、胜负）算来算去都是一堆不动的点 —— 看起来就像「什么都没发生」。</div>
 
 </section><section class="page" id="code">
-  <h2 class="sec-title">五、保底代码（照这个写就能过）</h2>
-<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>重复执行 (2) 次                                  ← 两个物理子步（对齐原版 60Hz）
+  <h2 class="sec-title">五、必做代码：分 6 步搭出来（每步都讲为什么）</h2>
+  <div class="card">
+    <p style="margin-top:0"><b>这一小段积木只做两件事：让绳结「往下掉」，再让每一小段绳「弹回原来的长度」。</b>用「拉一拉、弹回来、反复调整」来理解：</p>
+    <ul>
+      <li><b>往下掉（拉一拉）：</b>绳子上的每个点像一颗小珠子，一直被重力往下拽。它「现在在哪」和「上一次在哪」差多少，就代表它往哪边走得多快；再往下多加一小格重力，小珠子就会往下掉，还会带着刚才的劲儿继续晃（这就是惯性）。</li>
+      <li><b>弹回来（拉回来）：</b>绳子每一小段都有「本来应该多长」，写在 <code class="inline">cRest</code> 里。某一段被拉长了，就把它的两头各往中间挪一半，让这一段回到该有的长度。只调一次不够：拉好这一段，旁边那段又歪了，所以要反复调整 <b>30 遍</b>，绳子看起来才会绷得刚刚好。</li>
+      <li><b>每次刷新算 2 小步：</b>TurboWarp 每秒大约只刷新 30 次，原版游戏每秒算 60 次，所以每次刷新要算 2 小步，手感和原版才一样。</li>
+    </ul>
+    <p>这一关一共有 21 个点（第 1~21 项）、20 小段绳（第 1~20 项）；第 1、6、11、16 项是四个挂钩（<code class="inline">inv</code> 是 0，钉死不动），第 21 项是糖果。<b>先写「会掉」，看到糖果掉下来；再写「弹回来」，绳子才绷得住。</b>一次全写完很难查错，所以分成 6 步，每做完一步就点一次绿旗看看。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 1 步：搭好「每次刷新算 2 小步、每个点都看一遍」的外框</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>重复执行 (2) 次
   将 [gi v] 设为 (p0)
   重复执行 (pointCount) 次
-    如果 &lt;(inv 的第 (gi) 项) = (0)&gt; 那么              ← 锚点：钉死，不动
+    （里面先空着，第 2 步开始往里放）</code></pre></div>
+    <p><b>为什么这样做：</b>外面的「重复执行 2 次」是「每次刷新算 2 小步」：TurboWarp 大约每秒只刷新 30 次，原版游戏每秒算 60 次，算 2 小步正好一样快。<code class="inline">gi</code> 是「现在轮到第几个点」，每一小步都从 <code class="inline">p0</code> 开始数（这一关 p0 是 1），一共看 <code class="inline">pointCount</code> 个点（这一关是 21 个）。为什么起点用 <code class="inline">p0</code> 而不是直接写 1？因为整包工程里后面的关，点的编号不是从 1 开始的。</p>
+    <p class="small"><b>做完检查：</b>点绿旗，画面还是不动，这是正常的（里面还没放会动的积木）；打开变量窗口能看到 <code class="inline">p0</code> 是 1、<code class="inline">pointCount</code> 是 21，<code class="inline">gi</code> 是 1。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 2 步：先把四个挂钩钉死（它们不能动）</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>  重复执行 (pointCount) 次        ← 第 1 步已经搭好
+    如果 &lt;(inv 的第 (gi) 项) = (0)&gt; 那么        ← 锚点（挂钩）：钉死，不动
+      将 [qX v] 的第 (gi) 项替换为 (pX 的第 (gi) 项)
+      将 [qY v] 的第 (gi) 项替换为 (pY 的第 (gi) 项)
+    否则
+      （里面先空着，第 4 步再放）</code></pre></div>
+    <p><b>为什么这样做：</b><code class="inline">inv</code> 这张列表记着每个点「能不能动」：<b>0 = 挂钩，钉死不动</b>；其他数字 = 可以动的绳结和糖果。1-4 的四个挂钩就是第 1、6、11、16 项。<br>
+    那为什么还要把 <code class="inline">qX / qY</code> 改成和 <code class="inline">pX / pY</code> 一样？因为 <code class="inline">qX / qY</code> 记的是「上一次在哪儿」；挂钩一直不动，上一次也应该在同一个地方，这样后面算「刚才往哪走」时，挂钩才不会突然被带飞。</p>
+    <p class="small"><b>做完检查：</b>点绿旗，画面仍然不动（其他点还没有会动的积木），但不会报错；打开 <code class="inline">inv</code> 列表看，第 1、6、11、16 项都是 0。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 3 步：看完一个点，就轮到下一个</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>    将 [gi v] 增加 (1)        ← 放在「如果…否则」外面、重复执行 (pointCount) 次 里面</code></pre></div>
+    <p><b>为什么这样做：</b><code class="inline">gi</code> 是「现在轮到第几个点」。每检查完一个点，就让 <code class="inline">gi</code> 加 1，下一轮才会去看下一个点。为什么必须放在「如果…否则」<b>外面</b>？如果放进「如果 inv = 0」里面，碰到可以动的点（inv 不是 0）就进不去，<code class="inline">gi</code> 永远不加 1，会一直卡在同一个点上，后面的点全都不动。放在外面，不管这个点是挂钩还是会动的点，检查完都会去看下一个。</p>
+    <p class="small"><b>做完检查：</b>点绿旗，画面还是不动（因为第 4 步的「否则」里面还空着）；打开变量窗口盯住 <code class="inline">gi</code>，会看到它在 1 到 21 之间不停变化，不是一直停在 1。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 4 步：让其他点「先往下掉，再带着刚才的劲儿晃」</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>    否则                                        ← 第 2 步已经搭好
+      将 [dx v] 设为 ((pX 的第 (gi) 项) - (qX 的第 (gi) 项))
+      将 [dy v] 设为 ((pY 的第 (gi) 项) - (qY 的第 (gi) 项))
+      将 [qX v] 的第 (gi) 项替换为 (pX 的第 (gi) 项)
+      将 [qY v] 的第 (gi) 项替换为 (pY 的第 (gi) 项)
+      将 [pX v] 的第 (gi) 项替换为 ((pX 的第 (gi) 项) + (dx))
+      将 [pY v] 的第 (gi) 项替换为 (((pY 的第 (gi) 项) + (dy)) + (GDT2))</code></pre></div>
+    <p><b>为什么这样做：</b>这是整课最要紧的一步，用「拉一拉」来理解：<br>
+    ① <code class="inline">pX / pY</code> 是「现在在哪」，<code class="inline">qX / qY</code> 是「上一次在哪」。先算 <code class="inline">dx = 现在 − 上一次</code>、<code class="inline">dy = 现在 − 上一次</code>：刚才这一小步走了多远，就是它现在带着的劲儿（惯性）。<br>
+    ② 接着<b>先存档、再改位置</b>：「将 qX / qY 替换为现在的 pX / pY」就是把「上一次」更新成「现在」。<b>顺序一定要先存 qX / qY，再改 pX / pY！</b>反过来的话，dx、dy 会变成 0，糖果只会直直往下掉，不会晃。<br>
+    ③ 「将 pX 替换为 pX + dx」：现在的位置再往前走同样一段；「将 pY 替换为 pY + dy + GDT2」：上下方向还要再加一点点 <code class="inline">GDT2</code>，就是重力把点往下拽的那一小格（GDT2 ≈ 0.1089）。所以点越掉越快，可是又带着刚才的劲儿，看起来就会晃。<br>
+    ④ 注意：<code class="inline">pX</code> 那一行只加 dx，不加 GDT2；重力只加在 <code class="inline">pY</code> 上。</p>
+    <p class="small"><b>做完检查：</b>点绿旗，糖果会往下掉、还会左右晃，绳子被拉得长长的、软塌塌——这是正常的，因为「弹回来」的积木第 5、6 步才写。打开列表窗口看，<code class="inline">pX / pY</code> 里的数字一直在变。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 5 步：搭好「反复调整 30 遍」的外框</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>  重复执行 (30) 次                       ← 和「重复执行 (pointCount) 次」并排，在「重复执行 (2) 次」里面
+    将 [ci v] 设为 (c0)
+    重复执行 (conCount) 次
+      如果 &lt;(cOn 的第 (ci) 项) = (1)&gt; 那么
+        （里面先空着，第 6 步再放）
+      将 [ci v] 增加 (1)</code></pre></div>
+    <p><b>为什么这样做：</b>绳子不是拉一次就准的：拉好 A 段，B 段又歪了；修好 B 段，A 段又松了。所以要「重复执行 30 次」，反复调整 30 遍，最后每一段才都差不多回到原来的长度。<br>
+    <code class="inline">ci</code> 是「现在在检查第几小段绳」，从 <code class="inline">c0</code> 开始（这一关 c0 是 1），一共 <code class="inline">conCount</code> 小段（这一关是 20 段，ci 数到 20）。<code class="inline">cOn</code> 记着这一小段绳还在不在：<b>1 = 还在，0 = 已经被切断</b>；1-4 开局时 20 小段全是 1。已经切掉的绳子不用再拉，所以先判断 <code class="inline">cOn = 1</code>。<br>
+    「将 ci 增加 1」也要放在「如果」<b>外面</b>、重复执行 conCount 次里面，这样不管这一段有没有被切掉，检查完都会去看下一段。</p>
+    <p class="small"><b>做完检查：</b>点绿旗，糖果照常往下掉；打开变量窗口盯住 <code class="inline">ci</code>，会看到它在 1 到 20 之间飞快地一轮一轮变化。因为第 6 步还没写，绳子现在还是软面条，正常。</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">第 6 步：把每一小段绳拉回原来的长度（两头各让一半）</h4>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>        按 cRest 的第 (ci) 项把 cA/cB 两点拉回等距（各让一半）    ← 放进「如果 cOn… = 1」里面</code></pre></div>
+    <p><b>为什么这样做：</b><code class="inline">cA / cB</code> 这两张列表写着每一小段绳的两头是哪两个点，<code class="inline">cRest</code> 写着这一小段绳「本来应该多长」。如果这一段被拉长了，就把两头各往中间挪一半：<code class="inline">cA</code> 那个点往 <code class="inline">cB</code> 那边挪一点，<code class="inline">cB</code> 那个点也往 <code class="inline">cA</code> 这边挪一点，正好回到 <code class="inline">cRest</code> 写的长度。<br>
+    为什么两头各让一半？如果只挪一头，另一头像被人猛拽一下，绳子会一抽一抽的；两头一起动，看起来才自然。</p>
+    <p class="small"><b>做完检查：</b>点绿旗，糖果被四根绳拉住，轻轻晃；绳子看起来是绷的，不是软面条；切掉其中一根绳，糖果会被剩下的绳甩着荡起来，不会一下子定住。到这一步，本课的保底就完成了。</p>
+  </div>
+
+<div class="callout tip"><span class="ct">这 4 个数字必须用变量，不能自己写死</span><code class='inline'>p0 / pointCount / c0 / conCount</code> 是 <code class='inline'>setup_level</code> 已经按关卡算好的起点和个数（这一关是 1 / 21 / 1 / 20）；<code class='inline'>GDT2</code> 写在舞台变量里，等于 <b>392×(1/60)² ≈ 0.1089</b>，可以想成「每一小步，重力把点往下拽的那一小格」。把 <code class='inline'>p0</code> 或 <code class='inline'>c0</code> 写死成 1，1-5 之后的关会直接崩。</div>
+
+<div class="callout tip"><span class="ct">最容易错的 4 个地方（做完对照检查）</span>① <code class='inline'>p0 / c0 / pointCount / conCount</code> 都要用变量，不要写死成 1 或 21、20；② <code class='inline'>inv = 0</code> 的挂钩要跳过（或把 qX / qY 写回和 pX / pY 一样），不能让挂钩跟着动；③ 一定按「先算 dx / dy → 再把 qX / qY 存成现在的 pX / pY → 最后才改 pX / pY」的顺序，反过来糖果只会直直掉、不会晃；④ 「重复执行 30 次」别写成 0，<code class='inline'>ci</code> 的「增加 1」要放在「如果」外面，不然会卡在同一小段绳上。</div>
+
+<details style="margin:14px 0"><summary style="cursor:pointer;font-weight:700">全部搭完后再展开对照：S01 完整代码</summary>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>重复执行 (2) 次                                  ← 每次刷新算 2 小步（和原版一样快）
+  将 [gi v] 设为 (p0)
+  重复执行 (pointCount) 次
+    如果 &lt;(inv 的第 (gi) 项) = (0)&gt; 那么              ← 锚点（挂钩）：钉死，不动
       将 [qX v] 的第 (gi) 项替换为 (pX 的第 (gi) 项)
       将 [qY v] 的第 (gi) 项替换为 (pY 的第 (gi) 项)
     否则
@@ -121,53 +215,58 @@
       将 [pX v] 的第 (gi) 项替换为 ((pX 的第 (gi) 项) + (dx))
       将 [pY v] 的第 (gi) 项替换为 (((pY 的第 (gi) 项) + (dy)) + (GDT2))
     将 [gi v] 增加 (1)
-  重复执行 (30) 次                                   ← 松弛 30 轮
+  重复执行 (30) 次                                   ← 反复调整 30 遍，把每段绳拉回原来的长度
     将 [ci v] 设为 (c0)
     重复执行 (conCount) 次
       如果 &lt;(cOn 的第 (ci) 项) = (1)&gt; 那么
         按 cRest 的第 (ci) 项把 cA/cB 两点拉回等距（各让一半）
       将 [ci v] 增加 (1)
-</code></pre></div><div class="callout tip"><span class="ct">三个数据必须来自变量，不能写字面量</span><code class='inline'>p0 / pointCount / c0 / conCount</code> 是 setup_level 按关卡算好的切片边界；<code class='inline'>GDT2</code> = 392×(1/60)² ≈ 0.1089，是「重力 × 时间步平方」，写在 Stage 变量里。写死 1 或 30 会让 1-5 之后的关直接崩。</div><div class="goplus"><h4>拔高：把 30 轮变成可调，观察「松」与「紧」</h4><div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>把 (30) 换成变量 (relaxN)：
-  relaxN = 30   → 原版手感（绳绷紧，摆动干脆）
+</code></pre></div>
+</details>
+
+<div class="goplus"><h4>拔高：把 30 变成能改的数，试试绳子松一点、紧一点</h4>
+<p class="why" style="margin-top:0">先弄明白 30 是干什么的：它就是「每一小步里反复调整的次数」。调整次数越多，绳子越硬、越绷；次数越少，绳子越软，像一根面条。我们可以先在舞台变量里新建一个变量 <code class="inline">relaxN</code>，把「重复执行 (30) 次」里的 30 换成它，想试几就改几。</p>
+<div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>把 (30) 换成变量 (relaxN)：
+  relaxN = 30   → 和原版一样（绳绷得紧，摆动干脆）
   relaxN = 5    → 绳像面条，糖果下坠更「软」
   relaxN = 1    → 绳子几乎拉不住，糖果直接掉
 
-再记录：relaxN 至少要多少，1-7 的六绳网格才不会「抖成一团」？</code></pre></div><p class="why">这是理解「迭代求解」最快的方式：松弛轮数就是「绳子有多硬」。</p></div>
+再记一记：relaxN 至少要多少，1-7 的六根绳那关才不会「抖成一团」？</code></pre></div><p class="why">这是理解「反复调整」最快的方法：调整次数就是「绳子有多硬」。试完记得把 30 改回原样。</p></div>
 </section><section class="page" id="time">
   <h2 class="sec-title">六、90 分钟怎么排</h2>
 
 <div class="grid2">
-  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–5 分钟 · 先玩</span><br>初始版点绿旗：糖果不动。让学生猜「哪一段被拿掉了」。</div><div class="seg"><span class="time">5–14 分钟 · 读数据</span><br>点/约束的切片表：1-4 有 21 个点、20 条约束、4 根绳；inv 列表里 0/50/1 各是什么。</div><div class="seg"><span class="time">14–20 分钟 · 拆任务</span><br>把 39 块拆成三段：① 积分（含锚点跳过）② 松弛 30 轮 ③ 子步 2 次。</div><div class="seg"><span class="time">20–36 分钟 ★ 写积分</span><br>先只写积分，让糖果能掉（这时绳是软的，正常）。</div><div class="seg"><span class="time">36–40 分钟 · 验收</span><br>糖果会往下掉、会晃 —— 第一步成功。</div></div></div>
-  <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 复习</span><br>提问：qX/qY 存的到底是什么？为什么要先存再改？</div><div class="seg"><span class="time">55–72 分钟 ★ 写松弛</span><br>30 轮 × 每段约束，按 cRest 拉到等距（各让一半）。</div><div class="seg"><span class="time">72–82 分钟 · 拔高</span><br>relaxN 可调；记录松/紧两种手感，找出「不抖」的最小轮数。</div><div class="seg"><span class="time">82–88 分钟 · 自测</span><br>逐项打勾；把「忘了跳过锚点」这类坑记下来。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>预告：下一课进泡泡关，写吸附判定。</div></div></div>
+  <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–5 分钟 · 先玩</span><br>初始版点绿旗：糖果不动、绳子僵住。让学生猜「哪一段积木被拿掉了」。</div><div class="seg"><span class="time">5–14 分钟 · 读数据</span><br>对照表格看：1-4 有 21 个点、20 小段绳、4 根绳；inv 列表里 0、50、1 分别代表挂钩、可以动的绳结、糖果尾点。</div><div class="seg"><span class="time">14–20 分钟 · 拆任务</span><br>把 39 块拆成三件事：① 让点会往下掉（拉一拉）② 反复调整 30 遍把绳拉回来（弹回来）③ 每次刷新算 2 小步。</div><div class="seg"><span class="time">20–36 分钟 ★ 写「会掉」</span><br>先只写让点会掉的积木，让糖果能往下掉（这时绳子是软的，正常）。</div><div class="seg"><span class="time">36–40 分钟 · 验收</span><br>糖果会往下掉、会晃 —— 第一步成功。</div></div></div>
+  <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 复习</span><br>提问：qX / qY 存的到底是什么？为什么要先存再改？</div><div class="seg"><span class="time">55–72 分钟 ★ 写「弹回来」</span><br>30 遍 × 每一小段绳，按 cRest 拉回原来的长度（两头各让一半）。</div><div class="seg"><span class="time">72–82 分钟 · 拔高</span><br>relaxN 可调；记录「松」「紧」两种手感，找出「不抖」的最小轮数。</div><div class="seg"><span class="time">82–88 分钟 · 自测</span><br>逐项打勾；把「忘了跳过挂钩」这类坑记下来。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>预告：下一课进泡泡关，写「泡泡怎么吸住糖果」。</div></div></div>
 </div>
 <div class="break-note">40–50 分钟：课间 10 分钟。提醒学生先保存；老师用这 10 分钟处理扩展加载失败的机器。</div>
 
 </section><section class="page" id="check">
   <h2 class="sec-title">七、自测清单与两个小测</h2>
-<ul class="taskcheck"><li><input type="checkbox" id="c0"><label for="c0">点绿旗糖果会下落并摆动（物理在跑）；</label></li><li><input type="checkbox" id="c1"><label for="c1">锚点（inv=0 的点）纹丝不动；</label></li><li><input type="checkbox" id="c2"><label for="c2">绳子看起来是绷的，不是软面条（30 轮松弛生效）；</label></li><li><input type="checkbox" id="c3"><label for="c3">四根绳互相牵扯：拉一边，另一边的绳会跟着动；</label></li><li><input type="checkbox" id="c4"><label for="c4">切断前能把糖果甩起来（速度会保留，Verlet 惯性生效）；</label></li><li><input type="checkbox" id="c5"><label for="c5">没有出现「糖果瞬间飞出屏幕」（说明 qX/qY 存的是上一帧，不是这一帧）。</label></li></ul><div class="quiz" data-answer="a" data-ok="对：Verlet = 新位置 = 当前 + (当前 − 上一帧) + 重力项；顺序写反惯性就没了。"><p class="q">qX/qY 存的是什么？为什么必须「先存再改 pX/pY」？</p><button class="opt" data-opt="a">存上一帧位置，Verlet 靠两帧差值得到速度，顺序写反就没有惯性</button><button class="opt" data-opt="b">存速度，用来算加速度</button><p class="fb"></p></div><div class="quiz" data-answer="a" data-ok="对：所以常量是 SUBSTEPS=2、DT=1/60，而不是每帧只跑一次 1/30。"><p class="q">为什么积分要跑 2 次（子步）？</p><button class="opt" data-opt="a">Scratch 是 30fps，原版是 60Hz；跑 2 个子步让每秒约束求解次数与原版一致</button><button class="opt" data-opt="b">跑 2 次可以让画面更流畅</button><p class="fb"></p></div>
+<ul class="taskcheck"><li><input type="checkbox" id="c0"><label for="c0">点绿旗，糖果会往下掉并晃起来（这段积木真的在跑）；</label></li><li><input type="checkbox" id="c1"><label for="c1">四个挂钩（inv=0 的点）纹丝不动；</label></li><li><input type="checkbox" id="c2"><label for="c2">绳子看起来是绷的，不是软面条（30 遍「弹回来」生效）；</label></li><li><input type="checkbox" id="c3"><label for="c3">四根绳互相牵扯：拉一边，另一边的绳会跟着动；</label></li><li><input type="checkbox" id="c4"><label for="c4">切掉其中一根绳，糖果会被剩下的绳甩起来、继续荡（刚才的劲儿会保留，惯性生效）；</label></li><li><input type="checkbox" id="c5"><label for="c5">没有出现「糖果瞬间飞出屏幕」（说明 qX / qY 存的是上一帧，不是这一帧）。</label></li></ul><div class="quiz" data-answer="a" data-ok="对：Verlet 的算法就是「新位置 = 现在的位置 +（现在 − 上一次）+ 重力那一小格」；qX / qY 存的是上一帧位置，先存再改，顺序写反就没有惯性了。"><p class="q">qX / qY 存的是什么？为什么必须「先存再改 pX / pY」？</p><button class="opt" data-opt="a">存的是上一次的位置；拿「现在 − 上一次」就能知道点往哪边走得多快，顺序写反就没有惯性了</button><button class="opt" data-opt="b">存的是速度，用来算加了多少速</button><p class="fb"></p></div><div class="quiz" data-answer="a" data-ok="对：TurboWarp 每秒大约只刷新 30 次，原版每秒算 60 次，所以每次刷新要算 2 小步；每一小步的重力那一格是 GDT2 = 392×(1/60)² ≈ 0.1089，不是按 1/30 秒算的。"><p class="q">为什么每次刷新要让整段算 2 遍（算 2 小步）？</p><button class="opt" data-opt="a">TurboWarp 每秒大约只刷新 30 次，原版每秒算 60 次；每次刷新算 2 小步，每秒拉绳子的次数就和原版一样了</button><button class="opt" data-opt="b">算 2 遍可以让画面更流畅</button><p class="fb"></p></div>
 </section><section class="page" id="bug">
   <h2 class="sec-title">八、常见 bug 与救场</h2>
-<table class="tb "><thead><tr><th>现象</th><th>原因</th><th>怎么修</th></tr></thead><tbody><tr><td>糖果完全不动</td><td>整段没进 if（外层条件写错）/ pointCount 是 0 / gi 起点写成 1</td><td>用列表监视器确认 pointCount>0；gi 从 <code class='inline'>p0</code> 开始</td></tr><tr><td>锚点也在动，绳子整体飞走</td><td>忘了 <code class='inline'>inv=0 就跳过</code></td><td>锚点必须写回原位（或直接跳过，只更新 qX/qY）</td></tr><tr><td>糖果越荡越快最后飞出屏幕</td><td>松弛没写 / cOn 全 0 / 30 轮写成 0 轮</td><td>先确认约束在解</td></tr><tr><td>绳子像面条一直下垂</td><td>漏了「按 cRest 拉回等距」或只拉了单向</td><td>两点各让一半（0.5 系数）</td></tr><tr><td>改完 1-1 好了，1-4 崩了</td><td>把 p0/c0 写成 1</td><td>必须用变量 p0/c0/pointCount/conCount</td></tr></tbody></table><div class="callout warn"><span class="ct">修 bug 的顺序</span>先看<b>变量监视器</b>（数值对不对）→ 再看<b>积木是否真的在跑</b>（临时加一个「说」）→ 最后才怀疑物理公式。90% 的「没反应」是条件没进去，不是公式写错。</div>
+<table class="tb "><thead><tr><th>现象</th><th>原因</th><th>怎么修</th></tr></thead><tbody><tr><td>点绿旗后糖果完全不动</td><td>里面的「如果」没接好 / pointCount 是 0 / gi 起点写成 1</td><td>用列表小窗口确认 pointCount 是 21；gi 从 <code class='inline'>p0</code> 开始，不要写 1</td></tr><tr><td>挂钩也在动，绳子整体飞走</td><td>忘了 <code class='inline'>inv=0</code> 就跳过</td><td>挂钩必须写回原位（或直接跳过，只把 qX / qY 更新成和 pX / pY 一样）</td></tr><tr><td>糖果越荡越快最后飞出屏幕</td><td>「弹回来」的 30 遍没写 / cOn 全是 0 / 30 轮写成 0 轮</td><td>先确认每一小段绳都在被拉回来（cOn 是 1、30 不是 0）</td></tr><tr><td>绳子像面条一直下垂</td><td>漏了「按 cRest 拉回原来的长度」或只拉了一头</td><td>两头各让一半（0.5 的系数）</td></tr><tr><td>改完 1-1 好了，换到 1-4 却崩了</td><td>把 p0 / c0 写成 1</td><td>必须用变量 p0 / c0 / pointCount / conCount</td></tr></tbody></table><div class="callout warn"><span class="ct">修 bug 的顺序</span>先看<b>变量窗口</b>（数字对不对）→ 再看<b>积木有没有真的在跑</b>（可以临时加一个「说」积木）→ 最后才怀疑公式。90% 的「没反应」都是「如果」没进去，不是公式写错。</div>
 </section><section class="page" id="task">
   <h2 class="sec-title">九、任务单（可打印，做完打勾）</h2>
-<ul class="taskcheck"><li><input type="checkbox" id="t0"><label for="t0">我能把 39 块拆成「积分 / 松弛 / 子步」三段；</label></li><li><input type="checkbox" id="t1"><label for="t1">我能解释 qX/qY 的作用；</label></li><li><input type="checkbox" id="t2"><label for="t2">我的糖果会掉、会晃、会被绳拉住；</label></li><li><input type="checkbox" id="t3"><label for="t3">我知道锚点为什么不能动；</label></li><li><input type="checkbox" id="t4"><label for="t4">我试过 relaxN 并记录手感；</label></li><li><input type="checkbox" id="t5"><label for="t5">我能说出 GDT2 这个数是怎么来的。</label></li></ul><div class="callout tip"><span class="ct">交作业前自查三件事</span>① 文件名改成 <code class='inline'>割绳子_本关号_姓名.sb3</code>；② 点绿旗能通关；③ 能一句话说清「我改的是哪一段、改完发生了什么」。</div>
+<ul class="taskcheck"><li><input type="checkbox" id="t0"><label for="t0">我能把 39 块拆成「会掉 / 弹回来 / 每次刷新算 2 小步」三段；</label></li><li><input type="checkbox" id="t1"><label for="t1">我能解释 qX / qY 是干什么用的（为什么先存再改）；</label></li><li><input type="checkbox" id="t2"><label for="t2">我的糖果会往下掉、会晃、会被绳拉住；</label></li><li><input type="checkbox" id="t3"><label for="t3">我知道挂钩为什么不能动；</label></li><li><input type="checkbox" id="t4"><label for="t4">我试过 relaxN，并记下了松、紧两种手感；</label></li><li><input type="checkbox" id="t5"><label for="t5">我能说出 GDT2 这个数（≈ 0.1089）是怎么算出来的。</label></li></ul><div class="callout tip"><span class="ct">交作业前自查三件事</span>① 文件名改成 <code class='inline'>割绳子_本关号_姓名.sb3</code>；② 点绿旗能通关；③ 能一句话说清「我改的是哪一段、改完发生了什么」。</div>
 </section><section class="page" id="memo">
   <h2 class="sec-title">十、教师备忘</h2>
 
 <div class="card">
   <h4 style="margin-top:0">这一课的分层策略</h4>
   <ul>
-    <li><b>走得慢的学生</b>：只写积分（糖果会掉），松弛抄完成版 —— 也算达标，验收时说明「松弛这段是借的」。</li>
-    <li><b>中等</b>：积分 + 松弛都自己写，relaxN 保持 30。</li>
+    <li><b>走得慢的学生</b>：只写「会掉」（糖果会往下掉），「弹回来」抄完成版 —— 也算达标，验收时说明「弹回来这段是借的」。</li>
+    <li><b>中等</b>：「会掉」+「弹回来」都自己写，relaxN 保持 30。</li>
     <li><b>快的</b>：做 relaxN 实验，并回答「为什么原版取 30 而不是 50」（再多收益很小，性能翻倍）。</li>
   </ul>
-  <p>严禁在这一课让学生去改 render 或删约束来「让它看起来正常」——那会让 1-7 六绳关彻底塌掉。</p>
+  <p>严禁在这一课让学生去改 render 的积木，或者把绳子的小段删掉来「让它看起来正常」——那会让 1-7 六根绳的那关彻底塌掉。</p>
 </div>
-<div class="callout tip"><span class="ct">一句话验收</span>「我按住鼠标能把糖果甩起来，松手它还会自己荡回去」——做到这句，物理就算真跑起来了。</div>
+<div class="callout tip"><span class="ct">一句话验收</span>「我切掉一根绳，糖果会被剩下的绳拉着荡起来，不会一下子定住」——做到这句，这段晃动就算真跑起来了。</div>
 
 </section>
 <footer>
-  <div class="navnext no-print"><a href="l3.html">← 第 3 课 · 绳长上限</a><a href="l5.html" style="text-align:right">第 5 课 · 泡泡吸附 →</a></div>
+  <div class="navnext no-print"><a href="l3.html">← 第 3 课 · 绳子拉不长</a><a href="l5.html" style="text-align:right">第 5 课 · 泡泡吸糖果 →</a></div>
   <p>《割绳子》TurboWarp 编程课 · 第 4 课（1-4）· 90 分钟 · 保底优先，拔高只用在剩余时间</p>
   <p class="small">本页坐标全部取自 <code class="inline">build/high/course/ctr_course_1_4_done.sb3</code> 与
   <code class="inline">assets/levels/json/p00/1_4.json</code>
@@ -234,5 +333,6 @@ document.querySelectorAll('.copy-btn').forEach(function(btn){
   paint();
 })();
 </script>
+<script src="lesson.js"></script>
 </body>
 </html>
