@@ -86,7 +86,7 @@
   <div class="pills">
     <span class="pill">cr2d 扩展：11 块（8 命令 + 1 布尔 + 2 取值）</span>
     <span class="pill">整包自制积木：45 个定义（全部无参数）</span>
-    <span class="pill">第 1 课初始包：44 个，其中两只画块带 x/y 参数</span>
+    <span class="pill">第 1 课初始/完成包：46 个（含两只吃星黑盒 S11a/S11b；两只画块带 x/y 参数）</span>
     <span class="pill">图集：62 个 KEY（下拉常用 40 个）</span>
   </div>
 </section>
@@ -125,10 +125,11 @@
 
   <div class="callout warn"><span class="ct">课程初始包与整包的差异（别对不上号）</span>
   ① <b>整包 <code class="inline">ctr_high.sb3</code>、10 个 <code class="inline">levels/</code> 单关源文件、第 2–10 课的初始包与 <code class="inline">_done</code> 完成包</b>：都是 <b>45 个自制积木定义，且全部没有参数槽</b>（坐标直接读 Stage 列表）。<br>
-  ② <b>第 1 课初始包 <code class="inline">ctr_course_1_1.sb3</code> 与完成包 <code class="inline">ctr_course_1_1_done.sb3</code></b>：只有 <b>44 个</b>定义（1-1 没有泡泡，所以没有「画泡泡」），
+  ② <b>第 1 课初始包 <code class="inline">ctr_course_1_1.sb3</code> 与完成包 <code class="inline">ctr_course_1_1_done.sb3</code></b>：共 <b>46 个</b>定义（1-1 没有泡泡，所以没有「画泡泡」；但多了两只吃星黑盒
+  <code class="inline">S11a·算糖果离星星多远 (第几颗星)</code> 与 <code class="inline">S11b·吃掉这颗星星 (第几颗星)</code>）。
   其中 <span class="sb sb-proc" style="margin:0">画OmNom <i class="a">x</i> <i class="a">y</i></span> 和
   <span class="sb sb-proc" style="margin:0">画糖果 <i class="a">x</i> <i class="a">y</i></span>
-  是<b>带两个参数</b>的版本，第 1 课任务 A 要把 <code class="inline">targetX/targetY</code>、<code class="inline">pX/pY</code> 填进去。<br>
+  是<b>带两个参数</b>的版本，第 1 课任务 A 要把 <code class="inline">targetX/targetY</code>、<code class="inline">pX/pY</code> 填进去；第 1 课任务 B 只搭 6 块，调用 S11a / S11b 时把「第几颗星」填成变量 <code class="inline">si</code>。<br>
   ③ 课程初始包里，本课要写的那只 <code class="inline">Sxx…【学生·第N课】</code> 是<b>空定义</b>并挂着中文任务注释；step 中对它的调用保留，不要删。</div>
 </section>
 
@@ -561,14 +562,14 @@ reset 收到 → setup_level → init01 → init02 → … → init09
       <tr><td class="c">8</td><td><code class="inline">S08·记录prevMX【框架】</code></td><td class="c"><span class="tag t1">框架</span></td><td>帧末把本帧鼠标 X 保存为 <code class="inline">prevMX</code>，下一帧 S06 用「上一点→当前点」做滑动相交。</td><td class="c">—</td></tr>
       <tr><td class="c">9</td><td><code class="inline">S09·记录prevMY【框架】</code></td><td class="c"><span class="tag t1">框架</span></td><td>同上，保存鼠标 Y 为 <code class="inline">prevMY</code>。</td><td class="c">—</td></tr>
       <tr><td class="c">10</td><td><code class="inline">S10·星星循环计数复位【框架】</code></td><td class="c"><span class="tag t1">框架</span></td><td>每帧把星星循环计数 <code class="inline">si</code> 复位为本关起始下标 <code class="inline">L_star0 的第 level 项</code>（1-1 时 = 1），随后 S11 用 repeat 遍历本关星星。</td><td class="c">—</td></tr>
-      <tr><td class="c">11</td><td><code class="inline">S11·星星收集【学生·第1课】</code></td><td class="c"><span class="tag t2">学生·1</span></td><td>重复执行本关星星数（1-1 为 3）：按 <code class="inline">tick + starPhase</code> 算星星上下浮动偏移 <code class="inline">sbOff</code>，用<b>距离平方</b> <code class="inline">cd2</code>（不新建 dx/dy 变量）判定糖果是否碰到星星；命中后置 <code class="inline">starFlags</code>、点亮 HUD 星槽、触发 <code class="inline">star_fx</code> 特效与音效。</td><td class="c">22</td></tr>
+      <tr><td class="c">11</td><td><code class="inline">S11·星星收集【学生·第1课】</code></td><td class="c"><span class="tag t2">学生·1</span></td><td>第 1 课课程包里只搭 <b>6 块</b>：重复 3 次 → 如果 <code class="inline">starFlags[si]=0</code> → 调黑盒 <code class="inline">S11a·算糖果离星星多远 (si)</code>（算星飘偏移 + 距离平方 <code class="inline">cd2</code>）→ 如果 <code class="inline">cd2 &lt; 1024</code> → 调黑盒 <code class="inline">S11b·吃掉这颗星星 (si)</code>（置 <code class="inline">starFlags</code>、加分、点亮 HUD 星槽、爆星特效、音效）→ <code class="inline">si</code> 加 1。整包 / 其余关卡里这只仍是未拆的 22 块实现。</td><td class="c">6</td></tr>
       <tr><td class="c">12</td><td><code class="inline">S12·目标距离cd2【学生·第10课】</code></td><td class="c"><span class="tag t2">学生·10</span></td><td>计算糖果到 OmNom 嘴部目标点的距离平方 <code class="inline">cd2</code>，供 S13 张嘴判定与自动绳等逻辑读取；第 10 课缺口只有 1 块表达式（重点是读懂 frame02 自动绳）。</td><td class="c">1</td></tr>
       <tr><td class="c">13</td><td><code class="inline">S13·OmNom张嘴判定【学生·第9课】</code></td><td class="c"><span class="tag t2">学生·9</span></td><td>依据 <code class="inline">cd2</code> 与阈值切换 OmNom 张嘴/闭嘴状态与动画时间线帧（靠近张嘴、离开闭嘴），并衔接吃糖判定。</td><td class="c">19</td></tr>
       <tr><td class="c">14</td><td><code class="inline">S14·胜负判定【学生·第7课】</code></td><td class="c"><span class="tag t2">学生·7</span></td><td>汇总本帧胜负条件并切换 <code class="inline">state</code> 与胜利/失败画面（<code class="inline">winShown</code> 等），触发 <code class="inline">win</code> 广播链；整包第 10 关通关后停在胜利结算画面，不自动 reset（按 R / 重玩按钮可重开）。</td><td class="c">29</td></tr>
     </tbody>
   </table>
   <div class="callout tip"><span class="ct">学生怎么读这 14 只</span>课程初始文件里只有本课那只是空的，其余 13 只都有完整实现，是最好的「同项目示例」。
-  例如第 2 课写 S06 前，可以先读已完成的 S11（第 1 课成果），学习本工程「列表取值 + 距离平方 + 状态标志位」的统一写法。</div>
+  例如第 2 课写 S06 前，可以先读自己工程里已完成的 S11（第 2–10 课工程里保留了 22 块的完整写法），学习本工程「列表取值 + 距离平方 + 状态标志位」的统一写法；第 1 课工程里 S11 是 6 块的黑盒版（S11a / S11b 内部就是同样的 22 块内容）。</div>
 </section>
 
 <!-- 框架积木 -->
@@ -718,7 +719,7 @@ reset 收到 → setup_level → init01 → init02 → … → init09
     <p>请使用绿色「鼠标设计X / 鼠标设计Y」块（320×480 玩法坐标），不要用 Scratch 自带的鼠标 x/y（480×852 舞台坐标）。前者可直接与 pY/starY 比较；用「绘制」画鼠标位置时 Y 再 +44。</p>
 
     <h4>Q6 自制积木在哪里？能加参数吗？</h4>
-    <p>都在 <b>Game</b> 角色的「我的积木」分类，共 45 个（第 1 课初始包 44 个，其中画OmNom/画糖果带 x、y 参数）。整包的 45 个过程均无参数，靠 Stage 变量/列表传数据；不建议给它们新增参数，因为 step/render 中的调用不会自动补参数。</p>
+    <p>都在 <b>Game</b> 角色的「我的积木」分类，共 45 个（第 1 课初始/完成包 46 个：没有画泡泡、多了两只吃星黑盒 S11a / S11b；其中画OmNom/画糖果带 x、y 参数，S11a/S11b 带「第几颗星」参数）。整包的 45 个过程均无参数，靠 Stage 变量/列表传数据；不建议给它们新增参数，因为 step/render 中的调用不会自动补参数。</p>
 
     <h4>Q7 手册和工程对不上 / 积木数量变了？</h4>
     <p>本页依据 <code class="inline">build/ext/cr2d.js</code> 与提交时的 <code class="inline">ctr_high.sb3</code> 实测编写。若之后修改了 <code class="inline">build_high.py</code> / <code class="inline">refactor_high.py</code> 并重建 sb3，请同步更新本页：扩展积木以 <code class="inline">cr2d.js</code> 的 <code class="inline">getInfo()</code> 为准，自制积木以工程 <code class="inline">procedures_definition</code> 的 <code class="inline">proccode</code> 为准（可用 <code class="inline">refactor_high.py</code> 的校验流程回归）。</p>

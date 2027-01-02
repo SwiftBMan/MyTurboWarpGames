@@ -95,6 +95,13 @@ FRAME_KEEP_LAST = 8
 
 WOFF = 44  # 设计坐标 → 画面坐标固定偏移（仅课程 1 参数化调用的 Y 表达式使用）
 
+# 第 1 课课程包专用：S11 吃星循环黑盒化（只搬移，不改逻辑）
+# 把「星星上下飘 + 距离平方」和「吃掉后的 5 件事」各包成一只带参数的框架积木，
+# 学生在 S11 里只搭循环/判星/阈值/调用，参数填 si。
+STAR_HELPER_A = "S11a·算糖果离星星多远 %s"
+STAR_HELPER_B = "S11b·吃掉这颗星星 %s"
+STAR_ARG = "第几颗星"
+
 
 # ---------------------------------------------------------------- 基础访问
 def game_blocks(pj):
@@ -242,6 +249,106 @@ def make_call(B, uid, proccode, argids, warp="true"):
               "mutation": {"tagName": "mutation", "children": [], "proccode": proccode,
                            "argumentids": json.dumps(argids), "warp": warp}}
     return cid
+
+
+def _replace_var_with_arg(B, uid, first, var_name, arg_name):
+    """把从 first 起整条子树里对变量 var_name 的引用换成参数 arg_name。"""
+    stack = [first]
+    seen = set()
+    while stack:
+        k = stack.pop()
+        while k and isinstance(B.get(k), dict) and k not in seen:
+            seen.add(k)
+            v = B[k]
+            if (v.get("opcode") == "data_variable"
+                    and v.get("fields", {}).get("VARIABLE", [None])[0] == var_name):
+                v["opcode"] = "argument_reporter_string_number"
+                v["fields"] = {"VALUE": [arg_name, None]}
+                v["inputs"] = {}
+            for arr in v.get("inputs", {}).values():
+                if not isinstance(arr, list):
+                    continue
+                for pos in range(1, len(arr)):
+                    it = arr[pos]
+                    if isinstance(it, list) and len(it) > 1 and it[0] == 12 and it[1] == var_name:
+                        rep = uid("argval")
+                        B[rep] = {"opcode": "argument_reporter_string_number", "next": None,
+                                  "parent": k, "inputs": {},
+                                  "fields": {"VALUE": [arg_name, None]},
+                                  "shadow": False, "topLevel": False}
+                        arr[pos] = rep
+                    elif isinstance(it, str) and it in B:
+                        stack.append(it)
+            k = v.get("next")
+
+
+def split_star_collect(B, uid, did, col_x=1720):
+    """第 1 课课程包：S11 黑盒拆分（纯搬移，不改逻辑）。
+
+    拆成：
+      S11a·算糖果离星星多远 (第几颗星)  星飘高度 sbOff + 距离平方 cd2
+      S11b·吃掉这颗星星 (第几颗星)      starFlags=1 + 爆星特效 + 计分 + HUD + 音效
+    S11 本体只剩：重复 3 次 → 如果 starFlags[si]=0 → 调 S11a → 如果 cd2<1024 → 调 S11b → si+1
+    """
+    kids = def_children(B, did)
+    if len(kids) != 1 or B[kids[0]].get("opcode") != "control_repeat":
+        raise SystemExit("S11 黑盒拆分失败：定义体应为 1 个重复执行，实际 %d 块" % len(kids))
+    rep = kids[0]
+    rk = chain(B, substack_first(B[rep]))
+    if len(rk) != 2 or B[rk[1]].get("opcode") != "data_changevariableby":
+        raise SystemExit("S11 黑盒拆分失败：重复体应为 如果 + si增加，实际 %d 块" % len(rk))
+    ifb, si_inc = rk
+    ifb = substack_first(B[rep])
+    if not ifb or B[ifb].get("opcode") != "control_if":
+        raise SystemExit("S11 黑盒拆分失败：重复里不是 如果")
+    inner = chain(B, substack_first(B[ifb]))
+    if len(inner) != 4:
+        raise SystemExit("S11 黑盒拆分失败：星判内应为 4 块，实际 %d" % len(inner))
+    bob1, bob2, cd2_set, eat_if = inner
+    if B[bob2].get("opcode") != "control_if_else":
+        raise SystemExit("S11 黑盒拆分失败：第 2 块不是 如果否则（星飘）")
+    if B[cd2_set].get("opcode") != "data_setvariableto":
+        raise SystemExit("S11 黑盒拆分失败：第 3 块不是 设 cd2")
+    if B[eat_if].get("opcode") != "control_if":
+        raise SystemExit("S11 黑盒拆分失败：第 4 块不是 如果（吃星）")
+    eat_kids = chain(B, substack_first(B[eat_if]))
+    if len(eat_kids) < 10:
+        raise SystemExit("S11 黑盒拆分失败：吃星分支块数异常 %d" % len(eat_kids))
+
+    # 脱链：A 过程体 = bob1→bob2→cd2_set；B 过程体 = eat_kids
+    B[cd2_set]["next"] = None
+    B[eat_kids[-1]]["next"] = None
+
+    row_y = 40 + len(STEP_UNITS) * 250 + 40
+    didA, _, argidsA = make_proc(B, uid, STAR_HELPER_A, col_x, row_y,
+                                 argnames=(STAR_ARG,))
+    B[didA]["next"] = bob1
+    B[bob1]["parent"] = didA
+    _replace_var_with_arg(B, uid, bob1, "si", STAR_ARG)
+
+    didB, _, argidsB = make_proc(B, uid, STAR_HELPER_B, col_x, row_y + 280,
+                                 argnames=(STAR_ARG,))
+    B[didB]["next"] = eat_kids[0]
+    B[eat_kids[0]]["parent"] = didB
+    _replace_var_with_arg(B, uid, eat_kids[0], "si", STAR_ARG)
+
+    def call_with_si(proccode, argids, parent):
+        cid = make_call(B, uid, proccode, argids)
+        vsi = uid("sivar")
+        B[vsi] = {"opcode": "data_variable", "next": None, "parent": cid, "inputs": {},
+                  "fields": {"VARIABLE": ["si", "si"]}, "shadow": False, "topLevel": False}
+        B[cid]["inputs"][argids[0]] = [3, vsi, [4, "0"]]
+        B[cid]["parent"] = parent
+        return cid
+
+    callA = call_with_si(STAR_HELPER_A, argidsA, ifb)
+    callB = call_with_si(STAR_HELPER_B, argidsB, eat_if)
+    B[ifb]["inputs"]["SUBSTACK"] = [2, callA]
+    B[callA]["next"] = eat_if
+    B[eat_if]["parent"] = callA
+    B[eat_if]["inputs"]["SUBSTACK"] = [2, callB]
+    B[callB]["next"] = None
+    return {"a": didA, "b": didB}
 
 
 def extract_spine(B, uid, host_kind, host_id, ch, plans, col_x, row_h=280):
@@ -435,6 +542,10 @@ def encapsulate_project(pj, course=None):
     plans = [{"kind": "proc", "idxs": [i], "code": STEP_UNITS[i - 1]}
              for i in range(1, len(STEP_UNITS) + 1)]
     info["step_dids"] = extract_spine(B, uid, "def", step, sch, plans, col_x=760, row_h=250)
+
+    # 1.5) 第 1 课课程包：S11 吃星循环黑盒化（学生只填关键参数）
+    if course.get("blackbox_star"):
+        split_star_collect(B, uid, info["step_dids"][11]["did"])
 
     # 2) render：保留 tick-if(1) + cr2d_begin(2)，10 图层组
     render = find_proc(B, "render")

@@ -93,59 +93,40 @@ BUBBLE_GROUP = "画泡泡"
 
 # 每课：level=第几关, holes=挖掉哪几段, task=注释里写给学生的任务
 LESSONS = [
-    dict(n=1, level=1, holes=[11], render=True, task="""★ 第 1 课任务 B：把「星星收集」写回来
+    dict(n=1, level=1, holes=[11], render=True, task="""★ 第 1 课任务 B：用两只黑盒积木拼出「吃星星」
 
 （任务 A 是搭画面，见 render 里那条注释。画面搭好之后再写这一段。）
 
-这一课要补的是 step 里第 11 段（「重复执行 3 次」整段，22 个语句积木；
-连同嵌套的运算/列表取值在内，整个子树在 project.json 里共 66 个积木）。
-现在它被挖掉了：糖果会正常下落、能吃进 OmNom 的嘴，但吃到星星没有反应。
-注意：它前面的第 10 段「将 si 设为 L_star0 的第 level 项」工程已保留
-（单关 1_1 里 L_star0 第 1 项 = 1，即 si 从 1 开始），不用重写。
+这一课要补的是 step 里第 11 段 S11。超纲的部分工程已经包成两只带参数的
+【框架】积木（和「画背景」「画OmNom (x) (y)」一样是现成的）：
+  S11a·算糖果离星星多远 (第几颗星)  ← 内部先算星星现在飘到多高，再算糖果离它多远，
+                                        把「距离的平方」放进变量 cd2
+  S11b·吃掉这颗星星 (第几颗星)      ← 内部做 5 件事：星星消失、加分、左上角格子
+                                        点亮、爆星特效、播放音效
 
-对照完成版（ctr_course_1_1_done.sb3）逐块写，变量名、顺序、数字必须一致：
+你只要在 S11 里搭 6 块积木（把「第几颗星」填成变量 si）：
+重复执行 3 次
+  如果 <(starFlags 的第 (si) 项) = (0)> 那么      ← 0=还没吃，1=已吃
+    S11a·算糖果离星星多远 (si)                    ← 参数填变量 si
+    如果 <(cd2) < (1024)> 那么                    ← 32×32，离得比 32 设计像素近就算吃到
+      S11b·吃掉这颗星星 (si)                      ← 参数填变量 si
+  将 [si v] 增加 (1)                              ← 在「如果」外面、重复里面
 
-重复执行 3 次：
-  如果 <starFlags 的第 si 项 = 0> 那么            ← 0=还没吃过，1=已收集
-    sbPh = (tick + starPhase[si]) mod 60            ← 这颗星的相位（0..59）
-    如果 <sbPh < 30> 那么
-      sbU = sbPh / 15                              ← 注意除数是 15（不是 30）
-      sbOff = -3 × sbU × (2 - sbU)                  ← 半波：0 → -3 → 0（向上浮）
-    否则
-      sbU = (sbPh - 30) / 15                        ← 后半周期（0→1）
-      sbOff = 3 × sbU × (2 - sbU)                   ← 半波：0 → +3 → 0（向下沉）
-    cd2 = (pX[tailIdx] - starX[si]) × (pX[tailIdx] - starX[si])
-        + (pY[tailIdx] - (starY[si] + sbOff))
-          × (pY[tailIdx] - (starY[si] + sbOff))     ← 距离²整块嵌套，不要新建 dx/dy
-    如果 <cd2 < 1024> 那么                          ← 32×32，原版 STAR_R=32
-      starFlags[si] = 1
-      fxSlot = (si - L_star0[level]) + 1            ← 本关第几颗星（1..3）
-      fxOn[fxSlot] = 1                              ← 吃星特效开
-      fxX[fxSlot] = starX[si]
-      fxY[fxSlot] = starY[si] + sbOff              ← 特效位置和星当前位置对齐
-      fxT[fxSlot] = tick                            ← 记录起始帧，render 按它推进
-      starGot += 1
-      hudSlot = starGot - 1                         ← 左上角星槽（0=第1颗）
-      hudAnim = 12                                  ← 星槽点亮动画 12 帧
-      starSnd = join("star_", ((starGot - 1) mod 3) + 1)
-                                                    ← star_1 / star_2 / star_3 顺序
-      播放声音 (starSnd)                             ← 声音名槽放变量 starSnd，别写死
-  si += 1                                           ← 在外层如果之外、重复之内
-
-三个最容易错的点：
-  ① 完成版里没有 dx/dy 变量，cd2 直接把两个平方相加（整块嵌套表达式）；
-  ② sbU 的除数是 15；前半 sbOff 系数 -3、后半 +3，写反星星会倒着浮；
-  ③ 「将 si 增加 1」必须放在「如果 starFlags=0」外面，否则吃过的星会让循环卡住。
+三个关键点：
+  ① 有 3 颗星 → 重复 3 次；吃过的星（starFlags=1）直接跳过，不会重复加分；
+  ② cd2 是糖果到星星「距离的平方」，由 S11a 算好；1024 = 32×32，不用开根号；
+  ③ 「将 si 增加 1」必须放在「如果 starFlags=0」外面，否则遇到吃过的星会卡住循环。
 
 验收：
   糖果穿过三颗星 → 左上角星槽逐个点亮、星星消失、爆出吃星特效、依次播放
   star_1/star_2/star_3 音效；三颗都吃到 = 3/3。
   漏吃了也不会过关失败（原版允许），但星星数会少。
 
-变量速查：pX/pY = 糖果尾点（tailIdx=5）；starX/starY/starFlags/starPhase（Stage 列表）；
-         L_star0[level] = 本关第一颗星在 starX/starY 表里的下标（本课=1）；
-         tick = 全局帧计数；sbPh/sbU/sbOff/cd2 = 本过程临时变量；
-         starGot / hudSlot / hudAnim / starSnd / fxSlot / fxOn / fxX / fxY / fxT"""),
+想看黑盒里面怎么写：在左侧「自制积木」分类里打开 S11a / S11b 的定义即可（课上不要求会写）。
+
+变量速查：si = 现在检查第几颗星；starX/starY/starFlags/starPhase（Stage 列表）；
+         cd2 = 距离平方（黑盒算好）；sbOff = 星星当前飘动偏移（黑盒内部）；
+         starGot / hudSlot / hudAnim / starSnd / fxSlot / fxOn / fxX / fxY / fxT（黑盒内部结算用）"""),
 
     dict(n=2, level=2, holes=[6], task="""★ 第 2 课任务：把「切绳」写回来
 
@@ -468,6 +449,8 @@ def build_one(cfg, done=False, check_only=False):
         "drop_render": {BUBBLE_GROUP} if cfg.get("render") and cfg.get("level") == 1 else set(),
         "remove_render_calls": bool(cfg.get("render") and not done),
         "focus_hole": not done,
+        # 第 1 课：S11 黑盒化（初始版与完成版都带 S11a/S11b 两只框架积木）
+        "blackbox_star": bool(cfg.get("render")),
     }
     info = RH.encapsulate_project(pj, course=course)
     if info.get("skipped"):
