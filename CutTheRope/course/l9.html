@@ -49,8 +49,10 @@
   <h1>OmNom 张嘴动画</h1>
   <p>这一课<b>不用一张一张去画嘴</b>。Om Nom 的每张表情图早就画好、编好号放在工程里了，一共 180 张图、分成 13 段动作（编号 0~12）。我们要做的只有一件事：<b>糖果快到嘴边时，告诉 Om Nom「换成 7 号动作，从第 32 张图开始放」</b>，剩下的换图工作，交给工程里已经写好的 <code class="inline">anim_update</code>——每刷新一次，它就自己把图往后挪一张。这一课还会讲清楚：为什么糖果离开以后要再等 1 秒（30 帧）才闭嘴，以及每个变量在这里各管什么。</p>
   <div class="pills"><span class="pill">关卡 1-9 · 3 根长绳</span><span class="pill">缺口：S13 OmNom张嘴判定【学生·第9课】（19 块，里面空着）</span><span class="pill">保底 = 靠近张嘴、离开闭嘴</span></div>
-</section><section class="page" id="goal">
-  <h2 class="sec-title">一、本课保底目标（人人必达）</h2>
+</section>
+<div class="lvl-legend"><span class="lvl lvl-core">小学生必会</span>自己会做、会写、会检查的内容；<span class="lvl lvl-pri">超纲·只讲原理</span>理解「它在算什么、为什么这样算」就行，不要求会写、不要求背公式。</div>
+<section class="page" id="goal">
+  <h2 class="sec-title"><span class="lvl lvl-core">小学生必会</span>一、本课保底目标（人人必达）</h2>
 <div class="card"><p><b>下课前 5 分钟，对着下面这张清单，做到一条就打一个勾：</b></p><ol style="padding-left:0">
 <li style="list-style:none;margin:14px 0 5px 0"><b>① 打开文件，先玩一遍</b></li>
 <li>打开 <b>ctr_course_1_9.sb3</b>：弹出提示时先勾 <b>Run without sandbox</b>，再点 <b>Allow</b>；舞台是 480×852 的竖屏就算对了；</li>
@@ -74,7 +76,7 @@
 </ul>
 </div>
 </section><section class="page" id="dl">
-  <h2 class="sec-title">二、本课文件（点这里下载，不用去汇总页找）</h2>
+  <h2 class="sec-title"><span class="lvl lvl-core">小学生必会</span>二、本课文件（点这里下载，不用去汇总页找）</h2>
 
 <div class="grid2">
   <div class="card">
@@ -102,7 +104,7 @@
 </ol></div>
 
 </section><section class="page" id="data">
-  <h2 class="sec-title">三、这一关的数据（都是工程里真实的数据，不是随便估的）</h2>
+  <h2 class="sec-title"><span class="lvl lvl-core">小学生必会</span>三、这一关的数据（都是工程里真实的数据，不是随便估的）</h2>
 
 <figure class="figure"><div class="svg-wrap"><svg viewBox="0 0 320 480" role="img" aria-label="第 9 关真实绳链几何"><rect x="0" y="0" width="320" height="480" rx="12" fill="#f7e9cd" stroke="#d8c39a" stroke-width="2"/><line x1="32" y1="0" x2="32" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="64" y1="0" x2="64" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="96" y1="0" x2="96" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="128" y1="0" x2="128" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="160" y1="0" x2="160" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="192" y1="0" x2="192" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="224" y1="0" x2="224" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="256" y1="0" x2="256" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="288" y1="0" x2="288" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="32" x2="320" y2="32" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="64" x2="320" y2="64" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="96" x2="320" y2="96" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="128" x2="320" y2="128" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="160" x2="320" y2="160" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="192" x2="320" y2="192" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="224" x2="320" y2="224" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="256" x2="320" y2="256" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="288" x2="320" y2="288" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="320" x2="320" y2="320" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="352" x2="320" y2="352" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="384" x2="320" y2="384" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="416" x2="320" y2="416" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="448" x2="320" y2="448" stroke="#e7d6b3" stroke-width="1"/><circle cx="165" cy="421" r="26" fill="rgba(96,182,224,.22)" stroke="#4f9dc4" stroke-width="1.8" stroke-dasharray="6 4"/><polyline points="243.0,290.0 229.3,300.0 215.7,310.0 202.0,320.0 188.3,330.0 83.0,401.0" fill="none" stroke="#a9744f" stroke-width="2.4"/><circle cx="229.3" cy="300.0" r="2.2" fill="#c08a62"/><circle cx="215.7" cy="310.0" r="2.2" fill="#c08a62"/><circle cx="202.0" cy="320.0" r="2.2" fill="#c08a62"/><circle cx="188.3" cy="330.0" r="2.2" fill="#c08a62"/><polyline points="83.0,401.0 98.6,390.8 114.2,380.6 129.8,370.4 165.0,123.0" fill="none" stroke="#a9744f" stroke-width="2.4"/><circle cx="98.6" cy="390.8" r="2.2" fill="#c08a62"/><circle cx="114.2" cy="380.6" r="2.2" fill="#c08a62"/><circle cx="129.8" cy="370.4" r="2.2" fill="#c08a62"/><polyline points="165.0,123.0 164.5,151.4 164.0,179.8 163.5,208.1 163.0,236.5 162.5,264.9 162.0,293.2 161.5,321.6 161.0,350.0" fill="none" stroke="#a9744f" stroke-width="2.4"/><circle cx="164.5" cy="151.4" r="2.2" fill="#c08a62"/><circle cx="164.0" cy="179.8" r="2.2" fill="#c08a62"/><circle cx="163.5" cy="208.1" r="2.2" fill="#c08a62"/><circle cx="163.0" cy="236.5" r="2.2" fill="#c08a62"/><circle cx="162.5" cy="264.9" r="2.2" fill="#c08a62"/><circle cx="162.0" cy="293.2" r="2.2" fill="#c08a62"/><circle cx="161.5" cy="321.6" r="2.2" fill="#c08a62"/><polygon points="97.0,283.0 99.8,290.1 107.5,290.6 101.6,295.5 103.5,302.9 97.0,298.8 90.5,302.9 92.4,295.5 86.5,290.6 94.2,290.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><polygon points="166.0,411.0 168.8,418.1 176.5,418.6 170.6,423.5 172.5,430.9 166.0,426.8 159.5,430.9 161.4,423.5 155.5,418.6 163.2,418.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><polygon points="97.0,217.0 99.8,224.1 107.5,224.6 101.6,229.5 103.5,236.9 97.0,232.8 90.5,236.9 92.4,229.5 86.5,224.6 94.2,224.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><ellipse cx="163" cy="67" rx="19" ry="14" fill="#a3b511" stroke="#6d7d08" stroke-width="2"/><circle cx="157" cy="62" r="3.2" fill="#fffdf5"/><circle cx="157" cy="62" r="1.5" fill="#3a2510"/><circle cx="169" cy="62" r="3.2" fill="#fffdf5"/><circle cx="169" cy="62" r="1.5" fill="#3a2510"/><circle cx="243" cy="290" r="7" fill="#fffdf5" stroke="#8a5528" stroke-width="2.2"/><circle cx="243" cy="290" r="1.8" fill="#8a5528"/><text x="243" y="279" font-size="9" fill="#8a5528" text-anchor="middle">1</text><circle cx="83" cy="401" r="7" fill="#fffdf5" stroke="#8a5528" stroke-width="2.2"/><circle cx="83" cy="401" r="1.8" fill="#8a5528"/><text x="83" y="390" font-size="9" fill="#8a5528" text-anchor="middle">2</text><circle cx="165" cy="123" r="7" fill="#fffdf5" stroke="#8a5528" stroke-width="2.2"/><circle cx="165" cy="123" r="1.8" fill="#8a5528"/><text x="165" y="112" font-size="9" fill="#8a5528" text-anchor="middle">3</text><circle cx="161" cy="350" r="9.5" fill="#e0294a" stroke="#a81b34" stroke-width="2"/><circle cx="158" cy="347" r="3" fill="rgba(255,255,255,.6)"/></svg></div>
 <figcaption>第 9 关（1-9）的<b>绳子真实的样子</b>（不是画着好看的示意图）：折线上的每一个弯，就是 <code class="inline">initPX/initPY</code> 里记的一个绳结；
@@ -127,7 +129,7 @@ cr2d 画图用的是 <b>320×568</b> 的画布，比 320×480 上下各多留 44
 <div class="callout tip"><span class="ct">这几张列表在哪看</span>左边角色区只有 <b>Game</b> 和 <b>Hint</b> 两个角色；<b>舞台（Stage）不是角色</b>，它是编辑器<b>右下角的舞台缩略图</b>，所有变量和列表都放在舞台里。点一下右下角的<b>舞台缩略图</b> → 在「变量」分类里勾选 <code class='inline'>initPX</code>、<code class='inline'>initPY</code>、<code class='inline'>cRest</code>、<code class='inline'>starX/starY</code> 等列表，编辑器上就会出现列表小窗口（列表监视器），可以直接看到这一关的数据。单关工程里只有 1 关的数据，所以项号从 1 开始数。</div>
 
 </section><section class="page" id="where">
-  <h2 class="sec-title">四、缺口在哪（这段代码写到哪里）</h2>
+  <h2 class="sec-title"><span class="lvl lvl-core">小学生必会</span>四、缺口在哪（这段代码写到哪里）</h2>
 
 <div class="card">
   <p><b>要写的那一段在哪儿？</b>三步就能找到，12 节课都是这样找：</p>
@@ -142,7 +144,7 @@ cr2d 画图用的是 <b>320×568</b> 的画布，比 320×480 上下各多留 44
 <div class="callout tip"><span class="ct">张嘴不是「画一张嘴」，是「换一段动作」</span>工程里 Om Nom 一共有 13 段动作（编号 <code class='inline'>anim</code> 0~12），每一段就是一串排好顺序的图片编号：7 号是张嘴（从第 32 张图开始）、8 号是闭嘴（从第 41 张图开始）、9 号是嚼糖。你只要把 <code class='inline'>anim</code> 设成 7、再把 <code class='inline'>tFrame</code> 设成 32（让第一张图马上显示出来），剩下的事——每刷新一次换下一张图、一段放完接哪一段——工程里已经写好的 <code class='inline'>anim_update</code> 都会替你做。所以这一段里<b>没有一张一张画嘴的积木</b>。</div>
 
 </section><section class="page" id="code">
-  <h2 class="sec-title">五、必做代码：让 OmNom 张嘴（分 6 步，每步都讲为什么）</h2>
+  <h2 class="sec-title"><span class="lvl lvl-core">小学生必会</span>五、必做代码：让 OmNom 张嘴（分 6 步，每步都讲为什么）</h2>
 
   <div class="card">
     <p style="margin-top:0"><b>写在哪：</b>左边点 <b>Game</b> → 找到空着的 <code class="inline">S13·OmNom张嘴判定【学生·第9课】</code>，积木就搭在这块粉色积木的「帽子」下面。</p>
@@ -151,7 +153,7 @@ cr2d 画图用的是 <b>320×568</b> 的画布，比 320×480 上下各多留 44
   </div>
 
   <div class="card">
-    <h4 style="margin-top:0">先搞懂：为什么要把嘴分成「张嘴 → 张着嘴等 1 秒 → 再决定闭不闭」三步</h4>
+    <h4 style="margin-top:0"><span class="lvl lvl-pri">超纲·只讲原理</span>先搞懂：为什么要把嘴分成「张嘴 → 张着嘴等 1 秒 → 再决定闭不闭」三步</h4>
     <ul>
       <li><b>张嘴那一下，其实就是「换一段动作」：</b>7 号动作一共 8 张图（第 32~39 张），放完会自己停在最后一张——也就是嘴张着不动。所以「嘴张着」这件事不用我们一直管。</li>
       <li><b>麻烦的是「什么时候闭上」：</b>糖果被绳子拴着，会在 Om Nom 嘴边荡来荡去，距离一会儿小于 100、一会儿又大于 100。要是看到稍远一点就闭，嘴就会一开一合地抽。</li>
@@ -160,7 +162,7 @@ cr2d 画图用的是 <b>320×568</b> 的画布，比 320×480 上下各多留 44
   </div>
 
   <div class="card">
-    <h4 style="margin-top:0">第 1 步：先分两路——嘴巴现在是闭着的，还是张着的</h4>
+    <h4 style="margin-top:0"><span class="lvl lvl-core">小学生必会</span>第 1 步：先分两路——嘴巴现在是闭着的，还是张着的</h4>
 <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>如果 &lt;(mouthOpen) = (0)&gt; 那么
   （里面先空着，第 2 步开始往里放）
 否则
@@ -172,7 +174,7 @@ cr2d 画图用的是 <b>320×568</b> 的画布，比 320×480 上下各多留 44
   </div>
 
   <div class="card">
-    <h4 style="margin-top:0">第 2 步：闭嘴这一路——糖果靠近到 100 以内了吗</h4>
+    <h4 style="margin-top:0"><span class="lvl lvl-core">小学生必会</span>第 2 步：闭嘴这一路——糖果靠近到 100 以内了吗</h4>
 <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>如果 &lt;(mouthOpen) = (0)&gt; 那么        ← 第 1 步已经搭好
   如果 &lt;(cd2) &lt; (10000)&gt; 那么
     （里面先空着，第 3 步开始往里放）
@@ -185,7 +187,7 @@ cr2d 画图用的是 <b>320×568</b> 的画布，比 320×480 上下各多留 44
   </div>
 
   <div class="card">
-    <h4 style="margin-top:0">第 3 步：糖果靠近了——记下「张嘴」，并开始数 1 秒</h4>
+    <h4 style="margin-top:0"><span class="lvl lvl-core">小学生必会</span>第 3 步：糖果靠近了——记下「张嘴」，并开始数 1 秒</h4>
 <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>  如果 &lt;(cd2) &lt; (10000)&gt; 那么
     将 [mouthOpen v] 设为 (1)
     将 [mouthCnt v] 设为 (30)</code></pre></div>
@@ -196,7 +198,7 @@ cr2d 画图用的是 <b>320×568</b> 的画布，比 320×480 上下各多留 44
   </div>
 
   <div class="card">
-    <h4 style="margin-top:0">第 4 步：把动作换成「张嘴」，再响一声</h4>
+    <h4 style="margin-top:0"><span class="lvl lvl-core">小学生必会</span>第 4 步：把动作换成「张嘴」，再响一声</h4>
 <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>  如果 &lt;(cd2) &lt; (10000)&gt; 那么
     将 [mouthOpen v] 设为 (1)
     将 [mouthCnt v] 设为 (30)
@@ -215,7 +217,7 @@ cr2d 画图用的是 <b>320×568</b> 的画布，比 320×480 上下各多留 44
   </div>
 
   <div class="card">
-    <h4 style="margin-top:0">第 5 步：张着嘴那一路——倒计时，到点了看看糖果还在不在</h4>
+    <h4 style="margin-top:0"><span class="lvl lvl-core">小学生必会</span>第 5 步：张着嘴那一路——倒计时，到点了看看糖果还在不在</h4>
 <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>否则                                  ← 第 1 步已经搭好：这里嘴巴是张着的
   将 [mouthCnt v] 减少 (1)
   如果 &lt;(mouthCnt) &lt; (1)&gt; 那么
@@ -231,7 +233,7 @@ cr2d 画图用的是 <b>320×568</b> 的画布，比 320×480 上下各多留 44
   </div>
 
   <div class="card">
-    <h4 style="margin-top:0">第 6 步：糖果走了就闭嘴；还在旁边就再等 1 秒</h4>
+    <h4 style="margin-top:0"><span class="lvl lvl-core">小学生必会</span>第 6 步：糖果走了就闭嘴；还在旁边就再等 1 秒</h4>
 <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>    如果 &lt;(cd2) &gt; (10000)&gt; 那么
       将 [mouthOpen v] 设为 (0)
       将 [anim v] 设为 (8)
@@ -251,7 +253,7 @@ cr2d 画图用的是 <b>320×568</b> 的画布，比 320×480 上下各多留 44
 <div class="callout tip"><span class="ct">两个数字记牢</span><code class='inline'>10000</code>：100 设计px 自己乘自己（cd2 是距离的平方），意思是「糖果离 OmNom 嘴巴不到 100 设计px」；<code class='inline'>30</code>：张着嘴等 30 帧 = 1 秒（每秒刷新 30 次），也是给嘴留出的一秒「等一下再决定」的时间。</div>
 <div class="callout warn"><span class="ct">cd2 必须是「这一帧刚算的」</span>S13 和 S14 这两块积木都要用 <code class='inline'>cd2</code>，它是在 <code class='inline'>S12·目标距离cd2【学生·第10课】</code> 里算好的（第 10 课的内容）。如果你做第 9 课的单关工程，cd2 已经完整算好了；但如果你把这段抄到别的地方，记得<b>先算再判</b>，不然读到的会是上一帧、甚至是别关留下来的旧数字。</div>
 <div class="callout tip"><span class="ct">全部搭完了？点开对照一下</span>下面是完成版 <code class='inline'>ctr_course_1_9_done.sb3</code> 里这段积木的完整样子，顺序、变量名、数字都一致。建议自己按 6 步搭完再展开，不要一开始就照着抄。</div>
-  <details style="margin:14px 0"><summary style="cursor:pointer;font-weight:700">全部搭完后再展开对照：S13 完整代码</summary>
+  <details style="margin:14px 0"><summary style="cursor:pointer;font-weight:700"><span class="lvl lvl-pri">超纲·只讲原理</span>全部搭完后再展开对照：S13 完整代码</summary>
 <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>如果 &lt;(mouthOpen) = (0)&gt; 那么                       ← 现在闭嘴
   如果 &lt;(cd2) &lt; (10000)&gt; 那么                       ← 100×100：糖果靠近了
     将 [mouthOpen v] 设为 (1)
@@ -296,13 +298,13 @@ cr2d 画图用的是 <b>320×568</b> 的画布，比 320×480 上下各多留 44
 <div class="break-note">40–50 分钟：课间 10 分钟。提醒学生先保存；老师用这 10 分钟处理扩展加载失败的机器。</div>
 
 </section><section class="page" id="check">
-  <h2 class="sec-title">七、自测清单与两个小测</h2>
+  <h2 class="sec-title"><span class="lvl lvl-core">小学生必会</span>七、自测清单与两个小测</h2>
 <ul class="taskcheck"><li><input type="checkbox" id="c0"><label for="c0">糖果靠近 Om Nom（100 设计px 内）→ 张嘴；</label></li><li><input type="checkbox" id="c1"><label for="c1">糖果离开 → 闭嘴（不是一直张着）；</label></li><li><input type="checkbox" id="c2"><label for="c2">糖果进嘴 → 闭上嘴开始嚼 → 过关；</label></li><li><input type="checkbox" id="c3"><label for="c3">张嘴、闭嘴都有声音（monster_open / monster_close）；</label></li><li><input type="checkbox" id="c4"><label for="c4">让糖果在嘴边来回进出两次，嘴的动作不会卡在半中间（aTick 归 0 生效）；</label></li><li><input type="checkbox" id="c5"><label for="c5">把 100 改成 140（代码里 10000 → 19600），能明显看到「远远就张嘴」。</label></li></ul><div class="quiz" data-answer="a" data-ok="对：anim 是放第几号动作，tFrame 是马上要画第几张图，aTick 是换图的小计数器 —— 填错就会卡住或者放错动作。"><p class="q">anim / tFrame / aTick 三个变量各管什么？</p><button class="opt" data-opt="a">anim = 放第几号动作，tFrame = 马上要画第几张图，aTick = 换图用的小计数器</button><button class="opt" data-opt="b">三个都是图片编号，随便填</button><p class="fb"></p></div><div class="quiz" data-answer="a" data-ok="对：这就是「先等一下再决定」的办法 —— 和商场的自动门不会你一转身就立刻关，是一个道理。"><p class="q">为什么糖果离开后要先等 30 帧（1 秒）才闭嘴？</p><button class="opt" data-opt="a">防止糖果在嘴边晃来晃去时，嘴一直开开合合，看起来像抽筋</button><button class="opt" data-opt="b">因为声音要放 1 秒</button><p class="fb"></p></div>
 </section><section class="page" id="bug">
-  <h2 class="sec-title">八、常见 bug 与救场</h2>
+  <h2 class="sec-title"><span class="lvl lvl-core">小学生必会</span>八、常见 bug 与救场</h2>
 <table class="tb "><thead><tr><th>看到的现象</th><th>原因</th><th>怎么修</th></tr></thead><tbody><tr><td>OmNom 一直张着嘴不合</td><td>「否则」那一路没写，或者 mouthCnt 没有每帧减 1</td><td>补上「将 mouthCnt 减少 1」和「如果 mouthCnt &lt; 1」的判断</td></tr><tr><td>张嘴了，但嘴不动</td><td>aTick 没归 0，或者 tFrame 填了 0</td><td>tFrame 填 32（张嘴的第一张图）、aTick 填 0</td></tr><tr><td>糖果进嘴了，OmNom 却不嚼</td><td>只写了张嘴，没接「闭嘴」那一段（8 号动作放完会自己接到 4 号、再回 0 号）</td><td>闭嘴用 anim=8、tFrame=41</td></tr><tr><td>声音一直响不停</td><td>声音积木放在了每帧都会跑的地方</td><td>只放在「刚张嘴」「刚闭嘴」那一下（在「如果」里面）</td></tr><tr><td>嘴开开合合像抽筋</td><td>少了「糖果还在嘴边就把 mouthCnt 送回 30」这一步</td><td>在最后的「否则」里把 mouthCnt 设回 30</td></tr></tbody></table><div class="callout warn"><span class="ct">修 bug 的顺序</span>先看<b>变量窗口</b>（数字对不对）→ 再看<b>积木有没有真的在跑</b>（可以临时加一个「说」）→ 最后才回头检查条件是不是算错了。90% 的「没反应」是因为没进到「如果」里面，不是算错了。</div>
 </section><section class="page" id="task">
-  <h2 class="sec-title">九、任务单（可打印，做完打勾）</h2>
+  <h2 class="sec-title"><span class="lvl lvl-core">小学生必会</span>九、任务单（可打印，做完打勾）</h2>
 <ul class="taskcheck"><li><input type="checkbox" id="t0"><label for="t0">我能说出 anim / aIdx / tFrame / aTick 各管什么；</label></li><li><input type="checkbox" id="t1"><label for="t1">糖果靠近会张嘴；</label></li><li><input type="checkbox" id="t2"><label for="t2">糖果离开会闭嘴；</label></li><li><input type="checkbox" id="t3"><label for="t3">我试过 100 / 70 / 140 三个距离（代码里写 10000 / 4900 / 19600）；</label></li><li><input type="checkbox" id="t4"><label for="t4">我讲得清为什么要张着嘴等 30 帧（1 秒）才闭；</label></li><li><input type="checkbox" id="t5"><label for="t5">我记下了今天踩的坑。</label></li></ul><div class="callout tip"><span class="ct">交作业前自查三件事</span>① 文件名改成 <code class='inline'>割绳子_本关号_姓名.sb3</code>；② 点绿旗能通关；③ 能一句话说清「我改的是哪一段、改完发生了什么」。</div>
 </section><section class="page" id="memo">
   <h2 class="sec-title">十、教师备忘</h2>

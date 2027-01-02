@@ -49,8 +49,10 @@
   <h1>改出一关属于你的</h1>
   <p>今天不学新积木：在你补了 10 课的工程上，<b>只改一处</b>，做出一关别人能玩通的。改难度 / 加机关 / 换规则，三选一。就像给自己的小房间换一个摆设：不用重新盖房子，只动一个地方，整个感觉就变了。</p>
   <div class="pills"><span class="pill">三个方向任选其一</span><span class="pill">只改一处，改完就验</span><span class="pill">保底 = 别人能玩通</span></div>
-</section><section class="page" id="goal">
-  <h2 class="sec-title">一、本课目标：改出一关属于你的</h2>
+</section>
+<div class="lvl-legend"><span class="lvl lvl-core">小学生必会</span>自己会做、会写、会检查的内容；<span class="lvl lvl-pri">超纲·只讲原理</span>理解「它在算什么、为什么这样算」就行，不要求会写、不要求背公式。</div>
+<section class="page" id="goal">
+  <h2 class="sec-title"><span class="lvl lvl-core">小学生必会</span>一、本课目标：改出一关属于你的</h2>
 
 <div class="card">
   <p>今天没有新知识点，只有一件事：<b>在你自己补了 10 课的工程上，改出一关</b>。</p>
@@ -65,7 +67,7 @@
 <div class="callout tip"><span class="ct">什么叫「只改一处」</span>比如：只改一个坐标、只改一个列表里的一个数、只给 <code class="inline">S14</code> 加一个条件。不是把整关推倒重来。先把「别人能玩通」做出来（保底），剩下时间再去试更难的改动、打磨音效和提示（拔高）。</div>
 
 </section><section class="page" id="dl">
-  <h2 class="sec-title">二、本课文件</h2>
+  <h2 class="sec-title"><span class="lvl lvl-core">小学生必会</span>二、本课文件</h2>
 
 <div class="grid2">
   <div class="card">
@@ -85,7 +87,7 @@
 <div class="callout tip"><span class="ct">两个文件怎么选</span>先用自己的单关工程改——只有这一关的数据，项号从 1 开始，最好找。想试「过关自动进下一关」时，再用整包。</div>
 
 </section><section class="page" id="ideas">
-  <h2 class="sec-title">三、三个方向，各给一条最小实现</h2>
+  <h2 class="sec-title"><span class="lvl lvl-core">小学生必会</span>三、三个方向，各给一条最小实现</h2>
 
 <div class="callout tip"><span class="ct">先记住顺序：保底优先，剩余时间再拔高</span>先挑一个方向，把「别人能玩通」做出来（保底）；还有剩余时间，再去试更难的改动、打磨音效 / 提示 / 难度曲线（拔高）。</div>
 
@@ -108,7 +110,7 @@ cr2d 画图用的是 <b>320×568</b> 的画布，比 320×480 上下各多留 44
 <div class="callout tip"><span class="ct">这几张列表在哪看（舞台不是角色）</span>左边角色区只有 <b>Game</b> 和 <b>Hint</b> 两个角色；<b>舞台（Stage）不是角色</b>，它是编辑器<b>右下角的舞台缩略图</b>，所有变量和列表都放在舞台里。点一下右下角的<b>舞台缩略图</b> → 在「变量」分类里勾选 <code class="inline">initPX</code>、<code class="inline">initPY</code>、<code class="inline">autoRad</code> 等列表，编辑器上就会出现列表小窗口，可以直接看到这一关的数据。单关工程里只有 1 关的数据，所以项号从 1 开始数。</div>
 
 <div class="card">
-  <h4 style="margin-top:0">① 改难度（最稳，人人可做）</h4>
+  <h4 style="margin-top:0"><span class="lvl lvl-core">小学生必会</span>① 改难度（最稳，人人可做）</h4>
   <p><b>先想做什么：</b>把 1-1 改成「糖果离星星更远一点」，或者把 1-7 的六根绳改成四根。先从最小的开始：<b>只挪一个挂钩</b>，让糖果离星星远一点或近一点。就像荡秋千：把挂绳的横梁挪一挪，秋千荡的位置就不一样了。</p>
   <ol>
     <li><b>第 1 步：找到要改的数字。</b>点右下角的<b>舞台缩略图</b>（工程里叫 Stage，<b>它不是角色</b>；左边角色区只有 <b>Game</b> 和 <b>Hint</b>）。在「变量」分类里勾选 <code class="inline">initPX</code>、<code class="inline">initPY</code>，列表小窗口就会显示出来。</li>
@@ -131,7 +133,7 @@ cr2d 画图用的是 <b>320×568</b> 的画布，比 320×480 上下各多留 44
 </div>
 
 <div class="card">
-  <h4 style="margin-top:0">② 加机关（推荐给写完第 10 课、还有剩余时间拔高的人）</h4>
+  <h4 style="margin-top:0"><span class="lvl lvl-pri">超纲·只讲原理</span>② 加机关（推荐给写完第 10 课、还有剩余时间拔高的人）</h4>
   <p><b>先想做什么：</b>把「自动绳」机关搬到 1-5 或 1-2，做一关「糖果进入某个范围，绳子才自动挂上」的。你可以把它想成小区的自动门：人走到感应区，门才打开；没走到，门就不动。</p>
   <ol>
     <li><b>第 1 步：找到 autoRad 列表。</b>点右下角的<b>舞台缩略图</b>（Stage，不是角色），在「变量」分类里勾选列表 <code class="inline">autoRad</code>。先看默认值：1-10 是 <code class="inline">[45,45,45,0]</code>。</li>
@@ -157,7 +159,7 @@ cr2d 画图用的是 <b>320×568</b> 的画布，比 320×480 上下各多留 44
 </div>
 
 <div class="card">
-  <h4 style="margin-top:0">③ 换规则（最考验逻辑，适合想挑战的同学）</h4>
+  <h4 style="margin-top:0"><span class="lvl lvl-core">小学生必会</span>③ 换规则（最考验逻辑，适合想挑战的同学）</h4>
   <p><b>先想做什么：</b>改一条游戏规则，比如「必须吃满 3 颗星，糖果才能进 Om Nom 的嘴」。就像游乐园规定：要集齐 3 个印章才能换奖品，少一个都不行。</p>
   <ol>
     <li><b>第 1 步：找到 S14 积木。</b>在左边角色区点 <b>Game</b>（角色只有 Game 和 Hint），在「自制积木」分类里搜 <code class="inline">S14</code>，找到 <code class="inline">S14·胜负判定【学生·第7课】</code>（原来 step 的第 14 段）。</li>
@@ -199,7 +201,7 @@ cr2d 画图用的是 <b>320×568</b> 的画布，比 320×480 上下各多留 44
 <div class="break-note">40–50 分钟：课间。老师在这 10 分钟里挑 3 个「已经能通关」的作品，明天优先展示。</div>
 
 </section><section class="page" id="check">
-  <h2 class="sec-title">五、验收清单与两个小测</h2>
+  <h2 class="sec-title"><span class="lvl lvl-core">小学生必会</span>五、验收清单与两个小测</h2>
 <ul class="taskcheck"><li><input type="checkbox" id="c0"><label for="c0">我改的是<b>一处</b>（不是十处），并且能指出它在哪个列表 / 哪一段；</label></li><li><input type="checkbox" id="c1"><label for="c1">改完以后这一关仍然能通关；</label></li><li><input type="checkbox" id="c2"><label for="c2">我能说出「改之前」和「改之后」具体差在哪里；</label></li><li><input type="checkbox" id="c3"><label for="c3">同桌不看说明也能玩通（或者我写了一句提示帮他）；</label></li><li><input type="checkbox" id="c4"><label for="c4">我保存了至少两个版本（改坏了能退回去）；</label></li><li><input type="checkbox" id="c5"><label for="c5">我写了三句话说明。</label></li></ul>
 <div class="quiz" data-answer="a" data-ok="对：触发距离 = radius + 15，所以半径 45 对应 60 设计px。"><p class="q">自动绳的触发距离是 60 设计px，为什么半径 45 就能触发？</p><button class="opt" data-opt="a">因为触发距离是半径 + 15：45 + 15 = 60</button><button class="opt" data-opt="b">因为 60 是随便写的，和半径没关系</button><p class="fb"></p></div>
 <div class="quiz" data-answer="a" data-ok="对：半径只影响光圈大小和触发距离，绳长在 setup 生成约束时就固定了。"><p class="q">把 autoRad 的 45 改成 70，自动挂上的绳子会变长吗？</p><button class="opt" data-opt="a">不会。绳长在 setup 生成约束时就按关卡数据定好了，改的只是感应圈和触发距离</button><button class="opt" data-opt="b">会。圈变大，绳子就自动变长</button><p class="fb"></p></div>

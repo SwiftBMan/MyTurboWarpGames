@@ -106,6 +106,13 @@ table.tb td.c,table.tb th.c{text-align:center}
 .tag.t2{background:var(--orange-l);color:#c01e3f}
 .tag.t3{background:var(--brown-l);color:#8a5528}
 
+/* ---------- 内容分级标注：小学生必会 / 超纲·只讲原理 ---------- */
+.lvl{display:inline-block;font-size:12px;font-weight:700;line-height:1.55;border-radius:999px;padding:1px 9px;margin:0 6px 0 0;vertical-align:.12em;white-space:nowrap}
+.lvl-core{background:#e6f4d2;color:#3f6b12;border:1px solid #b8d99a}
+.lvl-pri{background:#e8e4fa;color:#5b45a8;border:1px solid #c6bdf0}
+.lvl-legend{background:#fffdf5;border:1px dashed #d8c191;border-radius:12px;padding:10px 16px;margin:12px 0 20px;font-size:13.8px;color:#5d4a2b}
+.lvl-legend .lvl{margin-right:3px}
+
 .codewrap{position:relative;margin:13px 0}
 pre{
   background:#fffdf5;border:1px solid var(--line);border-left:5px solid var(--teal);

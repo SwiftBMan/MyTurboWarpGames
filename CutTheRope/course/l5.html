@@ -49,8 +49,10 @@
   <h1>泡泡把糖果装进去</h1>
   <p>这一课要补的积木不多，但它让一整类新玩法出现：<b>糖果走进泡泡中心附近的小方框，泡泡就把它装进去</b>——变量 <code class="inline">bubState</code> 从 1 变成 2，糖果就被泡泡接管了。装进去以后糖果会自己往上飘，<b>往上飘这一段不用你写</b>，前面第 4 课让绳子晃动的积木里本来就带着。</p>
   <div class="pills"><span class="pill">关卡 1-5 · 2 根绳 + 1 个泡泡</span><span class="pill">要补：S03 泡泡吸附【学生·第5课】（空积木，原版 7 块）</span><span class="pill">保底 = 糖果能进泡泡</span></div>
-</section><section class="page" id="goal">
-  <h2 class="sec-title">一、本课保底目标（人人必达）</h2>
+</section>
+<div class="lvl-legend"><span class="lvl lvl-core">小学生必会</span>自己会做、会写、会检查的内容；<span class="lvl lvl-pri">超纲·只讲原理</span>理解「它在算什么、为什么这样算」就行，不要求会写、不要求背公式。</div>
+<section class="page" id="goal">
+  <h2 class="sec-title"><span class="lvl lvl-core">小学生必会</span>一、本课保底目标（人人必达）</h2>
 <div class="card"><p><b>下课前 5 分钟，对照这张清单逐条打勾：</b></p><ol><li>打开 <b>ctr_course_1_5.sb3</b>：1-5 有 2 根绳 + 1 个泡泡，泡泡在左下 (99, 391) 等糖果；</li><li><b>这一课要补的是空着的自制积木「S03·泡泡吸附糖果【学生·第5课】」</b>（原版 7 块），但保底要做 A / B / C 三小段、一共约 15 块：</li><li><b>A 吸住糖果（7 块）</b>——糖果进到泡泡中心 ±30 的方框里，<code class="inline">bubState</code> 从 1 变成 2；</li><li><b>B 多等 6 帧（+5 块）</b>——从泡泡边上擦过去不会被吸，要真的在里面停 6 帧（就是 6 次刷新画面）；</li><li><b>C 进泡不弹（+3 块）</b>——进泡那一瞬间把「上一帧在哪」改成现在的位置，糖果不会「弹」一下；</li><li>全部做完：糖果干干净净地进泡，被泡泡托着往上飘。</li></ol></div>
 <div class="card">
   <h4 style="margin-top:0">先把三件事说清楚（后面每一步都用得上）</h4>
@@ -62,7 +64,7 @@
 </div>
 <div class="callout tip"><span class="ct">A 段 10 分钟就能写完，别急着收工</span>只做 A 段，糖果就能进泡了，但糖果从泡泡边上飞快擦过时也会被吸住，玩的人会觉得「我根本没碰到就被吸了」。所以这一课真正要练的是 <b>B（多等 6 帧才吸）</b> 和 <b>C（进泡瞬间不弹）</b>。</div>
 </section><section class="page" id="dl">
-  <h2 class="sec-title">二、本课文件（点这里下载，不用去汇总页找）</h2>
+  <h2 class="sec-title"><span class="lvl lvl-core">小学生必会</span>二、本课文件（点这里下载，不用去汇总页找）</h2>
 
 <div class="grid2">
   <div class="card">
@@ -90,7 +92,7 @@
 </ol></div>
 
 </section><section class="page" id="data">
-  <h2 class="sec-title">三、这一关的数据（都是工程里真实的数据，不是随便估的）</h2>
+  <h2 class="sec-title"><span class="lvl lvl-core">小学生必会</span>三、这一关的数据（都是工程里真实的数据，不是随便估的）</h2>
 
 <figure class="figure"><div class="svg-wrap"><svg viewBox="0 0 320 480" role="img" aria-label="第 5 关真实绳链几何"><rect x="0" y="0" width="320" height="480" rx="12" fill="#f7e9cd" stroke="#d8c39a" stroke-width="2"/><line x1="32" y1="0" x2="32" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="64" y1="0" x2="64" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="96" y1="0" x2="96" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="128" y1="0" x2="128" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="160" y1="0" x2="160" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="192" y1="0" x2="192" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="224" y1="0" x2="224" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="256" y1="0" x2="256" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="288" y1="0" x2="288" y2="480" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="32" x2="320" y2="32" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="64" x2="320" y2="64" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="96" x2="320" y2="96" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="128" x2="320" y2="128" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="160" x2="320" y2="160" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="192" x2="320" y2="192" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="224" x2="320" y2="224" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="256" x2="320" y2="256" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="288" x2="320" y2="288" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="320" x2="320" y2="320" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="352" x2="320" y2="352" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="384" x2="320" y2="384" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="416" x2="320" y2="416" stroke="#e7d6b3" stroke-width="1"/><line x1="0" y1="448" x2="320" y2="448" stroke="#e7d6b3" stroke-width="1"/><circle cx="99" cy="391" r="26" fill="rgba(96,182,224,.22)" stroke="#4f9dc4" stroke-width="1.8" stroke-dasharray="6 4"/><polyline points="96.0,139.0 97.0,158.8 98.0,178.6 99.0,198.4 219.0,252.0" fill="none" stroke="#a9744f" stroke-width="2.4"/><circle cx="97.0" cy="158.8" r="2.2" fill="#c08a62"/><circle cx="98.0" cy="178.6" r="2.2" fill="#c08a62"/><circle cx="99.0" cy="198.4" r="2.2" fill="#c08a62"/><polyline points="219.0,252.0 199.3,249.7 179.7,247.3 160.0,245.0 140.3,242.7 120.7,240.3 101.0,238.0" fill="none" stroke="#a9744f" stroke-width="2.4"/><circle cx="199.3" cy="249.7" r="2.2" fill="#c08a62"/><circle cx="179.7" cy="247.3" r="2.2" fill="#c08a62"/><circle cx="160.0" cy="245.0" r="2.2" fill="#c08a62"/><circle cx="140.3" cy="242.7" r="2.2" fill="#c08a62"/><circle cx="120.7" cy="240.3" r="2.2" fill="#c08a62"/><polygon points="102.0,315.0 104.8,322.1 112.5,322.6 106.6,327.5 108.5,334.9 102.0,330.8 95.5,334.9 97.4,327.5 91.5,322.6 99.2,322.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><polygon points="217.0,198.0 219.8,205.1 227.5,205.6 221.6,210.5 223.5,217.9 217.0,213.8 210.5,217.9 212.4,210.5 206.5,205.6 214.2,205.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><polygon points="217.0,63.0 219.8,70.1 227.5,70.6 221.6,75.5 223.5,82.9 217.0,78.8 210.5,82.9 212.4,75.5 206.5,70.6 214.2,70.1" fill="#f7c948" stroke="#c9a12b" stroke-width="1.4"/><ellipse cx="219" cy="431" rx="19" ry="14" fill="#a3b511" stroke="#6d7d08" stroke-width="2"/><circle cx="213" cy="426" r="3.2" fill="#fffdf5"/><circle cx="213" cy="426" r="1.5" fill="#3a2510"/><circle cx="225" cy="426" r="3.2" fill="#fffdf5"/><circle cx="225" cy="426" r="1.5" fill="#3a2510"/><circle cx="96" cy="139" r="7" fill="#fffdf5" stroke="#8a5528" stroke-width="2.2"/><circle cx="96" cy="139" r="1.8" fill="#8a5528"/><text x="96" y="128" font-size="9" fill="#8a5528" text-anchor="middle">1</text><circle cx="219" cy="252" r="7" fill="#fffdf5" stroke="#8a5528" stroke-width="2.2"/><circle cx="219" cy="252" r="1.8" fill="#8a5528"/><text x="219" y="241" font-size="9" fill="#8a5528" text-anchor="middle">2</text><circle cx="101" cy="238" r="9.5" fill="#e0294a" stroke="#a81b34" stroke-width="2"/><circle cx="98" cy="235" r="3" fill="rgba(255,255,255,.6)"/></svg></div>
 <figcaption>第 5 关（1-5）的<b>真实绳子和泡泡位置</b>（不是随便画的示意图）：折线上的每个点，就是 <code class="inline">initPX/initPY</code> 里记的绳子结；
@@ -113,7 +115,7 @@
 <div class="callout tip"><span class="ct">这几张列表去哪看</span>左边角色区里只有 <b>Game</b> 和 <b>Hint</b> 两个角色（负责计算和画画的是 Game，Hint 是提示）；<b>所有变量和列表都放在舞台里，舞台不是角色</b>。想看列表：点<b>右下角的舞台缩略图</b>（工程文件里它叫 Stage）→ 在左边「变量」分类里找到 <code class='inline'>initPX</code>、<code class='inline'>initPY</code>、<code class='inline'>cRest</code>、<code class='inline'>starX / starY</code>、<code class='inline'>bubX0 / bubY0</code>，在前面的小方框打勾，编辑区就会出现列表小窗口，可以直接看到这一关的每个数字。单关工程里只有 1 关的数据，所以项号从第 1 项开始数。</div>
 
 </section><section class="page" id="where">
-  <h2 class="sec-title">四、要写的东西在哪（三步就能找到）</h2>
+  <h2 class="sec-title"><span class="lvl lvl-core">小学生必会</span>四、要写的东西在哪（三步就能找到）</h2>
 
 <div class="card">
   <p><b>你的积木写在哪？照下面三步走，12 节课都是这样找：</b></p>
@@ -128,14 +130,14 @@
 <div class="callout tip"><span class="ct">三段都在同一个地方写</span>A、B、C 全部写在 S03 里那一个 <code class='inline'>如果 bubState = 1 那么</code> 里面，只是 B 要你先建一个变量 <code class='inline'>bubHold</code>（初值 0）。最容易犯的错是：B 写完了，忘了在糖果「离开方框」时把 <code class='inline'>bubHold</code> 变回 0，结果糖果擦过 5 次就凑够 6 次刷新，莫名其妙被吸住了。</div>
 
 </section><section class="page" id="code">
-  <h2 class="sec-title">五、保底代码：分 6 步，让泡泡把糖果吸住</h2>
+  <h2 class="sec-title"><span class="lvl lvl-core">小学生必会</span>五、保底代码：分 6 步，让泡泡把糖果吸住</h2>
   <div class="card">
     <p><b>不要一口气把整段抄进去。</b>我们分 6 步来做，每做完一步就点一次绿旗、切一次左绳，看看糖果是什么反应。这样哪一步写错了，一眼就能发现。</p>
     <p class="small">开始前先在 Game 里找到空着的 <code class="inline">S03·泡泡吸附糖果【学生·第5课】</code>：粉色帽子下面只有一条黄色注释，你要写的积木都接在注释下面。用到的东西工程里都已经有了：<code class="inline">bubState</code>、<code class="inline">bubX</code>、<code class="inline">bubY</code>、<code class="inline">tailIdx</code>、<code class="inline">pX</code>、<code class="inline">pY</code>、<code class="inline">qX</code>、<code class="inline">qY</code>、声音 <code class="inline">bubble</code>；<b>只有 <code class="inline">bubHold</code> 是你要自己新建的变量</b>（第 5 步才建）。</p>
   </div>
 
   <div class="card">
-    <h4 style="margin-top:0">先弄明白：为什么是「±30 的方框」，不是圆圈？</h4>
+    <h4 style="margin-top:0"><span class="lvl lvl-pri">超纲·只讲原理</span>先弄明白：为什么是「±30 的方框」，不是圆圈？</h4>
     <p>泡泡画出来是个圆，可原版游戏判断「糖果有没有被吸住」时，用的却是一个<b>正方形</b>：以泡泡中心为准，<b>左右各 30、上下各 30</b>，糖果在里面就算进来了。</p>
     <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>              ↑ 往上 30
   ← 往左 30   ● 泡泡中心 (bubX, bubY)   → 往右 30
@@ -191,7 +193,7 @@
   </div>
 
   <div class="card">
-    <h4 style="margin-top:0">第 4 步：进泡那一瞬间别让糖果弹一下（C 段）</h4>
+    <h4 style="margin-top:0"><span class="lvl lvl-pri">超纲·只讲原理</span>第 4 步：进泡那一瞬间别让糖果弹一下（C 段）</h4>
 <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>如果 &lt;(bubState) = (1)&gt; 那么
   如果 &lt;&lt;|((pX 的第 (tailIdx) 项) - (bubX))| &lt; (30)&gt; 且 &lt;|((pY 的第 (tailIdx) 项) - (bubY))| &lt; (30)&gt;&gt; 那么
     将 [bubState v] 设为 (2)
@@ -265,7 +267,7 @@
   <tr><td><code class="inline">bubble</code></td><td>声音名</td><td>吸住糖果时播放的声音，在「播放声音」的下拉菜单里选。</td></tr>
   </tbody></table>
 
-<div class="goplus"><h4>拔高：方框开大还是开小？（30 对比 20 对比 40）</h4>
+<div class="goplus"><h4><span class="lvl lvl-pri">超纲·只讲原理</span>拔高：方框开大还是开小？（30 对比 20 对比 40）</h4>
 <p class="why" style="margin-top:0">先想明白：<b>30 是原版定的「方框半边长」</b>，它决定「糖果离泡泡多近才算进来」。数字改小了，糖果要更贴近泡泡中心才被吸；改大了，还没靠近就被吸走。我们来亲手试三遍，看看手感差在哪。</p>
 <p class="why"><b>还有一件事顺手试试：</b>完成版里，吸住的那一刻就把 <code class="inline">bubX / bubY</code> 改成了糖果的位置（第 3 步就是这样）。先把这两块删掉再玩一次，看看泡泡是不是「没包住」糖果。</p>
 <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>完成版用原版数字 30（方框的半边长）：横向差 &lt; 30，并且纵向差 &lt; 30。
@@ -285,13 +287,13 @@
 <div class="break-note">40–50 分钟：课间 10 分钟。提醒学生先保存；老师用这 10 分钟处理扩展加载失败的机器。</div>
 
 </section><section class="page" id="check">
-  <h2 class="sec-title">七、自测清单与两个小测</h2>
+  <h2 class="sec-title"><span class="lvl lvl-core">小学生必会</span>七、自测清单与两个小测</h2>
 <ul class="taskcheck"><li><input type="checkbox" id="c0"><label for="c0">糖果进入泡泡中心 ±30 的方形区域并停留 → 被吸进去；</label></li><li><input type="checkbox" id="c1"><label for="c1">从边缘快速擦过（不足 6 帧）→ 不会被吸；</label></li><li><input type="checkbox" id="c2"><label for="c2">进泡瞬间糖果不弹跳（C 段生效）；</label></li><li><input type="checkbox" id="c3"><label for="c3">进泡后泡泡开始包着糖果移动，糖果自动上升；</label></li><li><input type="checkbox" id="c4"><label for="c4">把 6 帧改成 20 帧，明显感觉「要停一下才吸」；</label></li><li><input type="checkbox" id="c5"><label for="c5">bubHold 在离开范围时归零（看变量监视器）。</label></li></ul><div class="quiz" data-answer="a" data-ok="对：这是给低帧率补偿手感，不是照抄原版数值。"><p class="q">为什么要 6 帧延迟，而不是「一进范围就吸」？</p><button class="opt" data-opt="a">30fps 下一帧 33ms，擦边 1 帧就被吸会让玩家觉得「莫名其妙」</button><button class="opt" data-opt="b">因为原版就是 6 帧</button><p class="fb"></p></div><div class="quiz" data-answer="a" data-ok="对：速度是算出来的，不是存起来的。"><p class="q">C 段为什么要清 qX/qY？</p><button class="opt" data-opt="a">Verlet 的速度 = 当前 − 上一帧，不清上一帧糖果会带旧速度弹出泡</button><button class="opt" data-opt="b">为了让糖果停下来</button><p class="fb"></p></div>
 </section><section class="page" id="bug">
-  <h2 class="sec-title">八、常见 bug 与救场</h2>
+  <h2 class="sec-title"><span class="lvl lvl-core">小学生必会</span>八、常见 bug 与救场</h2>
 <table class="tb "><thead><tr><th>现象</th><th>原因</th><th>怎么修</th></tr></thead><tbody><tr><td>糖果在泡泡上飞过去也不吸</td><td>判定写成别的形状/只比一个方向，或条件写成 bubState=2</td><td>比较 |dx|&lt;30 且 |dy|&lt;30；条件是 bubState=1</td></tr><tr><td>擦边就被吸</td><td>B 段没写，或 bubHold 没归零</td><td>加 else 分支归零；等到数到 6</td></tr><tr><td>怎么停都不吸</td><td>bubHold 数到 60 才吸，或 bubHold 每次刷新都被清零</td><td>数到 6 就吸；只在离开方框时清零</td></tr><tr><td>进泡时糖果弹一下</td><td>C 段没写（qX/qY 还是旧值）</td><td>进泡时把 qX/qY 设成当前 pX/pY</td></tr><tr><td>进泡后不上升</td><td>上升在 S01 那段让糖果运动的积木里，检查 bubState 是否为 2</td><td>确认 bubState=2，不是 1</td></tr></tbody></table><div class="callout warn"><span class="ct">修 bug 的顺序</span>先看<b>变量监视器</b>（数值对不对）→ 再看<b>积木是否真的在跑</b>（临时加一个「说」）→ 最后才怀疑物理公式。90% 的「没反应」是条件没进去，不是公式写错。</div>
 </section><section class="page" id="task">
-  <h2 class="sec-title">九、任务单（可打印，做完打勾）</h2>
+  <h2 class="sec-title"><span class="lvl lvl-core">小学生必会</span>九、任务单（可打印，做完打勾）</h2>
 <ul class="taskcheck"><li><input type="checkbox" id="t0"><label for="t0">我能说出 bubHold 的作用，以及为什么必须归零；</label></li><li><input type="checkbox" id="t1"><label for="t1">我的糖果要停留才被吸，擦边不会被吸；</label></li><li><input type="checkbox" id="t2"><label for="t2">我的进泡瞬间不弹跳；</label></li><li><input type="checkbox" id="t3"><label for="t3">我试过至少三个延迟帧数并选出最顺手的；</label></li><li><input type="checkbox" id="t4"><label for="t4">我能解释 30fps 与 60fps 在手感上的差别；</label></li><li><input type="checkbox" id="t5"><label for="t5">我记录了今天的坑。</label></li></ul><div class="callout tip"><span class="ct">交作业前自查三件事</span>① 文件名改成 <code class='inline'>割绳子_本关号_姓名.sb3</code>；② 点绿旗能通关；③ 能一句话说清「我改的是哪一段、改完发生了什么」。</div>
 </section><section class="page" id="memo">
   <h2 class="sec-title">十、教师备忘</h2>
