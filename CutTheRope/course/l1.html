@@ -376,7 +376,7 @@ cr2d 绘制  KEY = star  帧 = 0  位置 X = 160   Y = 477   缩放 = 0.7  旋�
         <tr><td><code class="inline">S11b·吃掉这颗星星 (第几颗星)</code></td><td>一次做完吃到以后的 5 件事：星星消失（starFlags 设为 1）、加分（starGot）、左上角格子点亮（hudSlot / hudAnim）、爆星特效（fx…）、播放音效（star_1 / star_2 / star_3）。</td></tr>
       </tbody>
     </table>
-    <p class="small" style="margin-bottom:0"><b>小提示：</b>两只黑盒的参数都填<b>变量 <code class="inline">si</code></b>（不是数字 1）——它代表「现在正在检查第几颗星」，循环里会自己变成 1、2、3。想看黑盒里面怎么写，可以打开它们的定义（选看，不要求会写）。</p>
+    <p class="small" style="margin-bottom:0"><b>小提示：</b>两只黑盒的参数都填<b>变量 <code class="inline">si</code></b>（不是数字 1）——它代表「现在正在检查第几颗星」，循环里会自己变成 1、2、3。它们不是魔法：本页第七节中间有「<b>B 的黑盒原理</b>」，用数值例子讲清里面在算什么；想看原代码就展开后面的「选看：两只黑盒内部代码」。</p>
   </div>
 
   <div class="card">
@@ -425,6 +425,53 @@ cr2d 绘制  KEY = star  帧 = 0  位置 X = 160   Y = 477   缩放 = 0.7  旋�
     <p class="small"><b>做完检查：</b>把三颗星都吃到：左上角三个格子全部亮起，三声不同音效，星星依次出现爆星特效——任务 B 完成！</p>
   </div>
 
+  <div class="card">
+    <h4 style="margin-top:0">B 的黑盒原理：两只积木里面到底在做什么（只讲原理，不用背公式）</h4>
+    <p class="small" style="margin-top:0">黑盒不是「魔法」，只是把超纲的算式包了起来。下面每一段都能对上你在舞台上看到的现象；公式记不住没关系，看懂「它在算什么、为什么这样算」就够了。</p>
+
+    <h5>① S11a 第一件事：星星为什么会上下飘？</h5>
+    <ul class="small">
+      <li><code class="inline">tick</code> 是全局刷新计数（每刷新一次加 1，60 次大约是 1 秒）；<code class="inline">starPhase</code> 是每颗星的「出发时间」——开局的框架会给每颗星随机填一个 0~60 的偏移，所以三颗星各飘各的，不会齐刷刷同步。</li>
+      <li><code class="inline">sbPh = (tick + 这颗星的 starPhase) mod 60</code>：把时间折成 0~59 的循环计时器，一个来回正好 60 次刷新。</li>
+      <li>前 30 帧（0~29）向上浮，后 30 帧（30~59）向下沉：先算进度 <code class="inline">sbU = sbPh ÷ 15</code>（0~2），再代进 <code class="inline">sbU × (2 − sbU)</code>——这是一条<b>两头慢、中间快的抛物线（缓动）</b>，乘 3 就是最高 3 像素的偏移；前半加负号，Scratch 里 y 越小越靠上，所以得到 −3~0~+3 的 <code class="inline">sbOff</code>。</li>
+    </ul>
+    <table class="tb"><thead><tr><th>sbPh（周期里的时刻）</th><th>sbU</th><th>sbOff（偏离原高度）</th><th>看上去</th></tr></thead><tbody>
+      <tr><td>0</td><td>0</td><td>0</td><td>回到原位</td></tr>
+      <tr><td>15</td><td>1</td><td>−3</td><td>飘到最高</td></tr>
+      <tr><td>30</td><td>0</td><td>0</td><td>回到原位</td></tr>
+      <tr><td>45</td><td>1</td><td>+3</td><td>沉到最低</td></tr>
+      <tr><td>59 → 0</td><td>≈0</td><td>≈0</td><td>回到原位，接着循环</td></tr>
+    </tbody></table>
+    <p class="small"><b>为什么这一步要黑盒替你算：</b>判定「糖果有没有碰到星星」必须用<b>星星现在飘到的位置</b>（<code class="inline">starY + sbOff</code>）。render 里的「画星星」每帧也在算同一个公式，所以画在哪、判定中心就在哪，不会出现「看着碰到了却没吃到」。公式本身是二次缓动，超纲，所以包进 S11a。</p>
+
+    <h5>② S11a 第二件事：cd2 是什么？为什么和 1024 比就代表「碰到」？</h5>
+    <p class="small">拿糖果挂点 <code class="inline">(pX[tailIdx], pY[tailIdx])</code> 和星星当前位置 <code class="inline">(starX[si], starY[si] + sbOff)</code> 来比：</p>
+    <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>dx = 糖果 x − 星星 x
+dy = 糖果 y − 星星 y
+cd2 = dx × dx + dy × dy        ← 横向差的平方 + 纵向差的平方</code></pre></div>
+    <p class="small">这就是勾股定理：两点距离 = √(dx² + dy²)。两边同时平方，「距离 &lt; 32」就变成「<b>距离的平方 &lt; 32×32 = 1024</b>」，大小关系不变；平方还顺手把负号消掉，不用管谁在左、谁在右。所以 <code class="inline">cd2 &lt; 1024</code> 代表糖果在星星周围<b>半径 32 的圆</b>里——是圆，不是方框。</p>
+    <table class="tb"><thead><tr><th>例子</th><th>dx</th><th>dy</th><th>cd2 = dx² + dy²</th><th>和 1024 比</th><th>结果</th></tr></thead><tbody>
+      <tr><td>正好在星星上</td><td>0</td><td>0</td><td>0</td><td>0 &lt; 1024</td><td>吃到</td></tr>
+      <tr><td>斜着离约 31 像素</td><td>15</td><td>27</td><td>225 + 729 = 954</td><td>954 &lt; 1024</td><td>吃到</td></tr>
+      <tr><td>刚好离 32 像素</td><td>32</td><td>0</td><td>1024</td><td>1024 不小于 1024</td><td>还差一点</td></tr>
+      <tr><td>离约 42 像素</td><td>30</td><td>30</td><td>900 + 900 = 1800</td><td>1800 &gt; 1024</td><td>吃不到</td></tr>
+    </tbody></table>
+    <p class="small"><b>为什么不在 S11 里自己拼 dx、dy？</b>完成版没有 dx、dy 这两个临时变量，原版把两个平方整块塞进一条 <code class="inline">将 cd2 设为 …</code> 里，又长又容易拼错。黑盒替你拼好了，只把结果 cd2 交给你，所以判定只要一行 <code class="inline">如果 cd2 &lt; 1024</code>。</p>
+
+    <h5>③ S11b：吃到一颗星，为什么要做 5 件事？</h5>
+    <table class="tb"><thead><tr><th style="width:24%">做的事</th><th>为什么必须做</th></tr></thead><tbody>
+      <tr><td><code class="inline">starFlags[si] = 1</code></td><td>0 = 没吃，1 = 已吃。render 里的「画星星」看到 1 就不画这颗（<b>星星消失</b>）；下一帧回到 S11 判断时也会跳过它（<b>不会重复加分</b>）。</td></tr>
+      <tr><td><code class="inline">starGot += 1</code></td><td>记「一共吃到几颗」。左上角点亮第几格、最后显示 3/3 都看它。</td></tr>
+      <tr><td><code class="inline">hudSlot = starGot − 1</code><br><code class="inline">hudAnim = 12</code></td><td>starGot 从 1 开始数，HUD 格子从 0 开始数（吃第 1 颗点亮格子 0），所以减 1。hudAnim 从 12 倒数，render 用「(12 − hudAnim) × 10 ÷ 12」算播到第几帧，做出格子<b>点亮 + 弹一下</b>的动画。</td></tr>
+      <tr><td><code class="inline">fxSlot = si − L_star0[level] + 1</code><br><code class="inline">fxOn[fxSlot] = 1</code><br><code class="inline">fxX / fxY = 星星当前位置</code><br><code class="inline">fxT = tick</code></td><td>爆星特效是独立的一层（「画星星特效」）：fxOn 是开关，fxX / fxY 是爆炸位置（就是星星现在的位置：<code class="inline">starX[si]</code>、<code class="inline">starY[si] + sbOff</code>），fxT 记下开始那一帧，render 用 <code class="inline">tick − fxT</code> 推算播到 13 帧特效的哪一帧，播完就把 fxOn 关掉。fxSlot 是「本关第几颗星」的槽位：整包版 10 关共用一张特效表，所以要用 si 减去本关第一颗星的下标 <code class="inline">L_star0[level]</code> 再 +1，本课正好落在 1、2、3 号槽。</td></tr>
+      <tr><td><code class="inline">starSnd = join("star_", (starGot − 1) mod 3 + 1)</code><br>播放声音 <code class="inline">starSnd</code></td><td>吃第 1、2、3 颗分别播 star_1、star_2、star_3：starGot−1 依次是 0、1、2，除以 3 的余数不变，+1 变成 1、2、3，再和 <code class="inline">star_</code> 拼出声音名。用 mod 3 是为了多关共用时不会越界；声音名槽里必须放变量 <code class="inline">starSnd</code>，不能写死 star_1。</td></tr>
+    </tbody></table>
+    <p class="small" style="margin-bottom:0"><b>为什么这 5 件事必须一起做：</b>它们分别负责「消失、计数、格子、特效、声音」，少做哪一件画面都会露馅（例如只加分不置 starFlags，就会出现星星还在、分数却涨了）。原版是一段代码连着做完，黑盒把它们打包，保证 5 件事一个不少。</p>
+
+    <h5>④ 参数「第几颗星」是什么？为什么要填 si？</h5>
+    <p class="small" style="margin-bottom:0">两只黑盒都需要知道「现在处理的是哪一颗星」，参数就是用来把这个编号传进去的：<code class="inline">调用 S11a (si)</code> 把当前 si 的值递给它，里面查 starX 的第几项、starY 的第几项、starFlags 的第几项都用这个参数。如果参数填死 1，就永远只检查第 1 颗星；填变量 <code class="inline">si</code>，循环每转一圈它就自动变成下一颗。</p>
+  </div>
+
   <div class="callout tip"><span class="ct">全部搭完了？点开对照一下</span>下面是完成版 <code class="inline">ctr_course_1_1_done.sb3</code> 里 S11 的完整积木，顺序、变量名、数字都一致（两只黑盒的名字和参数也一致）。建议自己按 5 步搭完再展开检查，不要一开始就照着抄。</div>
   <details style="margin:14px 0"><summary style="cursor:pointer;font-weight:700">展开：S11 完整代码对照（6 块）</summary>
 <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>重复执行 (3) 次                                  ← 本关 3 颗星
@@ -438,7 +485,7 @@ cr2d 绘制  KEY = star  帧 = 0  位置 X = 160   Y = 477   缩放 = 0.7  旋�
 
   <div class="callout tip"><span class="ct">最容易错的 3 个地方（做完对照检查）</span>① 两只黑盒的参数槽都要填<b>变量 <code class="inline">si</code></b>，不要填数字 1、也不要空着；② 阈值写 <b>1024</b>（= 32×32），不是 32；③ <code class="inline">将 si 增加 1</code> 要放在「如果 starFlags=0」<b>外面</b>、重复里面，不然循环会卡住。</div>
 
-  <details style="margin:14px 0"><summary style="cursor:pointer;font-weight:700">选看：两只黑盒里面到底怎么写的（原版 22 块的写法）</summary>
+  <details style="margin:14px 0"><summary style="cursor:pointer;font-weight:700">选看：两只黑盒内部代码（原版 22 块原文，不用背，能和上面的原理对上就行）</summary>
 <div class="codewrap"><button class="copy-btn no-print" type="button">复制</button><pre class="blocks"><code>定义 S11a·算糖果离星星多远 (第几颗星)
   将 [sbPh v] 设为 (((tick) + (starPhase 的第 (第几颗星) 项)) 除以 (60) 的余数)
   如果 &lt;(sbPh) &lt; (30)&gt; 那么
@@ -481,20 +528,20 @@ cr2d 绘制  KEY = star  帧 = 0  位置 X = 160   Y = 477   缩放 = 0.7  旋�
 <tr><td><code class="inline">fxSlot / fxOn / fxX / fxY / fxT</code></td><td>变量与列表（黑盒内部）</td><td>爆星特效的槽位、开关、位置和起始帧：fxOn 开特效，fxX/fxY 是星星当前位置，fxT 记下从哪一次刷新开始播；render 里的「画星星特效」读它们播 13 帧动画。</td></tr>
 </tbody></table>
 
-<div class="goplus"><h4>拔高 B：改一改吃星范围，试试手感</h4><p class="why" style="margin-top:0">把第 3 步里的 <code class="inline">1024</code> 分别改成 <code class="inline">400</code>（范围半径 20，很难吃到）和 <code class="inline">1600</code>（范围半径 40，很容易），各玩一次，感受一下范围大小有什么不同——<b>改完记得改回 1024</b>。还想深究的同学可以打开 S11a / S11b 的定义，对照上面「选看」看懂星星怎么飘、特效怎么播。</p></div>
+<div class="goplus"><h4>拔高 B：改一改吃星范围，试试手感</h4><p class="why" style="margin-top:0">把第 3 步里的 <code class="inline">1024</code> 分别改成 <code class="inline">400</code>（范围半径 20，很难吃到）和 <code class="inline">1600</code>（范围半径 40，很容易），各玩一次，感受一下范围大小有什么不同——<b>改完记得改回 1024</b>。还想深究的同学可以打开 S11a / S11b 的定义，对照「B 的黑盒原理」和「选看：两只黑盒内部代码」看懂星星怎么飘、特效怎么播。</p></div>
 </section>
 <section class="page" id="time">
   <h2 class="sec-title">八、90 分钟怎么排</h2>
 
 <div class="grid2">
   <div class="card"><h4 style="margin-top:0">上半场 0–40 分钟</h4><div class="timeline"><div class="seg"><span class="time">0–5 分钟 · 先玩</span><br>老师放 30 秒成品，只问两个问题：糖果为什么挂在上面？你看到玩家做了什么动作？</div><div class="seg"><span class="time">5–13 分钟 · 认识工程</span><br>Game 里的积木已经分好组、起好名字（5 个大步骤 + S01..S14 + init/anim/frame + 9 个画面积木，初始版共 46 个自制积木），还有 91 个变量、67 个列表（只看不改）。</div><div class="seg"><span class="time">13–22 分钟 · 看数据 + 讲坐标和图层</span><br>对照表格找「第几项」；看对比图分清 Scratch 中心坐标和本游戏左上角坐标，弄懂「y 为什么要 +44」和「后画的盖住先画的」。</div><div class="seg"><span class="time">22–25 分钟 · 找空着的地方</span><br>点 Game → render → 找到「任务 A」注释（也可以按 Ctrl+F 搜「第 1 课任务」）。</div><div class="seg"><span class="time">25–40 分钟 ★ 任务 A 搭 9 层</span><br>按第六节接 9 个积木；先接背景 + OmNom 就能看到 Om Nom 了。</div></div></div>
-  <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 检查 A</span><br>同桌互相检查：画面齐不齐？糖果在绳子上面还是下面？左上角星星格子有没有被盖住？</div><div class="seg"><span class="time">55–72 分钟 ★ 任务 B 吃星星</span><br>打开左上角空的 S11（或者在自制积木里搜 S11），按第七节搭 6 块：重复 3 次 + 判 starFlags + 两只黑盒（S11a 算距离 / S11b 吃掉，参数都填 si）+ si 加 1；阈值填 1024。</div><div class="seg"><span class="time">72–82 分钟 · 对照检查和拔高</span><br>打开完成版的 S11 一块一块比；还有时间就把 1024 改成 400 / 1600 试试，玩完记得改回 1024。</div><div class="seg"><span class="time">82–88 分钟 · 自测</span><br>对着自测清单打勾；把今天最花时间的那一个错误写进错题本。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>按命名规则交作业；预告：下一课学「切绳」，那是整个课程里最难的一段。</div></div></div>
+  <div class="card"><h4 style="margin-top:0">下半场 50–90 分钟</h4><div class="timeline"><div class="seg"><span class="time">50–55 分钟 · 检查 A</span><br>同桌互相检查：画面齐不齐？糖果在绳子上面还是下面？左上角星星格子有没有被盖住？</div><div class="seg"><span class="time">55–74 分钟 ★ 任务 B 吃星星（含 3 分钟讲黑盒原理）</span><br>打开左上角空的 S11（或者在自制积木里搜 S11），按第七节搭 6 块：重复 3 次 + 判 starFlags + 两只黑盒（S11a 算距离 / S11b 吃掉，参数都填 si）+ si 加 1；阈值填 1024。搭完第 4 步用「B 的黑盒原理」讲清三件事：星星为什么上下飘、为什么 cd2 &lt; 1024 就是碰到、吃到后的 5 件事各管什么。</div><div class="seg"><span class="time">74–82 分钟 · 对照检查和拔高</span><br>打开完成版的 S11 一块一块比；还有时间就把 1024 改成 400 / 1600 试试，玩完记得改回 1024。</div><div class="seg"><span class="time">82–88 分钟 · 自测</span><br>对着自测清单打勾；把今天最花时间的那一个错误写进错题本。</div><div class="seg"><span class="time">88–90 分钟 · 收尾</span><br>按命名规则交作业；预告：下一课学「切绳」，那是整个课程里最难的一段。</div></div></div>
 </div>
 <div class="break-note">40–50 分钟：课间休息 10 分钟。先保存作品；老师用这 10 分钟帮扩展没加载成功的同学。</div>
 
 </section><section class="page" id="check">
-  <h2 class="sec-title">九、自测清单与两个小测</h2>
-<ul class="taskcheck"><li><input type="checkbox" id="c0"><label for="c0">点绿旗后能看到米色背景、Om Nom、糖果、绳子、三颗星星、左上角星星格子（任务 A 完成）；</label></li><li><input type="checkbox" id="c1"><label for="c1">左上角的星星格子压在星星和糖果上面，没有被角色盖住（顺序对了）；</label></li><li><input type="checkbox" id="c2"><label for="c2">把 Om Nom 的 x、y 临时都改成 0，Om Nom 会跑到左上角（说明参数真的用上了）；</label></li><li><input type="checkbox" id="c3"><label for="c3">用手指在绳子上划一下，绳子会被切断（这一段老师已经写好，不用你写）；</label></li><li><input type="checkbox" id="c4"><label for="c4">糖果穿过三颗星星 → 左上角星星格子 1→2→3 依次亮起，星星消失（任务 B 完成）；</label></li><li><input type="checkbox" id="c5"><label for="c5">糖果进到 Om Nom 嘴里就过关（一颗星都没吃到也能过关，原版就是这样）。</label></li></ul><div class="quiz" data-answer="a" data-ok="对：后画的会盖住先画的，画HUD 要盖住所有角色和背景。"><p class="q">为什么「画HUD」一定要放在最后画？</p><button class="opt" data-opt="a">因为后画的会盖住先画的，星星格子要盖住所有东西</button><button class="opt" data-opt="b">因为它的坐标最大</button><p class="fb"></p></div><div class="quiz" data-answer="a" data-ok="对：整个画面都是 Game 用扩展画的，舞台上没有星星角色，碰不到。"><p class="q">为什么判断吃星星用「距离的平方 &lt; 1024」，而不是「碰到星星角色」？</p><button class="opt" data-opt="a">因为星星是 cr2d 画出来的，舞台上没有星星角色，碰不到</button><button class="opt" data-opt="b">因为平方比开根号快，而且 1024 是 32×32</button><p class="fb"></p></div><div class="quiz" data-answer="a" data-ok="对：单关版里它永远是 1，但整包版里 1-2 是从第 4 项开始的。"><p class="q">si 的起点为什么要用 L_star0 的第 level 项？</p><button class="opt" data-opt="a">因为整包里十个关卡共用一个 starFlags 列表，每一关的星星从不同位置开始</button><button class="opt" data-opt="b">因为 si 必须是单数</button><p class="fb"></p></div>
+  <h2 class="sec-title">九、自测清单与小测</h2>
+<ul class="taskcheck"><li><input type="checkbox" id="c0"><label for="c0">点绿旗后能看到米色背景、Om Nom、糖果、绳子、三颗星星、左上角星星格子（任务 A 完成）；</label></li><li><input type="checkbox" id="c1"><label for="c1">左上角的星星格子压在星星和糖果上面，没有被角色盖住（顺序对了）；</label></li><li><input type="checkbox" id="c2"><label for="c2">把 Om Nom 的 x、y 临时都改成 0，Om Nom 会跑到左上角（说明参数真的用上了）；</label></li><li><input type="checkbox" id="c3"><label for="c3">用手指在绳子上划一下，绳子会被切断（这一段老师已经写好，不用你写）；</label></li><li><input type="checkbox" id="c4"><label for="c4">糖果穿过三颗星星 → 左上角星星格子 1→2→3 依次亮起，星星消失（任务 B 完成）；</label></li><li><input type="checkbox" id="c5"><label for="c5">糖果进到 Om Nom 嘴里就过关（一颗星都没吃到也能过关，原版就是这样）。</label></li></ul><div class="quiz" data-answer="a" data-ok="对：后画的会盖住先画的，画HUD 要盖住所有角色和背景。"><p class="q">为什么「画HUD」一定要放在最后画？</p><button class="opt" data-opt="a">因为后画的会盖住先画的，星星格子要盖住所有东西</button><button class="opt" data-opt="b">因为它的坐标最大</button><p class="fb"></p></div><div class="quiz" data-answer="a" data-ok="对：整个画面都是 Game 用扩展画的，舞台上没有星星角色，碰不到。"><p class="q">为什么判断吃星星用「距离的平方 &lt; 1024」，而不是「碰到星星角色」？</p><button class="opt" data-opt="a">因为星星是 cr2d 画出来的，舞台上没有星星角色，碰不到</button><button class="opt" data-opt="b">因为平方比开根号快，而且 1024 是 32×32</button><p class="fb"></p></div><div class="quiz" data-answer="a" data-ok="对：单关版里它永远是 1，但整包版里 1-2 是从第 4 项开始的。"><p class="q">si 的起点为什么要用 L_star0 的第 level 项？</p><button class="opt" data-opt="a">因为整包里十个关卡共用一个 starFlags 列表，每一关的星星从不同位置开始</button><button class="opt" data-opt="b">因为 si 必须是单数</button><p class="fb"></p></div><div class="quiz" data-answer="b" data-ok="对：cd2 是距离的平方，32 的平方是 1024；两边同时平方大小关系不变，所以不用开根号。"><p class="q">为什么「cd2 &lt; 1024」就代表「糖果离星星不到 32」？</p><button class="opt" data-opt="a">因为 cd2 就是距离本身，1024 是 32 × 4</button><button class="opt" data-opt="b">因为 cd2 是距离的平方，32 的平方是 1024；距离 &lt; 32 两边平方就是距离² &lt; 1024</button><p class="fb"></p></div><div class="quiz" data-answer="b" data-ok="对：S11b 替你一起做完 5 件事，少一件画面就会露馅（比如只加分不置 starFlags，星星还在但分数涨了）。"><p class="q">吃到星星时，为什么要同时改 starFlags、starGot、HUD 星槽、特效、音效这 5 件事？</p><button class="opt" data-opt="a">因为原版想多写点代码，其实做哪一件都一样</button><button class="opt" data-opt="b">因为星星消失、计分、格子亮、爆星特效、音效分别由这 5 处数据控制，少做一件画面就会露馅</button><p class="fb"></p></div>
 </section><section class="page" id="bug">
   <h2 class="sec-title">十、常见 bug 与救场</h2>
 <table class="tb "><thead><tr><th>看到的现象</th><th>原因</th><th>怎么修</th></tr></thead><tbody><tr><td>舞台全白，什么都没有</td><td>任务 A 还没做（render 里只有清屏）</td><td>把 9 个画面积木按第六节的顺序接在 cr2d_begin 后面</td></tr><tr><td>有画面，但糖果被绳子盖住 / 星星格子被背景盖住</td><td>9 个积木的顺序接反了</td><td>照第五节表格从下往上接：背景→OmNom→提示→绳子→星星→糖果→引导→特效→HUD（第 1 关没有泡泡，共 9 个）</td></tr><tr><td>Om Nom 或糖果整体偏上 44 像素</td><td>y 参数忘了 +44</td><td>y 参数写成 <code class='inline'>(列表里的值) + 44</code></td></tr><tr><td>糖果不动，卡在左上角</td><td>糖果的参数填了 0 或空着</td><td>x = <code class='inline'>pX 的第 tailIdx 项</code>，y = <code class='inline'>pY 的第 tailIdx 项 + 44</code></td></tr><tr><td>糖果穿过星星，一点反应都没有</td><td>两只黑盒没调用 / 调用了但参数空着 / 1024 写成了 32</td><td>确认 S11 里按第七节调用 S11a 和 S11b、参数槽里都是变量 si；条件是 <code class='inline'>(cd2) &lt; (1024)</code></td></tr><tr><td>改完点绿旗没变化</td><td>改在了完成版上，或者没保存就点了绿旗</td><td>确认标题栏文件名是 ctr_course_1_1，改完先按 Ctrl+S 保存</td></tr><tr><td>两只黑盒拖不出来 / 名字找不到</td><td>看错分类，或打开的不是第 1 课的文件</td><td>在左侧「自制积木」分类里找 S11a·算糖果离星星多远、S11b·吃掉这颗星星；确认打开的是 ctr_course_1_1.sb3</td></tr><tr><td>只有第一颗星能被检查，或者循环卡住</td><td>「将 si 增加 1」放进了 starFlags=0 的如果里面</td><td>si+1 要放在外层如果<b>外面</b>、repeat 里面，每一轮都要执行</td></tr><tr><td>星星消失了，但没特效或只有一个声音</td><td>把 S11b 的调用拆开改了，或自己改了黑盒定义</td><td>不要改 S11a / S11b 的定义；删掉拆散的积木，重新从「自制积木」拖两只黑盒调用，参数填 si</td></tr><tr><td>想改吃星范围却没反应</td><td>改到了黑盒会覆盖的数字，或者改完没改回</td><td>只改 S11 里「如果 cd2 &lt; ___」这个数字（1024 = 32×32）；试完记得改回 1024</td></tr></tbody></table><div class="callout warn"><span class="ct">修 bug 的顺序</span>先看<b>变量窗口</b>（数字对不对）→ 再看<b>积木有没有真的在运行</b>（可以临时加一个「说」）→ 最后才怀疑公式。90% 的「没反应」都是没有进入「如果」，不是公式写错。</div>
@@ -513,7 +560,7 @@ cr2d 绘制  KEY = star  帧 = 0  位置 X = 160   Y = 477   缩放 = 0.7  旋�
     <li><b>看不看得见</b>：任何「逻辑没反应」的问题，先问「画面里能看到糖果和星星吗」——看不到就先回去做任务 A。</li>
   </ol>
 </div>
-<div class="callout tip"><span class="ct">B 部分的黑盒怎么讲</span>只讲三件事：① 为什么重复 3 次、为什么要看 <code class="inline">starFlags</code>（0 没吃 / 1 已吃）；② 为什么用「距离的平方 &lt; 32×32 = 1024」判断碰到（不用开根号）；③ 为什么「将 si 增加 1」要放在「如果」外面。星星上下飘、爆星特效、音效拼接都包在 S11a / S11b 里，属于超纲细节，<b>不要求学生写、也不要求推导</b>；学有余力的可以打开定义对照第七节「选看」看懂。</div>
+<div class="callout tip"><span class="ct">B 部分的黑盒怎么讲</span>先讲外层逻辑三件事：① 为什么重复 3 次、为什么要看 <code class="inline">starFlags</code>（0 没吃 / 1 已吃）；② 为什么用「距离的平方 &lt; 32×32 = 1024」判断碰到（不用开根号）；③ 为什么「将 si 增加 1」要放在「如果」外面。再对照第七节「<b>B 的黑盒原理</b>」把黑盒内部讲明白：星星为什么上下飘（抛物线缓动 sbOff）、cd2 怎么算出来的（勾股定理 + 半径 32 的圆）、吃到后 5 件事各管什么。公式和代码<b>不要求学生写、也不要求背</b>，但「它在算什么、为什么这样算」要讲清，不能只说「这是黑盒，照填就行」。</div>
 <div class="callout warn"><span class="ct">不要把整包 ctr_high.sb3 发给学生</span>整包会自动进入下一关，学生一节课可能一路滑到 1-10；而且列表里的项号不是从 1 开始，第 1 课的表格会对不上。</div>
 <div class="card">
   <h4 style="margin-top:0">两个经常被问到的问题</h4>
